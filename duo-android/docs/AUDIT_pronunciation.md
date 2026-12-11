@@ -3,8 +3,10 @@
 Read-only audit. Every count below was observed by listing/grepping the repo on 2026-09-26.
 No prior version of this file existed. Statements marked **[INFERENCE]** are not directly observed.
 
+> **Historical snapshot.** The counts below are from the 2026-09-26 audit; current corpus counts are in `../../README.md` and `../../docs/android-architecture.md`.
+
 Scope paths: app at `duo-android/app`, assets at `duo-android/app/src/main/assets/audio`,
-curriculum data at `duo-android/app/src/main/java/com/duo/app/data/local/curriculum/`.
+curriculum data at `duo-android/app/src/main/java/com/openlingo/app/data/local/curriculum/`.
 
 ---
 

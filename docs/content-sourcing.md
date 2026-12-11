@@ -20,6 +20,8 @@
 > application. For the actual attribution position, see
 > [`../NOTICE`](../NOTICE).
 
+> **Current corpus numbers** are in [`../README.md`](../README.md) and [`android-architecture.md`](android-architecture.md); this report's type lists and counts are historical research, not shipped state.
+
 **Date:** 2026-09-13  
 **Target:** OpenLingo, native Android app (Kotlin + Jetpack Compose)  
 **Goal:** Replace toy seed data with real, legally-redistributable multi-unit Spanish and Japanese courses

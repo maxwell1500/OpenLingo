@@ -1,9 +1,6 @@
 # Grammar Teaching Spec — OpenLingo Android (`duo-android`)
 
-**Status:** active — single source of truth for the grammar-teaching overhaul. **Owner:** spec
-owner; updated in place as work items land (§10 Status Summary, §11 Progress Log). Terminology
-aligns with `AUDIT_grammar_gap.md`, `AUDIT_pronunciation.md`, `AUDIT_feature_comparison.md`,
-including that report's `MEMORIZE`/`USE`/`PRODUCE` tags and its `A#`/`B#` item ids. Supersedes nothing.
+**Status:** historical implementation spec — its work items landed and its corpus counts are frozen at the audit date. It is kept for design decisions and evidence; the current contract is `../../README.md`, `../../docs/android-architecture.md` and `../../../ROADMAP.md` §8 in the workspace root. **Owner:** spec owner; no further updates planned. Terminology aligns with `AUDIT_grammar_gap.md`, `AUDIT_pronunciation.md` and `AUDIT_feature_comparison.md`, including their `MEMORIZE`/`USE`/`PRODUCE` tags and `A#`/`B#` item ids. Supersedes nothing.
 
 ## 1. Purpose
 

@@ -5,6 +5,8 @@ _Generated from repo ground truth. Every "we have" claim cites a file path in
 `[FEATURE]` and comes from product knowledge of the Duolingo mobile app, not from
 this repository._
 
+> **Historical snapshot.** This comparison was written before the overhaul. Current shipped mechanics and corpus numbers are in `../../README.md` and `../../docs/android-architecture.md`.
+
 ## Ground truth: what OpenLingo already ships (verified)
 
 | Feature | Evidence |

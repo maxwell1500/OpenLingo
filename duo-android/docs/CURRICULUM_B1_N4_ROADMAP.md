@@ -3,6 +3,8 @@
 This document outlines the pedagogical scope, unit structure, and audio
 production requirements for expanding Duo into intermediate levels.
 
+> **Historical roadmap snapshot.** Unit and level intent below remains accurate; corpus totals are frozen at the audit date. Current numbers are in `../../README.md` and `../../docs/android-architecture.md`.
+
 **Status summary.** Units 9–18 of the Spanish course and 9–18 of the Japanese course
 have shipped. The Japanese units are genuinely at the level this roadmap names
 (JLPT N4: te-form, polite requests and potential forms, then the past, plain-vs-polite
@@ -23,21 +25,7 @@ the reflexive verbs including impersonal `se` in units 13–14, the subjunctive 
 units 18–19 and the **B1** checkpoint draws units 30–37, which now includes the two
 themed vocabulary units 17–18 (ids 36–37).
 
-**Vocabulary coverage.** The corpus teaches **690 distinct Spanish and 592 distinct
-Japanese headwords**; units 1–8 contributed 76 / 62 of them, units 9–16 added the
-grammar-driven rest, and the themed units 17–18 roughly doubled both totals. A
-"headword" here is exactly what the app treats as one: a string that at least one
-challenge marks as a **correct answer**, keyed `trim().lowercase()` — the same key `DictionaryIndex` indexes and
-`UnitVocabularyIndex` compares. Wrong answers are excluded, so a distractor never
-counts, and 9 Spanish / 10 Japanese headwords appear only in the held-out checkpoint
-pool, which tests rather than teaches. This is **not** a row count: the FSRS
-`vocab_schedule` table is a hand-seeded set of 14 review cards (6 `es`, 8 `ja`) that
-does not grow with the corpus, and it decides what is *due for review*, not what a unit
-may *list*. The per-unit vocabulary list therefore reads the corpus directly — 681
-Spanish and 582 Japanese headwords are on a lesson path and are all browsable — and
-excludes the held-out-only ones, because printing a checkpoint's unseen answer in a
-study list would hand over what the checkpoint exists to test.
-`docs/android-architecture.md` §2.1 tabulates all three surfaces.
+**Vocabulary coverage.** The corpus teaches **723 distinct Spanish and 631 distinct Japanese headwords** on a lesson path; 14 Spanish / 16 Japanese more appear only in held-out checkpoint pools. A "headword" here is exactly what the app treats as one: a string that at least one challenge marks as a **correct answer**, keyed `trim().lowercase()` — the same key `DictionaryIndex` indexes and `UnitVocabularyIndex` compares. Wrong answers are excluded, so a distractor never counts. This is **not** a row count: the FSRS `vocab_schedule` table starts as a 14-card seed (6 `es`, 8 `ja`) and grows by one card per distinct taught form per language as the learner answers; it decides what is *due for review*, not what a unit may *list*. The per-unit vocabulary list therefore reads the corpus directly and excludes held-out-only answers, because printing a checkpoint's unseen answer in a study list would hand over what the checkpoint exists to test. `../../docs/android-architecture.md` §2.1 tabulates all three surfaces.
 
 **Still not authored in Spanish.** Units 15–16 closed the three gaps this section used to
 name: the subjunctive *perfect* (`hubiera`/`hubiese` + participle) is taught across

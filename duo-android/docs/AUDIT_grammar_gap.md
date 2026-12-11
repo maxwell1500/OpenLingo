@@ -3,6 +3,8 @@
 Read-only audit. Every count below was produced by grep over the four curriculum
 sources named in §0. No code or curriculum data was modified.
 
+> **Historical snapshot.** Counts and file references below are from the audit date; current grammar coverage and corpus numbers are in `../../README.md` and `../../docs/android-architecture.md`.
+
 ## 0. Corpus actually audited
 
 There are **four** curriculum sources, not one directory:

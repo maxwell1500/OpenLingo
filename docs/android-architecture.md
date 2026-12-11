@@ -23,7 +23,7 @@ State flows in one direction:
 └─────────────────────────────────────────────────────────────┘
 ```
 
-`DuoApplication.onCreate` kicks everything off: it calls `LocalProgressRepository.initializeIfNeeded()` (seed + day rollover) and arms the `AlarmManager` midnight reset.
+`OpenLingoApplication.onCreate` initializes the repository (seed + day rollover), arms the `AlarmManager` midnight reset and the 7 PM reminder, and refreshes the widget on resume.
 
 ## 2. Persistence (Room v15)
 
@@ -33,8 +33,8 @@ State flows in one direction:
 |-------|--------|---------|
 | `courses` | `CourseEntity` | The two language courses (id 1 = Spanish, id 2 = Japanese) |
 | `units` | `UnitEntity` | 36 units (18 per course), each with a theme and `orderIndex` |
-| `lessons` | `LessonEntity` | 88 lessons, ordered within a unit |
-| `challenges` | `ChallengeEntity` | 686 challenges (`SELECT`, `ASSIST`, `WORD_BANK`, `LISTEN`, `MATCH_PAIRS`, `STORY`, `CONJUGATE`, `FILL_BLANK`), each with an optional `audioSrc` plus optional grammar columns (`grammaticalFocus`, `ruleText`, `acceptedAnswers`) and a `heldOut` flag that keeps an item off the lesson path so only a checkpoint can reach it |
+| `lessons` | `LessonEntity` | 93 lessons, ordered within a unit |
+| `challenges` | `ChallengeEntity` | 810 challenges (`SELECT`, `ASSIST`, `WORD_BANK`, `LISTEN`, `MATCH_PAIRS`, `STORY`, `CONJUGATE`, `FILL_BLANK`, `INTRO`), each with an optional `audioSrc` plus optional grammar columns (`grammaticalFocus`, `ruleText`, `acceptedAnswers`) and a `heldOut` flag that keeps an item off the lesson path so only a checkpoint can reach it |
 | `challenge_options` | `ChallengeOptionEntity` | Choices/word-bank fragments with `correct` flags, optional romaji and audio |
 | `user_progress` | `UserProgressEntity` | Single local guest profile (`guest_local`): points, hearts, streak, `brokenStreak`, `activeCourseId`, sound/haptics/romaji settings, `themeAccent`, `themeMode`, `dailyQuestGoal` |
 | `challenge_progress` | `ChallengeProgressEntity` | Per-challenge completion for the guest user |
@@ -42,7 +42,7 @@ State flows in one direction:
 | `mistakes` | `MistakeEntity` | Wrong answers awaiting review, one row per challenge |
 | `daily_activity` | `DailyActivityEntity` | XP per calendar date (`yyyy-MM-dd`), backs the daily quest |
 | `checkpoint_scores` | `CheckpointScoreEntity` | Per-level checkpoint results (`A1`/`A2`/`B1`/`N5`/`N4`) as `correct`/`total` pairs |
-| `vocab_schedule` | `VocabScheduleEntity` | Free Spaced Repetition Scheduler state per **seeded review card**, fully offline — a hand-written 14-row seed in `LocalProgressRepository.seedInitialVocabSchedule` (6 `es`, 8 `ja`), not a corpus table and not grown as units are added. It is the smallest of three vocabulary-ish tables; see §2.1 |
+| `vocab_schedule` | `VocabScheduleEntity` | FSRS state per taught form. It starts as a hand-written 14-row seed (6 `es`, 8 `ja`) and gains one card per distinct form per language when a `SELECT`/`CONJUGATE` answer is correct. Ids are `language:form`, so a word taught in two lessons has one card; due state re-checks a live clock every 30s; typed blanks create no card. Import replaces this table with the backed-up deck — see §2.1 |
 | `exercise_type_stats` | `ExerciseTypeStatsEntity` | Aggregate attempts/correct per exercise type, used to prioritise weak areas |
 
 Migrations preserve user data (all additive — `ADD COLUMN` / `CREATE TABLE IF NOT EXISTS`):
@@ -65,9 +65,9 @@ The app has no single hand-written vocabulary list, so "how many words does it t
 
 | Surface | What it counts | Count |
 |---|---|---|
-| Corpus headwords (`challenge_options` where `correct = 1`, keyed `text.trim().lowercase()`) | Every distinct target-language string at least one challenge marks as the correct answer. This is what `DictionaryIndex.build` indexes and what `UnitVocabularyIndex.key` compares against | **690 Spanish, 592 Japanese** (681 / 582 on a lesson path; 9 / 10 only in the held-out checkpoint pool) |
-| Offline dictionary at runtime (`LocalProgressRepository.loadDictionary`) | The corpus headwords **plus** the 14 `vocab_schedule` `foreign` terms, which contribute 3 Spanish words no challenge marks correct (`hola`, `gracias`, `la cuenta, por favor`) | **693 Spanish, 592 Japanese** |
-| Per-unit vocabulary list (`UnitVocabularyIndex.wordsByUnit`) | The distinct target-language strings the unit's own **lesson-path** correct options teach, grouped by the lesson that teaches each one. Deliberately **not** intersected with `vocab_schedule`: that table is a 14-row review seed and gating the list on it capped all 32 units at 3 Spanish and 8 Japanese words. Held-out checkpoint answers are excluded — a browsable study list must not print the answer the checkpoint exists to test | **681 Spanish, 582 Japanese** across the 36 units |
+| Corpus headwords (`challenge_options` where `correct = 1`, keyed `text.trim().lowercase()`) | Every distinct target-language string at least one lesson-path challenge marks as the correct answer. This is what `DictionaryIndex.build` indexes and what `UnitVocabularyIndex.key` compares against | **723 Spanish, 631 Japanese** on a lesson path; 14 Spanish / 16 Japanese more appear only in the held-out checkpoint pool |
+| Offline dictionary at runtime (`LocalProgressRepository.loadDictionary`) | Corpus headwords plus seeded `vocab_schedule` `foreign` terms that no lesson-path challenge marks correct (2 Spanish, 1 Japanese by the same key) | **725 Spanish, 632 Japanese** |
+| Per-unit vocabulary list (`UnitVocabularyIndex.wordsByUnit`) | Distinct target-language strings a unit's own lesson-path correct options teach, grouped by lesson. Deliberately not gated on `vocab_schedule`, which is a review table rather than a teaching list | **723 Spanish, 631 Japanese** across the 36 units |
 
 The published figure in `README.md` is the first row. The distinction is load-bearing rather than pedantic: only a `correct` option becomes a headword, because the Spanish seed offers `gracias` as the wrong answer to "Sí por favor" and indexing every option would define, authoritatively, a word the unit is teaching the learner to reject.
 
@@ -84,7 +84,9 @@ All curriculum is compiled into the app as Kotlin data — there are no bundled 
   - `JapaneseN4CurriculumData` — Japanese units 11–18 (`japaneseN4ExtensionUnits`, unit ids 40–47, lessons 400–405 and 406–412, then 800–805 and 850–855, challenges `60000`-`60043` plus the `LISTEN` block `61000`-`61008`, then `62000`-`62040` and the `LISTEN` block `61100`-`61106`). Units 11–12 add the three N4 points the corpus was missing outright: the past (ました / plain 断定形 / the ない-form negative), the plain-against-polite register pair, and the い/な adjective class distinction — then ability, opinion as 〜と思います, and the あげる / くれる / もらう trio with から and に. Ability has two routes and the unit teaches both: the potential on its own (乗れます, 食べられません, 歌えます) and the plain verb + ことができます (運転することができます), where こと is the する→す nominaliser and so the verb keeps its plain form — never a ます form. Units 13–14 add the passive (受身: the れる formation, the agent particle に, and 受け身 + ている), the causative (使役: the せ formation, させる plus て/ます) and the relative clause (修飾節: a plain-form clause bound to its noun with の). Units 15–16 add the three conditionals (・たら, ・なら, ・ば), the polite volitional (・ましょう), 尊敬語 and 謙譲語 as a minimal introduction, and the three readings of られる — potential, passive and 得る — with the lesson text stating outright that られる by itself never says which. Seven new `grammaticalFocus` slugs there, twenty-one across the six units, each with an `ErrorHint.FocusProfile` and a declared set of honest `errorTag`s in `CurriculumIntegrityTest`.
   - Audio is now present in these units. Spanish units 11–16 carry 148 Kokoro clips, units 17–18 add 18 more, and Japanese units 11–16 carry 132 with units 17–18 adding 33. The whole bundle is 395 — 196 `es` and 199 `ja` — every one referenced from a `*.kt` source and every reference resolving to a file on disk. A `SELECT` challenge and its correct option share a clip, and the one `FILL_BLANK` whose scaffold names the whole target sentence (60025, 車を運転することができます) carries that sentence's clip. The rules are in the two corpus files' headers. `CurriculumIntegrityTest` fails any item whose clip is not on disk, which is what keeps a typo'd `audioSrc` from shipping, and it now also checks that a typed …
 - Each `UnitPayload` bundles a `UnitEntity` with its `lessons`, `challenges`, and `options`.
-- Totals: **36 units / 88 lessons / 686 challenges** (664 on the lesson path, 22 held out for checkpoints). Held-out pools per checkpoint level: A2 4, B1 8, N4 10 — the new units add none. Per level: A1 8 units / 15 lessons / 48 challenges, A2 2 / 4 / 31, B1 8 / 25 / 328, N5 8 / 15 / 51, N4 10 / 29 / 227. Challenge mix: 212 `SELECT`, 110 `CONJUGATE`, 100 `LISTEN`, 101 `FILL_BLANK`, 69 `WORD_BANK`, 71 `MATCH_PAIRS`, 21 `STORY`, 2 `ASSIST`. 66 distinct `grammaticalFocus` slugs, each registered in both `ErrorHint.focusProfiles` and the integrity test's honest-tag map, and each with a learner-visible name in `GrammarFocus.DISPLAY_NAMES`. Audio: 395 bundled clips, 196 `es` and 199 `ja`, every one referenced and every reference resolving to a file.
+- Totals: **36 units / 93 lessons / 810 challenges** (772 on the lesson path, 38 held out). Held-out pools: A1 8, A2 4, B1 8, N5 8, N4 10. Challenge mix: 229 `SELECT`, 128 `CONJUGATE`, 105 `LISTEN`, 101 `FILL_BLANK`, 76 `MATCH_PAIRS`, 76 `INTRO`, 70 `WORD_BANK`, 21 `STORY`, 4 `ASSIST`. `INTRO` is an ungraded teaching card and is excluded from lesson-completion counting. Audio: 395 bundled clips, 196 `es` and 199 `ja`, every one referenced and every reference resolving to a file.
+
+References to `CurriculumIntegrityTest` in the file notes above are historical; that kitchen-sink class was split into the five curriculum test classes listed in §10.
 - Inserts use REPLACE-on-conflict, so newly added lessons/challenges roll out to existing installs without a wipe — no migration needed for content growth.
 
 ## 4. Audio
@@ -112,7 +114,7 @@ There is no account system and no sync service. Progress moves between devices v
   - `dailyActivity: List<DailyActivityBackup>` — `date`, `xp`
   - `checkpointScores: List<CheckpointScoreBackup>` — `courseId`, `level`, `correct`, `total`, `timestamp`
   - `vocabSchedule: List<VocabScheduleBackup>` — `id`, `language`, `foreign`, `romaji`, `translation`, `audioSrc`, `category`, `difficulty`, `stability`, `reps`, `lapses`, `state`, `lastReview`, `due`
-- **Export** serializes with `BackupJson` (pretty-printed, unknown keys tolerated, defaults encoded) and hands the JSON to the system share intent. **Import** accepts pasted JSON and upserts it back into Room.
+- **Export** serializes with `BackupJson` (pretty-printed, unknown keys tolerated, defaults encoded) and hands the JSON to the system share intent. **Import** accepts pasted JSON and replaces all progress tables, including `vocab_schedule`, inside one Room transaction; validation rejects bad values before the first write.
 - This file-based round-trip replaces the removed Clerk/Next.js web sync.
 
 ## 7. Background work
@@ -133,16 +135,16 @@ All alarms are local `AlarmManager` `RTC_WAKEUP` intents — no FCM, no network:
 
 ## 10. Tests
 
-The test suite is pure JVM — Robolectric, so no emulator — across 13 classes and 159 tests. Most classes use `Room.inMemoryDatabaseBuilder`, which builds the current schema directly and never runs a migration; `MigrationTest` instead writes real on-disk v12 and v14 database files and opens them through Room, so the migrations are exercised against a real upgrade:
+The test suite is pure JVM — Robolectric, so no emulator — across 22 classes and 251 tests (0 failures). Most classes use `Room.inMemoryDatabaseBuilder`, which builds the current schema directly and never runs a migration; `MigrationTest` instead writes real on-disk v12 and v14 database files and opens them through Room, so the migrations are exercised against a real upgrade:
 
-- `CurriculumIntegrityTest` — global ID uniqueness, foreign-key resolution, contiguous `orderIndex` per unit/lesson, answerability (every challenge solvable, choice challenges have distractors), every referenced audio file exists in assets, and kana syllabaries are complete.
-- `LocalProgressRepositoryTest` — seeding, day rollover, streaks/repair, hearts, and backup export/import round-trip.
+- `CurriculumStructureTest`, `CurriculumIntroTest`, `CurriculumGrammarTest`, `CurriculumAudioTest`, `CurriculumHeldOutTest` — the split successors of the old kitchen-sink integrity test: global ID uniqueness, foreign keys, contiguous order indexes, answerability, INTRO-before-grading, grammar tags, audio existence, and per-level held-out pools.
+- `LocalProgressRepositoryTest` — seeding, day rollover, streaks/repair, hearts, backup export/import, transactional restore, FSRS card creation/dedupe/live due state.
 - `AchievementsTest` — achievement unlock logic.
 - `MigrationTest` — real on-disk upgrades: v12 → v15 through the whole chain, `MIGRATION_14_15` alone from v14, and `MIGRATION_12_13` alone from v12.
 - `DictionaryIndexTest`, `DictionaryRepositoryTest` — the offline dictionary's index and its database-backed lookups.
 - `UnitVocabularyIndexTest` — the per-unit vocabulary list joined to `vocab_schedule`.
-- `FsrsSchedulerTest` — spaced-repetition scheduling.
-- `AnswerGraderTest`, `ErrorHintTest`, `BlankScaffoldTest`, `GrammarFocusTest`, `StructureDrillTest` — grammar answer tolerance, error-specific hints, blank scaffolding, focus labels, and generated structure drills.
+- `FsrsSchedulerTest`, `LessonProgressionTest`, `PlacementFlowTest` — scheduling weights, lesson/retry flow, and placement/checkpoint isolation.
+- `AnswerGraderTest`, `ErrorHintTest`, `BlankScaffoldTest`, `StructureDrillTest`, `MatchPairsTest`, `FuriganaTest`, `PracticeTabScreenTest` — grading, hints, drills, pairing, furigana and practice UI.
 
 ## 11. Build & signing
 

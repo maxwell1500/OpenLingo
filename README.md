@@ -2,6 +2,8 @@
 
 OpenLingo is a 100% free, open-source, native Android app for learning Spanish (CEFR A1 → A2 → B1) and Japanese (JLPT N5 → N4). It works fully offline: no account, no ads, no billing, no tracking, and no `INTERNET` permission at all. Your progress lives entirely on your device — and a chill capybara keeps you company along the way.
 
+**Current release:** `v1.7.1` (`versionName 1.7.1`, `versionCode 10`) — [GitHub release](https://github.com/maxwell1500/OpenLingo/releases/tag/v1.7.1). Latest full suite: **251 tests / 22 classes / 0 failures**.
+
 ## Origin & Attribution
 
 OpenLingo's Android application (`duo-android/`) is **original work** — a native Kotlin and Jetpack Compose app written from scratch for this project in September 2026, with its own curricula, bundled audio, and on-device progress store.
@@ -152,17 +154,32 @@ There is no cloud account and no device sync service. Instead, Settings offers:
 
 This is the portability mechanism that replaces any server-side sync.
 
-## Documentation
+## Documentation map (for handoff)
 
-- [Android architecture](docs/android-architecture.md)
-- [Content sourcing pipeline](docs/content-sourcing.md)
-- [Kokoro TTS evaluation](docs/kokoro-tts.md)
-- [Curriculum B1/N4 roadmap](duo-android/docs/CURRICULUM_B1_N4_ROADMAP.md)
-- [Privacy policy](PRIVACY.md)
+| Document | Role | Status |
+|---|---|---|
+| `README.md` | Product facts, build/release commands, current corpus census | **Current** |
+| `docs/android-architecture.md` | Tables, state flow, tests, build and signing | **Current** |
+| `PRIVACY.md` | Permissions, local storage, system-backup disclosure | **Current** |
+| `../ROADMAP.md` (workspace root) | Overhaul and audit ledger; §8 is the handoff state | **Current** |
+| `../AUDIT_FOLLOWUP_PLAN.md` (workspace root) | 12-finding audit plan, results and post-plan fixes | **Current** |
+| `duo-android/fastlane/metadata/android/en-US/` | Store copy, screenshots and changelogs 1–10 | **Current** at v1.7.1 |
+| `duo-android/dist/fdroid/com.openlingo.app.yml` | F-Droid build recipe | **Current** at 1.7.1 / code 10; MR not submitted |
+| `duo-android/docs/GRAMMAR_TEACHING_SPEC.md`, `duo-android/docs/AUDIT_*.md`, `duo-android/docs/CURRICULUM_B1_N4_ROADMAP.md` | Historical workstream and audit snapshots | **Historical** — numbers frozen at their dates |
+| `../OverHaul.md`, `.scratch/audit_*.md` | Pre-overhaul source audits | **Historical** |
+| `docs/content-sourcing.md`, `docs/kokoro-tts.md` | Attribution record and TTS evaluation | **Historical by design** |
+
+### Handoff checklist
+
+- Release commit `c2a3e1893`, tag `v1.7.1`; signed APK asset `OpenLingo-1.7.1.apk`, cert `CN=OpenLingo, O=OpenLingo FOSS`, SHA-256 `d6d4eca02227ca10f8e674df54cb49c1c340839770dfcaaa93a9f132a80b8f34`. Documentation may have later doc-only commits.
+- From `duo-android/`, run `cmd.exe /c gradlew.bat :app:testDebugUnitTest --rerun-tasks`; expect 251 tests, 22 classes, 0 failures/errors/skipped. Read totals from `app/build/test-results/testDebugUnitTest/`, not the console.
+- From `duo-android/`, `cmd.exe /c gradlew.bat :app:assembleRelease` requires the gitignored `keystore.properties`; a debug-signed release is only possible with explicit `-PallowDebugSigning`.
+- Corpus contract: 36 units / 93 lessons / 810 challenges / 38 held-out; 723 Spanish and 631 Japanese lesson-path headwords; 299 production challenges.
+- Still open: F-Droid MR submission, Samsung SM-S948U device smoke, real TalkBack pass, venv consolidation outside the repo, and curriculum breadth (~2,000 ES / ~800 JA target).
 
 ## Privacy
 
-There is no account, no analytics, and no tracking of any kind. Because the app requests no `INTERNET` permission, nothing can ever leave your device except what you explicitly share through the JSON export.
+There is no account, no analytics, and no tracking of any kind. Because the app requests no `INTERNET` permission, nothing is sent by the app; the only copy that leaves the device through OpenLingo is a JSON export you share yourself. Android's own system backup may include the app database and preferences under your device backup settings — see [PRIVACY.md](PRIVACY.md#5-your-backups-are-yours).
 
 The full policy, including exactly which permissions are declared and why, what is stored on your device, and how to delete it, is in [PRIVACY.md](PRIVACY.md).
 
