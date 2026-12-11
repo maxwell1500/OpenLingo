@@ -93,6 +93,12 @@ object BaseCurriculumData {
                 option(id = 1000138, text = "Gracias", romaji = "grˈasias", correct = false)
                 option(id = 1000139, text = "De nada", romaji = "de nˈadha", correct = false)
             }
+            challenge(id = 99000, lessonId = 100, type = ChallengeType.CONJUGATE, question = "Which present form of hablar goes with 'yo'?", orderIndex = 8, heldOut = true, grammaticalFocus = "es.present_person", ruleText = "The present of hablar for yo is hablo.\nhablas belongs to tú, hablaba is the imperfecto, and habló the preterite, so none fills a present 'yo' slot.") {
+                option(id = 7400000, text = "hablo", correct = true)
+                option(id = 7400001, text = "hablas", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 7400002, text = "hablaba", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7400003, text = "habló", correct = false, errorTag = "WRONG_TENSE")
+            }
         },
         unit(id = 11, courseId = 1, title = "Unit 2: People & Family", description = "Talk about family members, people, and simple descriptions", orderIndex = 1) {
             lesson(id = 102, title = "Lesson 3: People & Family", orderIndex = 0)
@@ -184,6 +190,12 @@ object BaseCurriculumData {
                 option(id = 1000187, text = "Yo soy un niño", romaji = "yˈo sˈoi un nˈiño", correct = true)
                 option(id = 1000188, text = "Yo estoy un niño", correct = false, errorTag = "WRONG_COPULA")
                 option(id = 1000189, text = "Tú eres un niño", correct = false)
+            }
+            challenge(id = 99020, lessonId = 102, type = ChallengeType.CONJUGATE, question = "Which present form of ser goes with 'él'?", orderIndex = 11, heldOut = true, grammaticalFocus = "es.present_person", ruleText = "The present of ser for él is es.\nsoy belongs to yo, era is the imperfecto, and fue the preterite, so none fills a present 'él' slot.") {
+                option(id = 7400010, text = "es", correct = true)
+                option(id = 7400011, text = "soy", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 7400012, text = "era", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7400013, text = "fue", correct = false, errorTag = "WRONG_TENSE")
             }
         },
     )
@@ -401,6 +413,12 @@ object BaseCurriculumData {
                 option(id = 200108, text = "いち に あさ", romaji = "ichi ni asa", correct = false)
                 option(id = 200109, text = "あい に さん", romaji = "ai ni san", correct = false)
             }
+            challenge(id = 99160, lessonId = 200, type = ChallengeType.CONJUGATE, question = "Which te-form of 書く means 'writing'?", orderIndex = 9, heldOut = true, grammaticalFocus = "ja.te_form", ruleText = "A godan verb ending in -く takes -いて: 書く → 書いて.\n書きます is the polite present, 書いた the past, and 書く the dictionary form; none is the te-form.") {
+                option(id = 7401000, text = "書いて", correct = true)
+                option(id = 7401001, text = "書きます", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7401002, text = "書いた", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7401003, text = "書く", correct = false, errorTag = "WRONG_FORM")
+            }
         },
         unit(id = 21, courseId = 2, title = "Unit 2: Daily Life & Food", description = "Common phrases for dining, polite interactions, and refreshments", orderIndex = 1) {
             lesson(id = 202, title = "Lesson 3: Eating & Drinking", orderIndex = 0)
@@ -448,6 +466,12 @@ object BaseCurriculumData {
                 option(id = 20054, text = "すみません", romaji = "Sumimasen", correct = true)
                 option(id = 20055, text = "すいせん", romaji = "Suinsen", correct = false)
                 option(id = 20056, text = "みません", romaji = "Mimasen", correct = false)
+            }
+            challenge(id = 99180, lessonId = 202, type = ChallengeType.CONJUGATE, question = "Which te-form of 読む means 'reading'?", orderIndex = 4, heldOut = true, grammaticalFocus = "ja.te_form", ruleText = "A godan verb ending in -む takes -んで: 読む → 読んで.\n読みます is the polite present, 読んだ the past, and 読む the dictionary form; none is the te-form.") {
+                option(id = 7401010, text = "読んで", correct = true)
+                option(id = 7401011, text = "読みます", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7401012, text = "読んだ", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7401013, text = "読む", correct = false, errorTag = "WRONG_FORM")
             }
         },
     )

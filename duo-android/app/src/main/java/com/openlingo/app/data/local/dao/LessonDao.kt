@@ -30,6 +30,10 @@ interface LessonDao {
     @Query("SELECT c.* FROM challenges c INNER JOIN lessons l ON l.id = c.lessonId INNER JOIN units u ON u.id = l.unitId WHERE u.id IN (:unitIds) AND c.heldOut = 1 ORDER BY u.orderIndex ASC, l.orderIndex ASC, c.orderIndex ASC")
     suspend fun getHeldOutChallengesForUnits(unitIds: List<Int>): List<ChallengeEntity>
 
+    /** The course that owns a lesson, for turning a correct answer into a review card. */
+    @Query("SELECT u.courseId FROM lessons l INNER JOIN units u ON l.unitId = u.id WHERE l.id = :lessonId LIMIT 1")
+    suspend fun getCourseIdForLesson(lessonId: Int): Int?
+
 
 
     /**

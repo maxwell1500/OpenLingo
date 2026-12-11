@@ -62,6 +62,12 @@ object ExpandedCurriculumData {
                 option(id = 10307, text = "A beer", correct = false)
                 option(id = 10308, text = "A glass of water", correct = false)
             }
+            challenge(id = 99040, lessonId = 105, type = ChallengeType.CONJUGATE, question = "Which present form of comer goes with 'nosotros'?", orderIndex = 3, heldOut = true, grammaticalFocus = "es.present_person", ruleText = "The present of comer for nosotros is comemos.\ncomo belongs to yo, comía is the imperfecto, and comió the preterite, so none fills a present 'nosotros' slot.") {
+                option(id = 7400020, text = "comemos", correct = true)
+                option(id = 7400021, text = "como", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 7400022, text = "comía", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7400023, text = "comió", correct = false, errorTag = "WRONG_TENSE")
+            }
         },
         unit(id = 13, courseId = 1, title = "Unit 4: Daily Routine & Action Verbs", description = "Learn essential -ar, -er, and -ir verbs: hablar, comer, vivir", orderIndex = 3) {
             lesson(id = 107, title = "Lesson 7: Everyday Actions", orderIndex = 0)
@@ -134,6 +140,12 @@ object ExpandedCurriculumData {
                 option(id = 300194, text = "Estudiamos español", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 300195, text = "Estudió español", correct = false, errorTag = "WRONG_TENSE")
             }
+            challenge(id = 99060, lessonId = 107, type = ChallengeType.CONJUGATE, question = "Which present form of vivir goes with 'ellos'?", orderIndex = 8, heldOut = true, grammaticalFocus = "es.present_person", ruleText = "The present of vivir for ellos is viven.\nvivo belongs to yo, vivía is the imperfecto, and vivieron the preterite, so none fills a present 'ellos' slot.") {
+                option(id = 7400030, text = "viven", correct = true)
+                option(id = 7400031, text = "vivo", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 7400032, text = "vivía", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7400033, text = "vivieron", correct = false, errorTag = "WRONG_TENSE")
+            }
         },
         unit(id = 14, courseId = 1, title = "Unit 5: City & Navigation", description = "Ask for directions: izquierda, derecha, tren, calle, hotel", orderIndex = 4) {
             lesson(id = 109, title = "Lesson 9: Finding Places", orderIndex = 0)
@@ -174,6 +186,12 @@ object ExpandedCurriculumData {
                 option(id = 300177, text = "La estación", correct = true)
                 option(id = 300178, text = "El hotel", correct = false)
                 option(id = 300179, text = "La calle", correct = false)
+            }
+            challenge(id = 99080, lessonId = 109, type = ChallengeType.CONJUGATE, question = "Which present form of tener goes with 'yo'?", orderIndex = 8, heldOut = true, grammaticalFocus = "es.present_person", ruleText = "The present of tener for yo is tengo.\ntiene belongs to él/ella, tenía is the imperfecto, and tuve the preterite, so none fills a present 'yo' slot.") {
+                option(id = 7400040, text = "tengo", correct = true)
+                option(id = 7400041, text = "tiene", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 7400042, text = "tenía", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7400043, text = "tuve", correct = false, errorTag = "WRONG_TENSE")
             }
         },
     )
@@ -217,6 +235,12 @@ object ExpandedCurriculumData {
                 option(id = 20304, text = "ホテル", romaji = "hoteru", correct = true)
                 option(id = 20305, text = "Hotel", correct = true)
             }
+            challenge(id = 99200, lessonId = 204, type = ChallengeType.CONJUGATE, question = "Which te-form of 話す means 'speaking'?", orderIndex = 3, heldOut = true, grammaticalFocus = "ja.te_form", ruleText = "A godan verb ending in -す takes -して: 話す → 話して.\n話します is the polite present, 話した the past, and 話す the dictionary form; none is the te-form.") {
+                option(id = 7401020, text = "話して", correct = true)
+                option(id = 7401021, text = "話します", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7401022, text = "話した", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7401023, text = "話す", correct = false, errorTag = "WRONG_FORM")
+            }
         },
         unit(id = 23, courseId = 2, title = "Unit 4: Daily Verbs & Actions", description = "Master polite present verbs: たべます, のみます, いきます", orderIndex = 3) {
             lesson(id = 206, title = "Lesson 7: Eating & Drinking Verbs", orderIndex = 0)
@@ -236,6 +260,12 @@ object ExpandedCurriculumData {
                 option(id = 20081, text = "のみます", romaji = "Nomimasu", correct = true)
                 option(id = 20082, text = "のます", romaji = "nomasu", correct = false)
                 option(id = 20083, text = "のみまず", romaji = "nomimazu", correct = false)
+            }
+            challenge(id = 99220, lessonId = 206, type = ChallengeType.CONJUGATE, question = "Which te-form of 泳ぐ means 'swimming'?", orderIndex = 3, heldOut = true, grammaticalFocus = "ja.te_form", ruleText = "A godan verb ending in -ぐ takes -いで: 泳ぐ → 泳いで.\n泳ぎます is the polite present, 泳いだ the past, and 泳ぐ the dictionary form; none is the te-form.") {
+                option(id = 7401030, text = "泳いで", correct = true)
+                option(id = 7401031, text = "泳ぎます", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7401032, text = "泳いだ", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7401033, text = "泳ぐ", correct = false, errorTag = "WRONG_FORM")
             }
         },
     )

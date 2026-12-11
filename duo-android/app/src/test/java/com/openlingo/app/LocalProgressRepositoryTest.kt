@@ -16,6 +16,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.junit.After
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertEquals
 import kotlinx.coroutines.flow.first
 import org.junit.Assert.assertFalse
@@ -128,8 +129,12 @@ class LocalProgressRepositoryTest {
             assertTrue("lesson $lessonId leaked held-out items", visible.none { it in heldOutIds })
         }
 
-        // A1 / N5 have no held-out pool yet, so those checkpoints fall back to taught items.
-        assertTrue(repository.getHeldOutChallengesForUnits(listOf(10, 11, 12, 13, 14, 15, 16, 17)).isEmpty())
+        // A1 and N5 now have their own held-out pools; checkpoints no longer
+        // fall back entirely to taught items.
+        assertEquals(
+            8,
+            repository.getHeldOutChallengesForUnits(listOf(10, 11, 12, 13, 14, 15, 16, 17)).size,
+        )
     }
 
     @Test
@@ -734,5 +739,21 @@ class LocalProgressRepositoryTest {
             completedBefore,
             db.challengeProgressDao().getCompletedChallengeIdsDirect("guest_local").toSet(),
         )
+    }
+
+    @Test
+    fun `a correct lesson answer creates one review card and practice answers do not`() = runTest {
+        repository.initializeIfNeeded()
+        val seeded = db.vocabScheduleDao().getTotalCount()
+        val correct = db.lessonDao().getOptionsForChallenge(20003).first { it.correct }.text
+
+        repository.submitAnswer(challengeId = 20003, isCorrect = true)
+        val card = db.vocabScheduleDao().getVocabById("200:${correct.lowercase()}")
+        assertNotNull("a lesson answer must create a review card", card)
+        assertEquals("ja", card!!.language)
+
+        repository.submitAnswer(challengeId = 20003, isCorrect = true)
+        repository.submitAnswer(challengeId = 20003, isCorrect = true, isPractice = true)
+        assertEquals("one card per taught form", seeded + 1, db.vocabScheduleDao().getTotalCount())
     }
 }

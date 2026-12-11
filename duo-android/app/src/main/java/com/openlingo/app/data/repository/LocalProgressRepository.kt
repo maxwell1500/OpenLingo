@@ -32,6 +32,7 @@ import com.openlingo.app.data.local.entities.MistakeEntity
 import com.openlingo.app.data.local.entities.CheckpointScoreEntity
 import com.openlingo.app.data.local.entities.VocabScheduleEntity
 import com.openlingo.app.data.local.entities.ExerciseTypeStatsEntity
+import com.openlingo.app.grammar.AnswerGrader
 import com.openlingo.app.data.fsrs.FsrsScheduler
 import com.openlingo.app.dictionary.Dictionary
 import com.openlingo.app.dictionary.DictionaryIndex
@@ -264,9 +265,10 @@ class LocalProgressRepository(private val database: OpenLingoDatabase) {
             val user = userProgressDao.getUserProgressDirect(GUEST_USER_ID)
                 ?: UserProgressEntity(userId = GUEST_USER_ID, activeCourseId = 1, hearts = MAX_HEARTS, points = 0)
 
+            val challenge = lessonDao.getChallengeById(challengeId)
             // Track accuracy per exercise type
-            lessonDao.getChallengeById(challengeId)?.let { challenge ->
-                val typeName = challenge.type.rawValue
+            challenge?.let { c ->
+                val typeName = c.type.rawValue
                 val currentStats = exerciseTypeStatsDao.getStatsForType(typeName)
                 val newAttempts = (currentStats?.attempts ?: 0) + 1
                 val newCorrect = (currentStats?.correct ?: 0) + if (isCorrect) 1 else 0
@@ -282,6 +284,7 @@ class LocalProgressRepository(private val database: OpenLingoDatabase) {
             if (isCorrect) {
                 if (!isPractice) {
                     markChallengeCompletedOnce(challengeId)
+                    challenge?.let { queueVocabCard(it) }
                 }
                 // Answered right: clear any pending mistake for this challenge.
                 mistakeDao.clearMistake(challengeId)
@@ -666,6 +669,43 @@ class LocalProgressRepository(private val database: OpenLingoDatabase) {
             }
             }
         }
+    }
+
+    /**
+     * Turns a first correct answer into a review card, so the FSRS schedule grows
+     * from what the learner actually answered rather than staying at the hand-written
+     * seed of fourteen cards. Recognition, conjugation and typed answers name one
+     * target form; board/story/listen items do not, and are skipped.
+     */
+    private suspend fun queueVocabCard(challenge: ChallengeEntity) {
+        if (challenge.type !in setOf(ChallengeType.SELECT, ChallengeType.CONJUGATE, ChallengeType.FILL_BLANK)) return
+        val correctOption = lessonDao.getOptionsForChallenge(challenge.id).firstOrNull { it.correct }
+        val foreign = correctOption?.text?.takeIf { it.isNotBlank() }
+            ?: AnswerGrader.acceptedVariants(challenge.acceptedAnswers).firstOrNull()
+            ?: return
+        val courseId = lessonDao.getCourseIdForLesson(challenge.lessonId) ?: return
+        val id = "${challenge.lessonId}:${foreign.trim().lowercase()}"
+        if (vocabScheduleDao.getVocabById(id) != null) return
+        vocabScheduleDao.insertAll(
+            listOf(
+                VocabScheduleEntity(
+                    id = id,
+                    language = if (courseId == 2) "ja" else "es",
+                    foreign = foreign.trim(),
+                    romaji = correctOption?.romaji,
+                    translation = challenge.question.trim(),
+                    audioSrc = correctOption?.audioSrc,
+                    category = challenge.grammaticalFocus ?: "Lesson vocabulary",
+                    difficulty = 5.0,
+                    stability = 1.0,
+                    state = 0,
+                    reps = 0,
+                    lapses = 0,
+                    lastReview = 0L,
+                    due = System.currentTimeMillis(),
+                )
+            )
+        )
     }
 
     fun getCharacterMastery(): Flow<List<com.openlingo.app.data.local.entities.CharacterMasteryEntity>> =

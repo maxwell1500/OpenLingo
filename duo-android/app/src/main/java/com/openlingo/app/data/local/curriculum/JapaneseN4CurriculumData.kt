@@ -1430,6 +1430,49 @@ object JapaneseN4CurriculumData {
                 option(id = 7500225, text = "風", romaji = "kaze", correct = false, errorTag = "UNRELATED")
                 option(id = 7500226, text = "霜", romaji = "shimo", correct = false, errorTag = "UNRELATED")
             }
+            lesson(id = 856, title = "Lesson 45: Around the Station", orderIndex = 3)
+            challenge(id = 65400, lessonId = 856, type = ChallengeType.INTRO, question = "Crossroads", orderIndex = 0) {
+                option(id = 7500300, text = "交差点", romaji = "kousaten", correct = true)
+            }
+            challenge(id = 65420, lessonId = 856, type = ChallengeType.INTRO, question = "The pavement", orderIndex = 1) {
+                option(id = 7500310, text = "歩道", romaji = "hodou", correct = true)
+            }
+            challenge(id = 65440, lessonId = 856, type = ChallengeType.INTRO, question = "A signal", orderIndex = 2) {
+                option(id = 7500320, text = "信号", romaji = "shingou", correct = true)
+            }
+            challenge(id = 65460, lessonId = 856, type = ChallengeType.INTRO, question = "A corner", orderIndex = 3) {
+                option(id = 7500330, text = "角", romaji = "kado", correct = true)
+            }
+            challenge(id = 65480, lessonId = 856, type = ChallengeType.INTRO, question = "A building", orderIndex = 4) {
+                option(id = 7500340, text = "建物", romaji = "tatemono", correct = true)
+            }
+            challenge(id = 65500, lessonId = 856, type = ChallengeType.INTRO, question = "Walking", orderIndex = 5) {
+                option(id = 7500350, text = "歩いて", romaji = "aruite", correct = true)
+            }
+            challenge(id = 65520, lessonId = 856, type = ChallengeType.SELECT, question = "Which Japanese word means 'a signal'?", orderIndex = 6) {
+                option(id = 7500360, text = "信号", romaji = "shingou", correct = true)
+                option(id = 7500361, text = "角", romaji = "kado", correct = false, errorTag = "UNRELATED")
+                option(id = 7500362, text = "建物", romaji = "tatemono", correct = false, errorTag = "UNRELATED")
+            }
+            challenge(id = 65540, lessonId = 856, type = ChallengeType.SELECT, question = "Which Japanese word means 'a building'?", orderIndex = 7) {
+                option(id = 7500370, text = "建物", romaji = "tatemono", correct = true)
+                option(id = 7500371, text = "歩道", romaji = "hodou", correct = false, errorTag = "UNRELATED")
+                option(id = 7500372, text = "交差点", romaji = "kousaten", correct = false, errorTag = "UNRELATED")
+            }
+            challenge(id = 65560, lessonId = 856, type = ChallengeType.MATCH_PAIRS, question = "Match each word to its meaning", orderIndex = 8) {
+                option(id = 7500380, text = "交差点", romaji = "kousaten", correct = true)
+                option(id = 7500381, text = "crossroads", correct = true)
+                option(id = 7500382, text = "歩道", romaji = "hodou", correct = true)
+                option(id = 7500383, text = "the pavement", correct = true)
+                option(id = 7500384, text = "信号", romaji = "shingou", correct = true)
+                option(id = 7500385, text = "a signal", correct = true)
+            }
+            challenge(id = 65580, lessonId = 856, type = ChallengeType.CONJUGATE, question = "Which te-form of 歩く means 'walking'?", orderIndex = 9, grammaticalFocus = "ja.te_form", ruleText = "A godan verb ending in -く takes -いて: 歩く → 歩いて.\n歩きます is the polite present, 歩いた the past, and 歩く the dictionary form; none is the te-form.") {
+                option(id = 7500390, text = "歩いて", romaji = "aruite", correct = true)
+                option(id = 7500391, text = "歩きます", romaji = "arukimasu", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7500392, text = "歩いた", romaji = "aruita", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7500393, text = "歩く", romaji = "aruku", correct = false, errorTag = "WRONG_FORM")
+            }
         },
     )
 }

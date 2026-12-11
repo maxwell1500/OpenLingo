@@ -1,0 +1,1 @@
+A1 and N5 checkpoints now test unseen forms. Correct lesson answers create FSRS review cards. More Spanish and Japanese vocabulary, a new kana/te-form production lesson, and labelled controls for TalkBack.

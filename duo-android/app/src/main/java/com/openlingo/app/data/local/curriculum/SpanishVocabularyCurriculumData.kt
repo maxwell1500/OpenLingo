@@ -1150,6 +1150,49 @@ object SpanishVocabularyCurriculumData {
                 option(id = 1010802, text = "They were trained in the office", correct = false)
                 option(id = 1010803, text = "They did not meet anyone", correct = false)
             }
+            lesson(id = 906, title = "Lesson 45: Around the Block", orderIndex = 3)
+            challenge(id = 95600, lessonId = 906, type = ChallengeType.INTRO, question = "The neighbourhood", orderIndex = 0) {
+                option(id = 1011000, text = "el barrio", correct = true)
+            }
+            challenge(id = 95620, lessonId = 906, type = ChallengeType.INTRO, question = "The corner", orderIndex = 1) {
+                option(id = 1011100, text = "la esquina", correct = true)
+            }
+            challenge(id = 95640, lessonId = 906, type = ChallengeType.INTRO, question = "The traffic light", orderIndex = 2) {
+                option(id = 1011200, text = "el semáforo", correct = true)
+            }
+            challenge(id = 95660, lessonId = 906, type = ChallengeType.INTRO, question = "The pavement", orderIndex = 3) {
+                option(id = 1011300, text = "la acera", correct = true)
+            }
+            challenge(id = 95680, lessonId = 906, type = ChallengeType.INTRO, question = "The evening", orderIndex = 4) {
+                option(id = 1011400, text = "el atardecer", correct = true)
+            }
+            challenge(id = 95700, lessonId = 906, type = ChallengeType.INTRO, question = "I live", orderIndex = 5) {
+                option(id = 1011500, text = "vivo", correct = true)
+            }
+            challenge(id = 95720, lessonId = 906, type = ChallengeType.SELECT, question = "Which Spanish word means 'the traffic light'?", orderIndex = 6) {
+                option(id = 1011600, text = "el semáforo", correct = true)
+                option(id = 1011601, text = "el barrio", correct = false, errorTag = "UNRELATED")
+                option(id = 1011602, text = "la acera", correct = false, errorTag = "UNRELATED")
+            }
+            challenge(id = 95740, lessonId = 906, type = ChallengeType.SELECT, question = "Which Spanish word means 'the evening'?", orderIndex = 7) {
+                option(id = 1011700, text = "el atardecer", correct = true)
+                option(id = 1011701, text = "la esquina", correct = false, errorTag = "UNRELATED")
+                option(id = 1011702, text = "vivo", correct = false, errorTag = "UNRELATED")
+            }
+            challenge(id = 95760, lessonId = 906, type = ChallengeType.MATCH_PAIRS, question = "Match each word to its meaning", orderIndex = 8) {
+                option(id = 1011800, text = "el barrio", correct = true)
+                option(id = 1011801, text = "the neighbourhood", correct = true)
+                option(id = 1011802, text = "la esquina", correct = true)
+                option(id = 1011803, text = "the corner", correct = true)
+                option(id = 1011804, text = "el semáforo", correct = true)
+                option(id = 1011805, text = "the traffic light", correct = true)
+            }
+            challenge(id = 95780, lessonId = 906, type = ChallengeType.CONJUGATE, question = "Which present form of vivir goes with 'yo'?", orderIndex = 9, grammaticalFocus = "es.present_person", ruleText = "The present of vivir for yo is vivo.\nvives belongs to tú, vivía is the imperfecto, and viví the preterite, so none fills a present 'yo' slot.") {
+                option(id = 1011900, text = "vivo", correct = true)
+                option(id = 1011901, text = "vives", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 1011902, text = "vivía", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 1011903, text = "viví", correct = false, errorTag = "WRONG_TENSE")
+            }
         },
     )
 }

@@ -49,6 +49,12 @@ object AdvancedCurriculumData {
                 option(id = 10124, text = "Las ventana", correct = false)
                 option(id = 10125, text = "La verano", correct = false)
             }
+            challenge(id = 99100, lessonId = 110, type = ChallengeType.CONJUGATE, question = "Which present form of ir goes with 'tú'?", orderIndex = 4, heldOut = true, grammaticalFocus = "es.present_person", ruleText = "The present of ir for tú is vas.\nvoy belongs to yo, iba is the imperfecto, and fui the preterite, so none fills a present 'tú' slot.") {
+                option(id = 7400050, text = "vas", correct = true)
+                option(id = 7400051, text = "voy", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 7400052, text = "iba", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7400053, text = "fui", correct = false, errorTag = "WRONG_TENSE")
+            }
         },
         unit(id = 16, courseId = 1, title = "Unit 7: Shopping & Money", description = "Buy clothes and ask prices: cuánto cuesta, barato, caro", orderIndex = 6) {
             lesson(id = 112, title = "Lesson 12: At the Store", orderIndex = 0)
@@ -88,6 +94,12 @@ object AdvancedCurriculumData {
                 option(id = 10148, text = "Los zapatos", romaji = "los zapˈatos", correct = true)
                 option(id = 10149, text = "Los zapato", correct = false)
                 option(id = 10150, text = "La zapatos", correct = false)
+            }
+            challenge(id = 99120, lessonId = 112, type = ChallengeType.CONJUGATE, question = "Which present form of poder goes with 'ella'?", orderIndex = 3, heldOut = true, grammaticalFocus = "es.present_person", ruleText = "The present of poder for ella is puede.\npuedo belongs to yo, podía is the imperfecto, and pudo the preterite, so none fills a present 'ella' slot.") {
+                option(id = 7400060, text = "puede", correct = true)
+                option(id = 7400061, text = "puedo", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 7400062, text = "podía", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7400063, text = "pudo", correct = false, errorTag = "WRONG_TENSE")
             }
         },
         unit(id = 17, courseId = 1, title = "Unit 8: Health & Body", description = "Talk about your body and when you feel unwell", orderIndex = 7) {
@@ -130,6 +142,12 @@ object AdvancedCurriculumData {
                 option(id = 10174, text = "El doctor", romaji = "el doktˈor", correct = true)
                 option(id = 10175, text = "La doctor", correct = false)
                 option(id = 10176, text = "Los doctor", correct = false)
+            }
+            challenge(id = 99140, lessonId = 114, type = ChallengeType.CONJUGATE, question = "Which present form of querer goes with 'nosotros'?", orderIndex = 3, heldOut = true, grammaticalFocus = "es.present_person", ruleText = "The present of querer for nosotros is queremos.\nquiero belongs to yo, quería is the imperfecto, and quisimos the preterite, so none fills a present 'nosotros' slot.") {
+                option(id = 7400070, text = "queremos", correct = true)
+                option(id = 7400071, text = "quiero", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 7400072, text = "quería", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7400073, text = "quisimos", correct = false, errorTag = "WRONG_TENSE")
             }
         },
     )
@@ -202,6 +220,12 @@ object AdvancedCurriculumData {
                 option(id = 20105, text = "百円", romaji = "Hyakuen", correct = false)
                 option(id = 20106, text = "五百円", romaji = "Gohyakuen", correct = false)
             }
+            challenge(id = 99240, lessonId = 207, type = ChallengeType.CONJUGATE, question = "Which te-form of 買う means 'buying'?", orderIndex = 8, heldOut = true, grammaticalFocus = "ja.te_form", ruleText = "A godan verb ending in -う takes -って: 買う → 買って.\n買います is the polite present, 買った the past, and 買う the dictionary form; none is the te-form.") {
+                option(id = 7401040, text = "買って", correct = true)
+                option(id = 7401041, text = "買います", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7401042, text = "買った", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7401043, text = "買う", correct = false, errorTag = "WRONG_FORM")
+            }
         },
         unit(id = 25, courseId = 2, title = "Unit 6: Katakana Travel & Food", description = "Travel and restaurant Katakana: 駅, 空港, 寿司, ピザ", orderIndex = 5) {
             lesson(id = 209, title = "Lesson 10: Travel in Katakana", orderIndex = 0)
@@ -242,6 +266,12 @@ object AdvancedCurriculumData {
                 option(id = 20129, text = "ピサ", romaji = "Pisa", correct = false)
                 option(id = 20130, text = "びざ", romaji = "biza", correct = false)
             }
+            challenge(id = 99260, lessonId = 209, type = ChallengeType.CONJUGATE, question = "Which te-form of 待つ means 'waiting'?", orderIndex = 3, heldOut = true, grammaticalFocus = "ja.te_form", ruleText = "A godan verb ending in -つ takes -って: 待つ → 待って.\n待ちます is the polite present, 待った the past, and 待つ the dictionary form; none is the te-form.") {
+                option(id = 7401050, text = "待って", correct = true)
+                option(id = 7401051, text = "待ちます", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7401052, text = "待った", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7401053, text = "待つ", correct = false, errorTag = "WRONG_FORM")
+            }
         },
         unit(id = 26, courseId = 2, title = "Unit 7: Kanji Nature & Time", description = "First Kanji: 山, 川, 雨, 火, 日, 月, 時間", orderIndex = 6) {
             lesson(id = 211, title = "Lesson 12: Nature Kanji", orderIndex = 0)
@@ -280,6 +310,12 @@ object AdvancedCurriculumData {
                 option(id = 20151, text = "時間", romaji = "Jikan", correct = true)
                 option(id = 20152, text = "人間", romaji = "Ningen", correct = false)
                 option(id = 20153, text = "時", romaji = "Toki", correct = false)
+            }
+            challenge(id = 99280, lessonId = 211, type = ChallengeType.CONJUGATE, question = "Which te-form of 走る means 'running'?", orderIndex = 3, heldOut = true, grammaticalFocus = "ja.te_form", ruleText = "A godan verb ending in -る takes -って: 走る → 走って.\n走ります is the polite present, 走った the past, and 走る the dictionary form; none is the te-form.") {
+                option(id = 7401060, text = "走って", correct = true)
+                option(id = 7401061, text = "走ります", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7401062, text = "走った", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7401063, text = "走る", correct = false, errorTag = "WRONG_FORM")
             }
         },
         unit(id = 27, courseId = 2, title = "Unit 8: N5 Politeness", description = "Polite conversation: names, gratitude, requests, 大丈夫, どうも", orderIndex = 7) {
@@ -332,6 +368,12 @@ object AdvancedCurriculumData {
                 option(id = 20178, text = "Smith", romaji = "Sumisu", correct = true)
                 option(id = 20179, text = "Tanaka", romaji = "Tanaka", correct = false)
                 option(id = 20186, text = "Yamada", romaji = "Yamada", correct = false)
+            }
+            challenge(id = 99300, lessonId = 213, type = ChallengeType.CONJUGATE, question = "Which te-form of 起きる means 'getting up'?", orderIndex = 3, heldOut = true, grammaticalFocus = "ja.te_form", ruleText = "An ichidan verb drops る and takes -て: 起きる → 起きて.\n起きます is the polite present, 起きた the past, and 起きる the dictionary form; none is the te-form.") {
+                option(id = 7401070, text = "起きて", correct = true)
+                option(id = 7401071, text = "起きます", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7401072, text = "起きた", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7401073, text = "起きる", correct = false, errorTag = "WRONG_FORM")
             }
         },
     )

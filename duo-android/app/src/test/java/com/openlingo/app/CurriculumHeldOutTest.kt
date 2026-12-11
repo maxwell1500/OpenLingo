@@ -154,8 +154,10 @@ class CurriculumHeldOutTest {
             .toSet()
 
         val empty = mapOf(
+            "A1" to (10..17).toList(),
             "A2" to listOf(18, 19),
             "B1" to listOf(30, 31),
+            "N5" to (20..27).toList(),
             "N4" to listOf(28, 29, 40, 41),
         )
             .filterValues { units -> units.none { it in heldOutUnits } }

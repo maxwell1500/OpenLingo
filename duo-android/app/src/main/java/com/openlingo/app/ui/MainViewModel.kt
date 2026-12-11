@@ -583,9 +583,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      *
      * WI-08: the session draws the level's **held-out** pool first — sentences in the
      * same grammar structures the lessons taught, which never appear on a lesson path —
-     * and tops it up with taught items up to `MAX_CHECKPOINT_CHALLENGES`. A2 has four
-     * held-out items, B1 eight and N4 ten; A1 and N5 have none yet, so those two levels
-     * are drawn entirely from taught items and measure recall rather than generalisation.
+     * and tops it up with taught items up to `MAX_CHECKPOINT_CHALLENGES`. Every level
+     * now has a held-out pool (A1 8, A2 4, B1 8, N5 8, N4 10), so a checkpoint leads
+     * with generalisation before it falls back to taught recall.
      */
     fun startCheckpoint(level: String) {
         val courseId = userProgress.value?.activeCourseId ?: 1

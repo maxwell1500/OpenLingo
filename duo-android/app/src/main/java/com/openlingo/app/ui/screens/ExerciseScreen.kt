@@ -55,6 +55,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -189,7 +191,7 @@ internal fun ExerciseScreen(
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFFAFAFAF),
-                        modifier = Modifier.clickable(onClick = onExit),
+                        modifier = Modifier.clickable(onClick = onExit).semantics { contentDescription = "Exit lesson" },
                     )
                     LinearProgressIndicator(
                         progress = { progressFraction },
@@ -207,7 +209,8 @@ internal fun ExerciseScreen(
                     if (isJapanese) {
                         Surface(
                             modifier = Modifier
-                                .clickable(onClick = onToggleRomaji),
+                                .clickable(onClick = onToggleRomaji)
+                                .semantics { contentDescription = "Toggle pronunciation hints" },
                             shape = RoundedCornerShape(8.dp),
                             color = if (showRomaji) Color(0xFFE5F5FF) else Color(0xFFF5F5F5),
                             border = androidx.compose.foundation.BorderStroke(
@@ -816,7 +819,7 @@ private fun WordTileChip(
         modifier = Modifier.combinedClickable(
             onClick = { if (!isPlaced) onClick() },
             onLongClick = { dictionary.lookup(text)?.let(onLookup) },
-        ),
+        ).semantics { contentDescription = "Word tile $text; long press for a definition" },
         shape = RoundedCornerShape(12.dp),
         color = if (isPlaced) Color(0xFFE5E5E5) else Color.White,
         shadowElevation = if (isPlaced) 0.dp else 2.dp,
@@ -861,7 +864,7 @@ private fun AssembledWordTileChip(
         modifier = Modifier.combinedClickable(
             onClick = onClick,
             onLongClick = { dictionary.lookup(text)?.let(onLookup) },
-        ),
+        ).semantics { contentDescription = "Placed tile $text; tap to remove" },
         shape = RoundedCornerShape(12.dp),
         color = Color(0xFFE5F5FF),
         shadowElevation = 2.dp,
@@ -936,7 +939,8 @@ private fun MatchPairsContent(
                         .combinedClickable(
                             onClick = { if (!isMatched) onSelect(opt.id) },
                             onLongClick = { dictionary.lookup(opt.text)?.let(onLookup) },
-                        ),
+                        )
+                        .semantics { contentDescription = "Match tile ${opt.text}; long press for a definition" },
                     shape = RoundedCornerShape(14.dp),
                     colors = CardDefaults.cardColors(
                         containerColor = when {
@@ -1086,7 +1090,8 @@ private fun OptionCard(
             .combinedClickable(
                 onClick = { if (!isChecked) onClick() },
                 onLongClick = { dictionary.lookup(text)?.let(onLookup) },
-            ),
+            )
+            .semantics { contentDescription = "Answer option $text; long press for a definition" },
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = when {
@@ -1140,7 +1145,8 @@ private fun OptionCard(
                     modifier = Modifier
                         .size(36.dp)
                         .background(Color(0xFFE5F5FF), CircleShape)
-                        .clickable(onClick = onAudioClick),
+                        .clickable(onClick = onAudioClick)
+                        .semantics { contentDescription = "Play audio for $text" },
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(text = "🔊", fontSize = 16.sp)
