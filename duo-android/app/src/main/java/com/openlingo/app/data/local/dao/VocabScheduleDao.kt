@@ -43,4 +43,10 @@ interface VocabScheduleDao {
 
     @Query("SELECT COUNT(*) FROM vocab_schedule")
     suspend fun getTotalCount(): Int
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAll(items: List<VocabScheduleEntity>)
+
+    @Query("DELETE FROM vocab_schedule")
+    suspend fun clearAll()
 }

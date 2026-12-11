@@ -5,11 +5,13 @@ import androidx.test.core.app.ApplicationProvider
 import app.cash.turbine.test
 import com.openlingo.app.data.local.OpenLingoDatabase
 import com.openlingo.app.data.local.entities.ChallengeEntity
+import com.openlingo.app.data.local.entities.ChallengeOptionEntity
 import com.openlingo.app.data.local.models.ChallengeType
 import com.openlingo.app.data.repository.AnswerResult
 import com.openlingo.app.data.repository.LocalProgressRepository
 import java.time.LocalDate
 import com.openlingo.app.data.local.entities.DailyActivityEntity
+import com.openlingo.app.data.local.entities.VocabScheduleEntity
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -748,12 +750,107 @@ class LocalProgressRepositoryTest {
         val correct = db.lessonDao().getOptionsForChallenge(20003).first { it.correct }.text
 
         repository.submitAnswer(challengeId = 20003, isCorrect = true)
-        val card = db.vocabScheduleDao().getVocabById("200:${correct.lowercase()}")
+        val card = db.vocabScheduleDao().getVocabById("ja:${correct.lowercase()}")
         assertNotNull("a lesson answer must create a review card", card)
         assertEquals("ja", card!!.language)
 
         repository.submitAnswer(challengeId = 20003, isCorrect = true)
         repository.submitAnswer(challengeId = 20003, isCorrect = true, isPractice = true)
         assertEquals("one card per taught form", seeded + 1, db.vocabScheduleDao().getTotalCount())
+    }
+
+    @Test
+    fun `a card becomes due while the app stays open`() = runTest {
+        val live = LocalProgressRepository(db, dueCheckIntervalMs = 20L)
+        live.initializeIfNeeded()
+        val before = withContext(Dispatchers.IO) { live.getDueVocabCount("es").first() }
+        db.vocabScheduleDao().insertAll(
+            listOf(
+                VocabScheduleEntity(
+                    id = "es:test_due",
+                    language = "es",
+                    foreign = "Prueba",
+                    translation = "Test",
+                    category = "Test",
+                    difficulty = 5.0,
+                    stability = 1.0,
+                    due = System.currentTimeMillis() + 40L,
+                )
+            )
+        )
+
+        withContext(Dispatchers.IO) {
+            withTimeout(5_000) {
+                live.getDueVocabCount("es").first { it == before + 1 }
+            }
+            delay(50)
+        }
+    }
+
+    @Test
+    fun `the same taught form gets one card across lessons`() = runTest {
+        repository.initializeIfNeeded()
+        val seeded = db.vocabScheduleDao().getTotalCount()
+        listOf(990001 to 100, 990002 to 101).forEach { (id, lessonId) ->
+            db.lessonDao().insertChallenges(
+                listOf(
+                    ChallengeEntity(
+                        id = id,
+                        lessonId = lessonId,
+                        type = ChallengeType.SELECT,
+                        question = "Which word means 'test'?",
+                        orderIndex = 99,
+                    )
+                )
+            )
+            db.lessonDao().insertOptions(
+                listOf(
+                    ChallengeOptionEntity(id = id * 10, challengeId = id, text = "Prueba", correct = true),
+                    ChallengeOptionEntity(id = id * 10 + 1, challengeId = id, text = "Otro", correct = false),
+                )
+            )
+            repository.submitAnswer(challengeId = id, isCorrect = true)
+        }
+
+        assertNotNull(db.vocabScheduleDao().getVocabById("es:prueba"))
+        assertEquals("one card per form, not per lesson", seeded + 1, db.vocabScheduleDao().getTotalCount())
+    }
+
+    @Test
+    fun `backup import replaces auto-created review cards`() = runTest {
+        repository.initializeIfNeeded()
+        repository.submitAnswer(challengeId = 20003, isCorrect = true)
+        val backup = repository.exportBackupJson()
+        val exportedCount = db.vocabScheduleDao().getTotalCount()
+
+        repository.submitAnswer(challengeId = 20004, isCorrect = true)
+        assertTrue(db.vocabScheduleDao().getTotalCount() > exportedCount)
+
+        assertTrue(repository.importBackupJson(backup).isSuccess)
+        assertEquals(exportedCount, db.vocabScheduleDao().getTotalCount())
+    }
+
+    @Test
+    fun `a typed blank answer does not create a review card`() = runTest {
+        repository.initializeIfNeeded()
+        val seeded = db.vocabScheduleDao().getTotalCount()
+        db.lessonDao().insertChallenges(
+            listOf(
+                ChallengeEntity(
+                    id = 990003,
+                    lessonId = 100,
+                    type = ChallengeType.FILL_BLANK,
+                    question = "Ayer yo ___ una carta",
+                    orderIndex = 99,
+                    acceptedAnswers = "escribí",
+                )
+            )
+        )
+        db.lessonDao().insertOptions(
+            listOf(ChallengeOptionEntity(id = 9900030, challengeId = 990003, text = "escribí", correct = true))
+        )
+
+        repository.submitAnswer(challengeId = 990003, isCorrect = true)
+        assertEquals(seeded, db.vocabScheduleDao().getTotalCount())
     }
 }

@@ -11,7 +11,9 @@ import com.openlingo.app.data.local.entities.UnitEntity
 import com.openlingo.app.data.local.entities.UserProgressEntity
 import com.openlingo.app.data.local.entities.UnitWithLessons
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.flatMapLatest
@@ -60,7 +62,11 @@ sealed interface AnswerResult {
     data class Incorrect(val remainingHearts: Int) : AnswerResult
 }
 
-class LocalProgressRepository(private val database: OpenLingoDatabase) {
+class LocalProgressRepository(
+    private val database: OpenLingoDatabase,
+    /** How often a long-running session re-checks which cards have become due. */
+    private val dueCheckIntervalMs: Long = 30_000L,
+) {
 
     companion object {
         const val GUEST_USER_ID = "guest_local"
@@ -87,6 +93,13 @@ class LocalProgressRepository(private val database: OpenLingoDatabase) {
     private val checkpointScoreDao = database.checkpointScoreDao()
     private val exerciseTypeStatsDao = database.exerciseTypeStatsDao()
     private val vocabScheduleDao = database.vocabScheduleDao()
+
+    private val clockFlow: Flow<Long> = flow {
+        while (true) {
+            emit(System.currentTimeMillis())
+            delay(dueCheckIntervalMs)
+        }
+    }
     /**
      * Initializes the local database: seeds courses and ensures a guest user profile exists.
      */
@@ -647,26 +660,27 @@ class LocalProgressRepository(private val database: OpenLingoDatabase) {
                 )
             }
 
-            backup.vocabSchedule.forEach { vs ->
-                vocabScheduleDao.update(
-                    VocabScheduleEntity(
-                        id = vs.id,
-                        language = vs.language,
-                        foreign = vs.foreign,
-                        romaji = vs.romaji,
-                        translation = vs.translation,
-                        audioSrc = vs.audioSrc,
-                        category = vs.category,
-                        difficulty = vs.difficulty,
-                        stability = vs.stability,
-                        reps = vs.reps,
-                        lapses = vs.lapses,
-                        state = vs.state,
-                        lastReview = vs.lastReview,
-                        due = vs.due,
-                    )
+            // The deck is replaced, not merged: auto-created cards from later
+            // lessons must not survive a restore of an older backup.
+            vocabScheduleDao.clearAll()
+            backup.vocabSchedule.map { vs ->
+                VocabScheduleEntity(
+                    id = vs.id,
+                    language = vs.language,
+                    foreign = vs.foreign,
+                    romaji = vs.romaji,
+                    translation = vs.translation,
+                    audioSrc = vs.audioSrc,
+                    category = vs.category,
+                    difficulty = vs.difficulty,
+                    stability = vs.stability,
+                    reps = vs.reps,
+                    lapses = vs.lapses,
+                    state = vs.state,
+                    lastReview = vs.lastReview,
+                    due = vs.due,
                 )
-            }
+            }.let { cards -> if (cards.isNotEmpty()) vocabScheduleDao.upsertAll(cards) }
             }
         }
     }
@@ -674,23 +688,25 @@ class LocalProgressRepository(private val database: OpenLingoDatabase) {
     /**
      * Turns a first correct answer into a review card, so the FSRS schedule grows
      * from what the learner actually answered rather than staying at the hand-written
-     * seed of fourteen cards. Recognition, conjugation and typed answers name one
-     * target form; board/story/listen items do not, and are skipped.
+     * seed of fourteen cards. Recognition and conjugation name one target form;
+     * typed blanks would carry the question with its ___ as a meaning, so they,
+     * board/story/listen items are skipped.
      */
     private suspend fun queueVocabCard(challenge: ChallengeEntity) {
-        if (challenge.type !in setOf(ChallengeType.SELECT, ChallengeType.CONJUGATE, ChallengeType.FILL_BLANK)) return
+        if (challenge.type !in setOf(ChallengeType.SELECT, ChallengeType.CONJUGATE)) return
         val correctOption = lessonDao.getOptionsForChallenge(challenge.id).firstOrNull { it.correct }
         val foreign = correctOption?.text?.takeIf { it.isNotBlank() }
             ?: AnswerGrader.acceptedVariants(challenge.acceptedAnswers).firstOrNull()
             ?: return
         val courseId = lessonDao.getCourseIdForLesson(challenge.lessonId) ?: return
-        val id = "${challenge.lessonId}:${foreign.trim().lowercase()}"
+        val language = if (courseId == 2) "ja" else "es"
+        val id = "$language:${foreign.trim().lowercase()}"
         if (vocabScheduleDao.getVocabById(id) != null) return
         vocabScheduleDao.insertAll(
             listOf(
                 VocabScheduleEntity(
                     id = id,
-                    language = if (courseId == 2) "ja" else "es",
+                    language = language,
                     foreign = foreign.trim(),
                     romaji = correctOption?.romaji,
                     translation = challenge.question.trim(),
@@ -922,13 +938,15 @@ class LocalProgressRepository(private val database: OpenLingoDatabase) {
         vocabScheduleDao.insertAll(initialItems)
     }
 
-    fun getDueVocab(language: String): Flow<List<VocabScheduleEntity>> {
-        return vocabScheduleDao.getDueVocabForLanguage(language)
-    }
+    fun getDueVocab(language: String): Flow<List<VocabScheduleEntity>> =
+        combine(clockFlow, vocabScheduleDao.getVocabForLanguage(language)) { now, cards ->
+            cards.filter { it.due <= now }
+        }.flowOn(Dispatchers.IO)
 
-    fun getDueVocabCount(language: String): Flow<Int> {
-        return vocabScheduleDao.getDueCountForLanguage(language)
-    }
+    fun getDueVocabCount(language: String): Flow<Int> =
+        combine(clockFlow, vocabScheduleDao.getVocabForLanguage(language)) { now, cards ->
+            cards.count { it.due <= now }
+        }.flowOn(Dispatchers.IO)
 
     fun getAllVocab(language: String): Flow<List<VocabScheduleEntity>> {
         return vocabScheduleDao.getVocabForLanguage(language)

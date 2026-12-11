@@ -1,0 +1,1 @@
+Review cards now become due while the app stays open, one card is kept per taught word across lessons, backup restore replaces the reviewed deck, and typed blanks no longer create cards with a blank as their meaning.
