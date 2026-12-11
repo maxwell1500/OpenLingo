@@ -285,7 +285,7 @@ object ErrorHint {
         ),
         "ja.ability_polite" to FocusProfile(
             "the Japanese ability frame",
-            "Ability is the potential (乗れます) or the plain verb + ことができます (運転することができます): こと is the する→す nominaliser, so the verb keeps its plain form.",
+            "Ability is the potential (乗れます) or the plain verb + ことができます (運転することができます): こと nominalises the whole verb phrase, so the verb keeps its plain form.",
         ),
         // 意見 and giving/receiving: the two everyday frames that carry unit 12.
         "ja.think" to FocusProfile(
@@ -319,12 +319,12 @@ object ErrorHint {
         ),
         "ja.relative_clause" to FocusProfile(
             "a Japanese relative clause (修飾節)",
-            "A clause in front of the noun it describes is bound to it with の and keeps its plain form — 日本語を話せる人, 漢字を読めない人, 読みやすい日本語の本 — and は cannot head it.",
+            "A clause in front of the noun it describes attaches directly to that noun — no の in between — and keeps its plain form — 日本語を話せる人, 漢字を読めない人, 読みやすい日本語の本 — and は cannot head it.",
         ),
         // Counters: the numeral is right in every distractor.
         "ja.counter_people" to FocusProfile(
             "a Japanese counter for people",
-            "People are counted with 人数, which already means \"people\" — a bare numeral is not enough.",
+            "People are counted with the counter 人, attached to the numeral: 一人 (ひとり), 五人 (ごにん). 人数 on its own just means \"number of people\".",
         ),
         "ja.counter_time" to FocusProfile(
             "a Japanese counter for time",

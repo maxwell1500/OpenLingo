@@ -80,7 +80,7 @@ internal fun OnboardingPager(
             Text(
                 text = body,
                 style = MaterialTheme.typography.bodyLarge,
-                color = Color(0xFF777777),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
             Spacer(modifier = Modifier.weight(1f))

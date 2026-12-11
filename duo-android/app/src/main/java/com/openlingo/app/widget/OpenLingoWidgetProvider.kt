@@ -27,50 +27,63 @@ class OpenLingoWidgetProvider : AppWidgetProvider() {
         appWidgetManager: AppWidgetManager,
         appWidgetIds: IntArray,
     ) {
-        updateAll(context)
+        // goAsync keeps the process alive until the IO update finishes;
+        // without it Android may kill us mid-write and drop the update.
+        val pending = goAsync()
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                updateWidgets(context)
+            } finally {
+                pending.finish()
+            }
+        }
     }
 
     companion object {
         fun updateAll(context: Context) {
+            CoroutineScope(Dispatchers.IO).launch {
+                runCatching { updateWidgets(context) }
+            }
+        }
+
+        private suspend fun updateWidgets(context: Context) {
             val app = context.applicationContext as? OpenLingoApplication ?: return
             val widgetManager = AppWidgetManager.getInstance(context)
             val component = ComponentName(context, OpenLingoWidgetProvider::class.java)
             val ids = widgetManager.getAppWidgetIds(component)
             if (ids.isEmpty()) return
 
-            CoroutineScope(Dispatchers.IO).launch {
-                val user = app.repository.getUserProgressDirect()
-                val streak = user?.streak ?: 1
-                val quest = app.repository.getDailyQuestDirect()
+            val user = app.repository.getUserProgressDirect()
+            val streak = user?.streak ?: 1
+            val quest = app.repository.getDailyQuestDirect()
 
-                val launchIntent = Intent(context, MainActivity::class.java).apply {
-                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            val launchIntent = Intent(context, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            }
+            val pendingIntent = PendingIntent.getActivity(
+                context,
+                0,
+                launchIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+
+            val views = RemoteViews(context.packageName, R.layout.widget_openlingo).apply {
+                setTextViewText(R.id.widget_streak, "🔥 $streak")
+                setTextViewText(R.id.widget_quest_xp, "${quest.xp}/${quest.goal} XP")
+                setProgressBar(R.id.widget_progress, quest.goal, quest.xp, false)
+                setOnClickPendingIntent(R.id.widget_root, pendingIntent)
+
+                if (quest.isComplete) {
+                    setTextViewText(R.id.widget_quest_title, "✅ Quest Complete!")
+                    setTextViewText(R.id.widget_subtitle, "Great job today! Stay chill ☕")
+                } else {
+                    setTextViewText(R.id.widget_quest_title, "🎯 Daily Quest")
+                    setTextViewText(R.id.widget_subtitle, "Tap to practice • Keep the streak! 🦫")
                 }
-                val pendingIntent = PendingIntent.getActivity(
-                    context,
-                    0,
-                    launchIntent,
-                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-                )
+            }
 
-                val views = RemoteViews(context.packageName, R.layout.widget_openlingo).apply {
-                    setTextViewText(R.id.widget_streak, "🔥 $streak")
-                    setTextViewText(R.id.widget_quest_xp, "${quest.xp}/${quest.goal} XP")
-                    setProgressBar(R.id.widget_progress, quest.goal, quest.xp, false)
-                    setOnClickPendingIntent(R.id.widget_root, pendingIntent)
-
-                    if (quest.isComplete) {
-                        setTextViewText(R.id.widget_quest_title, "✅ Quest Complete!")
-                        setTextViewText(R.id.widget_subtitle, "Great job today! Stay chill ☕")
-                    } else {
-                        setTextViewText(R.id.widget_quest_title, "🎯 Daily Quest")
-                        setTextViewText(R.id.widget_subtitle, "Tap to practice • Keep the streak! 🦫")
-                    }
-                }
-
-                ids.forEach { id ->
-                    widgetManager.updateAppWidget(id, views)
-                }
+            ids.forEach { id ->
+                widgetManager.updateAppWidget(id, views)
             }
         }
     }

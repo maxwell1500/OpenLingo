@@ -43,8 +43,6 @@ import com.openlingo.app.ui.screens.OpenLingoTopAppBar
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setShowWhenLocked(true)
-        setTurnScreenOn(true)
         enableEdgeToEdge()
         WindowCompat.getInsetsController(window, window.decorView).apply {
             isAppearanceLightStatusBars = true
@@ -67,6 +65,7 @@ class MainActivity : ComponentActivity() {
             val courseComplete by viewModel.courseComplete.collectAsStateWithLifecycle()
             val allVocab by viewModel.allVocab.collectAsStateWithLifecycle()
             val dueVocabCount by viewModel.dueVocabCount.collectAsStateWithLifecycle()
+            val dueVocab by viewModel.dueVocab.collectAsStateWithLifecycle()
             val unitVocabulary by viewModel.unitVocabulary.collectAsStateWithLifecycle()
             val unlockedWords by viewModel.unlockedWords.collectAsStateWithLifecycle()
             val unitVocabCounts by viewModel.unitVocabCounts.collectAsStateWithLifecycle()
@@ -169,7 +168,7 @@ class MainActivity : ComponentActivity() {
                                         Crossfade(
                                             targetState = userProgress?.activeCourseId ?: 1,
                                             label = "CourseCrossfade",
-                                        ) { _ ->
+                                        ) { activeCourseId ->
                                             LessonMapScreen(
                                                 unitVocabCounts = unitVocabCounts,
                                                 onOpenUnitVocabulary = viewModel::openUnitVocabulary,
@@ -182,7 +181,7 @@ class MainActivity : ComponentActivity() {
                                                 onStartLesson = viewModel::startLesson,
                                                 quest = dailyQuest,
                                                 brokenStreak = userProgress?.brokenStreak ?: 0,
-                                                courseId = userProgress?.activeCourseId ?: 1,
+                                                courseId = activeCourseId ?: 1,
                                                 onStartCheckpoint = viewModel::startCheckpoint,
                                             )
                                         }
@@ -206,7 +205,7 @@ class MainActivity : ComponentActivity() {
                                             mistakes = mistakes,
                                             onClearAllMistakes = viewModel::clearAllMistakes,
                                             courseComplete = courseComplete,
-                                            vocabList = allVocab,
+                                            vocabList = dueVocab.ifEmpty { allVocab },
                                             dueVocabCount = dueVocabCount,
                                             onReviewVocab = viewModel::reviewVocab,
                                             unlockedWords = unlockedWords,

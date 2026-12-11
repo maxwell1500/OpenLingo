@@ -44,7 +44,7 @@ object JapaneseN4CurriculumData {
                 option(id = 600024, text = "きのう、手紙を書いて", romaji = "kinou tegami o kaite", correct = false, errorTag = "WRONG_FORM")
                 option(id = 600025, text = "きのう、手紙を書こう", romaji = "kinou tegami o kakou", correct = false, errorTag = "WRONG_TENSE")
             }
-            challenge(id = 60006, lessonId = 400, type = ChallengeType.CONJUGATE, question = "Which polite past form of 帰る means 'I went home'?", audioSrc = "asset:///audio/ja/kaerimashita.ogg", orderIndex = 6, heldOut = true, grammaticalFocus = "ja.past_polite", ruleText = "帰る is an ichidan verb: drop る, keep the ます-stem, and attach ました — 帰りました.\n帰ります is the polite present, 帰った the plain past, and 帰って the て-form.") {
+            challenge(id = 60006, lessonId = 400, type = ChallengeType.CONJUGATE, question = "Which polite past form of 帰る means 'I went home'?", audioSrc = "asset:///audio/ja/kaerimashita.ogg", orderIndex = 6, heldOut = true, grammaticalFocus = "ja.past_polite", ruleText = "帰る is a godan verb: its ます-stem is 帰り-, so the polite past is 帰りました (帰り + ました).\n帰ります is the polite present, 帰った the plain past, and 帰って the て-form.") {
                 option(id = 600026, text = "帰りました", romaji = "kaerimashita", correct = true)
                 option(id = 600027, text = "帰ります", romaji = "kaerimasu", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 600028, text = "帰った", romaji = "kaetta", correct = false, errorTag = "WRONG_REGISTER")

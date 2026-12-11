@@ -54,7 +54,7 @@ object B1CurriculumData {
                 option(id = 300119, text = "viajábamos", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 300120, text = "viaja", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 1085, lessonId = 117, type = ChallengeType.SELECT, question = "Which one means 'I bought the train ticket'?", audioSrc = "asset:///audio/es/compre_el_billete.ogg", orderIndex = 0, grammaticalFocus = "es.preterito.regular", ruleText = "1st person singular preterite: the infinitive loses -er/-ir and gains an accented -é — comprar → compré.\nCompramos is 'we bought' and compro is the present 'I buy'.") {
+            challenge(id = 1085, lessonId = 117, type = ChallengeType.SELECT, question = "Which one means 'I bought the train ticket'?", audioSrc = "asset:///audio/es/compre_el_billete.ogg", orderIndex = 0, grammaticalFocus = "es.preterito.regular", ruleText = "1st person singular preterite of an -ar verb: the infinitive loses -ar and gains an accented -é — comprar → compré.\nCompramos is 'we bought' and compro is the present 'I buy'.") {
                 option(id = 10319, text = "Compré el billete de tren", romaji = "komprˈe el biyˈete de tren", correct = true, audioSrc = "asset:///audio/es/compre_el_billete.ogg")
                 option(id = 10320, text = "Compramos el billete de tren", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 10321, text = "Compro el billete de tren", correct = false, errorTag = "WRONG_TENSE")
@@ -67,7 +67,7 @@ object B1CurriculumData {
                 option(id = 10326, text = "hablaba", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 300007, text = "hablamos", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 1087, romaji = "un bjˈaje en tren ˈana ˈola kˈarlos a dˈonde bas kˈarlos bˈoi a sebhˈiya komprˈe el biyˈete ˈayer en la estasˈion ˈana ke bien yˈo biajˈe a sebhˈiya el ˈaño pasˈadho yeghˈamos a tˈiempo y la komˈidha fue fantˈastika kˈarlos espˈero tenˈer sˈuerte tambˈien", lessonId = 117, type = ChallengeType.STORY, question = "📖 Un Viaje en Tren\n\nAna: \"¡Hola Carlos! ¿A dónde vas?\"\nCarlos: \"Voy a Sevilla. Compré el billete ayer en la estación.\"\nAna: \"¡Qué bien! Yo viajé a Sevilla el año pasado. Llegamos a tiempo y la comida fue fantástica.\"\nCarlos: \"Espero tener suerte también.\"\n\n❓ What is Carlos planning to do?", audioSrc = "asset:///audio/es/compre_el_billete.ogg", orderIndex = 2) {
+            challenge(id = 1087, romaji = "un bjˈaje en tren ˈana ˈola kˈarlos a dˈonde bas kˈarlos bˈoi a sebhˈiya komprˈe el biyˈete ˈayer en la estasˈion ˈana ke bien yˈo biajˈe a sebhˈiya el ˈaño pasˈadho yeghˈamos a tˈiempo y la komˈidha fue fantˈastika kˈarlos espˈero tenˈer sˈuerte tambˈien", lessonId = 117, type = ChallengeType.STORY, question = "📖 Un Viaje en Tren\n\nAna: \"¡Hola Carlos! ¿A dónde vas?\"\nCarlos: \"Voy a Sevilla. Compré el billete ayer en la estación.\"\nAna: \"¡Qué bien! Yo viajé a Sevilla el año pasado. Llegamos a tiempo y la comida fue fantástica.\"\nCarlos: \"Espero tener suerte también.\"\n\n❓ What did Carlos buy?", audioSrc = "asset:///audio/es/compre_el_billete.ogg", orderIndex = 2) {
                 option(id = 10327, text = "Bought the train ticket", correct = true)
                 option(id = 10328, text = "Arrived on time", correct = false)
                 option(id = 10329, text = "Spoke with him", correct = false)

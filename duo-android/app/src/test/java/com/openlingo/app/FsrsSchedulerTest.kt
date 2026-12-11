@@ -90,7 +90,32 @@ class FsrsSchedulerTest {
 
         val good = FsrsScheduler.schedule(learned, FsrsScheduler.RATING_GOOD, now)
         val easy = FsrsScheduler.schedule(learned, FsrsScheduler.RATING_EASY, now)
-        // Both intervals floor at one day here; the weight shows up in stability.
         assertTrue("Easy must keep more stability than Good", easy.stability > good.stability)
+        assertTrue("Easy must schedule further out than Good", easy.due > good.due)
+    }
+
+    @Test
+    fun `a new Easy card schedules well beyond one day`() {
+        val now = 1_000_000_000L
+        val scheduled = FsrsScheduler.schedule(baseItem, FsrsScheduler.RATING_EASY, now)
+        // S=15.47d at 90% retention -> interval = 9S(1/0.9 - 1) ~= 15.5 days.
+        // The old divide-by-9 bug clamped this to the 1-day floor.
+        assertTrue(scheduled.due >= now + 14L * 86_400_000L)
+    }
+
+    @Test
+    fun `difficulty at maximum still moves after an Easy review`() {
+        val now = 1_000_000_000L
+        val maxed = baseItem.copy(
+            reps = 3,
+            state = 2,
+            stability = 10.0,
+            difficulty = 10.0,
+            lastReview = now - 86_400_000L,
+        )
+        val scheduled = FsrsScheduler.schedule(maxed, FsrsScheduler.RATING_EASY, now)
+        // Mean reversion (w[7]) pulls D off the 10.0 ceiling; without it the
+        // (10 - d) factor is zero there and difficulty sticks forever.
+        assertTrue(scheduled.difficulty < 10.0)
     }
 }

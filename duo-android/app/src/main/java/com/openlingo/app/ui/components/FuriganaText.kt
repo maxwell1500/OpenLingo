@@ -201,7 +201,7 @@ fun FuriganaText(
     modifier: Modifier = Modifier,
     style: TextStyle = MaterialTheme.typography.titleMedium,
     rubyStyle: TextStyle = MaterialTheme.typography.labelSmall,
-    baseColor: Color = Color(0xFF4B4B4B),
+    baseColor: Color = MaterialTheme.colorScheme.onSurface,
     rubyColor: Color = Color(0xFF3D7EA6),
     isSelected: Boolean = false,
 ) {

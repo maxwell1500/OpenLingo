@@ -47,6 +47,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import com.openlingo.app.data.local.entities.UserProgressEntity
 import com.openlingo.app.data.repository.LocalProgressRepository
 
@@ -86,6 +88,7 @@ internal fun SettingsScreen(
             .fillMaxSize()
             .statusBarsPadding()
             .navigationBarsPadding()
+            .verticalScroll(rememberScrollState())
             .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -134,7 +137,13 @@ internal fun SettingsScreen(
             onCheckedChange = { enabled ->
                 remindersEnabled = enabled
                 prefs.edit().putBoolean("reminders_enabled", enabled).apply()
-                if (enabled) {
+                if (!enabled) {
+                    StreakReminderScheduler.cancel(context)
+                } else if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.TIRAMISU) {
+                    // POST_NOTIFICATIONS does not exist before API 33; asking
+                    // for it there can never grant, so just schedule.
+                    StreakReminderScheduler.schedule(context)
+                } else {
                     val granted = context.checkSelfPermission(
                         Manifest.permission.POST_NOTIFICATIONS,
                     ) == PackageManager.PERMISSION_GRANTED
@@ -160,7 +169,7 @@ internal fun SettingsScreen(
                 Text(
                     text = "XP per day to finish your quest",
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFF777777),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
@@ -174,7 +183,7 @@ internal fun SettingsScreen(
                     modifier = Modifier
                         .weight(1f)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(if (isSelected) Color(0xFF2E9E6B).copy(alpha = 0.15f) else Color(0xFFF7F7F7))
+                        .background(if (isSelected) Color(0xFF2E9E6B).copy(alpha = 0.15f) else MaterialTheme.colorScheme.surfaceVariant)
                         .border(
                             width = if (isSelected) 2.dp else 1.dp,
                             color = if (isSelected) Color(0xFF2E9E6B) else Color(0xFFE5E5E5),
@@ -188,7 +197,7 @@ internal fun SettingsScreen(
                         text = "$goal",
                         fontSize = 13.sp,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                        color = if (isSelected) Color(0xFF2E9E6B) else Color(0xFF777777),
+                        color = if (isSelected) Color(0xFF2E9E6B) else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
@@ -201,7 +210,7 @@ internal fun SettingsScreen(
             text = "Theme Accent",
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF4B4B4B),
+            color = MaterialTheme.colorScheme.onSurface,
         )
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -214,7 +223,7 @@ internal fun SettingsScreen(
                     modifier = Modifier
                         .weight(1f)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(if (isSelected) accent.swatchColor.copy(alpha = 0.15f) else Color(0xFFF7F7F7))
+                        .background(if (isSelected) accent.swatchColor.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surfaceVariant)
                         .border(
                             width = if (isSelected) 2.dp else 1.dp,
                             color = if (isSelected) accent.swatchColor else Color(0xFFE5E5E5),
@@ -234,7 +243,7 @@ internal fun SettingsScreen(
                             text = accent.name.lowercase().replaceFirstChar { it.uppercase() },
                             fontSize = 11.sp,
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                            color = if (isSelected) accent.swatchColor else Color(0xFF777777),
+                            color = if (isSelected) accent.swatchColor else MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 }
@@ -248,7 +257,7 @@ internal fun SettingsScreen(
             text = "Appearance",
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF4B4B4B),
+            color = MaterialTheme.colorScheme.onSurface,
         )
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -264,7 +273,7 @@ internal fun SettingsScreen(
                     modifier = Modifier
                         .weight(1f)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(if (isSelected) Color(0xFF3D7EA6).copy(alpha = 0.15f) else Color(0xFFF7F7F7))
+                        .background(if (isSelected) Color(0xFF3D7EA6).copy(alpha = 0.15f) else MaterialTheme.colorScheme.surfaceVariant)
                         .border(
                             width = if (isSelected) 2.dp else 1.dp,
                             color = if (isSelected) Color(0xFF3D7EA6) else Color(0xFFE5E5E5),
@@ -278,7 +287,7 @@ internal fun SettingsScreen(
                         text = label,
                         fontSize = 13.sp,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                        color = if (isSelected) Color(0xFF3D7EA6) else Color(0xFF777777),
+                        color = if (isSelected) Color(0xFF3D7EA6) else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
@@ -329,14 +338,14 @@ internal fun SettingsScreen(
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFFF7F7F7)),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(text = "Learn offline. Own your progress.", fontWeight = FontWeight.Bold, color = Color(0xFF2E9E6B))
                 Text(
                     text = "No ads, no payments, no account needed. Your progress lives only on this device — export a backup in Settings to move it to another phone.",
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFF777777),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
@@ -419,7 +428,7 @@ private fun SettingRow(
             Spacer(modifier = Modifier.width(12.dp))
             Column {
                 Text(text = title, fontWeight = FontWeight.Bold)
-                Text(text = subtitle, style = MaterialTheme.typography.bodySmall, color = Color(0xFF777777))
+                Text(text = subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         androidx.compose.material3.Switch(checked = checked, onCheckedChange = onCheckedChange)

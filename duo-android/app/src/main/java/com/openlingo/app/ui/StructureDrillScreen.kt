@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -82,6 +84,8 @@ fun StructureDrillScreen(
         modifier = modifier
             .fillMaxSize()
             .widthIn(max = 640.dp)
+            .statusBarsPadding()
+            .navigationBarsPadding()
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -104,7 +108,7 @@ fun StructureDrillScreen(
                     "lessons · tap 🔊 to hear one"
             },
             style = MaterialTheme.typography.bodySmall,
-            color = Color(0xFF888888),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
 
         if (paradigms.isEmpty()) {
@@ -152,12 +156,12 @@ private fun DrillHeader(title: String, subtitle: String, onBack: () -> Unit) {
                 text = title,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF4B4B4B),
+                color = MaterialTheme.colorScheme.onSurface,
             )
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodySmall,
-                color = Color(0xFF888888),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
@@ -177,7 +181,7 @@ private fun ParadigmTable(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = BorderStroke(1.dp, Color(0xFFE5E5E5)),
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -187,13 +191,13 @@ private fun ParadigmTable(
                         text = paradigm.heading,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF4B4B4B),
+                        color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
                         text = "${paradigm.entries.size} " +
                             (if (paradigm.entries.size == 1) "form" else "forms"),
                         fontSize = 12.sp,
-                        color = Color(0xFF888888),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 Button(
@@ -239,7 +243,7 @@ private fun ParadigmRow(entry: ParadigmEntry, onPlayVoice: (String, String) -> U
             Text(
                 text = entry.cue,
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color(0xFF888888),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             if (!entry.romaji.isNullOrBlank()) {
                 Text(text = entry.romaji, fontSize = 12.sp, color = Color(0xFF3D7EA6))
@@ -250,7 +254,7 @@ private fun ParadigmRow(entry: ParadigmEntry, onPlayVoice: (String, String) -> U
             text = entry.form,
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF4B4B4B),
+            color = MaterialTheme.colorScheme.onSurface,
         )
         Spacer(modifier = Modifier.width(8.dp))
         Box(
@@ -309,12 +313,12 @@ private fun ParadigmQuiz(
                 text = paradigm.heading,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF4B4B4B),
+                color = MaterialTheme.colorScheme.onSurface,
             )
             Text(
                 text = "Form ${index + 1} of ${entries.size} · nothing is saved",
                 fontSize = 12.sp,
-                color = Color(0xFF888888),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
@@ -322,7 +326,7 @@ private fun ParadigmQuiz(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = BorderStroke(1.dp, Color(0xFFE5E5E5)),
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -333,7 +337,7 @@ private fun ParadigmQuiz(
                 text = promptWithBlank(entry.prompt),
                 style = MaterialTheme.typography.titleMedium,
                 lineHeight = 26.sp,
-                color = Color(0xFF4B4B4B),
+                color = MaterialTheme.colorScheme.onSurface,
             )
             OutlinedTextField(
                 value = typed,
@@ -358,7 +362,7 @@ private fun ParadigmQuiz(
                         text = if (isCorrect) "✓ Correct!" else "✗ Correct answer: ${entry.form}",
                         fontSize = 16.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = Color(0xFF4B4B4B),
+                        color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.weight(1f),
                     )
                     // Hearing the right form immediately is the point of a conjugation
@@ -384,7 +388,7 @@ private fun ParadigmQuiz(
                         text = typedWhy ?: ErrorHint.forTypedAnswer(typed, entry.form, entry.focus).orEmpty(),
                         style = MaterialTheme.typography.bodyMedium,
                         lineHeight = 18.sp,
-                        color = Color(0xFF4B4B4B),
+                        color = MaterialTheme.colorScheme.onSurface,
                     )
                     entry.distractors.filter { it !== typedDistractor }.forEach { distractor ->
                         val why = ErrorHint.forChoice(
@@ -412,9 +416,11 @@ private fun ParadigmQuiz(
             if (graded) {
                 if (index + 1 < entries.size) {
                     index += 1
+                    typed = ""
+                    graded = false
+                } else {
+                    onExit()
                 }
-                typed = ""
-                graded = false
             } else {
                 graded = true
                 val correct = entry.accepts(typed)
@@ -458,21 +464,21 @@ private fun ParadigmEmptyState() {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFF7F7F7)),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
     ) {
         Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 text = "📖 No conjugation drill here yet",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF4B4B4B),
+                color = MaterialTheme.colorScheme.onSurface,
             )
             Text(
                 text = "A drill is generated from the lessons themselves, so this pattern only " +
                     "appears once a lesson in this unit asks for one of its forms. Nothing is " +
                     "missing — there is just no form to table yet.",
                 style = MaterialTheme.typography.bodySmall,
-                color = Color(0xFF777777),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
@@ -491,7 +497,7 @@ private fun DrillChip(text: String, isSelected: Boolean, onClick: () -> Unit) {
             text = text,
             fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
-            color = if (isSelected) Color.White else Color(0xFF4B4B4B),
+            color = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurface,
         )
     }
 }

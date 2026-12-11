@@ -27,6 +27,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.WindowInsets
@@ -223,7 +224,7 @@ internal fun ExerciseScreen(
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = if (showRomaji) Color(0xFF1899D6) else Color(0xFF888888),
+                                color = if (showRomaji) Color(0xFF1899D6) else MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
                     }
@@ -234,6 +235,7 @@ internal fun ExerciseScreen(
             ExerciseBottomBar(
                 feedback = exercise.feedback,
                 hasSelection = hasSelection,
+                isIntro = isIntro,
                 onCheck = onCheckAnswer,
                 onContinue = onNextChallenge,
             )
@@ -286,7 +288,7 @@ internal fun ExerciseScreen(
                     ChallengeType.INTRO -> "New word"
                 },
                 style = MaterialTheme.typography.titleMedium,
-                color = Color(0xFF777777),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontWeight = FontWeight.Bold,
             )
 
@@ -324,7 +326,7 @@ internal fun ExerciseScreen(
                         Text(
                             text = "🔇 Can't listen right now? Show text",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = Color(0xFF777777),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontWeight = FontWeight.Medium,
                             modifier = Modifier.clickable { transcriptShown = true },
                         )
@@ -332,7 +334,7 @@ internal fun ExerciseScreen(
                         Card(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(16.dp),
-                            colors = CardDefaults.cardColors(containerColor = Color(0xFFF7F7F7)),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
                         ) {
                             Column(
                                 modifier = Modifier.padding(16.dp),
@@ -343,7 +345,7 @@ internal fun ExerciseScreen(
                                     text = "What you'll hear:",
                                     style = MaterialTheme.typography.bodySmall,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF777777),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                                 LookupText(
                                     text = listenAnswer.text,
@@ -351,13 +353,13 @@ internal fun ExerciseScreen(
                                     onLookup = onLookup,
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF4B4B4B),
+                                    color = MaterialTheme.colorScheme.onSurface,
                                 )
                                 if (showRomaji && listenAnswer.romaji != null) {
                                     Text(
                                         text = listenAnswer.romaji,
                                         style = MaterialTheme.typography.bodyMedium,
-                                        color = Color(0xFF777777),
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
                                 }
                             }
@@ -423,7 +425,7 @@ internal fun ExerciseScreen(
                         onLookup = onLookup,
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF4B4B4B),
+                        color = MaterialTheme.colorScheme.onSurface,
                         lineHeight = 30.sp,
                         modifier = Modifier.weight(1f),
                     )
@@ -451,7 +453,7 @@ internal fun ExerciseScreen(
                             onLookup = onLookup,
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF4B4B4B),
+                            color = MaterialTheme.colorScheme.onSurface,
                             lineHeight = 30.sp,
                         )
                         GrammarFocus.label(challenge.grammaticalFocus)?.let { focus ->
@@ -490,7 +492,7 @@ internal fun ExerciseScreen(
                         onLookup = onLookup,
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF4B4B4B),
+                        color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.weight(1f),
                     )
                 }
@@ -560,6 +562,12 @@ internal fun ExerciseScreen(
                     onValueChange = onTypedAnswerChange,
                     enabled = exercise.feedback == null,
                     singleLine = true,
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                        imeAction = androidx.compose.ui.text.input.ImeAction.Done,
+                    ),
+                    keyboardActions = androidx.compose.foundation.text.KeyboardActions(
+                        onDone = { if (hasSelection) onCheckAnswer() },
+                    ),
                     placeholder = { Text("Type the missing word or ending") },
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -684,7 +692,7 @@ private fun IntroChallengeCard(
                     Text(
                         text = meaning,
                         fontSize = 16.sp,
-                        color = Color(0xFF4B4B4B),
+                        color = MaterialTheme.colorScheme.onSurface,
                         textAlign = TextAlign.Center,
                     )
                 }
@@ -836,14 +844,14 @@ private fun WordTileChip(
                 text = text,
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.SemiBold,
-                color = if (isPlaced) Color.Transparent else Color(0xFF4B4B4B),
+                color = if (isPlaced) Color.Transparent else MaterialTheme.colorScheme.onSurface,
             )
             if (showRomaji && !romaji.isNullOrBlank()) {
                 Text(
                     text = romaji,
                     style = MaterialTheme.typography.labelSmall,
                     fontSize = 11.sp,
-                    color = if (isPlaced) Color.Transparent else Color(0xFF888888),
+                    color = if (isPlaced) Color.Transparent else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
@@ -911,7 +919,7 @@ private fun MatchPairsContent(
     Text(
         text = "Tap matching pairs to clear the board",
         style = MaterialTheme.typography.bodySmall,
-        color = Color(0xFF777777),
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
     if (hint != null) {
         Text(
@@ -946,7 +954,7 @@ private fun MatchPairsContent(
                         containerColor = when {
                             isMatched -> Color(0xFFE5E5E5)
                             isSelected -> Color(0xFFDDF4FF)
-                            else -> Color.White
+                            else -> MaterialTheme.colorScheme.surface
                         },
                     ),
                     border = androidx.compose.foundation.BorderStroke(
@@ -964,7 +972,7 @@ private fun MatchPairsContent(
                                 text = opt.text,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 16.sp,
-                                color = if (isMatched) Color(0xFF999999) else Color(0xFF4B4B4B),
+                                color = if (isMatched) Color(0xFF999999) else MaterialTheme.colorScheme.onSurface,
                             )
                             if (showRomaji && opt.romaji != null && !isMatched) {
                                 Text(
@@ -1042,7 +1050,7 @@ private fun AudioSpeedSelector(
                         onPlayAt(speed)
                     },
                     shape = RoundedCornerShape(8.dp),
-                    color = if (isSelected) Color(0xFFE8A93C) else Color(0xFFFFF6DB),
+                    color = if (isSelected) Color(0xFFE8A93C) else MaterialTheme.colorScheme.surfaceVariant,
                     border = androidx.compose.foundation.BorderStroke(
                         width = if (isSelected) 2.dp else 1.dp,
                         color = if (isSelected) Color(0xFFB8860B) else Color(0xFFE8A93C),
@@ -1096,7 +1104,7 @@ private fun OptionCard(
         colors = CardDefaults.cardColors(
             containerColor = when {
                 isSelected -> Color(0xFFDDF4FF)
-                else -> Color.White
+                else -> MaterialTheme.colorScheme.surface
             },
         ),
         border = androidx.compose.foundation.BorderStroke(
@@ -1128,14 +1136,14 @@ private fun OptionCard(
                         text = text,
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                        color = if (isSelected) Color(0xFF1899D6) else Color(0xFF4B4B4B),
+                        color = if (isSelected) Color(0xFF1899D6) else MaterialTheme.colorScheme.onSurface,
                     )
                     if (showRomaji && !romaji.isNullOrBlank()) {
                         Text(
                             text = romaji,
                             style = MaterialTheme.typography.bodySmall,
                             fontSize = 13.sp,
-                            color = if (isSelected) Color(0xFF3D7EA6) else Color(0xFF777777),
+                            color = if (isSelected) Color(0xFF3D7EA6) else MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 }
@@ -1160,6 +1168,7 @@ private fun OptionCard(
 private fun ExerciseBottomBar(
     feedback: FeedbackState?,
     hasSelection: Boolean,
+    isIntro: Boolean = false,
     onCheck: () -> Unit,
     onContinue: () -> Unit,
 ) {
@@ -1168,8 +1177,8 @@ private fun ExerciseBottomBar(
         color = when (feedback) {
             is FeedbackState.Correct -> Color(0xFFD7FFB8)
             is FeedbackState.Incorrect -> Color(0xFFFFDFE0)
-            null -> Color.White
-            is FeedbackState.Intro -> Color.White
+            null -> MaterialTheme.colorScheme.surface
+            is FeedbackState.Intro -> MaterialTheme.colorScheme.surface
         },
         shadowElevation = 8.dp,
     ) {
@@ -1177,6 +1186,7 @@ private fun ExerciseBottomBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .navigationBarsPadding()
+                .imePadding()
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -1261,7 +1271,7 @@ private fun ExerciseBottomBar(
                                 text = feedback.correctAnswer,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.SemiBold,
-                                color = Color(0xFF4B4B4B),
+                                color = MaterialTheme.colorScheme.onSurface,
                             )
                             // WI-09: the error-specific sentence first — the
                             // rule the *picked* answer broke, derived from that
@@ -1320,8 +1330,8 @@ private fun ExerciseBottomBar(
                 }
                 null -> {
                     Button(
-                        onClick = onCheck,
-                        enabled = hasSelection,
+                        onClick = { if (isIntro) onContinue() else onCheck() },
+                        enabled = if (isIntro) true else hasSelection,
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(48.dp),
@@ -1332,9 +1342,9 @@ private fun ExerciseBottomBar(
                         ),
                     ) {
                         Text(
-                            text = "CHECK",
+                            text = if (isIntro) "CONTINUE" else "CHECK",
                             fontWeight = FontWeight.Bold,
-                            color = if (hasSelection) Color.White else Color(0xFFAFAFAF),
+                            color = if (isIntro || hasSelection) Color.White else Color(0xFFAFAFAF),
                         )
                     }
                 }

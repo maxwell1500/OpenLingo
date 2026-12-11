@@ -1,5 +1,7 @@
 # Kokoro TTS Evaluation Report
 
+> **Historical evaluation.** The clip counts quoted below (397 shipped clips, 198 Spanish) are the September 2026 census from when this evaluation was run. The current bundle is 395 clips (196 `es`, 199 `ja`); see `../README.md` and `android-architecture.md` for current state.
+
 **Date:** 2026-09-13  
 **Evaluated for:** Language-learning Android app (Spanish + Japanese lessons)  
 **Model:** hexgrad/Kokoro-82M v1.0 (82M params, Apache-2.0)  

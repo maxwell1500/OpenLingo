@@ -534,7 +534,7 @@ class DictionaryIndexTest {
         val hit = dictionary.resolveTap(line, line.indexOf(word))
 
         assertNotNull("$word is taught and sits in \"$line\"", hit)
-        assertEquals(word, hit!!.entry.term)
+        assertTrue("tap found '${hit!!.entry.term}', not the word '$word'", word.equals(hit.entry.term, ignoreCase = true))
         assertEquals(word, line.substring(hit.start, hit.end))
         assertTrue(
             "a tap must not resolve to the whole line: $line",

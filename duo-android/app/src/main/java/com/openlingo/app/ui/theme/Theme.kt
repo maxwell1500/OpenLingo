@@ -21,8 +21,8 @@ enum class ThemeAccent(
 ) {
     TEAL("Onsen Teal (🦫)", Color(0xFF0D9488), Color(0xFF14B8A6), Color(0xFF0D9488)),
     MATCHA("Matcha Green", Color(0xFF2E9E6B), Color(0xFF3D7EA6), Color(0xFF2E9E6B)),
-    SAKURA("Sakura Pink", Color(0xFFEC4899), Color(0xFFF472B6), Color(0xFFEC4899)),
-    YUZU("Yuzu Citrus", Color(0xFFF59E0B), Color(0xFFEAB308), Color(0xFFF59E0B));
+    SAKURA("Sakura Pink", Color(0xFFDB2777), Color(0xFFF472B6), Color(0xFFDB2777)),
+    YUZU("Yuzu Citrus", Color(0xFFB45309), Color(0xFFEAB308), Color(0xFFB45309));
 
     companion object {
         fun fromName(name: String?): ThemeAccent {

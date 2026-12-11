@@ -14,13 +14,13 @@ Thanks to Sanidhya for building the project this started from, and for licensing
 
 ## Features
 
-- Offline curricula: 36 units, 93 lessons, 810 seeded challenges across Spanish and Japanese (772 of them on a lesson path, 38 held-out checkpoint items), teaching **723 distinct Spanish and 631 distinct Japanese headwords**
+- Offline curricula: 36 units, 93 lessons, 810 seeded challenges across Spanish and Japanese (772 of them on a lesson path, 38 held-out checkpoint items), teaching **722 distinct Spanish and 631 distinct Japanese headwords**
 - **What that headword number counts**: every distinct string at least one lesson-path challenge marks as a **correct answer**, keyed the way the app itself keys them (`trim().lowercase()`) — the exact set the offline dictionary is built from. Wrong answers are excluded, so a word a challenge teaches the learner to reject is never counted. The counts above are measured on the seeded database, lesson-path challenges only, so the held-out pool that tests rather than teaches is excluded. The FSRS `vocab_schedule` table starts with a hand-written seed of **14 review cards (6 Spanish, 8 Japanese)** and gains one card per distinct taught form per language as the learner answers; its due count re-checks time in a long-running session.
 - **Production-first exercises**: 36.9% of the corpus (299 of 810 challenges) makes the learner type, assemble, or conjugate a target-language form instead of only recognising one from the options — word bank assembly, verb conjugation, and typed fill-in-the-blank
 - **Grammar rule cards**: each grammar challenge can carry a short rule that is shown alongside the challenge and repeated in the wrong-answer feedback, so the reason an answer is right arrives at the moment the learner gets it wrong
 - **Verb conjugation** (`CONJUGATE`): the options are inflected forms of a single word rather than translations, so the learner picks the right entry in the paradigm, not the right meaning
 - **Typed fill-in-the-blank** (`FILL_BLANK`): the learner types the missing form into a sentence scaffold. Grading forgives a missing Spanish accent and folds the full-width characters a Japanese IME emits, while still rejecting wrong word order and wrong inflected forms
-- **Listening in the target language**: all 105 listening challenges are answered in the language being learned, not with English glosses
+- **Listening in the target language**: all 102 listening challenges are answered in the language being learned, not with English glosses
 - Bundled Kokoro-82M TTS audio (Ogg) — every word and phrase is pronounceable, no network needed
 - **Checkpoint tests**: CEFR A1/A2/B1 and JLPT N5/N4 level mastery tests with celebratory pass badges and auto-queueing of missed questions. A session leads with a held-out pool of unseen sentences in the same grammar structures, which never appear on a lesson path, and tops that up with taught items. Every level now has one: A1 8, A2 4, B1 8, N5 8 and N4 10 — still small against a 30-question session, so only the first few questions test generalisation rather than recall.
 - **FSRS-4.5 spaced repetition**: Modern Free Spaced Repetition Scheduler algorithm for vocabulary review with 4-grade rating (Again, Hard, Good, Easy) and due-count badges
@@ -143,7 +143,7 @@ Two things about the recipe itself are worth knowing before editing it:
 - The build runs `./gradlew :app:assembleRelease -PallowDebugSigning` through the committed wrapper, the same command CI runs. The flag is mandatory, not a shortcut — [the guard above](#building-a-release-apk) refuses to package a release artifact with no keystore — and F-Droid re-signs every build with its own key, so the throwaway debug signature is discarded before the APK is published. No secret, keystore or credential is involved at any point.
 - The recipe sets no `AuthorEmail`. This project publishes no contact address on purpose; public GitHub issues are the only reporting route, and the F-Droid metadata reference says that field can be omitted. `IssueTracker` points at them.
 
-For a new release: tag it (`v1.1.1`), add a `Builds` entry with the full 40-character commit hash, and add `duo-android/fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (`fdroid checkupdates` fills in `CurrentVersion` and `CurrentVersionCode` from the tag).
+For a new release: tag it (`v1.7.2`), add a `Builds` entry with the full 40-character commit hash, and add `duo-android/fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (`fdroid checkupdates` fills in `CurrentVersion` and `CurrentVersionCode` from the tag).
 
 ## Progress backup & restore
 
@@ -163,18 +163,18 @@ This is the portability mechanism that replaces any server-side sync.
 | `PRIVACY.md` | Permissions, local storage, system-backup disclosure | **Current** |
 | `../ROADMAP.md` (workspace root) | Overhaul and audit ledger; §8 is the handoff state | **Current** |
 | `../AUDIT_FOLLOWUP_PLAN.md` (workspace root) | 12-finding audit plan, results and post-plan fixes | **Current** |
-| `duo-android/fastlane/metadata/android/en-US/` | Store copy, screenshots and changelogs 1–10 | **Current** at v1.7.1 |
-| `duo-android/dist/fdroid/com.openlingo.app.yml` | F-Droid build recipe | **Current** at 1.7.1 / code 10; MR not submitted |
+| `duo-android/fastlane/metadata/android/en-US/` | Store copy, screenshots and changelogs (versionCodes 1, 2, 6–11) | **Current** at v1.7.2 |
+| `duo-android/dist/fdroid/com.openlingo.app.yml` | F-Droid build recipe | **Current** at 1.7.2 / code 11; MR not submitted |
 | `duo-android/docs/GRAMMAR_TEACHING_SPEC.md`, `duo-android/docs/AUDIT_*.md`, `duo-android/docs/CURRICULUM_B1_N4_ROADMAP.md` | Historical workstream and audit snapshots | **Historical** — numbers frozen at their dates |
-| `../OverHaul.md`, `.scratch/audit_*.md` | Pre-overhaul source audits | **Historical** |
+| `../OverHaul.md`, `../.scratch/audit_*.md` | Pre-overhaul source audits | **Historical** |
 | `docs/content-sourcing.md`, `docs/kokoro-tts.md` | Attribution record and TTS evaluation | **Historical by design** |
 
 ### Handoff checklist
 
-- Release commit `c2a3e1893`, tag `v1.7.1`; signed APK asset `OpenLingo-1.7.1.apk`, cert `CN=OpenLingo, O=OpenLingo FOSS`, SHA-256 `d6d4eca02227ca10f8e674df54cb49c1c340839770dfcaaa93a9f132a80b8f34`. Documentation may have later doc-only commits.
-- From `duo-android/`, run `cmd.exe /c gradlew.bat :app:testDebugUnitTest --rerun-tasks`; expect 251 tests, 22 classes, 0 failures/errors/skipped. Read totals from `app/build/test-results/testDebugUnitTest/`, not the console.
+- Release tag `v1.7.2`, versionCode 11; signed APK asset `OpenLingo-1.7.2.apk`, cert `CN=OpenLingo, O=OpenLingo FOSS`, SHA-256 `d6d4eca02227ca10f8e674df54cb49c1c340839770dfcaaa93a9f132a80b8f34`. Documentation may have later doc-only commits.
+- From `duo-android/`, run `cmd.exe /c gradlew.bat :app:testDebugUnitTest --rerun-tasks`; expect 253 tests, 22 classes, 0 failures/errors/skipped. Read totals from `app/build/test-results/testDebugUnitTest/`, not the console. CI also runs `:app:lintDebug` (0 errors).
 - From `duo-android/`, `cmd.exe /c gradlew.bat :app:assembleRelease` requires the gitignored `keystore.properties`; a debug-signed release is only possible with explicit `-PallowDebugSigning`.
-- Corpus contract: 36 units / 93 lessons / 810 challenges / 38 held-out; 723 Spanish and 631 Japanese lesson-path headwords; 299 production challenges.
+- Corpus contract: 36 units / 93 lessons / 810 challenges / 38 held-out; 722 Spanish and 631 Japanese lesson-path headwords; 299 production challenges.
 - Still open: F-Droid MR submission, Samsung SM-S948U device smoke, real TalkBack pass, venv consolidation outside the repo, and curriculum breadth (~2,000 ES / ~800 JA target).
 
 ## Privacy

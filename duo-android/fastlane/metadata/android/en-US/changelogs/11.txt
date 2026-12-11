@@ -1,0 +1,1 @@
+Fixes a launch crash on Android 8, corrects spaced-repetition intervals (they were far too short), fixes Dark Mode readability, makes Settings scroll, and repairs the conjugation quiz Finish and Kana Blitz Play Again buttons.

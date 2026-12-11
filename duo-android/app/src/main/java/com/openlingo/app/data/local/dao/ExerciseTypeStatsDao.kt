@@ -24,4 +24,7 @@ interface ExerciseTypeStatsDao {
 
     @Query("UPDATE exercise_type_stats SET attempts = attempts + 1, correct = correct + :correctDelta WHERE type = :type")
     suspend fun recordAttempt(type: String, correctDelta: Int): Int
+
+    @Query("DELETE FROM exercise_type_stats")
+    suspend fun clearAllStats()
 }

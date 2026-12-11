@@ -1,7 +1,7 @@
 # Privacy Policy — OpenLingo
 
-**Last updated: 27 September 2026**
-**Applies to: OpenLingo for Android (`com.openlingo.app`), version 1.1.0 and later**
+**Last updated: 11 December 2026**
+**Applies to: OpenLingo for Android (`com.openlingo.app`), version 1.7.2 and later**
 
 OpenLingo is a free, open-source (MIT) language-learning app for Spanish (CEFR A1 → B1) and Japanese (JLPT N5 → N4). Its mascot is a capybara named OpenLingo, who is chill, offline, and does not phone home.
 
@@ -57,13 +57,14 @@ There is no user ID, no email address, no phone number, no device identifier, an
 
 ## 4. Permissions, and why each one is there
 
-OpenLingo's merged manifest declares exactly three permissions. All three are optional in practice; the app is usable if you decline all of them.
+OpenLingo's merged manifest declares exactly four permissions. All of them are optional in practice; the app is usable if you decline all of them.
 
 | Permission | Why OpenLingo needs it |
 |---|---|
 | `RECEIVE_BOOT_COMPLETED` | To re-register its local alarms after you restart the phone. The midnight streak/heart reset and the optional 7 PM reminder are scheduled with `AlarmManager`, and Android clears pending alarms on reboot. Without this, your daily reset would silently stop working until you next opened the app. |
 | `SCHEDULE_EXACT_ALARM` | So the midnight reset fires at midnight and the streak reminder fires at 7 PM rather than "sometime later", which would make the heart refill and the daily quest behave inconsistently. |
 | `POST_NOTIFICATIONS` | To show the optional 7 PM streak reminder. Android 13+ requires this permission for any app to post a notification. On Android 13 and later your system prompt is what actually grants it, and on any version the reminder itself is a setting you can switch off in Settings. |
+| `VIBRATE` | For the short haptic ticks and buzzes that acknowledge correct and incorrect answers. It is a normal (non-prompt) permission, it cannot observe anything about you, and it is governed by the haptics toggle in Settings. |
 
 What is *not* requested, and why it matters: no `INTERNET` (nothing to send data to), no `ACCESS_FINE_LOCATION` or `ACCESS_COARSE_LOCATION`, no `CAMERA`, no `RECORD_AUDIO`, no `READ_CONTACTS`, no `READ_PHONE_STATE`, no `QUERY_ALL_PACKAGES`, no `REQUEST_INSTALL_PACKAGES`.
 

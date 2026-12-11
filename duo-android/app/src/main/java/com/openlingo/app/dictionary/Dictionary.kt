@@ -351,7 +351,7 @@ object DictionaryIndex {
      * full stop of a Japanese `。` is not in the set, so the run-plus-punctuation
      * case [resolveTap] already handles is untouched.
      */
-    fun key(term: String): String = surface(term).lowercase()
+    fun key(term: String): String = surface(term).lowercase(java.util.Locale.ROOT)
 
     /**
      * The term as it is worth showing: whitespace trimmed, edge punctuation off,

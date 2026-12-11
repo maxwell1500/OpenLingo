@@ -143,9 +143,13 @@ class CurriculumIntroTest {
                     .filter { it.type in vocabularyChallengeTypes }
                     .forEach { challenge ->
                         val taught = introduced + taughtWords(listOfNotNull(challenge.ruleText))
-                        optionsByChallenge[challenge.id].orEmpty()
-                            .filter { it.correct }
-                            .filterNot { isTaught(it.text, taught) }
+                        val correct = optionsByChallenge[challenge.id].orEmpty().filter { it.correct }
+                        // A WORD_BANK board grades the assembled word: kana
+                        // tiles い+え test いえ, which the intro card taught whole.
+                        val joinedTaught = challenge.type == ChallengeType.WORD_BANK &&
+                            isTaught(correct.sortedBy { it.id }.joinToString("") { it.text }, taught)
+                        correct
+                            .filterNot { isTaught(it.text, taught) || joinedTaught }
                             .forEach { option ->
                                 untaught += "challenge ${challenge.id} ('${challenge.question}') " +
                                     "grades on '${option.text}', which lesson ${lesson.id} never " +

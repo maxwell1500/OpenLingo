@@ -501,11 +501,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private var isReviewingMistakes = false
     val dailyQuest: StateFlow<DailyQuest> = repository.getDailyQuest()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), DailyQuest(0, 30))
+    private var gradingChallengeId = -1
 
 
     fun switchCourse(courseId: Int) {
         viewModelScope.launch {
             repository.switchCourse(courseId)
+            _currentTab.value = MainTab.Learn
             _activeScreen.value = ActiveScreen.LessonMap
         }
     }
@@ -597,13 +599,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             // Determine unit IDs for this level
             val unitIds = getUnitIdsForLevel(courseId, level)
-            if (unitIds.isEmpty()) return@launch
+            if (unitIds.isEmpty()) {
+                isInCheckpoint = false
+                return@launch
+            }
             val heldOut = repository.getHeldOutChallengesForUnits(unitIds).shuffled()
             val heldOutIds = heldOut.map { it.challenge.id }.toSet()
             val taught = repository.getChallengesForUnits(unitIds)
                 .filterNot { it.challenge.id in heldOutIds }
                 .shuffled()
-            if (heldOut.isEmpty() && taught.isEmpty()) return@launch
+            if (heldOut.isEmpty() && taught.isEmpty()) {
+                isInCheckpoint = false
+                return@launch
+            }
             // Every held-out item is included; taught items top the session up to the cap.
             val sample = (heldOut + taught.take((MAX_CHECKPOINT_CHALLENGES - heldOut.size).coerceAtLeast(0)))
                 .shuffled()
@@ -962,6 +970,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             // not drain the learner's five hearts before the board is finished.
             recordCheckpointAnswer(current.currentChallenge.challenge.id, isCorrect = false)
             if (chargeHeart) {
+                if (!isInPracticeSession && !isInCheckpoint) {
+                    val missed = current.currentChallenge
+                    if (lessonRetryQueue.none { it.challenge.id == missed.challenge.id }) {
+                        lessonRetryQueue.add(missed)
+                    }
+                    lessonMistakes += 1
+                    lessonCombo = 0
+                }
                 viewModelScope.launch {
                     repository.submitAnswer(
                         current.currentChallenge.challenge.id,
@@ -1020,6 +1036,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun checkAnswer() {
         val current = _activeScreen.value as? ActiveScreen.Exercise ?: return
         val challenge = current.currentChallenge.challenge
+        if (current.feedback != null) return
 
         // An INTRO card presents a new word, kana or concept: there is nothing to grade,
         // so it writes nothing at all. No heart, no streak, no XP, no completion and no
@@ -1032,6 +1049,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
             return
         }
+        if (gradingChallengeId == challenge.id) return
+        gradingChallengeId = challenge.id
 
         val isCorrect: Boolean
         val correctSolution: String
@@ -1084,6 +1103,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
 
         viewModelScope.launch {
+            try {
             // A recovery-round miss is heart-free: it is still recorded for the
             // persistent review list, but practice mode stops it from taking a heart.
             // A recovery-round *correct* answer is graded normally, so the challenge it
@@ -1128,6 +1148,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
             }
             com.openlingo.app.widget.OpenLingoWidgetProvider.updateAll(getApplication())
+            } finally {
+                if (gradingChallengeId == challenge.id) gradingChallengeId = -1
+            }
         }
     }
 
@@ -1160,6 +1183,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun nextChallengeOrFinish() {
         val current = _activeScreen.value as? ActiveScreen.Exercise ?: return
+        // Only valid from CONTINUE, i.e. after feedback. A double-tap's second
+        // call lands on the next challenge, whose feedback is null; INTRO
+        // cards are exempt because they now continue straight through.
+        if (current.feedback == null && current.currentChallenge.challenge.type != ChallengeType.INTRO) return
         val nextIndex = current.challengeIndex + 1
 
         if (nextIndex < currentLessonChallenges.size) {
@@ -1239,18 +1266,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             // Regular lesson completed.
             val wasReviewingMistakes = isReviewingMistakes
             isReviewingMistakes = false
-            if (wasReviewingMistakes) {
-                // The learner just completed the "Review what you missed" recovery round!
-                // Refund the heart that was lost on the original miss.
-                viewModelScope.launch {
-                    repository.refundHeart(1)
-                    repository.recordKanaMasteryForLesson(current.lessonId)
-                }
-            }
             if (soundOn()) audioPlayer.playFanfare()
             if (hapticsOn()) com.openlingo.app.feedback.Haptics.celebrate(getApplication())
             refreshProfileStats()
             viewModelScope.launch {
+                // Recovery round refunds the heart the original miss cost, and
+                // kana mastery is recorded on every completion — perfect ones
+                // included; it used to hide inside the recovery branch, so
+                // 0-mistake lessons never recorded any. Both land before the
+                // completion screen below is shown.
+                if (wasReviewingMistakes) repository.refundHeart(1)
+                repository.recordKanaMasteryForLesson(current.lessonId)
                 val bonus = if (lessonMistakes == 0) repository.awardPerfectBonus() else 0
                 _activeScreen.value = ActiveScreen.LessonComplete(
                     lessonId = current.lessonId,

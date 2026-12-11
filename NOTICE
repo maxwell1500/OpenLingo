@@ -97,7 +97,7 @@ dependency rather than vendored here.
 
 Test-only dependencies (`junit:junit`, `org.robolectric:robolectric`,
 `app.cash.turbine:turbine`, `androidx.test:core`,
-`androidx.room:room-testing`, `org.jetbrains.kotlinx:kotlinx-coroutines-test`)
+`org.jetbrains.kotlinx:kotlinx-coroutines-test`)
 are **not** part of any shipped artifact. `junit:junit` is additionally licensed
 EPL-1.0 rather than Apache-2.0; it is listed here only for completeness and is
 never redistributed.

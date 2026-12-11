@@ -51,7 +51,7 @@ internal fun OutOfHeartsSheet(
         Text(
             text = "Refill FREE — Learn offline. Own your progress.",
             style = MaterialTheme.typography.bodyLarge,
-            color = Color(0xFF4B4B4B),
+            color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
         )
         Spacer(modifier = Modifier.height(28.dp))
@@ -119,7 +119,7 @@ internal fun HeartRefillSheet(
                 text = "Hearts protect your learning streak. Learn offline. " +
                     "Practice to earn hearts or refill anytime.",
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color(0xFF4B4B4B),
+                color = MaterialTheme.colorScheme.onSurface,
             )
 
             Spacer(modifier = Modifier.height(6.dp))
@@ -139,7 +139,7 @@ internal fun HeartRefillSheet(
                 )
             }
 
-            if (mistakeCount > 0 || hearts < LocalProgressRepository.MAX_HEARTS) {
+            if (mistakeCount > 0) {
                 OutlinedButton(
                     onClick = onPracticeMistakes,
                     modifier = Modifier

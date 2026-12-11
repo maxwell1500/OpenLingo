@@ -75,14 +75,15 @@ object FsrsScheduler {
                 newState = 2 // Review
             }
         }
+        val safeStability = if (newStability.isFinite()) newStability else max(0.1, entity.stability)
 
-        val intervalDays = nextInterval(newStability)
+        val intervalDays = nextInterval(safeStability)
         val intervalMs = (intervalDays * ONE_DAY_MS).toLong()
         val dueTime = now + max(60_000L, intervalMs) // At least 1 minute into the future
 
         return entity.copy(
             difficulty = (newDifficulty * 100.0).toLong() / 100.0,
-            stability = (newStability * 100.0).toLong() / 100.0,
+            stability = (safeStability * 100.0).toLong() / 100.0,
             reps = entity.reps + 1,
             lapses = newLapses,
             state = newState,
@@ -103,7 +104,10 @@ object FsrsScheduler {
     private fun nextDifficulty(d: Double, rating: Int): Double {
         val delta = -w[6] * (rating - 3).toDouble()
         val nextD = d + delta * ((10.0 - d) / 9.0)
-        return min(10.0, max(1.0, nextD))
+        // FSRS mean reversion toward the initial Good difficulty: without it a
+        // card at D=10 can never move again, because (10 - d) is zero there.
+        val reverted = w[7] * initDifficulty(RATING_GOOD) + (1.0 - w[7]) * nextD
+        return min(10.0, max(1.0, reverted)).let { if (it.isFinite()) it else d.coerceIn(1.0, 10.0) }
     }
 
     private fun retrievability(stability: Double, elapsedDays: Double): Double {
@@ -129,7 +133,9 @@ object FsrsScheduler {
     }
 
     private fun nextInterval(stability: Double): Double {
-        val interval = (stability / 9.0) * ((1.0 / REQUEST_RETENTION) - 1.0)
-        return max(1.0, interval)
+        // Inverse of R = (1 + t / (9S))^-1 is t = 9S(1/R - 1). Dividing by 9
+        // instead (the old code) made every interval 81x too short.
+        val s = if (stability.isFinite()) max(0.1, stability) else 0.1
+        return max(1.0, 9.0 * s * ((1.0 / REQUEST_RETENTION) - 1.0))
     }
 }

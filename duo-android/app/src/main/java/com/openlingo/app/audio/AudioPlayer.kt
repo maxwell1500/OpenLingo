@@ -222,18 +222,19 @@ class AudioPlayer(private val context: Context) {
                 .setBufferSizeInBytes(buffer.size * 2)
                 .setTransferMode(AudioTrack.MODE_STATIC)
                 .build()
-            audioTrack?.setPlaybackPositionUpdateListener(
+            val track = audioTrack ?: return
+            track.setPlaybackPositionUpdateListener(
                 object : AudioTrack.OnPlaybackPositionUpdateListener {
-                    override fun onMarkerReached(track: AudioTrack) {
-                        track.release()
+                    override fun onMarkerReached(t: AudioTrack) {
+                        t.release()
                     }
 
                     override fun onPeriodicNotification(track: AudioTrack) = Unit
                 }
             )
-            audioTrack?.notificationMarkerPosition = buffer.size
-            audioTrack?.write(buffer, 0, buffer.size)
-            audioTrack?.play()
+            track.notificationMarkerPosition = buffer.size
+            track.write(buffer, 0, buffer.size)
+            track.play()
         } catch (_: Exception) {
             // Chimes are garnish — never crash for a beep.
             runCatching { audioTrack?.release() }

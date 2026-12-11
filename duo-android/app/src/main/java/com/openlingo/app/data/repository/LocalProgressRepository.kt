@@ -1,6 +1,10 @@
 package com.openlingo.app.data.repository
 
 import com.openlingo.app.data.local.OpenLingoDatabase
+import android.content.SharedPreferences
+import com.openlingo.app.BuildConfig
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import androidx.room.withTransaction
 import com.openlingo.app.data.local.entities.ChallengeEntity
 import com.openlingo.app.data.local.entities.ChallengeOptionEntity
@@ -66,6 +70,13 @@ class LocalProgressRepository(
     private val database: OpenLingoDatabase,
     /** How often a long-running session re-checks which cards have become due. */
     private val dueCheckIntervalMs: Long = 30_000L,
+    /**
+     * Where the curriculum seed version is remembered, so the ~800-challenge
+     * REPLACE seeding runs once per app version instead of on every cold
+     * start (including 30-minute widget wakes). Null in tests, which want a
+     * freshly seeded in-memory database every time.
+     */
+    private val seedPrefs: SharedPreferences? = null,
 ) {
 
     companion object {
@@ -81,6 +92,7 @@ class LocalProgressRepository(
         /** The steps a learner may pick their daily XP goal from. */
         val DAILY_QUEST_XP_OPTIONS = listOf(10, 20, 30, 50, 100)
         const val PERFECT_BONUS = 5
+        const val KEY_SEED_VERSION = "curriculum_seed_version_code"
     }
 
     private val courseDao = database.courseDao()
@@ -93,6 +105,7 @@ class LocalProgressRepository(
     private val checkpointScoreDao = database.checkpointScoreDao()
     private val exerciseTypeStatsDao = database.exerciseTypeStatsDao()
     private val vocabScheduleDao = database.vocabScheduleDao()
+    private val seedMutex = Mutex()
 
     private val clockFlow: Flow<Long> = flow {
         while (true) {
@@ -104,38 +117,46 @@ class LocalProgressRepository(
      * Initializes the local database: seeds courses and ensures a guest user profile exists.
      */
     suspend fun initializeIfNeeded() = withContext(Dispatchers.IO) {
-        // 1. Ensure Guest user exists in user_progress
-        val existingUser = userProgressDao.getUserProgressDirect(GUEST_USER_ID)
-        if (existingUser == null) {
-            userProgressDao.upsertUserProgress(
-                UserProgressEntity(
-                    userId = GUEST_USER_ID,
-                    userName = "Guest Learner",
-                    userImageSrc = "/mascot.svg",
-                    activeCourseId = 1, // Default to Spanish
-                    hearts = MAX_HEARTS,
-                    points = 0,
-                    streak = 1,
-                    lastActiveDate = java.time.LocalDate.now().toString(),
+        seedMutex.withLock {
+            // 1. Ensure Guest user exists in user_progress
+            val existingUser = userProgressDao.getUserProgressDirect(GUEST_USER_ID)
+            if (existingUser == null) {
+                userProgressDao.upsertUserProgress(
+                    UserProgressEntity(
+                        userId = GUEST_USER_ID,
+                        userName = "Guest Learner",
+                        userImageSrc = "/mascot.svg",
+                        activeCourseId = 1, // Default to Spanish
+                        hearts = MAX_HEARTS,
+                        points = 0,
+                        streak = 1,
+                        lastActiveDate = java.time.LocalDate.now().toString(),
+                    )
                 )
-            )
-        } else {
-            refreshDailyState(existingUser.userId)
-        }
+            } else {
+                refreshDailyState(existingUser.userId)
+            }
 
-
-        // 2. Seed Spanish & Japanese courses and expanded A1 units
-        val sampleUnit = courseDao.getUnitsForCourseDirect(1)
-        if (sampleUnit.size < 8) {
-            seedSpanishCourse()
-            seedJapaneseCourse()
+            // 2. Seed Spanish & Japanese base courses on a fresh install.
+            val sampleUnit = courseDao.getUnitsForCourseDirect(1)
+            if (sampleUnit.size < 8) {
+                seedSpanishCourse()
+                seedJapaneseCourse()
+            }
+            // 3. The expanded/advanced/B1 payloads are seeded once per app
+            // version, not on every process start: REPLACE-inserting the
+            // whole corpus on each cold start (and each widget wake) was
+            // pure waste. Content changes ship with a version bump, which
+            // changes BuildConfig.VERSION_CODE and re-seeds exactly once.
+            val seededVersion = seedPrefs?.getInt(KEY_SEED_VERSION, -1) ?: -1
+            if (seedPrefs == null || seededVersion != BuildConfig.VERSION_CODE) {
+                seedExpandedCurricula()
+                seedAdvancedCurricula()
+                seedB1Curricula()
+                seedInitialVocabSchedule()
+                seedPrefs?.edit()?.putInt(KEY_SEED_VERSION, BuildConfig.VERSION_CODE)?.apply()
+            }
         }
-        // Insertions are REPLACE-on-conflict: always seed curricula so newly
-        // added challenges/units roll out without requiring a full wipe.
-        seedExpandedCurricula()
-        seedAdvancedCurricula()
-        seedB1Curricula()
-        seedInitialVocabSchedule()
     }
     /**
      * Day rollover: reset streak when a full day was missed, refill hearts every
@@ -153,6 +174,11 @@ class LocalProgressRepository(
                 // A newer break overwrites an unrepaired older one.
                 userProgressDao.setBrokenStreak(existingUser.userId, existingUser.streak)
                 userProgressDao.updateStreak(existingUser.userId, 1, today.toString())
+            } else if (daysBetween == 1L) {
+                // Consecutive day: the streak carries over, but lastActiveDate
+                // must advance too — otherwise getTodayXp() keeps querying
+                // yesterday's row and shows yesterday's XP all day.
+                userProgressDao.updateStreak(existingUser.userId, existingUser.streak, today.toString())
             }
             if (daysBetween >= 1) {
                 // New day: hearts refill to full (daily reset)
@@ -406,6 +432,7 @@ class LocalProgressRepository(
     }
 
     /** XP earned today (local date); backs the daily quest card. */
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
     fun getTodayXp(): Flow<Int> =
         getUserProgress()
             // The date comes from the profile row, which refreshDailyState updates
@@ -482,25 +509,33 @@ class LocalProgressRepository(
      * correct answer later the bar claimed the day was complete at 10 points.
      */
     suspend fun resetAllProgress() = withContext(Dispatchers.IO) {
-        challengeProgressDao.clearProgressForUser(GUEST_USER_ID)
-        mistakeDao.clearAllMistakes()
-        characterMasteryDao.clearAllMastery()
-        dailyActivityDao.clearAllActivity()
-        userProgressDao.upsertUserProgress(
-            UserProgressEntity(
-                userId = GUEST_USER_ID,
-                userName = "Guest Learner",
-                userImageSrc = "/mascot.svg",
-                activeCourseId = 1,
-                hearts = MAX_HEARTS,
-                points = 0,
-                streak = 1,
-                lastActiveDate = java.time.LocalDate.now().toString(),
-                themeAccent = "TEAL",
-                themeMode = "SYSTEM",
-                dailyQuestGoal = DAILY_QUEST_XP,
+        database.withTransaction {
+            challengeProgressDao.clearProgressForUser(GUEST_USER_ID)
+            mistakeDao.clearAllMistakes()
+            characterMasteryDao.clearAllMastery()
+            dailyActivityDao.clearAllActivity()
+            checkpointScoreDao.clearAllScoresForUser(GUEST_USER_ID)
+            exerciseTypeStatsDao.clearAllStats()
+            vocabScheduleDao.clearAll()
+            userProgressDao.upsertUserProgress(
+                UserProgressEntity(
+                    userId = GUEST_USER_ID,
+                    userName = "Guest Learner",
+                    userImageSrc = "/mascot.svg",
+                    activeCourseId = 1,
+                    hearts = MAX_HEARTS,
+                    points = 0,
+                    streak = 1,
+                    lastActiveDate = java.time.LocalDate.now().toString(),
+                    themeAccent = "TEAL",
+                    themeMode = "SYSTEM",
+                    dailyQuestGoal = DAILY_QUEST_XP,
+                )
             )
-        )
+            // Restore the 14-card seed deck the schedule started with; clearing
+            // vocab_schedule without this left review permanently empty.
+            seedInitialVocabSchedule()
+        }
     }
     /**
      * Exports complete offline user progress to a structured JSON string.
@@ -569,6 +604,7 @@ class LocalProgressRepository(
      */
     suspend fun importBackupJson(jsonString: String): Result<Unit> = withContext(Dispatchers.IO) {
         runCatching {
+            require(jsonString.length <= 5_000_000) { "backup too large" }
             val backup = BackupJson.format.decodeFromString(OpenLingoBackup.serializer(), jsonString)
             val progress = backup.userProgress
             require(progress == null || progress.hearts in 0..MAX_HEARTS) {
@@ -578,6 +614,13 @@ class LocalProgressRepository(
             require((progress?.streak ?: 1) > 0) { "backup streak must be positive" }
             require(progress == null || progress.dailyQuestGoal in DAILY_QUEST_XP_OPTIONS) {
                 "backup daily goal must be one of $DAILY_QUEST_XP_OPTIONS"
+            }
+            require(backup.version in 1..2) { "unsupported backup version ${backup.version}" }
+            require(progress == null || runCatching { java.time.LocalDate.parse(progress.lastActiveDate) }.isSuccess) {
+                "backup lastActiveDate is not a valid date"
+            }
+            require(backup.vocabSchedule.all { it.difficulty.isFinite() && it.stability.isFinite() && it.difficulty in 1.0..10.0 && it.stability > 0.0 }) {
+                "backup contains invalid FSRS values"
             }
             // One transaction: a failed or interrupted restore must leave the
             // previous progress intact, not half-cleared.

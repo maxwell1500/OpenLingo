@@ -1,6 +1,7 @@
 package com.openlingo.app
 
 import com.openlingo.app.data.local.curriculum.AdvancedCurriculumData
+import com.openlingo.app.data.local.curriculum.BaseCurriculumData
 import com.openlingo.app.data.local.curriculum.B1CurriculumData
 import com.openlingo.app.data.local.curriculum.ExpandedCurriculumData
 import com.openlingo.app.data.local.curriculum.JapaneseN4CurriculumData
@@ -27,6 +28,8 @@ import org.junit.Assert.assertTrue
  */
 object Corpus {
     val allPayloads: List<UnitPayload> =
+        BaseCurriculumData.spanishBaseUnits +
+            BaseCurriculumData.japaneseBaseUnits +
         ExpandedCurriculumData.spanishExpandedUnits +
             ExpandedCurriculumData.japaneseExpandedUnits +
             AdvancedCurriculumData.spanishAdvancedUnits +

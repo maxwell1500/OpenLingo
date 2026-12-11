@@ -347,11 +347,11 @@ class ErrorHintTest {
     }
 
     @Test
-    fun `a relative clause hint says the clause binds with の and cannot take は`() {
+    fun `a relative clause hint says the clause attaches directly and cannot take は`() {
         val hint = ErrorHint.forChoice("読みやすいのは日本語の本", "読みやすい日本語の本", "WRONG_FORM", "ja.relative_clause")
         require(hint != null)
         assertTrue("does not name the form: $hint", hint.contains("読みやすい日本語の本"))
-        assertTrue("does not say what binds the clause to the noun: $hint", hint.contains("bound to it with の"))
+        assertTrue("does not say how the clause attaches to the noun: $hint", hint.contains("attaches directly"))
         assertTrue("does not rule out は in the clause: $hint", hint.contains("は cannot head it"))
     }
 

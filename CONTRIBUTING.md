@@ -18,10 +18,10 @@ Run the test suite before pushing. The curriculum integrity tests in particular 
 
 ## Adding curriculum content
 
-- Lesson content lives in compiled Kotlin data under `duo-android/app/src/main/java/com/openlingo/app/data/local/curriculum/` (`BaseCurriculumData.kt`, `ExpandedCurriculumData.kt`, `AdvancedCurriculumData.kt`, `B1CurriculumData.kt`, `SpanishVocabularyCurriculumData.kt`, `JapaneseN4CurriculumData.kt`). All six payloads use `CurriculumDsl.kt`; the basic A1 seeds live in `LocalProgressRepository.kt`.
+- Lesson content lives in compiled Kotlin data under `duo-android/app/src/main/java/com/openlingo/app/data/local/curriculum/` (`BaseCurriculumData.kt`, `ExpandedCurriculumData.kt`, `AdvancedCurriculumData.kt`, `B1CurriculumData.kt`, `SpanishVocabularyCurriculumData.kt`, `JapaneseN4CurriculumData.kt`). All six payloads use `CurriculumDsl.kt`; `LocalProgressRepository` seeds them (the basic A1 units come from `BaseCurriculumData`).
 - Keep entity IDs globally unique and `orderIndex` contiguous within each unit and lesson.
 - Audio: generated Kokoro-82M Ogg files go in `duo-android/app/src/main/assets/audio/{es,ja}/` and are referenced as `asset:///audio/{lang}/{name}.ogg`.
-- New content is seeded on first launch, and re-seeded with REPLACE-on-conflict on later launches, so adding lessons does not require a database migration.
+- New content is seeded on first launch and re-seeded once per app version (a SharedPreferences marker keyed on `versionCode` skips the REPLACE sweep on ordinary launches), so ship content changes with a version bump — no database migration needed.
 
 ## Creating a release keystore (local only)
 

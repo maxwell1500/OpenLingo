@@ -60,7 +60,7 @@ fun PracticeTabScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFFF7F7F7))
+            .background(MaterialTheme.colorScheme.surfaceVariant)
             .padding(horizontal = 20.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
@@ -97,7 +97,7 @@ fun PracticeTabScreen(
                         Text(
                             text = "All lessons complete and no pending mistakes. Keep reviewing with flashcards to stay sharp.",
                             style = MaterialTheme.typography.bodySmall,
-                            color = Color(0xFF4B4B4B),
+                            color = MaterialTheme.colorScheme.onSurface,
                         )
                     }
                 }
@@ -138,7 +138,7 @@ fun PracticeTabScreen(
                         Text(
                             text = "Only the challenges you missed — no heart penalty, clears on success",
                             style = MaterialTheme.typography.bodySmall,
-                            color = Color(0xFF4B4B4B),
+                            color = MaterialTheme.colorScheme.onSurface,
                         )
                     }
                     Box(
@@ -210,7 +210,7 @@ fun PracticeTabScreen(
                     Text(
                         text = fsrsBannerSummary(vocabList.size, dueVocabCount),
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFF4B4B4B),
+                        color = MaterialTheme.colorScheme.onSurface,
                     )
                 }
                 Spacer(modifier = Modifier.height(4.dp))
@@ -240,7 +240,7 @@ fun PracticeTabScreen(
                 text = "Vocabulary Bank",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF4B4B4B),
+                color = MaterialTheme.colorScheme.onSurface,
             )
             Text(
                 text = "${unlockedWords.size} ${if (unlockedWords.size == 1) "word" else "words"} unlocked",
@@ -258,7 +258,7 @@ fun PracticeTabScreen(
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(14.dp),
-                colors = CardDefaults.cardColors(containerColor = Color(0xFFF7F7F7)),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 Column(
                     modifier = Modifier.padding(16.dp),
@@ -268,20 +268,20 @@ fun PracticeTabScreen(
                         text = "No words unlocked yet",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF4B4B4B),
+                        color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
                         text = "Every word you answer correctly in a lesson lands here, so " +
                             "this list starts empty and fills up as you learn.",
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFF777777),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
         } else {
             LazyColumn(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().weight(1f),
             ) {
                 items(unlockedWords) { word ->
                     UnlockedWordCard(
@@ -361,6 +361,7 @@ private fun VocabFlashcardsDialog(
 ) {
     var currentIndex by remember { mutableIntStateOf(0) }
     var isFlipped by remember { mutableStateOf(false) }
+    val cards = remember { vocabList.toList() }
 
     val rotation by animateFloatAsState(
         targetValue = if (isFlipped) 180f else 0f,
@@ -371,7 +372,7 @@ private fun VocabFlashcardsDialog(
     androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
         Surface(
             shape = RoundedCornerShape(24.dp),
-            color = Color.White,
+            color = MaterialTheme.colorScheme.surface,
             modifier = Modifier.fillMaxWidth().padding(8.dp),
         ) {
             Column(
@@ -386,10 +387,10 @@ private fun VocabFlashcardsDialog(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = if (vocabList.isEmpty()) {
+                        text = if (cards.isEmpty()) {
                             "🃏 Flashcards"
                         } else {
-                            "🃏 Flashcards (${currentIndex + 1}/${vocabList.size})"
+                            "🃏 Flashcards (${currentIndex + 1}/${cards.size})"
                         },
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
@@ -398,13 +399,13 @@ private fun VocabFlashcardsDialog(
                         text = "✕",
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF777777),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.clickable(onClick = onDismiss).padding(4.dp),
                     )
                 }
 
-                if (currentIndex < vocabList.size) {
-                    val currentWord = vocabList[currentIndex]
+                if (currentIndex < cards.size) {
+                    val currentWord = cards[currentIndex]
 
                     // 3D Flip Card
                     Card(
@@ -498,7 +499,7 @@ private fun VocabFlashcardsDialog(
                                 onClick = {
                                     onReviewVocab(currentWord, com.openlingo.app.data.fsrs.FsrsScheduler.RATING_AGAIN)
                                     isFlipped = false
-                                    if (currentIndex + 1 < vocabList.size) currentIndex++ else onDismiss()
+                                    if (currentIndex + 1 < cards.size) currentIndex++ else onDismiss()
                                 },
                                 modifier = Modifier.weight(1f).height(44.dp),
                                 shape = RoundedCornerShape(12.dp),
@@ -511,7 +512,7 @@ private fun VocabFlashcardsDialog(
                                 onClick = {
                                     onReviewVocab(currentWord, com.openlingo.app.data.fsrs.FsrsScheduler.RATING_HARD)
                                     isFlipped = false
-                                    if (currentIndex + 1 < vocabList.size) currentIndex++ else onDismiss()
+                                    if (currentIndex + 1 < cards.size) currentIndex++ else onDismiss()
                                 },
                                 modifier = Modifier.weight(1f).height(44.dp),
                                 shape = RoundedCornerShape(12.dp),
@@ -529,7 +530,7 @@ private fun VocabFlashcardsDialog(
                                 onClick = {
                                     onReviewVocab(currentWord, com.openlingo.app.data.fsrs.FsrsScheduler.RATING_GOOD)
                                     isFlipped = false
-                                    if (currentIndex + 1 < vocabList.size) currentIndex++ else onDismiss()
+                                    if (currentIndex + 1 < cards.size) currentIndex++ else onDismiss()
                                 },
                                 modifier = Modifier.weight(1f).height(44.dp),
                                 shape = RoundedCornerShape(12.dp),
@@ -542,7 +543,7 @@ private fun VocabFlashcardsDialog(
                                 onClick = {
                                     onReviewVocab(currentWord, com.openlingo.app.data.fsrs.FsrsScheduler.RATING_EASY)
                                     isFlipped = false
-                                    if (currentIndex + 1 < vocabList.size) currentIndex++ else onDismiss()
+                                    if (currentIndex + 1 < cards.size) currentIndex++ else onDismiss()
                                 },
                                 modifier = Modifier.weight(1f).height(44.dp),
                                 shape = RoundedCornerShape(12.dp),
@@ -567,13 +568,13 @@ private fun VocabFlashcardsDialog(
                             text = "No cards yet",
                             fontWeight = FontWeight.Bold,
                             fontSize = 15.sp,
-                            color = Color(0xFF4B4B4B),
+                            color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
                             text = "Every word you answer correctly in a lesson becomes a " +
                                 "review card, so this fills up as you learn.",
                             fontSize = 13.sp,
-                            color = Color(0xFF888888),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 }
@@ -597,7 +598,7 @@ private fun UnlockedWordCard(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE5E5E5)),
     ) {
         Row(
@@ -612,7 +613,7 @@ private fun UnlockedWordCard(
                     text = word.term,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF4B4B4B),
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
                 val romaji = word.romaji ?: entry?.romaji
                 if (!romaji.isNullOrBlank()) {
@@ -628,7 +629,7 @@ private fun UnlockedWordCard(
                     Text(
                         text = gloss,
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFF888888),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 Text(
@@ -681,12 +682,12 @@ private fun MistakesReviewCard(
                         text = "Your missed challenges (${mistakes.size})",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF4B4B4B),
+                        color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
                         text = "Each one shows its rule first — read it, then retry",
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFF777777),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
@@ -707,7 +708,7 @@ private fun MistakesReviewCard(
                             text = mistake.question,
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Medium,
-                            color = Color(0xFF4B4B4B),
+                            color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 2,
                         )
                         // WI-16: the review entry names the lesson and the grammar

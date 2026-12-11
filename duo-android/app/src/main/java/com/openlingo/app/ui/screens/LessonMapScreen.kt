@@ -97,7 +97,7 @@ internal fun LessonMapScreen(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(
-                containerColor = if (questDone) Color(0xFFD7FFB8) else Color(0xFFFFF6DB),
+                containerColor = if (questDone) Color(0xFFD7FFB8) else MaterialTheme.colorScheme.surfaceVariant,
             ),
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -142,7 +142,7 @@ internal fun LessonMapScreen(
                     Text(
                         text = "Replay the first lesson to earn it back — no tap-to-fix.",
                         fontSize = 13.sp,
-                        color = Color(0xFF4B4B4B),
+                        color = MaterialTheme.colorScheme.onSurface,
                     )
                     if (repairLessonId != null) {
                         Button(
@@ -215,7 +215,7 @@ internal fun LessonMapScreen(
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFFF7F7F7)),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
         ) {
             Row(
                 modifier = Modifier.padding(16.dp),
@@ -228,12 +228,12 @@ internal fun LessonMapScreen(
                         text = "100% Offline",
                         fontWeight = FontWeight.Bold,
                         fontSize = 14.sp,
-                        color = Color(0xFF4B4B4B),
+                        color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
                         text = "All XP, hearts, and lessons save automatically to your phone. Export a backup in Settings to move them to another device.",
                         fontSize = 12.sp,
-                        color = Color(0xFF777777),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
@@ -493,7 +493,7 @@ private fun LessonNode(
             fontWeight = if (state == LessonState.ACTIVE) FontWeight.ExtraBold else FontWeight.Bold,
             color = when (state) {
                 LessonState.LOCKED -> Color(0xFFAAAAAA)
-                LessonState.COMPLETED -> Color(0xFF4B4B4B)
+                LessonState.COMPLETED -> MaterialTheme.colorScheme.onSurface
                 LessonState.ACTIVE -> Color(0xFF3D7EA6)
             },
         )

@@ -76,7 +76,7 @@ class StreakReminderReceiver : BroadcastReceiver() {
         )
 
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_launcher_foreground)
+            .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
             .setContentTitle("Keep your 🔥 $streak-day streak alive!")
             .setContentText("Take 2 minutes to practice and stay chill with your capybara 🦫")
             .setContentIntent(pendingIntent)
@@ -150,5 +150,19 @@ object StreakReminderScheduler {
                 pendingIntent,
             )
         }
+    }
+
+    fun cancel(context: Context) {
+        val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
+        val intent = Intent(context, StreakReminderReceiver::class.java).apply {
+            action = ACTION_STREAK_REMINDER
+        }
+        val pendingIntent = PendingIntent.getBroadcast(
+            context,
+            REQUEST_CODE,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        alarmManager.cancel(pendingIntent)
     }
 }

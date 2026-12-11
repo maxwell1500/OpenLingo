@@ -56,6 +56,12 @@ jobs:
         # cached run would look like a green run that tested nothing.
         run: ./gradlew :app:test --rerun-tasks
 
+      - name: Run Android Lint
+        working-directory: duo-android
+        # Lint errors (unguarded API calls, missing permissions, broken
+        # RemoteViews layouts) must fail the build, not just local runs.
+        run: ./gradlew :app:lintDebug
+
       - name: Build Release APK (compile check only, NOT a distributable)
         working-directory: duo-android
         # Proves the release variant still packages. CI has no keystore and

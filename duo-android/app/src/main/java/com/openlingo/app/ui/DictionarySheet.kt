@@ -73,7 +73,7 @@ fun DictionarySheet(
                 text = entry.term,
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF4B4B4B),
+                color = MaterialTheme.colorScheme.onSurface,
             )
             if (!entry.romaji.isNullOrBlank()) {
                 Text(
@@ -105,7 +105,7 @@ fun DictionarySheet(
             Text(
                 text = entry.gloss ?: NO_GLOSS_NOTICE,
                 style = MaterialTheme.typography.titleMedium,
-                color = if (entry.gloss != null) Color(0xFF4B4B4B) else Color(0xFF8A8A8A),
+                color = if (entry.gloss != null) MaterialTheme.colorScheme.onSurface else Color(0xFF8A8A8A),
             )
 
             entry.example?.let { example ->
@@ -119,13 +119,13 @@ fun DictionarySheet(
                 Text(
                     text = example,
                     style = MaterialTheme.typography.bodyLarge,
-                    color = Color(0xFF4B4B4B),
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
                 entry.exampleTranslation?.let { translation ->
                     Text(
                         text = translation,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color(0xFF888888),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
@@ -192,7 +192,7 @@ fun LookupText(
     longPressOnly: Boolean = false,
     preferWholeTerm: Boolean = false,
     style: TextStyle = MaterialTheme.typography.bodyLarge,
-    color: Color = Color(0xFF4B4B4B),
+    color: Color = MaterialTheme.colorScheme.onSurface,
     fontWeight: FontWeight? = null,
     lineHeight: TextUnit = TextUnit.Unspecified,
 ) {

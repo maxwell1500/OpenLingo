@@ -115,7 +115,7 @@ abstract class OpenLingoDatabase : RoomDatabase() {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL(
                     "CREATE TABLE IF NOT EXISTS `checkpoint_scores` (" +
-                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
                         "`userId` TEXT NOT NULL, `courseId` INTEGER NOT NULL, " +
                         "`level` TEXT NOT NULL, `correct` INTEGER NOT NULL, " +
                         "`total` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL)"

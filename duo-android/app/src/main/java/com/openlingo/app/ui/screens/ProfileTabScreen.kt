@@ -101,7 +101,7 @@ fun ProfileTabScreen(
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFFF7F7F7)),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Row(
@@ -130,7 +130,7 @@ fun ProfileTabScreen(
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = Color(0xFFF7F7F7)),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
@@ -160,7 +160,7 @@ fun ProfileTabScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                             ) {
-                                Text(text = readableName, fontSize = 12.sp, color = Color(0xFF4B4B4B))
+                                Text(text = readableName, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface)
                                 Text(
                                     text = "$acc% (${stat.correct}/${stat.attempts})",
                                     fontSize = 12.sp,
@@ -207,7 +207,7 @@ private fun StatCard(emoji: String, value: String, label: String, modifier: Modi
     Card(
         modifier = modifier,
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFF7F7F7)),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
@@ -222,7 +222,7 @@ private fun StatCard(emoji: String, value: String, label: String, modifier: Modi
             Text(
                 text = label,
                 style = MaterialTheme.typography.bodySmall,
-                color = Color(0xFF777777),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
         }
@@ -239,7 +239,7 @@ private fun AchievementCard(
         modifier = modifier.alpha(if (isUnlocked) 1f else 0.55f),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
-            containerColor = if (isUnlocked) Color(0xFFFFF6DB) else Color(0xFFF7F7F7),
+            containerColor = if (isUnlocked) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surfaceVariant,
         ),
     ) {
         Column(
@@ -256,7 +256,7 @@ private fun AchievementCard(
             Text(
                 text = achievement.description,
                 style = MaterialTheme.typography.bodySmall,
-                color = Color(0xFF777777),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
         }

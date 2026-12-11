@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -58,6 +60,8 @@ internal fun UnitVocabularyScreen(
         modifier = Modifier
             .fillMaxSize()
             .widthIn(max = 640.dp)
+            .statusBarsPadding()
+            .navigationBarsPadding()
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -75,7 +79,7 @@ internal fun UnitVocabularyScreen(
                 text = unit?.title ?: "Vocabulary",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF4B4B4B),
+                color = MaterialTheme.colorScheme.onSurface,
             )
         }
 
@@ -83,21 +87,21 @@ internal fun UnitVocabularyScreen(
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = Color(0xFFF7F7F7)),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
                         text = "📖 No vocabulary here",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF4B4B4B),
+                        color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
                         text = "None of this unit's lessons give a correct answer in the language " +
                             "you are learning, so there is nothing to list. This is what the unit " +
                             "actually teaches — not a list still waiting to be filled in.",
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFF777777),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
@@ -105,14 +109,14 @@ internal fun UnitVocabularyScreen(
             Text(
                 text = "${words.size} ${if (words.size == 1) "word" else "words"} this unit teaches · tap a word for its definition, 🔊 to hear it",
                 style = MaterialTheme.typography.bodySmall,
-                color = Color(0xFF888888),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             grouped.forEach { (lessonTitle, lessonWords) ->
                 Text(
                     text = lessonTitle.uppercase(),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF888888),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 lessonWords.forEach { word ->
                     UnitVocabularyRow(
@@ -139,7 +143,7 @@ private fun UnitVocabularyRow(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE5E5E5)),
     ) {
         Row(
@@ -156,7 +160,7 @@ private fun UnitVocabularyRow(
                     preferWholeTerm = true,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF4B4B4B),
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
                 val romaji = word.romaji ?: entry?.romaji
                 if (!romaji.isNullOrBlank()) {
@@ -172,7 +176,7 @@ private fun UnitVocabularyRow(
                     Text(
                         text = gloss,
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFF888888),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }

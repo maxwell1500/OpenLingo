@@ -67,7 +67,7 @@ object BaseCurriculumData {
                 option(id = 1000122, text = "Sí", correct = true)
             }
             challenge(id = 1013, lessonId = 101, type = ChallengeType.SELECT, question = "How do you say 'Thank you'?", audioSrc = "asset:///audio/es/gracias.ogg", orderIndex = 4) {
-                option(id = 1000123, text = "Muchas gracias", romaji = "mˈuchas grˈasias", correct = true)
+                option(id = 1000123, text = "Gracias", romaji = "grˈasias", correct = true)
                 option(id = 1000124, text = "De nada", romaji = "de nˈadha", correct = false)
                 option(id = 1000125, text = "Por favor", romaji = "por fabhˈor", correct = false)
             }
@@ -159,7 +159,7 @@ object BaseCurriculumData {
             challenge(id = 100023, lessonId = 103, type = ChallengeType.INTRO, question = "Nice to meet you", romaji = "mˈucho gˈusto", audioSrc = "asset:///audio/es/mucho_gusto.ogg", orderIndex = 0) {
                 option(id = 1000171, text = "¡Mucho gusto!", romaji = "mˈucho gˈusto", correct = true, audioSrc = "asset:///audio/es/mucho_gusto.ogg")
             }
-            challenge(id = 100024, lessonId = 103, type = ChallengeType.INTRO, question = "I am", grammaticalFocus = "es.ser_present", ruleText = "ser (to be, identity): yo soy = I am", orderIndex = 1) {
+            challenge(id = 100024, lessonId = 103, type = ChallengeType.INTRO, question = "I am", ruleText = "ser (to be, identity): yo soy = I am", orderIndex = 1) {
                 option(id = 1000172, text = "Yo soy", correct = true)
             }
             challenge(id = 100025, lessonId = 103, type = ChallengeType.INTRO, question = "A boy", romaji = "un nˈiño", orderIndex = 2) {
@@ -240,7 +240,7 @@ object BaseCurriculumData {
                 option(id = 200019, text = "お", romaji = "o", correct = true)
                 option(id = 200020, text = "o", correct = true)
             }
-            challenge(id = 20006, lessonId = 200, type = ChallengeType.LISTEN, question = "Tap what you hear", orderIndex = 8) {
+            challenge(id = 20006, lessonId = 200, type = ChallengeType.SELECT, question = "Which kana is 'a'?", orderIndex = 8) {
                 option(id = 200021, text = "あ", romaji = "a", correct = true)
                 option(id = 200022, text = "い", romaji = "i", correct = false)
                 option(id = 200023, text = "う", romaji = "u", correct = false)
@@ -298,7 +298,7 @@ object BaseCurriculumData {
                 option(id = 200048, text = "こ", romaji = "ko", correct = true)
                 option(id = 200049, text = "ko", correct = true)
             }
-            challenge(id = 20020, lessonId = 201, type = ChallengeType.LISTEN, question = "Tap what you hear", orderIndex = 13) {
+            challenge(id = 20020, lessonId = 201, type = ChallengeType.SELECT, question = "Which kana is 'ka'?", orderIndex = 13) {
                 option(id = 200050, text = "か", romaji = "ka", correct = true)
                 option(id = 200051, text = "き", romaji = "ki", correct = false)
                 option(id = 200052, text = "さ", romaji = "sa", correct = false)
@@ -335,7 +335,7 @@ object BaseCurriculumData {
                 option(id = 200066, text = "あ", romaji = "a", correct = false)
                 option(id = 200067, text = "う", romaji = "u", correct = false)
             }
-            challenge(id = 20029, lessonId = 20001, type = ChallengeType.LISTEN, question = "Tap what you hear", orderIndex = 8) {
+            challenge(id = 20029, lessonId = 20001, type = ChallengeType.SELECT, question = "Which one means 'love'?", orderIndex = 8) {
                 option(id = 200068, text = "あい", romaji = "ai", correct = true)
                 option(id = 200069, text = "あお", romaji = "ao", correct = false)
                 option(id = 200070, text = "あさ", romaji = "asa", correct = false)

@@ -14,7 +14,12 @@ import kotlinx.coroutines.launch
 open class OpenLingoApplication : Application() {
 
     val database: OpenLingoDatabase by lazy { OpenLingoDatabase.getInstance(this) }
-    val repository: LocalProgressRepository by lazy { LocalProgressRepository(database) }
+    val repository: LocalProgressRepository by lazy {
+        LocalProgressRepository(
+            database,
+            seedPrefs = getSharedPreferences("openlingo_seed", android.content.Context.MODE_PRIVATE),
+        )
+    }
     val audioPlayer: AudioPlayer by lazy { AudioPlayer(this) }
 
     override fun onCreate() {
