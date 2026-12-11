@@ -201,41 +201,43 @@ class AudioPlayer(private val context: Context) {
     private fun playPcm(buffer: ShortArray, sampleRate: Int) {
         // AudioTrack construction/playback throws on devices with no audio
         // output (some emulators, broken HALs) — chimes must never crash.
+        // Callback-driven release: sleeping here held a background thread for the
+        // whole chime and could stack several sleepers on rapid answers.
+        var audioTrack: AudioTrack? = null
         try {
-            val audioTrack = AudioTrack.Builder()
+            audioTrack = AudioTrack.Builder()
                 .setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_GAME)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                    .build()
-            )
-            .setAudioFormat(
-                AudioFormat.Builder()
-                    .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                    .setSampleRate(sampleRate)
-                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
-                    .build()
-            )
-            .setBufferSizeInBytes(buffer.size * 2)
-            .setTransferMode(AudioTrack.MODE_STATIC)
-            .build()
+                    AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_GAME)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                        .build()
+                )
+                .setAudioFormat(
+                    AudioFormat.Builder()
+                        .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                        .setSampleRate(sampleRate)
+                        .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                        .build()
+                )
+                .setBufferSizeInBytes(buffer.size * 2)
+                .setTransferMode(AudioTrack.MODE_STATIC)
+                .build()
+            audioTrack?.setPlaybackPositionUpdateListener(
+                object : AudioTrack.OnPlaybackPositionUpdateListener {
+                    override fun onMarkerReached(track: AudioTrack) {
+                        track.release()
+                    }
 
-        audioTrack.write(buffer, 0, buffer.size)
-        audioTrack.play()
-        val durationMs = (buffer.size * 1000L) / sampleRate + 50
-        Thread.sleep(durationMs)
-            audioTrack.release()
+                    override fun onPeriodicNotification(track: AudioTrack) = Unit
+                }
+            )
+            audioTrack?.notificationMarkerPosition = buffer.size
+            audioTrack?.write(buffer, 0, buffer.size)
+            audioTrack?.play()
         } catch (_: Exception) {
             // Chimes are garnish — never crash for a beep.
+            runCatching { audioTrack?.release() }
         }
     }
 
-    fun release() {
-        try {
-            exoPlayer.release()
-            tts?.stop()
-            tts?.shutdown()
-            tts = null
-        } catch (_: Exception) {}
-    }
 }

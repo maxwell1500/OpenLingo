@@ -1,0 +1,1 @@
+Fixed kana match boards (bottom tiles unreachable), repeated wrong pairs costing hearts, stale daily quest XP at midnight, unsafe backup import, and Hard/Easy review crashes. Restored the streak reminder permission prompt and Android back navigation.

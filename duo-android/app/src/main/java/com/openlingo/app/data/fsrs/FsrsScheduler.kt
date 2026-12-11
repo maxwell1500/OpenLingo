@@ -33,11 +33,14 @@ object FsrsScheduler {
     private const val ONE_DAY_MS = 24 * 60 * 60 * 1000L
 
     // Default FSRS-4.5 parameter weights
+    // The last two values are the hard/easy bonuses from the official ts-fsrs
+    // FSRS-4.5 default table (0.2272 / 2.8755); the first fifteen stay as shipped.
     private val w = doubleArrayOf(
         0.4072, 1.1827, 3.1262, 15.4722, // initial stability for Again, Hard, Good, Easy
         7.2102, 0.5316, 1.0651, 0.0234,  // difficulty updates
         1.616, 0.1544, 1.0824,           // stability updates
-        1.9813, 0.0953, 0.2975, 0.472    // recall / retrievability
+        1.9813, 0.0953, 0.2975, 0.472,  // recall / retrievability
+        0.2272, 2.8755                  // hard penalty / easy bonus
     )
 
     fun schedule(

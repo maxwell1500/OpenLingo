@@ -47,6 +47,9 @@ sealed interface ActiveScreen {
         val selectedWordTileIds: List<Int> = emptyList(),
         val selectedPairFirstId: Int? = null,
         val matchedPairIds: Set<Int> = emptySet(),
+        /** One wrong pair is enough to book the miss; later fumbles only clear the selection. */
+        val pairMissCharged: Boolean = false,
+        val pairMissHint: String? = null,
         val feedback: FeedbackState? = null,
         /** Free text typed by the learner on a FILL_BLANK challenge. */
         val typedAnswer: String = "",
@@ -108,6 +111,8 @@ sealed interface FeedbackState {
         val ruleText: String? = null,
         val hint: String? = null,
     ) : FeedbackState
+    /** An ungraded INTRO card: CONTINUE with no success banner or XP count. */
+    data object Intro : FeedbackState
 }
 
 
@@ -922,6 +927,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             _activeScreen.value = current.copy(
                 selectedPairFirstId = null,
                 matchedPairIds = nextMatched,
+                pairMissHint = null,
                 feedback = if (allMatched) FeedbackState.Correct(pointsGained = 10, combo = 0) else null,
             )
             if (allMatched) {
@@ -945,18 +951,24 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
         } else {
             if (hapticsOn()) com.openlingo.app.feedback.Haptics.incorrect(getApplication())
-            _activeScreen.value = current.copy(selectedPairFirstId = null)
-            // A wrong pair is a wrong answer for this challenge, exactly as a
-            // wrong tap is on every other exercise type: it books the miss for
-            // the checkpoint score and the practice list, rather than only
-            // clearing the selection.
+            val chargeHeart = !current.pairMissCharged
+            _activeScreen.value = current.copy(
+                selectedPairFirstId = null,
+                pairMissCharged = true,
+                pairMissHint = "Not a pair — try another tile.",
+            )
+            // A board is one challenge: the first wrong pair books the miss and
+            // costs a heart; later mis-taps still clear the selection but must
+            // not drain the learner's five hearts before the board is finished.
             recordCheckpointAnswer(current.currentChallenge.challenge.id, isCorrect = false)
-            viewModelScope.launch {
-                repository.submitAnswer(
-                    current.currentChallenge.challenge.id,
-                    isCorrect = false,
-                    isPractice = isInPracticeSession,
-                )
+            if (chargeHeart) {
+                viewModelScope.launch {
+                    repository.submitAnswer(
+                        current.currentChallenge.challenge.id,
+                        isCorrect = false,
+                        isPractice = isInPracticeSession,
+                    )
+                }
             }
         }
     }
@@ -1015,7 +1027,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (challenge.type == ChallengeType.INTRO) {
             if (current.feedback == null) {
                 _activeScreen.value = current.copy(
-                    feedback = FeedbackState.Correct(pointsGained = 0, combo = 0),
+                    feedback = FeedbackState.Intro,
                 )
             }
             return

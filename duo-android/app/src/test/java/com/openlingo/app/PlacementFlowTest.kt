@@ -180,9 +180,10 @@ class PlacementFlowTest {
         viewModel.startLesson(lessonId = 401)
         viewModel.activeScreen.first { it is ActiveScreen.Exercise }
         driveToTheEnd()
+        val afterAbandon = viewModel.activeScreen.first { it !is ActiveScreen.Exercise }
         assertTrue(
-            "a lesson after an abandoned checkpoint ended as ${viewModel.activeScreen.value}",
-            viewModel.activeScreen.value is ActiveScreen.LessonComplete,
+            "a lesson after an abandoned checkpoint ended as $afterAbandon",
+            afterAbandon is ActiveScreen.LessonComplete,
         )
 
         // (2) Starting a lesson directly clears the checkpoint state too.
@@ -191,9 +192,10 @@ class PlacementFlowTest {
         viewModel.startLesson(lessonId = 402)
         viewModel.activeScreen.first { it is ActiveScreen.Exercise }
         driveToTheEnd()
+        val afterDirectStart = viewModel.activeScreen.first { it !is ActiveScreen.Exercise }
         assertTrue(
-            "a lesson started inside a checkpoint ended as ${viewModel.activeScreen.value}",
-            viewModel.activeScreen.value is ActiveScreen.LessonComplete,
+            "a lesson started inside a checkpoint ended as $afterDirectStart",
+            afterDirectStart is ActiveScreen.LessonComplete,
         )
 
         // (3) A practice session started after a checkpoint is not scored as one.
@@ -203,10 +205,11 @@ class PlacementFlowTest {
         viewModel.startMistakePractice()
         viewModel.activeScreen.first { it is ActiveScreen.Exercise }
         driveToTheEnd()
+        val afterPractice = viewModel.activeScreen.first { it !is ActiveScreen.Exercise }
         assertEquals(
             "a practice session ended as a checkpoint",
             ActiveScreen.LessonMap,
-            viewModel.activeScreen.value,
+            afterPractice,
         )
     }
 

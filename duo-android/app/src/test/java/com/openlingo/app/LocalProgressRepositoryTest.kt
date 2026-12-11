@@ -9,7 +9,12 @@ import com.openlingo.app.data.local.models.ChallengeType
 import com.openlingo.app.data.repository.AnswerResult
 import com.openlingo.app.data.repository.LocalProgressRepository
 import java.time.LocalDate
+import com.openlingo.app.data.local.entities.DailyActivityEntity
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import kotlinx.coroutines.flow.first
@@ -689,5 +694,45 @@ class LocalProgressRepositoryTest {
                 )
             }
         }
+    }
+
+    @Test
+    fun `daily quest observes a new day's XP after the profile date rolls over`() = runTest {
+        repository.initializeIfNeeded()
+        val today = LocalDate.now().toString()
+        val yesterday = LocalDate.now().minusDays(1).toString()
+        db.dailyActivityDao().putDay(DailyActivityEntity(yesterday, 30))
+        db.dailyActivityDao().putDay(DailyActivityEntity(today, 7))
+
+        // The app was opened yesterday: the quest reads yesterday's row.
+        db.userProgressDao().updateStreak("guest_local", 1, yesterday)
+        assertEquals(30, repository.getTodayXp().first())
+
+        // Midnight reset writes the new date to the same profile row the flow reads.
+        db.userProgressDao().updateStreak("guest_local", 1, today)
+        withContext(Dispatchers.IO) {
+            withTimeout(5_000) {
+                assertEquals(7, repository.getTodayXp().first { it == 7 })
+            }
+            delay(200)
+        }
+    }
+
+    @Test
+    fun `a rejected backup leaves existing progress untouched`() = runTest {
+        repository.initializeIfNeeded()
+        repository.submitAnswer(challengeId = 2001, isCorrect = true)
+        val pointsBefore = repository.getUserProgressDirect()!!.points
+        val completedBefore = db.challengeProgressDao()
+            .getCompletedChallengeIdsDirect("guest_local").toSet()
+
+        val bad = """{"version":2,"userProgress":{"points":999,"hearts":-1,"streak":9,"lastActiveDate":"2026-09-01"},"completedChallengeIds":[9999]}"""
+        assertTrue("invalid hearts must be rejected", repository.importBackupJson(bad).isFailure)
+
+        assertEquals(pointsBefore, repository.getUserProgressDirect()!!.points)
+        assertEquals(
+            completedBefore,
+            db.challengeProgressDao().getCompletedChallengeIdsDirect("guest_local").toSet(),
+        )
     }
 }

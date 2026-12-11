@@ -40,7 +40,7 @@ Thanks to Sanidhya for building the project this started from, and for licensing
 - Home-screen widget showing your streak and daily quest progress
 - Optional 7 PM offline streak reminder
 - JSON backup export/import (v2 with checkpoints and FSRS schedules) for moving progress between devices — no cloud required
-- Fully offline: no `INTERNET` permission, no telemetry, nothing leaves your device
+- Fully offline: no `INTERNET` permission, no telemetry, and nothing is sent by the app. The only copy that leaves the device through OpenLingo is a JSON export you share yourself; Android's own system backup may also include the app's database and preferences under your device backup settings (see [PRIVACY.md](PRIVACY.md#5-your-backups-are-yours)).
 
 ## Curriculum
 

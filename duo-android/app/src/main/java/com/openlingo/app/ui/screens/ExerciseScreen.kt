@@ -114,8 +114,8 @@ internal fun ExerciseScreen(
     // An INTRO card has no options, so `selectedOptionId` is always null and the
     // `else` branch below would keep CHECK disabled forever — a card with
     // nothing to choose is always already "answered". `checkAnswer()` clears it
-    // as Correct(0, 0) and writes nothing, which is what turns the button into
-    // CONTINUE.
+    // as FeedbackState.Intro and writes nothing, which turns the button into
+    // CONTINUE without a success banner for an ungraded card.
     val hasSelection = when {
         challenge.type == ChallengeType.INTRO -> true
         isMatchPairs -> MatchPairs.isComplete(options, exercise.matchedPairIds)
@@ -531,6 +531,7 @@ internal fun ExerciseScreen(
                     options = options,
                     selectedFirstId = exercise.selectedPairFirstId,
                     matchedIds = exercise.matchedPairIds,
+                    hint = exercise.pairMissHint,
                     showRomaji = showRomaji,
                     dictionary = dictionary,
                     onLookup = onLookup,
@@ -898,6 +899,7 @@ private fun MatchPairsContent(
     options: List<ChallengeOptionEntity>,
     selectedFirstId: Int?,
     matchedIds: Set<Int>,
+    hint: String?,
     showRomaji: Boolean,
     dictionary: com.openlingo.app.dictionary.Dictionary,
     onLookup: (com.openlingo.app.dictionary.DictionaryEntry) -> Unit,
@@ -908,6 +910,14 @@ private fun MatchPairsContent(
         style = MaterialTheme.typography.bodySmall,
         color = Color(0xFF777777),
     )
+    if (hint != null) {
+        Text(
+            text = hint,
+            style = MaterialTheme.typography.bodySmall,
+            color = Color(0xFFC0392B),
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+    }
     Spacer(modifier = Modifier.height(12.dp))
     val shuffled = remember(options) { MatchPairs.shuffledBoard(options) }
     shuffled.chunked(2).forEach { row ->
@@ -1153,6 +1163,7 @@ private fun ExerciseBottomBar(
             is FeedbackState.Correct -> Color(0xFFD7FFB8)
             is FeedbackState.Incorrect -> Color(0xFFFFDFE0)
             null -> Color.White
+            is FeedbackState.Intro -> Color.White
         },
         shadowElevation = 8.dp,
     ) {
@@ -1285,6 +1296,18 @@ private fun ExerciseBottomBar(
                             .height(48.dp),
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFC0392B)),
+                    ) {
+                        Text(text = "CONTINUE", fontWeight = FontWeight.Bold)
+                    }
+                }
+                is FeedbackState.Intro -> {
+                    Button(
+                        onClick = onContinue,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E9E6B)),
                     ) {
                         Text(text = "CONTINUE", fontWeight = FontWeight.Bold)
                     }

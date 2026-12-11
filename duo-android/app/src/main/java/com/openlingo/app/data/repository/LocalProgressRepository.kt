@@ -1,6 +1,7 @@
 package com.openlingo.app.data.repository
 
 import com.openlingo.app.data.local.OpenLingoDatabase
+import androidx.room.withTransaction
 import com.openlingo.app.data.local.entities.ChallengeEntity
 import com.openlingo.app.data.local.entities.ChallengeOptionEntity
 import com.openlingo.app.data.local.entities.ChallengeProgressEntity
@@ -13,6 +14,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.firstOrNull
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
@@ -389,7 +391,13 @@ class LocalProgressRepository(private val database: OpenLingoDatabase) {
 
     /** XP earned today (local date); backs the daily quest card. */
     fun getTodayXp(): Flow<Int> =
-        dailyActivityDao.getXp(java.time.LocalDate.now().toString())
+        getUserProgress()
+            // The date comes from the profile row, which refreshDailyState updates
+            // at rollover. Capturing LocalDate.now() here froze the quest to the
+            // day the app was opened, so a lesson after midnight paid XP into
+            // today's row while the badge kept showing yesterday's total.
+            .map { it?.lastActiveDate ?: java.time.LocalDate.now().toString() }
+            .flatMapLatest { date -> dailyActivityDao.getXp(date) }
             .map { it ?: 0 }
             .flowOn(Dispatchers.IO)
 
@@ -546,6 +554,18 @@ class LocalProgressRepository(private val database: OpenLingoDatabase) {
     suspend fun importBackupJson(jsonString: String): Result<Unit> = withContext(Dispatchers.IO) {
         runCatching {
             val backup = BackupJson.format.decodeFromString(OpenLingoBackup.serializer(), jsonString)
+            val progress = backup.userProgress
+            require(progress == null || progress.hearts in 0..MAX_HEARTS) {
+                "backup hearts must be between 0 and $MAX_HEARTS"
+            }
+            require((progress?.points ?: 0) >= 0) { "backup points cannot be negative" }
+            require((progress?.streak ?: 1) > 0) { "backup streak must be positive" }
+            require(progress == null || progress.dailyQuestGoal in DAILY_QUEST_XP_OPTIONS) {
+                "backup daily goal must be one of $DAILY_QUEST_XP_OPTIONS"
+            }
+            // One transaction: a failed or interrupted restore must leave the
+            // previous progress intact, not half-cleared.
+            database.withTransaction {
 
             backup.userProgress?.let { u ->
                 val current = userProgressDao.getUserProgressDirect(GUEST_USER_ID)
@@ -643,6 +663,7 @@ class LocalProgressRepository(private val database: OpenLingoDatabase) {
                         due = vs.due,
                     )
                 )
+            }
             }
         }
     }

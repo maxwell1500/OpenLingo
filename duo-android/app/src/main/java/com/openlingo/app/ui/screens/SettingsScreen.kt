@@ -1,6 +1,12 @@
 package com.openlingo.app.ui.screens
 
+import android.Manifest
+import android.content.pm.PackageManager
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+
+import com.openlingo.app.alarm.StreakReminderScheduler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -68,6 +74,13 @@ internal fun SettingsScreen(
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("openlingo_settings", android.content.Context.MODE_PRIVATE) }
     var remindersEnabled by remember { androidx.compose.runtime.mutableStateOf(prefs.getBoolean("reminders_enabled", true)) }
+    val requestReminderPermission = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        remindersEnabled = granted
+        prefs.edit().putBoolean("reminders_enabled", granted).apply()
+        if (granted) StreakReminderScheduler.schedule(context)
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -121,6 +134,16 @@ internal fun SettingsScreen(
             onCheckedChange = { enabled ->
                 remindersEnabled = enabled
                 prefs.edit().putBoolean("reminders_enabled", enabled).apply()
+                if (enabled) {
+                    val granted = context.checkSelfPermission(
+                        Manifest.permission.POST_NOTIFICATIONS,
+                    ) == PackageManager.PERMISSION_GRANTED
+                    if (granted) {
+                        StreakReminderScheduler.schedule(context)
+                    } else {
+                        requestReminderPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    }
+                }
             },
         )
         Spacer(modifier = Modifier.height(8.dp))

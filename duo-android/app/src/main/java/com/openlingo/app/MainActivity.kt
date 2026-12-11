@@ -2,6 +2,7 @@ package com.openlingo.app
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.Crossfade
@@ -113,6 +114,21 @@ class MainActivity : ComponentActivity() {
                     viewModel.refillHearts()
                     if (userProgress?.hapticsEnabled != false) {
                         com.openlingo.app.feedback.Haptics.tick(context)
+                    }
+                }
+                // The visible ← buttons cover taps; this covers the hardware
+                // gesture and the system navigation bar. The map is the root,
+                // where back should keep the platform's default exit behaviour.
+                BackHandler(enabled = activeScreen !is ActiveScreen.LessonMap) {
+                    when (activeScreen) {
+                        is ActiveScreen.Exercise -> viewModel.exitExercise()
+                        is ActiveScreen.CharacterDrawing -> viewModel.exitCharacterDrawing()
+                        is ActiveScreen.LessonComplete -> viewModel.exitExercise()
+                        is ActiveScreen.CheckpointResult -> viewModel.closeCheckpointResult()
+                        is ActiveScreen.UnitVocabulary -> viewModel.closeUnitVocabulary()
+                        is ActiveScreen.GrammarDrills -> viewModel.closeGrammarDrills()
+                        is ActiveScreen.Settings -> viewModel.closeSettings()
+                        else -> Unit
                     }
                 }
                 Scaffold(

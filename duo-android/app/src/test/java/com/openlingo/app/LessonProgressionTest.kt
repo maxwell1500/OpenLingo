@@ -11,6 +11,7 @@ import com.openlingo.app.data.local.models.ChallengeType
 import com.openlingo.app.data.repository.LocalProgressRepository
 import com.openlingo.app.ui.ActiveScreen
 import com.openlingo.app.ui.MainViewModel
+import com.openlingo.app.ui.FeedbackState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -18,6 +19,8 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withContext
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -88,7 +91,7 @@ class LessonProgressionTest {
         // An INTRO card has no answer to check: the ViewModel clears it with no write.
         viewModel.checkAnswer()
         val cleared = viewModel.activeScreen.value as ActiveScreen.Exercise
-        assertNotNull("an INTRO card must become continuable", cleared.feedback)
+        assertTrue("an INTRO card must not show a graded banner", cleared.feedback is FeedbackState.Intro)
 
         assertEquals(
             "an INTRO card cost a heart",
@@ -253,6 +256,48 @@ class LessonProgressionTest {
             LocalProgressRepository.MAX_HEARTS,
             repository.getUserProgressDirect()!!.hearts,
         )
+    }
+
+    @Test
+    fun `repeated wrong pairs on one board cost only one heart`() = runTest {
+        db.seedOneLessonCorpus(
+            course = CourseEntity(id = 1, title = "Spanish", imageSrc = "🇪🇸"),
+            unit = UnitEntity(id = 10, courseId = 1, title = "Unit 1: A1", description = "", orderIndex = 0),
+            lesson = LessonEntity(id = 101, unitId = 10, title = "Lesson: basics", orderIndex = 0),
+            challenges = listOf(
+                ChallengeEntity(
+                    id = 9501,
+                    lessonId = 101,
+                    type = ChallengeType.MATCH_PAIRS,
+                    question = "Match the pairs",
+                    orderIndex = 0,
+                ),
+            ),
+            options = listOf(95010, 95011, 95012, 95013).map { id ->
+                ChallengeOptionEntity(id = id, challengeId = 9501, text = "tile $id", correct = true)
+            },
+            repository = repository,
+        )
+
+        startLesson()
+        val heartsBefore = repository.getUserProgressDirect()!!.hearts
+
+        // 95010/95011 and 95012/95013 are the authored pairs; this is a wrong pair.
+        repeat(3) {
+            viewModel.selectPairTile(95010)
+            viewModel.selectPairTile(95012)
+            val screen = viewModel.activeScreen.value as ActiveScreen.Exercise
+            assertTrue("a wrong pair must explain itself", screen.pairMissHint != null)
+            assertNull("a wrong pair must not end the board", screen.feedback)
+        }
+
+        withContext(Dispatchers.IO) {
+            withTimeout(5_000) {
+                repository.getUserProgress().first { it?.hearts == heartsBefore - 1 }
+            }
+            delay(200)
+        }
+        assertEquals(heartsBefore - 1, repository.getUserProgressDirect()!!.hearts)
     }
 
     // --------------------------------------------------------------------- helpers

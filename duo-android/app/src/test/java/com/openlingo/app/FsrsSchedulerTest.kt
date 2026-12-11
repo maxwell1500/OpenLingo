@@ -56,4 +56,41 @@ class FsrsSchedulerTest {
         assertTrue(easy.stability > good.stability)
         assertTrue(easy.due >= good.due)
     }
+
+    @Test
+    fun `a learned card rated Hard or Easy schedules without crashing`() {
+        val now = 1_000_000_000L
+        val learned = baseItem.copy(
+            reps = 3,
+            state = 2,
+            stability = 10.0,
+            difficulty = 4.0,
+            lastReview = now - 86_400_000L,
+        )
+
+        listOf(FsrsScheduler.RATING_HARD, FsrsScheduler.RATING_EASY).forEach { rating ->
+            val scheduled = FsrsScheduler.schedule(learned, rating, now)
+            assertEquals(4, scheduled.reps)
+            assertEquals(2, scheduled.state)
+            assertTrue(scheduled.stability > 0.0)
+            assertTrue(scheduled.due > now)
+        }
+    }
+
+    @Test
+    fun `a learned Easy review keeps more stability than Good`() {
+        val now = 1_000_000_000L
+        val learned = baseItem.copy(
+            reps = 3,
+            state = 2,
+            stability = 10.0,
+            difficulty = 4.0,
+            lastReview = now - 86_400_000L,
+        )
+
+        val good = FsrsScheduler.schedule(learned, FsrsScheduler.RATING_GOOD, now)
+        val easy = FsrsScheduler.schedule(learned, FsrsScheduler.RATING_EASY, now)
+        // Both intervals floor at one day here; the weight shows up in stability.
+        assertTrue("Easy must keep more stability than Good", easy.stability > good.stability)
+    }
 }
