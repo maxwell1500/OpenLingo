@@ -178,7 +178,7 @@ class PlacementFlowTest {
         viewModel.activeScreen.first { it is ActiveScreen.Exercise }
         viewModel.exitExercise()
         viewModel.startLesson(lessonId = 401)
-        viewModel.activeScreen.first { it is ActiveScreen.Exercise }
+        viewModel.activeScreen.first { (it as? ActiveScreen.Exercise)?.lessonId == 401 }
         driveToTheEnd()
         val afterAbandon = viewModel.activeScreen.first { it !is ActiveScreen.Exercise }
         assertTrue(
@@ -190,7 +190,8 @@ class PlacementFlowTest {
         viewModel.startCheckpoint("N5")
         viewModel.activeScreen.first { it is ActiveScreen.Exercise }
         viewModel.startLesson(lessonId = 402)
-        viewModel.activeScreen.first { it is ActiveScreen.Exercise }
+        // The checkpoint screen may already be showing; wait for the lesson's own.
+        viewModel.activeScreen.first { (it as? ActiveScreen.Exercise)?.lessonId == 402 }
         driveToTheEnd()
         val afterDirectStart = viewModel.activeScreen.first { it !is ActiveScreen.Exercise }
         assertTrue(
@@ -203,7 +204,8 @@ class PlacementFlowTest {
         viewModel.startCheckpoint("N5")
         viewModel.activeScreen.first { it is ActiveScreen.Exercise }
         viewModel.startMistakePractice()
-        viewModel.activeScreen.first { it is ActiveScreen.Exercise }
+        // As above: the practice launch lands after the checkpoint screen.
+        viewModel.activeScreen.first { (it as? ActiveScreen.Exercise)?.currentChallenge?.challenge?.id == 62029 }
         driveToTheEnd()
         val afterPractice = viewModel.activeScreen.first { it !is ActiveScreen.Exercise }
         assertEquals(

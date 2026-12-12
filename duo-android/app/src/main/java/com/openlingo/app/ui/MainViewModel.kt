@@ -18,6 +18,7 @@ import com.openlingo.app.grammar.AnswerGrader
 import com.openlingo.app.grammar.ErrorHint
 import com.openlingo.app.grammar.drills.StructureDrill
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -191,6 +192,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _activeScreen = MutableStateFlow<ActiveScreen>(ActiveScreen.LessonMap)
     val activeScreen: StateFlow<ActiveScreen> = _activeScreen.asStateFlow()
+
+    /**
+     * The in-flight session start, if any. Starting a session (or leaving one)
+     * cancels the previous start: the launches load on IO and finish in arbitrary
+     * order, so without this a slow checkpoint load overwrote the lesson the
+     * learner had already opened — screen, challenge list and session flags.
+     */
+    private var sessionStartJob: Job? = null
 
     private val _currentTab = MutableStateFlow<MainTab>(MainTab.Learn)
     val currentTab: StateFlow<MainTab> = _currentTab.asStateFlow()
@@ -595,7 +604,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         checkpointCourseId = courseId
         checkpointCorrect = 0
         checkpointMissedIds = emptyList()
-        viewModelScope.launch {
+        sessionStartJob?.cancel()
+        sessionStartJob = viewModelScope.launch {
             // Determine unit IDs for this level
             val unitIds = getUnitIdsForLevel(courseId, level)
             if (unitIds.isEmpty()) {
@@ -654,7 +664,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         checkpointCorrect = 0
         checkpointMissedIds = emptyList()
 
-        viewModelScope.launch {
+        sessionStartJob?.cancel()
+        sessionStartJob = viewModelScope.launch {
             val sample = runCatching { samplePlacementChallenges(courseId) }.getOrElse {
                 // An unknown course — or a curriculum whose units no longer match
                 // the band map — has no pool. Say so instead of leaving the button
@@ -747,7 +758,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         isInCheckpoint = false
         isReviewingMistakes = false
         lessonRetryQueue.clear()
-        viewModelScope.launch {
+        sessionStartJob?.cancel()
+        sessionStartJob = viewModelScope.launch {
             val challenges = repository.getChallengesForLesson(lessonId)
             if (challenges.isNotEmpty()) {
                 currentLessonChallenges = challenges
@@ -772,7 +784,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         isInCheckpoint = false
         isReviewingMistakes = false
         lessonRetryQueue.clear()
-        viewModelScope.launch {
+        sessionStartJob?.cancel()
+        sessionStartJob = viewModelScope.launch {
             val challenges = repository.getMistakeChallenges(userProgress.value?.activeCourseId ?: 1)
             if (challenges.isNotEmpty()) {
                 isInPracticeSession = true
@@ -984,7 +997,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             return
         }
         if (gradingChallengeId == challenge.id) return
-        gradingChallengeId = challenge.id
 
         val isCorrect: Boolean
         val correctSolution: String
@@ -1036,6 +1048,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             errorHint(challenge, correctSolution, chosenOptions, current.typedAnswer)
         }
 
+        // Latch only now that grading will actually run: the branches above
+        // return before launch, and latching there made every later check for
+        // this challenge a silent no-op (feedback never arrived).
+        gradingChallengeId = challenge.id
         viewModelScope.launch {
             try {
             // A recovery-round miss is heart-free: it is still recorded for the
@@ -1250,6 +1266,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      * for a test the learner never finished.
      */
     fun exitExercise() {
+        sessionStartJob?.cancel()
         isInCheckpoint = false
         isInPracticeSession = false
         isReviewingMistakes = false
