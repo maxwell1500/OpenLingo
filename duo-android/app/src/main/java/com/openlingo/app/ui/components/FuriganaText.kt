@@ -113,6 +113,12 @@ object FuriganaParser {
             return listOf(RubySegment(base, null))
         }
 
+        // A Latin romaji reading cannot align kana-by-kana; segmenting it
+        // would dump the whole romaji over the first kanji compound.
+        if (reading.orEmpty().none { isKana(it) }) {
+            return listOf(RubySegment(base, null))
+        }
+
         return segmentWithReading(base, reading)
     }
 

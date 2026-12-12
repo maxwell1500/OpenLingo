@@ -81,11 +81,10 @@ class MainActivity : ComponentActivity() {
             val showRomaji = userProgress?.showRomaji ?: true
             val isJapanese = (userProgress?.activeCourseId ?: 1) == 2
 
-            val currentProgress by viewModel.userProgress.collectAsStateWithLifecycle()
-            val themeAccent = remember(currentProgress?.themeAccent) {
-                com.openlingo.app.ui.theme.ThemeAccent.fromName(currentProgress?.themeAccent)
+            val themeAccent = remember(userProgress?.themeAccent) {
+                com.openlingo.app.ui.theme.ThemeAccent.fromName(userProgress?.themeAccent)
             }
-            val useDarkTheme = when (com.openlingo.app.ui.theme.ThemeMode.fromName(currentProgress?.themeMode)) {
+            val useDarkTheme = when (com.openlingo.app.ui.theme.ThemeMode.fromName(userProgress?.themeMode)) {
                 com.openlingo.app.ui.theme.ThemeMode.LIGHT -> false
                 com.openlingo.app.ui.theme.ThemeMode.DARK -> true
                 else -> isSystemInDarkTheme()
@@ -314,6 +313,7 @@ class MainActivity : ComponentActivity() {
                                         viewModel.playVoice(src, fallbackText = fallback)
                                     },
                                     onBack = viewModel::closeGrammarDrills,
+                                    hapticsEnabled = userProgress?.hapticsEnabled != false,
                                 )
                             }
                             is ActiveScreen.Settings -> {

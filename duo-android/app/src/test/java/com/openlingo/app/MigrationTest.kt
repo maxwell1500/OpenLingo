@@ -141,13 +141,76 @@ class MigrationTest {
     }
 
     /**
+     * Minimal v15 fixture for MIGRATION_15_16 in isolation: only
+     * `challenge_progress` exists because the migration is run directly
+     * (no Room open, no schema validation of other tables). It carries the
+     * duplicate rows the old delete-then-insert path could leave behind.
+     */
+    private fun createV15Database() {
+        val db = SQLiteDatabase.openOrCreateDatabase(dbFile, null)
+        db.use {
+            it.execSQL("CREATE TABLE IF NOT EXISTS `challenge_progress` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `userId` TEXT NOT NULL, `challengeId` INTEGER NOT NULL, `completed` INTEGER NOT NULL, `synced` INTEGER NOT NULL, `lastSynced` INTEGER NOT NULL)")
+            it.execSQL("INSERT INTO `challenge_progress` (`userId`,`challengeId`,`completed`,`synced`,`lastSynced`) VALUES ('guest_local', 1001, 1, 0, 111)")
+            it.execSQL("INSERT INTO `challenge_progress` (`userId`,`challengeId`,`completed`,`synced`,`lastSynced`) VALUES ('guest_local', 1001, 1, 0, 112)")
+            it.execSQL("INSERT INTO `challenge_progress` (`userId`,`challengeId`,`completed`,`synced`,`lastSynced`) VALUES ('guest_local', 1002, 1, 0, 113)")
+            it.version = 15
+        }
+    }
+
+    @Test
+    fun `MIGRATION_15_16 alone collapses duplicate progress rows and adds the unique index`() {
+        createV15Database()
+        val helper = FrameworkSQLiteOpenHelperFactory().create(
+            SupportSQLiteOpenHelper.Configuration
+                .builder(ApplicationProvider.getApplicationContext())
+                .name(dbName)
+                .callback(
+                    object : SupportSQLiteOpenHelper.Callback(15) {
+                        override fun onCreate(db: SupportSQLiteDatabase) = Unit
+                        override fun onUpgrade(db: SupportSQLiteDatabase, oldVersion: Int, newVersion: Int) = Unit
+                    },
+                )
+                .build(),
+        )
+        val migrated = helper.writableDatabase
+        try {
+            OpenLingoDatabase.MIGRATION_15_16.migrate(migrated)
+
+            migrated.query("SELECT COUNT(*) FROM `challenge_progress` WHERE `userId` = 'guest_local' AND `challengeId` = 1001")
+                .use { cursor ->
+                    assertTrue(cursor.moveToFirst())
+                    assertEquals("duplicate progress rows survived MIGRATION_15_16", 1, cursor.getInt(0))
+                }
+
+            var found = false
+            migrated.query("PRAGMA index_list(`challenge_progress`)").use { cursor ->
+                val nameIndex = cursor.getColumnIndexOrThrow("name")
+                while (cursor.moveToNext()) {
+                    if (cursor.getString(nameIndex) == "index_challenge_progress_userId_challengeId") found = true
+                }
+            }
+            assertTrue("unique index missing after MIGRATION_15_16", found)
+
+            var rejected = false
+            try {
+                migrated.execSQL("INSERT INTO `challenge_progress` (`userId`,`challengeId`,`completed`,`synced`,`lastSynced`) VALUES ('guest_local', 1001, 1, 0, 114)")
+            } catch (_: android.database.SQLException) {
+                rejected = true
+            }
+            assertTrue("unique index accepted a duplicate progress row", rejected)
+        } finally {
+            helper.close()
+        }
+    }
+
+    /**
      * MIGRATION_14_15 on its own, against a v14 database that is already past
      * 12_13 and 13_14. The chain test above also runs it, but only as the third
      * of three steps; this one fails if 14_15 is broken in isolation - e.g. if
      * it were dropped from `addMigrations`, or if its column name drifted.
      */
     @Test
-    fun `a real v14 database upgrades to v15 and keeps the learner's data`() = runTest {
+    fun `a real v14 database upgrades to v16 and keeps the learner's data`() = runTest {
         createV14Database()
 
         val db = Room.databaseBuilder(
@@ -155,12 +218,12 @@ class MigrationTest {
             OpenLingoDatabase::class.java,
             dbName,
         )
-            .addMigrations(OpenLingoDatabase.MIGRATION_14_15)
+            .addMigrations(OpenLingoDatabase.MIGRATION_14_15, OpenLingoDatabase.MIGRATION_15_16)
             .allowMainThreadQueries()
             .build()
 
         try {
-            assertEquals(15, db.openHelper.readableDatabase.version)
+            assertEquals(16, db.openHelper.readableDatabase.version)
 
             val progress = db.userProgressDao().getUserProgressDirect("guest_local")
             assertTrue("learner progress row was lost", progress != null)
@@ -328,7 +391,7 @@ class MigrationTest {
     }
 
     @Test
-    fun `a real v12 database upgrades to v15 and keeps the learner's data`() = runTest {
+    fun `a real v12 database upgrades to v16 and keeps the learner's data`() = runTest {
         createV12Database()
 
         // Opening runs MIGRATION_12_13, MIGRATION_13_14 then MIGRATION_14_15,
@@ -343,12 +406,13 @@ class MigrationTest {
                 OpenLingoDatabase.MIGRATION_12_13,
                 OpenLingoDatabase.MIGRATION_13_14,
                 OpenLingoDatabase.MIGRATION_14_15,
+                OpenLingoDatabase.MIGRATION_15_16,
             )
             .allowMainThreadQueries()
             .build()
 
         try {
-            assertEquals(15, db.openHelper.readableDatabase.version)
+            assertEquals(16, db.openHelper.readableDatabase.version)
 
             // Pre-upgrade rows survived the ALTER TABLE chain untouched.
             val challenge = db.lessonDao().getChallengeById(1001)

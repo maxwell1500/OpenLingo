@@ -170,6 +170,7 @@ internal fun ExerciseScreen(
     // only thing left to pronounce is the correct answer, so the speaker falls
     // back to it through TTS instead of going silent on a blank src.
     val listenAudioSrc = challenge.audioSrc ?: listenAnswer?.audioSrc ?: ""
+    val exerciseScrollState = remember(challenge.id) { androidx.compose.foundation.ScrollState(0) }
 
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -256,7 +257,7 @@ internal fun ExerciseScreen(
                 // A kana match board is eight rows of tiles plus the prompt, the
                 // question and the rule card; without scroll the last rows sit
                 // under the bottom bar, where no tap can reach them.
-                .verticalScroll(rememberScrollState()),
+                .verticalScroll(exerciseScrollState),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             Spacer(modifier = Modifier.height(4.dp))
@@ -1122,7 +1123,7 @@ private fun OptionCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            if (showRomaji && !romaji.isNullOrBlank() && FuriganaParser.containsJapanese(text)) {
+            if (showRomaji && !romaji.isNullOrBlank() && FuriganaParser.containsJapanese(text) && romaji.any { FuriganaParser.isKana(it) }) {
                 FuriganaText(
                     text = text,
                     reading = romaji,
@@ -1164,191 +1165,3 @@ private fun OptionCard(
     }
 }
 
-@Composable
-private fun ExerciseBottomBar(
-    feedback: FeedbackState?,
-    hasSelection: Boolean,
-    isIntro: Boolean = false,
-    onCheck: () -> Unit,
-    onContinue: () -> Unit,
-) {
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        color = when (feedback) {
-            is FeedbackState.Correct -> Color(0xFFD7FFB8)
-            is FeedbackState.Incorrect -> Color(0xFFFFDFE0)
-            null -> MaterialTheme.colorScheme.surface
-            is FeedbackState.Intro -> MaterialTheme.colorScheme.surface
-        },
-        shadowElevation = 8.dp,
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .navigationBarsPadding()
-                .imePadding()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            when (feedback) {
-                is FeedbackState.Correct -> {
-                    androidx.compose.animation.AnimatedVisibility(
-                        visible = true,
-                        enter = scaleIn(animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy)) + fadeIn(),
-                    ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Text(text = "✓", fontSize = 24.sp, color = Color(0xFF2E9E6B), fontWeight = FontWeight.Bold)
-                        Column {
-                            Text(
-                                text = "Nicely done!",
-                                fontWeight = FontWeight.Bold,
-                                color = Color(0xFF2E9E6B),
-                                fontSize = 18.sp,
-                            )
-                            Text(
-                                text = "+${feedback.pointsGained} XP (saved to device)",
-                                fontSize = 13.sp,
-                                color = Color(0xFF46A302),
-                            )
-                            if (feedback.combo >= 3) {
-                                Text(
-                                    text = when {
-                                        feedback.combo >= 7 -> "Legendary! 🏆"
-                                        feedback.combo >= 5 -> "Unstoppable! ⚡"
-                                        else -> "On fire! 🔥"
-                                    },
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = Color(0xFFE67E22),
-                                )
-                            }
-                            if (feedback.streakRepaired) {
-                                Spacer(modifier = Modifier.height(4.dp))
-                                Text(
-                                    text = "🔥 Streak Repaired!",
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = Color(0xFFE67E22),
-                                )
-                            }
-                        }
-                    }
-                    }
-                    Button(
-                        onClick = onContinue,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(48.dp),
-                        shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E9E6B)),
-                    ) {
-                        Text(text = "CONTINUE", fontWeight = FontWeight.Bold)
-                    }
-                }
-                is FeedbackState.Incorrect -> {
-                    androidx.compose.animation.AnimatedVisibility(
-                        visible = true,
-                        enter = scaleIn(animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy)) + fadeIn(),
-                    ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Text(text = "✕", fontSize = 24.sp, color = Color(0xFFC0392B), fontWeight = FontWeight.Bold)
-                        // weight(1f): the hint is a full sentence, so the
-                        // column has to wrap rather than push the ✕ off-screen.
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = "Correct answer:",
-                                fontWeight = FontWeight.Bold,
-                                color = Color(0xFFC0392B),
-                                fontSize = 16.sp,
-                            )
-                            Text(
-                                text = feedback.correctAnswer,
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
-                            // WI-09: the error-specific sentence first — the
-                            // rule the *picked* answer broke, derived from that
-                            // option's errorTag and the challenge's focus. It
-                            // answers the learner's actual mistake, which
-                            // "Correct answer: X" on its own does not.
-                            feedback.hint?.let { hint ->
-                                Spacer(modifier = Modifier.height(6.dp))
-                                Text(
-                                    text = hint,
-                                    fontSize = 12.sp,
-                                    lineHeight = 16.sp,
-                                    fontWeight = FontWeight.Medium,
-                                    color = Color(0xFF8A3A3A),
-                                )
-                            }
-                            // WI-04c: on a rule-bearing challenge the rule is
-                            // restated here, so a typed answer that broke it is
-                            // explained at the moment it was broken. The hint
-                            // above and the rule below are the two halves:
-                            // what you did wrong, and what the rule is.
-                            feedback.ruleText?.let { rule ->
-                                Spacer(modifier = Modifier.height(6.dp))
-                                Text(
-                                    text = rule,
-                                    fontSize = 12.sp,
-                                    lineHeight = 16.sp,
-                                    color = Color(0xFF7A5C5C),
-                                )
-                            }
-                        }
-                    }
-                    }
-                    Button(
-                        onClick = onContinue,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(48.dp),
-                        shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFC0392B)),
-                    ) {
-                        Text(text = "CONTINUE", fontWeight = FontWeight.Bold)
-                    }
-                }
-                is FeedbackState.Intro -> {
-                    Button(
-                        onClick = onContinue,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(48.dp),
-                        shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E9E6B)),
-                    ) {
-                        Text(text = "CONTINUE", fontWeight = FontWeight.Bold)
-                    }
-                }
-                null -> {
-                    Button(
-                        onClick = { if (isIntro) onContinue() else onCheck() },
-                        enabled = if (isIntro) true else hasSelection,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(48.dp),
-                        shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = Color(0xFF2E9E6B),
-                            disabledContainerColor = Color(0xFFE5E5E5),
-                        ),
-                    ) {
-                        Text(
-                            text = if (isIntro) "CONTINUE" else "CHECK",
-                            fontWeight = FontWeight.Bold,
-                            color = if (isIntro || hasSelection) Color.White else Color(0xFFAFAFAF),
-                        )
-                    }
-                }
-            }
-        }
-    }
-}

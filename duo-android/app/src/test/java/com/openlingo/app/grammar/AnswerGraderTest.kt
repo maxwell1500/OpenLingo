@@ -81,4 +81,16 @@ class AnswerGraderTest {
     fun `extra words are rejected - production is not a containment check`() {
         assertFalse(AnswerGrader.matches("yo soy estudiante", listOf("soy")))
     }
+
+    @Test
+    fun `trailing sentence punctuation is forgiven`() {
+        assertTrue(AnswerGrader.matches("gracias.", listOf("gracias")))
+        assertTrue(AnswerGrader.matches("hola!", listOf("hola")))
+    }
+
+    @Test
+    fun `stacked combining marks on one Latin letter are all stripped`() {
+        val typed = "e\u0301\u0302"
+        assertTrue(AnswerGrader.matches(typed, listOf("é")))
+    }
 }

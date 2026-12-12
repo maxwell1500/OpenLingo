@@ -38,7 +38,7 @@ fun StrokeDrawingCanvas(
     val currentStroke = character.strokes.getOrNull(currentStrokeIndex)
 
     // Current finger drawing path
-    val userPoints = remember(currentStrokeIndex) { mutableStateListOf<Offset>() }
+    val userPoints = remember(character.character, currentStrokeIndex) { mutableStateListOf<Offset>() }
 
     Box(
         modifier = modifier
@@ -72,7 +72,7 @@ fun StrokeDrawingCanvas(
             )
 
             // 1. Draw all completed strokes in permanent dark Japanese ink
-            for (i in 0 until completedStrokes) {
+            for (i in 0 until minOf(completedStrokes, character.strokes.size)) {
                 val stroke = character.strokes[i]
                 if (stroke.points.size >= 2) {
                     val path = Path().apply {
@@ -183,7 +183,7 @@ fun StrokeDrawingCanvas(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .pointerInput(currentStrokeIndex) {
+                .pointerInput(character.character, currentStrokeIndex) {
                     if (currentStroke == null) return@pointerInput
 
                     detectDragGestures(
@@ -215,7 +215,7 @@ fun StrokeDrawingCanvas(
                                 val startDist = hypot(userStart.x - startGuide.x, userStart.y - startGuide.y)
                                 val endDist = hypot(userEnd.x - endGuide.x, userEnd.y - endGuide.y)
 
-                                val tolerance = 150f
+                                val tolerance = 0.15f * minOf(size.width, size.height)
                                 val isStartClose = startDist < tolerance
                                 val isEndClose = endDist < tolerance
 

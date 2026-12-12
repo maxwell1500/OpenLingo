@@ -75,6 +75,7 @@ fun StructureDrillScreen(
     onPlayVoice: (audioSrc: String, fallbackText: String) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    hapticsEnabled: Boolean = true,
 ) {
     // Null means "browsing the tables"; a non-null index means "quizzing that paradigm".
     var quizFocus by remember { mutableStateOf<String?>(null) }
@@ -282,6 +283,7 @@ private fun ParadigmQuiz(
     paradigm: Paradigm,
     onPlayVoice: (String, String) -> Unit,
     onExit: () -> Unit,
+    hapticsEnabled: Boolean = true,
 ) {
     val context = LocalContext.current
     val entries = paradigm.entries
@@ -426,9 +428,9 @@ private fun ParadigmQuiz(
                 val correct = entry.accepts(typed)
                 if (correct) {
                     correctCount += 1
-                    Haptics.correct(context)
+                    if (hapticsEnabled) Haptics.correct(context)
                 } else {
-                    Haptics.incorrect(context)
+                    if (hapticsEnabled) Haptics.incorrect(context)
                 }
             }
         },

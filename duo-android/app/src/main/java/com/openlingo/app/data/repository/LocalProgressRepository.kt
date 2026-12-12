@@ -105,6 +105,7 @@ class LocalProgressRepository(
     private val checkpointScoreDao = database.checkpointScoreDao()
     private val exerciseTypeStatsDao = database.exerciseTypeStatsDao()
     private val vocabScheduleDao = database.vocabScheduleDao()
+    private val backupManager = BackupManager(database, ::markChallengeCompletedOnce)
     private val seedMutex = Mutex()
 
     private val clockFlow: Flow<Long> = flow {
@@ -288,8 +289,7 @@ class LocalProgressRepository(
      * next one locked. Delete this learner's row for the challenge, then insert.
      */
     private suspend fun markChallengeCompletedOnce(challengeId: Int) {
-        challengeProgressDao.clearChallengeFor(GUEST_USER_ID, challengeId)
-        challengeProgressDao.markChallengeCompleted(
+        challengeProgressDao.insertProgressOnce(
             ChallengeProgressEntity(
                 userId = GUEST_USER_ID,
                 challengeId = challengeId,
@@ -305,19 +305,25 @@ class LocalProgressRepository(
                 ?: UserProgressEntity(userId = GUEST_USER_ID, activeCourseId = 1, hearts = MAX_HEARTS, points = 0)
 
             val challenge = lessonDao.getChallengeById(challengeId)
-            // Track accuracy per exercise type
+            // Track accuracy per exercise type with one atomic UPDATE (the
+            // DAO's recordAttempt) instead of read-modify-write. Wrapping the
+            // whole answer in a Room transaction deadlocked the placement
+            // flow (single-connection database + Flow invalidation), so the
+            // remaining writes stay sequential: a process death mid-answer
+            // loses at most this one answer's later writes, never corrupts
+            // the counters.
             challenge?.let { c ->
                 val typeName = c.type.rawValue
-                val currentStats = exerciseTypeStatsDao.getStatsForType(typeName)
-                val newAttempts = (currentStats?.attempts ?: 0) + 1
-                val newCorrect = (currentStats?.correct ?: 0) + if (isCorrect) 1 else 0
-                exerciseTypeStatsDao.upsertStats(
-                    ExerciseTypeStatsEntity(
-                        type = typeName,
-                        attempts = newAttempts,
-                        correct = newCorrect,
+                val updated = exerciseTypeStatsDao.recordAttempt(typeName, if (isCorrect) 1 else 0)
+                if (updated == 0) {
+                    exerciseTypeStatsDao.upsertStats(
+                        ExerciseTypeStatsEntity(
+                            type = typeName,
+                            attempts = 1,
+                            correct = if (isCorrect) 1 else 0,
+                        )
                     )
-                )
+                }
             }
 
             if (isCorrect) {
@@ -537,196 +543,9 @@ class LocalProgressRepository(
             seedInitialVocabSchedule()
         }
     }
-    /**
-     * Exports complete offline user progress to a structured JSON string.
-     */
-    suspend fun exportBackupJson(): String = withContext(Dispatchers.IO) {
-        val user = userProgressDao.getUserProgressDirect(GUEST_USER_ID)
-        val userBackup = user?.let {
-            UserProgressBackup(
-                points = it.points,
-                hearts = it.hearts,
-                streak = it.streak,
-                lastActiveDate = it.lastActiveDate,
-                showRomaji = it.showRomaji,
-                soundEnabled = it.soundEnabled,
-                hapticsEnabled = it.hapticsEnabled,
-                themeAccent = it.themeAccent,
-                themeMode = it.themeMode,
-                dailyQuestGoal = it.dailyQuestGoal,
-            )
-        }
-        val completed = challengeProgressDao.getCompletedChallengeIdsDirect(GUEST_USER_ID)
-        val mastery = characterMasteryDao.getAllMasteryDirect().map {
-            CharacterMasteryBackup(it.character, it.script, it.attempts, it.masteredAt)
-        }
-        val mistakes = mistakeDao.getAllMistakesDirect().map {
-            MistakeBackup(it.challengeId, it.lessonId, it.timestamp)
-        }
-        val daily = dailyActivityDao.getAllDailyActivityDirect().map {
-            DailyActivityBackup(it.date, it.xp)
-        }
-        val checkpoints = checkpointScoreDao.getAllScoresDirect(GUEST_USER_ID).map {
-            CheckpointScoreBackup(it.courseId, it.level, it.correct, it.total, it.timestamp)
-        }
-        val vocab = vocabScheduleDao.getAllVocabDirect().map {
-            VocabScheduleBackup(
-                id = it.id,
-                language = it.language,
-                foreign = it.foreign,
-                romaji = it.romaji,
-                translation = it.translation,
-                audioSrc = it.audioSrc,
-                category = it.category,
-                difficulty = it.difficulty,
-                stability = it.stability,
-                reps = it.reps,
-                lapses = it.lapses,
-                state = it.state,
-                lastReview = it.lastReview,
-                due = it.due,
-            )
-        }
-        val backup = OpenLingoBackup(
-            userProgress = userBackup,
-            completedChallengeIds = completed,
-            characterMastery = mastery,
-            mistakes = mistakes,
-            dailyActivity = daily,
-            checkpointScores = checkpoints,
-            vocabSchedule = vocab,
-        )
-        BackupJson.format.encodeToString(OpenLingoBackup.serializer(), backup)
-    }
+    suspend fun exportBackupJson(): String = backupManager.exportBackupJson()
 
-    /**
-     * Restores offline progress from a valid OpenLingo backup JSON string.
-     */
-    suspend fun importBackupJson(jsonString: String): Result<Unit> = withContext(Dispatchers.IO) {
-        runCatching {
-            require(jsonString.length <= 5_000_000) { "backup too large" }
-            val backup = BackupJson.format.decodeFromString(OpenLingoBackup.serializer(), jsonString)
-            val progress = backup.userProgress
-            require(progress == null || progress.hearts in 0..MAX_HEARTS) {
-                "backup hearts must be between 0 and $MAX_HEARTS"
-            }
-            require((progress?.points ?: 0) >= 0) { "backup points cannot be negative" }
-            require((progress?.streak ?: 1) > 0) { "backup streak must be positive" }
-            require(progress == null || progress.dailyQuestGoal in DAILY_QUEST_XP_OPTIONS) {
-                "backup daily goal must be one of $DAILY_QUEST_XP_OPTIONS"
-            }
-            require(backup.version in 1..2) { "unsupported backup version ${backup.version}" }
-            require(progress == null || runCatching { java.time.LocalDate.parse(progress.lastActiveDate) }.isSuccess) {
-                "backup lastActiveDate is not a valid date"
-            }
-            require(backup.vocabSchedule.all { it.difficulty.isFinite() && it.stability.isFinite() && it.difficulty in 1.0..10.0 && it.stability > 0.0 }) {
-                "backup contains invalid FSRS values"
-            }
-            // One transaction: a failed or interrupted restore must leave the
-            // previous progress intact, not half-cleared.
-            database.withTransaction {
-
-            backup.userProgress?.let { u ->
-                val current = userProgressDao.getUserProgressDirect(GUEST_USER_ID)
-                userProgressDao.upsertUserProgress(
-                    UserProgressEntity(
-                        userId = GUEST_USER_ID,
-                        userName = current?.userName ?: "Guest Learner",
-                        activeCourseId = current?.activeCourseId ?: 1,
-                        hearts = u.hearts,
-                        points = u.points,
-                        streak = u.streak,
-                        lastActiveDate = u.lastActiveDate,
-                        showRomaji = u.showRomaji,
-                        soundEnabled = u.soundEnabled,
-                        hapticsEnabled = u.hapticsEnabled,
-                        themeAccent = u.themeAccent,
-                        themeMode = u.themeMode,
-                        dailyQuestGoal = u.dailyQuestGoal,
-                    )
-                )
-            }
-
-            challengeProgressDao.clearProgressForUser(GUEST_USER_ID)
-            backup.completedChallengeIds.forEach { id ->
-                markChallengeCompletedOnce(id)
-            }
-
-            characterMasteryDao.clearAllMastery()
-            backup.characterMastery.forEach { m ->
-                characterMasteryDao.upsertMastery(
-                    CharacterMasteryEntity(
-                        character = m.character,
-                        script = m.script,
-                        attempts = m.attempts,
-                        masteredAt = m.masteredAt,
-                    )
-                )
-            }
-
-            mistakeDao.clearAllMistakes()
-            backup.mistakes.forEach { mist ->
-                mistakeDao.upsertMistake(
-                    MistakeEntity(
-                        challengeId = mist.challengeId,
-                        lessonId = mist.lessonId,
-                        timestamp = mist.timestamp,
-                    )
-                )
-            }
-
-            // An import restores an absolute total, not a delta. `addXp` is the
-            // answering path's accumulator, so restoring through it added the
-            // exported XP on top of the row that was already there: a learner
-            // who reset and then restored ended up with double the day's XP and
-            // a quest reading higher than the points they actually have. The
-            // table is replaced wholesale, like mistakes, mastery and
-            // checkpoints above it.
-            dailyActivityDao.clearAllActivity()
-            backup.dailyActivity.forEach { d ->
-                dailyActivityDao.putDay(
-                    com.openlingo.app.data.local.entities.DailyActivityEntity(d.date, d.xp),
-                )
-            }
-
-            checkpointScoreDao.clearAllScoresForUser(GUEST_USER_ID)
-            backup.checkpointScores.forEach { cp ->
-                checkpointScoreDao.insert(
-                    com.openlingo.app.data.local.entities.CheckpointScoreEntity(
-                        userId = GUEST_USER_ID,
-                        courseId = cp.courseId,
-                        level = cp.level,
-                        correct = cp.correct,
-                        total = cp.total,
-                        timestamp = cp.timestamp,
-                    )
-                )
-            }
-
-            // The deck is replaced, not merged: auto-created cards from later
-            // lessons must not survive a restore of an older backup.
-            vocabScheduleDao.clearAll()
-            backup.vocabSchedule.map { vs ->
-                VocabScheduleEntity(
-                    id = vs.id,
-                    language = vs.language,
-                    foreign = vs.foreign,
-                    romaji = vs.romaji,
-                    translation = vs.translation,
-                    audioSrc = vs.audioSrc,
-                    category = vs.category,
-                    difficulty = vs.difficulty,
-                    stability = vs.stability,
-                    reps = vs.reps,
-                    lapses = vs.lapses,
-                    state = vs.state,
-                    lastReview = vs.lastReview,
-                    due = vs.due,
-                )
-            }.let { cards -> if (cards.isNotEmpty()) vocabScheduleDao.upsertAll(cards) }
-            }
-        }
-    }
+    suspend fun importBackupJson(jsonString: String): Result<Unit> = backupManager.importBackupJson(jsonString)
 
     /**
      * Turns a first correct answer into a review card, so the FSRS schedule grows
@@ -895,6 +714,23 @@ class LocalProgressRepository(
         withContext(Dispatchers.IO) {
             val challenges = lessonDao.getChallengesForUnits(unitIds)
             challenges.map { challenge ->
+                ChallengeWithOptions(
+                    challenge = challenge,
+                    options = lessonDao.getOptionsForChallenge(challenge.id),
+                    isCompleted = false,
+                )
+            }
+        }
+
+    /**
+     * Challenges by ID, with options loaded. Used by the words-met derivation,
+     * which reacts to every newly completed challenge and must not reload
+     * every unit's challenges to do it.
+     */
+    suspend fun getChallengesWithOptionsByIds(ids: Collection<Int>): List<ChallengeWithOptions> =
+        withContext(Dispatchers.IO) {
+            if (ids.isEmpty()) return@withContext emptyList()
+            lessonDao.getChallengesByIds(ids.toList()).map { challenge ->
                 ChallengeWithOptions(
                     challenge = challenge,
                     options = lessonDao.getOptionsForChallenge(challenge.id),

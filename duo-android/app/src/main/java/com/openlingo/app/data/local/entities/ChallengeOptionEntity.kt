@@ -29,6 +29,7 @@ data class ChallengeOptionEntity(
      * - WRONG_COPULA: Spanish picked the wrong copula, ser where estar belongs or
      *   the other way round. That is a usage choice, not a register or a person.
      * - WRONG_CLASSIFIER: right numeral, wrong Japanese counter.
+     * - WRONG_GENDER: right noun, wrong Spanish article gender (la ojo for el ojo).
      * - WRONG_REGISTER: right grammar, wrong politeness level (です vs だ,
      *   います vs いく, a plain imperative where a polite request is due, and
      *   Spanish quiero where me gustaría is what the frame asks for).

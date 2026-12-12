@@ -143,9 +143,9 @@ object LearnerVocabulary {
         completedChallengeIds: Set<Int>,
     ): List<UnitWord> {
         if (units.isEmpty() || completedChallengeIds.isEmpty()) return emptyList()
-        val taught = repository.getChallengesForUnits(units.map { it.unit.id })
-            .filter { it.challenge.id in completedChallengeIds }
+        val taught = repository.getChallengesWithOptionsByIds(completedChallengeIds)
         return bucketByUnit(taught, units).values.flatten()
+            .distinctBy { it.term.trim().lowercase() }
     }
 }
 

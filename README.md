@@ -171,8 +171,8 @@ This is the portability mechanism that replaces any server-side sync.
 
 ### Handoff checklist
 
-- Release tag `v1.7.2`, versionCode 11; signed APK asset `OpenLingo-1.7.2.apk`, cert `CN=OpenLingo, O=OpenLingo FOSS`, SHA-256 `d6d4eca02227ca10f8e674df54cb49c1c340839770dfcaaa93a9f132a80b8f34`. Documentation may have later doc-only commits.
-- From `duo-android/`, run `cmd.exe /c gradlew.bat :app:testDebugUnitTest --rerun-tasks`; expect 253 tests, 22 classes, 0 failures/errors/skipped. Read totals from `app/build/test-results/testDebugUnitTest/`, not the console. CI also runs `:app:lintDebug` (0 errors).
+- Release tag `v1.7.3`, versionCode 12; signed APK asset `OpenLingo-1.7.3.apk`, cert `CN=OpenLingo, O=OpenLingo FOSS`, SHA-256 `d6d4eca02227ca10f8e674df54cb49c1c340839770dfcaaa93a9f132a80b8f34`. Documentation may have later doc-only commits.
+- From `duo-android/`, run `cmd.exe /c gradlew.bat :app:testDebugUnitTest --rerun-tasks`; expect 256 tests, 22 classes, 0 failures/errors/skipped. Read totals from `app/build/test-results/testDebugUnitTest/`, not the console. CI also runs `:app:lintDebug` (0 errors).
 - From `duo-android/`, `cmd.exe /c gradlew.bat :app:assembleRelease` requires the gitignored `keystore.properties`; a debug-signed release is only possible with explicit `-PallowDebugSigning`.
 - Corpus contract: 36 units / 93 lessons / 810 challenges / 38 held-out; 722 Spanish and 631 Japanese lesson-path headwords; 299 production challenges.
 - Still open: F-Droid MR submission, Samsung SM-S948U device smoke, real TalkBack pass, venv consolidation outside the repo, and curriculum breadth (~2,000 ES / ~800 JA target).

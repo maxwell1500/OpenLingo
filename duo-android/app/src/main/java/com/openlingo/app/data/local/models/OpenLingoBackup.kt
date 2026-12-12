@@ -14,6 +14,7 @@ data class OpenLingoBackup(
     val dailyActivity: List<DailyActivityBackup> = emptyList(),
     val checkpointScores: List<CheckpointScoreBackup> = emptyList(),
     val vocabSchedule: List<VocabScheduleBackup> = emptyList(),
+    val exerciseTypeStats: List<ExerciseTypeStatsBackup> = emptyList(),
 )
 
 @Serializable
@@ -32,6 +33,19 @@ data class UserProgressBackup(
      * setting restores the quest the learner actually had: the fixed 30 XP one.
      */
     val dailyQuestGoal: Int = 30,
+    /** Course chosen at export time; old backups default to Spanish (1). */
+    val activeCourseId: Int = 1,
+    val brokenStreak: Int = 0,
+    val onboardingSeen: Boolean = false,
+    /** Null in old backups: import keeps the current device's name then. */
+    val userName: String? = null,
+)
+
+@Serializable
+data class ExerciseTypeStatsBackup(
+    val type: String,
+    val attempts: Int,
+    val correct: Int,
 )
 
 @Serializable

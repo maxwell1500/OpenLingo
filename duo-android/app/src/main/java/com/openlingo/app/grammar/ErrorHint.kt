@@ -45,6 +45,7 @@ object ErrorHint {
         "WRONG_FORM",
         "WRONG_COPULA",
         "WRONG_CLASSIFIER",
+        "WRONG_GENDER",
         "WRONG_REGISTER",
         UNRELATED,
     )
@@ -400,6 +401,7 @@ object ErrorHint {
         "WRONG_FORM" -> "${quote(chosen)} is a different form of the verb."
         "WRONG_COPULA" -> "${quote(chosen)} is the wrong choice of “to be” for this sentence."
         "WRONG_CLASSIFIER" -> "${quote(chosen)} pairs the right number with the wrong counter."
+        "WRONG_GENDER" -> "${quote(chosen)} has the wrong gender — Spanish nouns pair with el or la (un or una), and that pairing is part of the word."
         "WRONG_REGISTER" -> "${quote(chosen)} is grammatical, but the wrong level of politeness."
         UNRELATED -> "${quote(chosen)} is a different word altogether — this is not a grammar slip."
         else -> null

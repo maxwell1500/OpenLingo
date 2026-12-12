@@ -46,6 +46,7 @@ object AnswerGrader {
      */
     fun normalize(input: String): String {
         val collapsed = input.trim().replace(WHITESPACE_RUN, " ")
+            .trimEnd('.', '!', '?', '…')
         val folded = Normalizer.normalize(collapsed, Normalizer.Form.NFKC)
         val decomposed = Normalizer.normalize(folded, Normalizer.Form.NFD)
         val withoutLatinMarks = StringBuilder(decomposed.length)
@@ -54,7 +55,11 @@ object AnswerGrader {
                 // Keep the mark when it belongs to a non-Latin letter: dropping
                 // the dakuten in か + ゙ would make が and か compare equal, which
                 // is a real Japanese word contrast, not a keyboard artefact.
-                val base = decomposed.take(index).lastOrNull { !it.isWhitespace() }
+                // Walk back past earlier marks to the real base letter: the
+                // neighbour behind a second mark is the first mark, not it.
+                val base = decomposed.take(index).lastOrNull {
+                    !it.isWhitespace() && Character.getType(it) != Character.NON_SPACING_MARK.toInt()
+                }
                 if (base != null && Character.UnicodeScript.of(base.code) == Character.UnicodeScript.LATIN) {
                     continue
                 }

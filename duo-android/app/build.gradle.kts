@@ -40,8 +40,8 @@ android {
         applicationId = "com.openlingo.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 11
-        versionName = "1.7.2"
+        versionCode = 12
+        versionName = "1.7.3"
     }
 
     signingConfigs {
@@ -59,9 +59,12 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
-            // No proguardFiles: shrinking is off, so referencing a rules file
-            // only invents a build break for whoever enables it next.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
             // With a keystore this is the release key. Without one it is the debug
             // key, which the guard below only permits when a developer asks for it
             // explicitly with -PallowDebugSigning — never silently.
@@ -86,6 +89,10 @@ android {
         compose = true
         buildConfig = true
     }
+}
+
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
 }
 
 // A debug-signed release is the worst possible failure mode: same artifact name,

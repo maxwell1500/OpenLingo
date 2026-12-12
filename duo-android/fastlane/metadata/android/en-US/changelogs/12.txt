@@ -1,0 +1,1 @@
+Japanese reading text, stroke practice, settings scroll, and dark mode fixed; backups now restore your course and stats; the app is about half the size.

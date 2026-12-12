@@ -14,7 +14,7 @@ State flows in one direction:
 │  MainViewModel ──── reads ──── LocalProgressRepository     │
 │                                  │  (suspend / Flow ops)    │
 │                                  ▼                          │
-│                      OpenLingoDatabase (Room v15)          │
+│                      OpenLingoDatabase (Room v16)          │
 │     courses · units · lessons · challenges ·               │
 │     challenge_options · user_progress ·                    │
 │     challenge_progress · character_mastery ·               │
@@ -25,7 +25,7 @@ State flows in one direction:
 
 `OpenLingoApplication.onCreate` initializes the repository (seed + day rollover), arms the `AlarmManager` midnight reset and the 7 PM reminder, and refreshes the widget on resume.
 
-## 2. Persistence (Room v15)
+## 2. Persistence (Room v16)
 
 `OpenLingoDatabase` (`openlingo_local.db`) exposes thirteen tables:
 
@@ -57,7 +57,8 @@ Migrations preserve user data (all additive — `ADD COLUMN` / `CREATE TABLE IF 
 - `11 → 12` creates `exercise_type_stats`
 - `12 → 13` adds `grammaticalFocus`, `ruleText`, `acceptedAnswers` to `challenges` and `errorTag` to `challenge_options`
 - `13 → 14` adds `heldOut` to `challenges` (default `0`)
-- `14 → 15` adds `dailyQuestGoal` to `user_progress` (default `30`) — current version
+- `14 → 15` adds `dailyQuestGoal` to `user_progress` (default `30`)
+- `15 → 16` adds the unique `(userId, challengeId)` index on `challenge_progress`, collapsing duplicate rows first — current version. Schema is exported (`exportSchema = true`, schemas under `app/schemas/`)
 
 ### 2.1 Which vocabulary count is which
 
@@ -135,12 +136,12 @@ All alarms are local `AlarmManager` `RTC_WAKEUP` intents — no FCM, no network:
 
 ## 10. Tests
 
-The test suite is pure JVM — Robolectric, so no emulator — across 22 classes and 253 tests (0 failures). Android Lint (`:app:lintDebug`, 0 errors) runs in CI alongside the tests. Most classes use `Room.inMemoryDatabaseBuilder`, which builds the current schema directly and never runs a migration; `MigrationTest` instead writes real on-disk v12 and v14 database files and opens them through Room, so the migrations are exercised against a real upgrade:
+The test suite is pure JVM — Robolectric, so no emulator — across 22 classes and 256 tests (0 failures). Android Lint (`:app:lintDebug`, 0 errors) runs in CI alongside the tests. Most classes use `Room.inMemoryDatabaseBuilder`, which builds the current schema directly and never runs a migration; `MigrationTest` instead writes real on-disk v12 and v14 database files and opens them through Room, so the migrations are exercised against a real upgrade:
 
 - `CurriculumStructureTest`, `CurriculumIntroTest`, `CurriculumGrammarTest`, `CurriculumAudioTest`, `CurriculumHeldOutTest` — the split successors of the old kitchen-sink integrity test: global ID uniqueness, foreign keys, contiguous order indexes, answerability, INTRO-before-grading, grammar tags, audio existence, and per-level held-out pools.
 - `LocalProgressRepositoryTest` — seeding, day rollover, streaks/repair, hearts, backup export/import, transactional restore, FSRS card creation/dedupe/live due state.
 - `AchievementsTest` — achievement unlock logic.
-- `MigrationTest` — real on-disk upgrades: v12 → v15 through the whole chain, `MIGRATION_14_15` alone from v14, and `MIGRATION_12_13` alone from v12.
+- `MigrationTest` — real on-disk upgrades: v12 → v16 through the whole chain, `MIGRATION_14_15` alone from v14, `MIGRATION_15_16` alone from v15 (duplicate collapse + unique index), and `MIGRATION_12_13` alone from v12.
 - `DictionaryIndexTest`, `DictionaryRepositoryTest` — the offline dictionary's index and its database-backed lookups.
 - `UnitVocabularyIndexTest` — the per-unit vocabulary list joined to `vocab_schedule`.
 - `FsrsSchedulerTest`, `LessonProgressionTest`, `PlacementFlowTest` — scheduling weights, lesson/retry flow, and placement/checkpoint isolation.

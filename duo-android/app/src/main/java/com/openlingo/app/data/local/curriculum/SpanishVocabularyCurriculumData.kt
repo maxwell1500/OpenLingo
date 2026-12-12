@@ -63,63 +63,63 @@ object SpanishVocabularyCurriculumData {
                 option(id = 901210, text = "la quemadura", correct = true)
                 option(id = 901211, text = "the burn", correct = true)
             }
-            challenge(id = 90080, lessonId = 900, type = ChallengeType.SELECT, question = "Which one means 'the eye'?", orderIndex = 4, grammaticalFocus = "es.vocab.everyday_life", ruleText = " el ojo is the answer. la ojo is the wrong person or number for the slot. los ojo is the wrong person or number for the slot. el ojos is the wrong person or number for the slot.") {
+            challenge(id = 90080, lessonId = 900, type = ChallengeType.SELECT, question = "Which one means 'the eye'?", orderIndex = 4, grammaticalFocus = "es.vocab.everyday_life", ruleText = " el ojo is the answer. la ojo is the wrong gender for the slot. los ojo is the wrong person or number for the slot. el ojos is the wrong person or number for the slot.") {
                 option(id = 901600, text = "el ojo", correct = true)
-                option(id = 901601, text = "la ojo", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 901601, text = "la ojo", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 901602, text = "los ojo", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 901603, text = "el ojos", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 90100, lessonId = 900, type = ChallengeType.SELECT, question = "Which one means 'the ear'?", orderIndex = 5, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la oreja is the answer. el oreja is the wrong person or number for the slot. las oreja is the wrong person or number for the slot. la orejas is the wrong person or number for the slot.") {
+            challenge(id = 90100, lessonId = 900, type = ChallengeType.SELECT, question = "Which one means 'the ear'?", orderIndex = 5, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la oreja is the answer. el oreja is the wrong gender for the slot. las oreja is the wrong person or number for the slot. la orejas is the wrong person or number for the slot.") {
                 option(id = 902000, text = "la oreja", correct = true)
-                option(id = 902001, text = "el oreja", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 902001, text = "el oreja", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 902002, text = "las oreja", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 902003, text = "la orejas", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 90120, lessonId = 900, type = ChallengeType.SELECT, question = "Which one means 'the mouth'?", orderIndex = 6, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la boca is the answer. el boca is the wrong person or number for the slot. las boca is the wrong person or number for the slot. la bocas is the wrong person or number for the slot.") {
+            challenge(id = 90120, lessonId = 900, type = ChallengeType.SELECT, question = "Which one means 'the mouth'?", orderIndex = 6, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la boca is the answer. el boca is the wrong gender for the slot. las boca is the wrong person or number for the slot. la bocas is the wrong person or number for the slot.") {
                 option(id = 902400, text = "la boca", correct = true)
-                option(id = 902401, text = "el boca", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 902401, text = "el boca", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 902402, text = "las boca", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 902403, text = "la bocas", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 90140, lessonId = 900, type = ChallengeType.SELECT, question = "Which one means 'the nose'?", orderIndex = 7, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la nariz is the answer. el nariz is the wrong person or number for the slot. las nariz is the wrong person or number for the slot. la noses is the wrong person or number for the slot.") {
+            challenge(id = 90140, lessonId = 900, type = ChallengeType.SELECT, question = "Which one means 'the nose'?", orderIndex = 7, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la nariz is the answer. el nariz is the wrong gender for the slot. las nariz is the wrong person or number for the slot. la noses is the wrong person or number for the slot.") {
                 option(id = 902800, text = "la nariz", correct = true)
-                option(id = 902801, text = "el nariz", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 902801, text = "el nariz", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 902802, text = "las nariz", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 902803, text = "la noses", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 90160, lessonId = 900, type = ChallengeType.SELECT, question = "Which one means 'the forehead'?", orderIndex = 8, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la frente is the answer. el frente is the wrong person or number for the slot. las frente is the wrong person or number for the slot. la frentes is the wrong person or number for the slot.") {
+            challenge(id = 90160, lessonId = 900, type = ChallengeType.SELECT, question = "Which one means 'the forehead'?", orderIndex = 8, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la frente is the answer. el frente is the wrong gender for the slot. las frente is the wrong person or number for the slot. la frentes is the wrong person or number for the slot.") {
                 option(id = 903200, text = "la frente", correct = true)
-                option(id = 903201, text = "el frente", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 903201, text = "el frente", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 903202, text = "las frente", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 903203, text = "la frentes", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 90180, lessonId = 900, type = ChallengeType.SELECT, question = "Which one means 'the cheek'?", orderIndex = 9, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la mejilla is the answer. el mejilla is the wrong person or number for the slot. las mejilla is the wrong person or number for the slot. la mejillas is the wrong person or number for the slot.") {
+            challenge(id = 90180, lessonId = 900, type = ChallengeType.SELECT, question = "Which one means 'the cheek'?", orderIndex = 9, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la mejilla is the answer. el mejilla is the wrong gender for the slot. las mejilla is the wrong person or number for the slot. la mejillas is the wrong person or number for the slot.") {
                 option(id = 903600, text = "la mejilla", correct = true)
-                option(id = 903601, text = "el mejilla", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 903601, text = "el mejilla", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 903602, text = "las mejilla", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 903603, text = "la mejillas", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 90200, lessonId = 900, type = ChallengeType.SELECT, question = "Which one means 'the hip'?", orderIndex = 10, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la cadera is the answer. el cadera is the wrong person or number for the slot. las cadera is the wrong person or number for the slot. la caderas is the wrong person or number for the slot.") {
+            challenge(id = 90200, lessonId = 900, type = ChallengeType.SELECT, question = "Which one means 'the hip'?", orderIndex = 10, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la cadera is the answer. el cadera is the wrong gender for the slot. las cadera is the wrong person or number for the slot. la caderas is the wrong person or number for the slot.") {
                 option(id = 904000, text = "la cadera", correct = true)
-                option(id = 904001, text = "el cadera", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 904001, text = "el cadera", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 904002, text = "las cadera", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 904003, text = "la caderas", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 90220, lessonId = 900, type = ChallengeType.SELECT, question = "Which one means 'the calf'?", orderIndex = 11, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la pantorrilla is the answer. el pantorrilla is the wrong person or number for the slot. las pantorrilla is the wrong person or number for the slot. la pantorrillas is the wrong person or number for the slot.") {
+            challenge(id = 90220, lessonId = 900, type = ChallengeType.SELECT, question = "Which one means 'the calf'?", orderIndex = 11, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la pantorrilla is the answer. el pantorrilla is the wrong gender for the slot. las pantorrilla is the wrong person or number for the slot. la pantorrillas is the wrong person or number for the slot.") {
                 option(id = 904400, text = "la pantorrilla", correct = true)
-                option(id = 904401, text = "el pantorrilla", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 904401, text = "el pantorrilla", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 904402, text = "las pantorrilla", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 904403, text = "la pantorrillas", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 90240, lessonId = 900, type = ChallengeType.SELECT, question = "Which one means 'the white coat'?", orderIndex = 12, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la bata blanca is the answer. el bata blanca is the wrong person or number for the slot. la bata blancos is a form of the word that cannot fill the slot. la bata blancas is a form of the word that cannot fill the slot.") {
+            challenge(id = 90240, lessonId = 900, type = ChallengeType.SELECT, question = "Which one means 'the white coat'?", orderIndex = 12, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la bata blanca is the answer. el bata blanca is the wrong gender for the slot. la bata blancos is a form of the word that cannot fill the slot. la bata blancas is a form of the word that cannot fill the slot.") {
                 option(id = 904800, text = "la bata blanca", correct = true)
-                option(id = 904801, text = "el bata blanca", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 904801, text = "el bata blanca", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 904802, text = "la bata blancos", correct = false, errorTag = "WRONG_FORM")
                 option(id = 904803, text = "la bata blancas", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 90260, lessonId = 900, type = ChallengeType.SELECT, question = "Which one means 'a serious wound'?", orderIndex = 13, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la herida grave is the answer. el herida grave is the wrong person or number for the slot. la herida graves is a form of the word that cannot fill the slot. la herida gravísimo is a form of the word that cannot fill the slot.") {
+            challenge(id = 90260, lessonId = 900, type = ChallengeType.SELECT, question = "Which one means 'a serious wound'?", orderIndex = 13, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la herida grave is the answer. el herida grave is the wrong gender for the slot. la herida graves is a form of the word that cannot fill the slot. la herida gravísimo is a form of the word that cannot fill the slot.") {
                 option(id = 905200, text = "la herida grave", correct = true)
-                option(id = 905201, text = "el herida grave", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 905201, text = "el herida grave", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 905202, text = "la herida graves", correct = false, errorTag = "WRONG_FORM")
                 option(id = 905203, text = "la herida gravísimo", correct = false, errorTag = "WRONG_FORM")
             }
@@ -257,76 +257,76 @@ object SpanishVocabularyCurriculumData {
                 option(id = 921210, text = "la cortina", correct = true)
                 option(id = 921211, text = "the curtain", correct = true)
             }
-            challenge(id = 91080, lessonId = 901, type = ChallengeType.SELECT, question = "Which one means 'the garden'?", orderIndex = 4, grammaticalFocus = "es.vocab.everyday_life", ruleText = " el jardín is the answer. la jardín is the wrong person or number for the slot. los jardín is the wrong person or number for the slot. el jardines is the wrong person or number for the slot.") {
+            challenge(id = 91080, lessonId = 901, type = ChallengeType.SELECT, question = "Which one means 'the garden'?", orderIndex = 4, grammaticalFocus = "es.vocab.everyday_life", ruleText = " el jardín is the answer. la jardín is the wrong gender for the slot. los jardín is the wrong person or number for the slot. el jardines is the wrong person or number for the slot.") {
                 option(id = 921600, text = "el jardín", correct = true)
-                option(id = 921601, text = "la jardín", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 921601, text = "la jardín", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 921602, text = "los jardín", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 921603, text = "el jardines", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 91100, lessonId = 901, type = ChallengeType.SELECT, question = "Which one means 'the balcony'?", orderIndex = 5, grammaticalFocus = "es.vocab.everyday_life", ruleText = " el balcón is the answer. la balcón is the wrong person or number for the slot. el balcones is the wrong person or number for the slot. los balcón is the wrong person or number for the slot.") {
+            challenge(id = 91100, lessonId = 901, type = ChallengeType.SELECT, question = "Which one means 'the balcony'?", orderIndex = 5, grammaticalFocus = "es.vocab.everyday_life", ruleText = " el balcón is the answer. la balcón is the wrong gender for the slot. el balcones is the wrong person or number for the slot. los balcón is the wrong person or number for the slot.") {
                 option(id = 922000, text = "el balcón", correct = true)
-                option(id = 922001, text = "la balcón", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 922001, text = "la balcón", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 922002, text = "el balcones", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 922003, text = "los balcón", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 91120, lessonId = 901, type = ChallengeType.SELECT, question = "Which one means 'the mailbox'?", orderIndex = 6, grammaticalFocus = "es.vocab.everyday_life", ruleText = " el buzón is the answer. la buzón is the wrong person or number for the slot. los buzón is the wrong person or number for the slot. el buzones is the wrong person or number for the slot.") {
+            challenge(id = 91120, lessonId = 901, type = ChallengeType.SELECT, question = "Which one means 'the mailbox'?", orderIndex = 6, grammaticalFocus = "es.vocab.everyday_life", ruleText = " el buzón is the answer. la buzón is the wrong gender for the slot. los buzón is the wrong person or number for the slot. el buzones is the wrong person or number for the slot.") {
                 option(id = 922400, text = "el buzón", correct = true)
-                option(id = 922401, text = "la buzón", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 922401, text = "la buzón", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 922402, text = "los buzón", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 922403, text = "el buzones", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 91140, lessonId = 901, type = ChallengeType.SELECT, question = "Which one means 'the door'?", orderIndex = 7, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la puerta is the answer. el puerta is the wrong person or number for the slot. las puertas is the wrong person or number for the slot. los puerta is the wrong person or number for the slot.") {
+            challenge(id = 91140, lessonId = 901, type = ChallengeType.SELECT, question = "Which one means 'the door'?", orderIndex = 7, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la puerta is the answer. el puerta is the wrong gender for the slot. las puertas is the wrong person or number for the slot. los puerta is the wrong person or number for the slot.") {
                 option(id = 922800, text = "la puerta", correct = true)
-                option(id = 922801, text = "el puerta", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 922801, text = "el puerta", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 922802, text = "las puertas", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 922803, text = "los puerta", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 91160, lessonId = 901, type = ChallengeType.SELECT, question = "Which one means 'the bookshelf'?", orderIndex = 8, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la estantería is the answer. el estantería is the wrong person or number for the slot. la estanterías is the wrong person or number for the slot. los estantería is the wrong person or number for the slot.") {
+            challenge(id = 91160, lessonId = 901, type = ChallengeType.SELECT, question = "Which one means 'the bookshelf'?", orderIndex = 8, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la estantería is the answer. el estantería is the wrong gender for the slot. la estanterías is the wrong person or number for the slot. los estantería is the wrong person or number for the slot.") {
                 option(id = 923200, text = "la estantería", correct = true)
-                option(id = 923201, text = "el estantería", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 923201, text = "el estantería", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 923202, text = "la estanterías", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 923203, text = "los estantería", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 91180, lessonId = 901, type = ChallengeType.SELECT, question = "Which one means 'the screen'?", orderIndex = 9, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la pantalla is the answer. el pantalla is the wrong person or number for the slot. la pantallas is the wrong person or number for the slot. los pantalla is the wrong person or number for the slot.") {
+            challenge(id = 91180, lessonId = 901, type = ChallengeType.SELECT, question = "Which one means 'the screen'?", orderIndex = 9, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la pantalla is the answer. el pantalla is the wrong gender for the slot. la pantallas is the wrong person or number for the slot. los pantalla is the wrong person or number for the slot.") {
                 option(id = 923600, text = "la pantalla", correct = true)
-                option(id = 923601, text = "el pantalla", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 923601, text = "el pantalla", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 923602, text = "la pantallas", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 923603, text = "los pantalla", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 91200, lessonId = 901, type = ChallengeType.SELECT, question = "Which one means 'a small kitchen'?", orderIndex = 10, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la cocina pequeña is the answer. la cocina pequeñas is a form of the word that cannot fill the slot. la cocina pequeño is a form of the word that cannot fill the slot. el cocina pequeña is the wrong person or number for the slot.") {
+            challenge(id = 91200, lessonId = 901, type = ChallengeType.SELECT, question = "Which one means 'a small kitchen'?", orderIndex = 10, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la cocina pequeña is the answer. la cocina pequeñas is a form of the word that cannot fill the slot. la cocina pequeño is a form of the word that cannot fill the slot. el cocina pequeña is the wrong gender for the slot.") {
                 option(id = 924000, text = "la cocina pequeña", correct = true)
                 option(id = 924001, text = "la cocina pequeñas", correct = false, errorTag = "WRONG_FORM")
                 option(id = 924002, text = "la cocina pequeño", correct = false, errorTag = "WRONG_FORM")
-                option(id = 924003, text = "el cocina pequeña", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 924003, text = "el cocina pequeña", correct = false, errorTag = "WRONG_GENDER")
             }
-            challenge(id = 91220, lessonId = 901, type = ChallengeType.SELECT, question = "Which one means 'a comfortable bed'?", orderIndex = 11, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la cama cómoda is the answer. la cama cómodo is a form of the word that cannot fill the slot. la cama cómodas is a form of the word that cannot fill the slot. el cama cómoda is the wrong person or number for the slot.") {
+            challenge(id = 91220, lessonId = 901, type = ChallengeType.SELECT, question = "Which one means 'a comfortable bed'?", orderIndex = 11, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la cama cómoda is the answer. la cama cómodo is a form of the word that cannot fill the slot. la cama cómodas is a form of the word that cannot fill the slot. el cama cómoda is the wrong gender for the slot.") {
                 option(id = 924400, text = "la cama cómoda", correct = true)
                 option(id = 924401, text = "la cama cómodo", correct = false, errorTag = "WRONG_FORM")
                 option(id = 924402, text = "la cama cómodas", correct = false, errorTag = "WRONG_FORM")
-                option(id = 924403, text = "el cama cómoda", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 924403, text = "el cama cómoda", correct = false, errorTag = "WRONG_GENDER")
             }
-            challenge(id = 91240, lessonId = 901, type = ChallengeType.SELECT, question = "Which one means 'a tiled floor'?", orderIndex = 12, grammaticalFocus = "es.vocab.everyday_life", ruleText = " el suelo de baldosa is the answer. el suelos de baldosa is the wrong person or number for the slot. el suelo de baldosas is a form of the word that cannot fill the slot. la suelo de baldosa is the wrong person or number for the slot.") {
+            challenge(id = 91240, lessonId = 901, type = ChallengeType.SELECT, question = "Which one means 'a tiled floor'?", orderIndex = 12, grammaticalFocus = "es.vocab.everyday_life", ruleText = " el suelo de baldosa is the answer. el suelos de baldosa is the wrong person or number for the slot. el suelo de baldosas is a form of the word that cannot fill the slot. la suelo de baldosa is the wrong gender for the slot.") {
                 option(id = 924800, text = "el suelo de baldosa", correct = true)
                 option(id = 924801, text = "el suelos de baldosa", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 924802, text = "el suelo de baldosas", correct = false, errorTag = "WRONG_FORM")
-                option(id = 924803, text = "la suelo de baldosa", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 924803, text = "la suelo de baldosa", correct = false, errorTag = "WRONG_GENDER")
             }
-            challenge(id = 91260, lessonId = 901, type = ChallengeType.SELECT, question = "Which one means 'a rented flat'?", orderIndex = 13, grammaticalFocus = "es.vocab.everyday_life", ruleText = " un piso alquilado is the answer. un piso alquilados is a form of the word that cannot fill the slot. una piso alquilado is the wrong person or number for the slot. un piso de alquilado is a form of the word that cannot fill the slot.") {
+            challenge(id = 91260, lessonId = 901, type = ChallengeType.SELECT, question = "Which one means 'a rented flat'?", orderIndex = 13, grammaticalFocus = "es.vocab.everyday_life", ruleText = " un piso alquilado is the answer. un piso alquilados is a form of the word that cannot fill the slot. una piso alquilado is the wrong gender for the slot. un piso de alquilado is a form of the word that cannot fill the slot.") {
                 option(id = 925200, text = "un piso alquilado", correct = true)
                 option(id = 925201, text = "un piso alquilados", correct = false, errorTag = "WRONG_FORM")
-                option(id = 925202, text = "una piso alquilado", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 925202, text = "una piso alquilado", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 925203, text = "un piso de alquilado", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 91280, lessonId = 901, type = ChallengeType.SELECT, question = "Which one means 'the landlord'?", orderIndex = 14, grammaticalFocus = "es.vocab.everyday_life", ruleText = " el casero is the answer. la casero is the wrong person or number for the slot. los casero is the wrong person or number for the slot. el caseros is the wrong person or number for the slot.") {
+            challenge(id = 91280, lessonId = 901, type = ChallengeType.SELECT, question = "Which one means 'the landlord'?", orderIndex = 14, grammaticalFocus = "es.vocab.everyday_life", ruleText = " el casero is the answer. la casero is the wrong gender for the slot. los casero is the wrong person or number for the slot. el caseros is the wrong person or number for the slot.") {
                 option(id = 925600, text = "el casero", correct = true)
-                option(id = 925601, text = "la casero", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 925601, text = "la casero", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 925602, text = "los casero", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 925603, text = "el caseros", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 91300, lessonId = 901, type = ChallengeType.SELECT, question = "Which one means 'a central heating system'?", orderIndex = 15, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la calefacción central is the answer. la calefacción centrales is a form of the word that cannot fill the slot. el calefacción central is the wrong person or number for the slot. la caléfacción central is a form of the word that cannot fill the slot.") {
+            challenge(id = 91300, lessonId = 901, type = ChallengeType.SELECT, question = "Which one means 'a central heating system'?", orderIndex = 15, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la calefacción central is the answer. la calefacción centrales is a form of the word that cannot fill the slot. el calefacción central is the wrong gender for the slot. la caléfacción central is a form of the word that cannot fill the slot.") {
                 option(id = 926000, text = "la calefacción central", correct = true)
                 option(id = 926001, text = "la calefacción centrales", correct = false, errorTag = "WRONG_FORM")
-                option(id = 926002, text = "el calefacción central", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 926002, text = "el calefacción central", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 926003, text = "la caléfacción central", correct = false, errorTag = "WRONG_FORM")
             }
             challenge(id = 91320, lessonId = 901, type = ChallengeType.CONJUGATE, question = "Which present form of poner goes with 'tú'?", orderIndex = 16, grammaticalFocus = "es.vocab.everyday_life", ruleText = "poner drops the e in the yo form, which is pongo, and the tú ending is -es: pones. pones is the answer. pongo is the wrong person or number for the slot. pone is the wrong person or number for the slot. ponemos is the wrong person or number for the slot.") {
@@ -451,65 +451,65 @@ object SpanishVocabularyCurriculumData {
                 option(id = 941210, text = "la panadería", correct = true)
                 option(id = 941211, text = "the bakery", correct = true)
             }
-            challenge(id = 92080, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'the waiter'?", orderIndex = 4, grammaticalFocus = "es.vocab.everyday_life", ruleText = " el camarero is the answer. la camarero is the wrong person or number for the slot. los camarero is the wrong person or number for the slot. el camareros is the wrong person or number for the slot.") {
+            challenge(id = 92080, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'the waiter'?", orderIndex = 4, grammaticalFocus = "es.vocab.everyday_life", ruleText = " el camarero is the answer. la camarero is the wrong gender for the slot. los camarero is the wrong person or number for the slot. el camareros is the wrong person or number for the slot.") {
                 option(id = 941600, text = "el camarero", correct = true)
-                option(id = 941601, text = "la camarero", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 941601, text = "la camarero", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 941602, text = "los camarero", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 941603, text = "el camareros", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 92100, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'the menu'?", orderIndex = 5, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la carta is the answer. el carta is the wrong person or number for the slot. las carta is the wrong person or number for the slot. la cartas is the wrong person or number for the slot.") {
+            challenge(id = 92100, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'the menu'?", orderIndex = 5, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la carta is the answer. el carta is the wrong gender for the slot. las carta is the wrong person or number for the slot. la cartas is the wrong person or number for the slot.") {
                 option(id = 942000, text = "la carta", correct = true)
-                option(id = 942001, text = "el carta", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 942001, text = "el carta", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 942002, text = "las carta", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 942003, text = "la cartas", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 92120, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'the tip'?", orderIndex = 6, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la propina is the answer. el propina is the wrong person or number for the slot. las propina is the wrong person or number for the slot. la propinas is the wrong person or number for the slot.") {
+            challenge(id = 92120, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'the tip'?", orderIndex = 6, grammaticalFocus = "es.vocab.everyday_life", ruleText = " la propina is the answer. el propina is the wrong gender for the slot. las propina is the wrong person or number for the slot. la propinas is the wrong person or number for the slot.") {
                 option(id = 942400, text = "la propina", correct = true)
-                option(id = 942401, text = "el propina", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 942401, text = "el propina", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 942402, text = "las propina", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 942403, text = "la propinas", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 92140, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'the order you ask for'?", orderIndex = 7, grammaticalFocus = "es.vocab.everyday_life", ruleText = " el pedido is the answer. la pedido is the wrong person or number for the slot. los pedido is the wrong person or number for the slot. el pedidos is the wrong person or number for the slot.") {
+            challenge(id = 92140, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'the order you ask for'?", orderIndex = 7, grammaticalFocus = "es.vocab.everyday_life", ruleText = " el pedido is the answer. la pedido is the wrong gender for the slot. los pedido is the wrong person or number for the slot. el pedidos is the wrong person or number for the slot.") {
                 option(id = 942800, text = "el pedido", correct = true)
-                option(id = 942801, text = "la pedido", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 942801, text = "la pedido", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 942802, text = "los pedido", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 942803, text = "el pedidos", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 92160, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'a bowl of soup'?", orderIndex = 8, grammaticalFocus = "es.vocab.everyday_life", ruleText = " un plato de sopa is the answer. unos plato de sopa is the wrong person or number for the slot. un plato de sopas is a form of the word that cannot fill the slot. una plato de sopa is the wrong person or number for the slot.") {
+            challenge(id = 92160, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'a bowl of soup'?", orderIndex = 8, grammaticalFocus = "es.vocab.everyday_life", ruleText = " un plato de sopa is the answer. unos plato de sopa is the wrong person or number for the slot. un plato de sopas is a form of the word that cannot fill the slot. una plato de sopa is the wrong gender for the slot.") {
                 option(id = 943200, text = "un plato de sopa", correct = true)
                 option(id = 943201, text = "unos plato de sopa", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 943202, text = "un plato de sopas", correct = false, errorTag = "WRONG_FORM")
-                option(id = 943203, text = "una plato de sopa", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 943203, text = "una plato de sopa", correct = false, errorTag = "WRONG_GENDER")
             }
-            challenge(id = 92180, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'a hot coffee'?", orderIndex = 9, grammaticalFocus = "es.vocab.everyday_life", ruleText = " un café caliente is the answer. un café calientes is a form of the word that cannot fill the slot. un café frío is a form of the word that cannot fill the slot. una café caliente is the wrong person or number for the slot.") {
+            challenge(id = 92180, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'a hot coffee'?", orderIndex = 9, grammaticalFocus = "es.vocab.everyday_life", ruleText = " un café caliente is the answer. un café calientes is a form of the word that cannot fill the slot. un café frío is a form of the word that cannot fill the slot. una café caliente is the wrong gender for the slot.") {
                 option(id = 943600, text = "un café caliente", correct = true)
                 option(id = 943601, text = "un café calientes", correct = false, errorTag = "WRONG_FORM")
                 option(id = 943602, text = "un café frío", correct = false, errorTag = "WRONG_FORM")
-                option(id = 943603, text = "una café caliente", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 943603, text = "una café caliente", correct = false, errorTag = "WRONG_GENDER")
             }
-            challenge(id = 92200, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'a fresh fish'?", orderIndex = 10, grammaticalFocus = "es.vocab.everyday_life", ruleText = " un pescado fresco is the answer. un pescado frescos is a form of the word that cannot fill the slot. un pescado fresca is a form of the word that cannot fill the slot. una pescado fresco is the wrong person or number for the slot.") {
+            challenge(id = 92200, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'a fresh fish'?", orderIndex = 10, grammaticalFocus = "es.vocab.everyday_life", ruleText = " un pescado fresco is the answer. un pescado frescos is a form of the word that cannot fill the slot. un pescado fresca is a form of the word that cannot fill the slot. una pescado fresco is the wrong gender for the slot.") {
                 option(id = 944000, text = "un pescado fresco", correct = true)
                 option(id = 944001, text = "un pescado frescos", correct = false, errorTag = "WRONG_FORM")
                 option(id = 944002, text = "un pescado fresca", correct = false, errorTag = "WRONG_FORM")
-                option(id = 944003, text = "una pescado fresco", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 944003, text = "una pescado fresco", correct = false, errorTag = "WRONG_GENDER")
             }
-            challenge(id = 92220, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'a glass of water'?", orderIndex = 11, grammaticalFocus = "es.vocab.everyday_life", ruleText = " un vaso de agua is the answer. unos vaso de agua is the wrong person or number for the slot. un vaso de aguas is a form of the word that cannot fill the slot. una vaso de agua is the wrong person or number for the slot.") {
+            challenge(id = 92220, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'a glass of water'?", orderIndex = 11, grammaticalFocus = "es.vocab.everyday_life", ruleText = " un vaso de agua is the answer. unos vaso de agua is the wrong person or number for the slot. un vaso de aguas is a form of the word that cannot fill the slot. una vaso de agua is the wrong gender for the slot.") {
                 option(id = 944400, text = "un vaso de agua", correct = true)
                 option(id = 944401, text = "unos vaso de agua", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 944402, text = "un vaso de aguas", correct = false, errorTag = "WRONG_FORM")
-                option(id = 944403, text = "una vaso de agua", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 944403, text = "una vaso de agua", correct = false, errorTag = "WRONG_GENDER")
             }
-            challenge(id = 92240, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'a delicious dessert'?", orderIndex = 12, grammaticalFocus = "es.vocab.everyday_life", ruleText = " un postre delicioso is the answer. un postre deliciosos is a form of the word that cannot fill the slot. un postre deliciosa is a form of the word that cannot fill the slot. una postre delicioso is the wrong person or number for the slot.") {
+            challenge(id = 92240, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'a delicious dessert'?", orderIndex = 12, grammaticalFocus = "es.vocab.everyday_life", ruleText = " un postre delicioso is the answer. un postre deliciosos is a form of the word that cannot fill the slot. un postre deliciosa is a form of the word that cannot fill the slot. una postre delicioso is the wrong gender for the slot.") {
                 option(id = 944800, text = "un postre delicioso", correct = true)
                 option(id = 944801, text = "un postre deliciosos", correct = false, errorTag = "WRONG_FORM")
                 option(id = 944802, text = "un postre deliciosa", correct = false, errorTag = "WRONG_FORM")
-                option(id = 944803, text = "una postre delicioso", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 944803, text = "una postre delicioso", correct = false, errorTag = "WRONG_GENDER")
             }
-            challenge(id = 92260, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'a cheap meal'?", orderIndex = 13, grammaticalFocus = "es.vocab.everyday_life", ruleText = " una comida barata is the answer. una comidas baratas is a form of the word that cannot fill the slot. una comida barato is a form of the word that cannot fill the slot. un comida barata is the wrong person or number for the slot.") {
+            challenge(id = 92260, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'a cheap meal'?", orderIndex = 13, grammaticalFocus = "es.vocab.everyday_life", ruleText = " una comida barata is the answer. una comidas baratas is a form of the word that cannot fill the slot. una comida barato is a form of the word that cannot fill the slot. un comida barata is the wrong gender for the slot.") {
                 option(id = 945200, text = "una comida barata", correct = true)
                 option(id = 945201, text = "una comidas baratas", correct = false, errorTag = "WRONG_FORM")
                 option(id = 945202, text = "una comida barato", correct = false, errorTag = "WRONG_FORM")
-                option(id = 945203, text = "un comida barata", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 945203, text = "un comida barata", correct = false, errorTag = "WRONG_GENDER")
             }
             challenge(id = 92280, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'to order' (in a restaurant)?", orderIndex = 14, grammaticalFocus = "es.vocab.everyday_life", ruleText = " pedir is the answer. pides is the wrong person or number for the slot. pidió puts the verb in a tense the sentence does not ask for. pedirse is a form of the word that cannot fill the slot.") {
                 option(id = 945600, text = "pedir", correct = true)
@@ -644,21 +644,21 @@ object SpanishVocabularyCurriculumData {
                 option(id = 961606, text = "el trayecto", correct = true)
                 option(id = 961607, text = "the journey", correct = true)
             }
-            challenge(id = 93100, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'the bus stop'?", orderIndex = 5, grammaticalFocus = "es.vocab.travel", ruleText = " la parada is the answer. el parada is the wrong person or number for the slot. las parada is the wrong person or number for the slot. la paradas is the wrong person or number for the slot.") {
+            challenge(id = 93100, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'the bus stop'?", orderIndex = 5, grammaticalFocus = "es.vocab.travel", ruleText = " la parada is the answer. el parada is the wrong gender for the slot. las parada is the wrong person or number for the slot. la paradas is the wrong person or number for the slot.") {
                 option(id = 962000, text = "la parada", correct = true)
-                option(id = 962001, text = "el parada", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 962001, text = "el parada", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 962002, text = "las parada", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 962003, text = "la paradas", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 93120, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'the taxi rank'?", orderIndex = 6, grammaticalFocus = "es.vocab.travel", ruleText = " la parada de taxis is the answer. el parada de taxis is the wrong person or number for the slot. la paradas de taxis is the wrong person or number for the slot. la parada de taxi is a form of the word that cannot fill the slot.") {
+            challenge(id = 93120, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'the taxi rank'?", orderIndex = 6, grammaticalFocus = "es.vocab.travel", ruleText = " la parada de taxis is the answer. el parada de taxis is the wrong gender for the slot. la paradas de taxis is the wrong person or number for the slot. la parada de taxi is a form of the word that cannot fill the slot.") {
                 option(id = 962400, text = "la parada de taxis", correct = true)
-                option(id = 962401, text = "el parada de taxis", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 962401, text = "el parada de taxis", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 962402, text = "la paradas de taxis", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 962403, text = "la parada de taxi", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 93140, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'the flight number'?", orderIndex = 7, grammaticalFocus = "es.vocab.travel", ruleText = " el número de vuelo is the answer. la número de vuelo is the wrong person or number for the slot. el número de vuelos is a form of the word that cannot fill the slot. los número de vuelo is the wrong person or number for the slot.") {
+            challenge(id = 93140, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'the flight number'?", orderIndex = 7, grammaticalFocus = "es.vocab.travel", ruleText = " el número de vuelo is the answer. la número de vuelo is the wrong gender for the slot. el número de vuelos is a form of the word that cannot fill the slot. los número de vuelo is the wrong person or number for the slot.") {
                 option(id = 962800, text = "el número de vuelo", correct = true)
-                option(id = 962801, text = "la número de vuelo", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 962801, text = "la número de vuelo", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 962802, text = "el número de vuelos", correct = false, errorTag = "WRONG_FORM")
                 option(id = 962803, text = "los número de vuelo", correct = false, errorTag = "WRONG_PERSON")
             }
@@ -668,18 +668,18 @@ object SpanishVocabularyCurriculumData {
                 option(id = 963202, text = "bajarse mal", correct = false, errorTag = "WRONG_FORM")
                 option(id = 963203, text = "bajamos", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 93180, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'a one-way ticket'?", orderIndex = 9, grammaticalFocus = "es.vocab.travel", ruleText = " un billete de ida is the answer, and un boleto de ida names the same ticket: el boleto is the everyday word in Latin America, and el billete is the everyday word in Spain.\nun billete de idas is a form of the word that cannot fill the slot. un billete de vuelta is a form of the word that cannot fill the slot. una billete de ida is the wrong person or number for the slot.") {
+            challenge(id = 93180, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'a one-way ticket'?", orderIndex = 9, grammaticalFocus = "es.vocab.travel", ruleText = " un billete de ida is the answer, and un boleto de ida names the same ticket: el boleto is the everyday word in Latin America, and el billete is the everyday word in Spain.\nun billete de idas is a form of the word that cannot fill the slot. un billete de vuelta is a form of the word that cannot fill the slot. una billete de ida is the wrong gender for the slot.") {
                 option(id = 963600, text = "un billete de ida", correct = true)
                 option(id = 963604, text = "un boleto de ida", correct = true)
                 option(id = 963601, text = "un billete de idas", correct = false, errorTag = "WRONG_FORM")
                 option(id = 963602, text = "un billete de vuelta", correct = false, errorTag = "WRONG_FORM")
-                option(id = 963603, text = "una billete de ida", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 963603, text = "una billete de ida", correct = false, errorTag = "WRONG_GENDER")
             }
-            challenge(id = 93200, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'a return ticket'?", orderIndex = 10, grammaticalFocus = "es.vocab.travel", ruleText = " un billete de ida y vuelta is the answer, and un boleto de ida y vuelta names the same return ticket: el boleto is the everyday word in Latin America, and el billete is the everyday word in Spain.\nun billete de ida y ida is a form of the word that cannot fill the slot. una billete de ida y vuelta is the wrong person or number for the slot. un billete de ida y vueltas is a form of the word that cannot fill the slot.") {
+            challenge(id = 93200, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'a return ticket'?", orderIndex = 10, grammaticalFocus = "es.vocab.travel", ruleText = " un billete de ida y vuelta is the answer, and un boleto de ida y vuelta names the same return ticket: el boleto is the everyday word in Latin America, and el billete is the everyday word in Spain.\nun billete de ida y ida is a form of the word that cannot fill the slot. una billete de ida y vuelta is the wrong gender for the slot. un billete de ida y vueltas is a form of the word that cannot fill the slot.") {
                 option(id = 964000, text = "un billete de ida y vuelta", correct = true)
                 option(id = 964004, text = "un boleto de ida y vuelta", correct = true)
                 option(id = 964001, text = "un billete de ida y ida", correct = false, errorTag = "WRONG_FORM")
-                option(id = 964002, text = "una billete de ida y vuelta", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 964002, text = "una billete de ida y vuelta", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 964003, text = "un billete de ida y vueltas", correct = false, errorTag = "WRONG_FORM")
             }
             challenge(id = 93220, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'to miss the train'?", orderIndex = 11, grammaticalFocus = "es.vocab.travel", ruleText = " perder el tren is the answer. perder el tren is a form of the word that cannot fill the slot. perdieron el tren puts the verb in a tense the sentence does not ask for. pierde el tren is the wrong person or number for the slot.") {
@@ -706,17 +706,17 @@ object SpanishVocabularyCurriculumData {
                 option(id = 965602, text = "factura el equipaje", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 965603, text = "facturar la equipaje", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 93300, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'the terminal'?", orderIndex = 15, grammaticalFocus = "es.vocab.travel", ruleText = " la terminal is the answer. el terminal is the wrong person or number for the slot. las terminal is the wrong person or number for the slot. la terminales is the wrong person or number for the slot.") {
+            challenge(id = 93300, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'the terminal'?", orderIndex = 15, grammaticalFocus = "es.vocab.travel", ruleText = " la terminal is the answer. el terminal is the wrong gender for the slot. las terminal is the wrong person or number for the slot. la terminales is the wrong person or number for the slot.") {
                 option(id = 966000, text = "la terminal", correct = true)
-                option(id = 966001, text = "el terminal", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 966001, text = "el terminal", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 966002, text = "las terminal", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 966003, text = "la terminales", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 93320, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'a long journey'?", orderIndex = 16, grammaticalFocus = "es.vocab.travel", ruleText = " un viaje largo is the answer. un viaje largos is a form of the word that cannot fill the slot. un viaje larga is a form of the word that cannot fill the slot. una viaje largo is the wrong person or number for the slot.") {
+            challenge(id = 93320, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'a long journey'?", orderIndex = 16, grammaticalFocus = "es.vocab.travel", ruleText = " un viaje largo is the answer. un viaje largos is a form of the word that cannot fill the slot. un viaje larga is a form of the word that cannot fill the slot. una viaje largo is the wrong gender for the slot.") {
                 option(id = 966400, text = "un viaje largo", correct = true)
                 option(id = 966401, text = "un viaje largos", correct = false, errorTag = "WRONG_FORM")
                 option(id = 966402, text = "un viaje larga", correct = false, errorTag = "WRONG_FORM")
-                option(id = 966403, text = "una viaje largo", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 966403, text = "una viaje largo", correct = false, errorTag = "WRONG_GENDER")
             }
             challenge(id = 93340, lessonId = 903, type = ChallengeType.CONJUGATE, question = "Which present form of llegar goes with 'yo'?", orderIndex = 17, grammaticalFocus = "es.vocab.travel", ruleText = "llegar is a regular -ar verb, and the yo ending is -o: llego. llego is the answer. llegas is the wrong person or number for the slot. llega is the wrong person or number for the slot. llegamos is the wrong person or number for the slot.") {
                 option(id = 966800, text = "llego", correct = true)
@@ -824,15 +824,15 @@ object SpanishVocabularyCurriculumData {
                 option(id = 981206, text = "la pizzería", correct = true)
                 option(id = 981207, text = "the pizzeria", correct = true)
             }
-            challenge(id = 94080, lessonId = 904, type = ChallengeType.SELECT, question = "Which one means 'the public garden'?", orderIndex = 4, grammaticalFocus = "es.vocab.travel", ruleText = " el jardín público is the answer. la jardín público is the wrong person or number for the slot. el jardín pública is a form of the word that cannot fill the slot. el jardín públicos is a form of the word that cannot fill the slot.") {
+            challenge(id = 94080, lessonId = 904, type = ChallengeType.SELECT, question = "Which one means 'the public garden'?", orderIndex = 4, grammaticalFocus = "es.vocab.travel", ruleText = " el jardín público is the answer. la jardín público is the wrong gender for the slot. el jardín pública is a form of the word that cannot fill the slot. el jardín públicos is a form of the word that cannot fill the slot.") {
                 option(id = 981600, text = "el jardín público", correct = true)
-                option(id = 981601, text = "la jardín público", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 981601, text = "la jardín público", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 981602, text = "el jardín pública", correct = false, errorTag = "WRONG_FORM")
                 option(id = 981603, text = "el jardín públicos", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 94100, lessonId = 904, type = ChallengeType.SELECT, question = "Which one means 'the old town'?", orderIndex = 5, grammaticalFocus = "es.vocab.travel", ruleText = " el casco antiguo is the answer. la casco antiguo is the wrong person or number for the slot. el casco antiguos is a form of the word that cannot fill the slot. el casco antigua is a form of the word that cannot fill the slot.") {
+            challenge(id = 94100, lessonId = 904, type = ChallengeType.SELECT, question = "Which one means 'the old town'?", orderIndex = 5, grammaticalFocus = "es.vocab.travel", ruleText = " el casco antiguo is the answer. la casco antiguo is the wrong gender for the slot. el casco antiguos is a form of the word that cannot fill the slot. el casco antigua is a form of the word that cannot fill the slot.") {
                 option(id = 982000, text = "el casco antiguo", correct = true)
-                option(id = 982001, text = "la casco antiguo", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 982001, text = "la casco antiguo", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 982002, text = "el casco antiguos", correct = false, errorTag = "WRONG_FORM")
                 option(id = 982003, text = "el casco antigua", correct = false, errorTag = "WRONG_FORM")
             }
@@ -854,10 +854,10 @@ object SpanishVocabularyCurriculumData {
                 option(id = 983202, text = "está nevadas", correct = false, errorTag = "WRONG_FORM")
                 option(id = 983203, text = "están nevadas", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 94180, lessonId = 904, type = ChallengeType.SELECT, question = "Which one means 'the weather forecast'?", orderIndex = 9, grammaticalFocus = "es.vocab.travel", ruleText = " el pronóstico del tiempo is the answer. el pronóstico del tiempos is a form of the word that cannot fill the slot. la pronóstico del tiempo is the wrong person or number for the slot. el pronósitico del tiempo is a form of the word that cannot fill the slot.") {
+            challenge(id = 94180, lessonId = 904, type = ChallengeType.SELECT, question = "Which one means 'the weather forecast'?", orderIndex = 9, grammaticalFocus = "es.vocab.travel", ruleText = " el pronóstico del tiempo is the answer. el pronóstico del tiempos is a form of the word that cannot fill the slot. la pronóstico del tiempo is the wrong gender for the slot. el pronósitico del tiempo is a form of the word that cannot fill the slot.") {
                 option(id = 983600, text = "el pronóstico del tiempo", correct = true)
                 option(id = 983601, text = "el pronóstico del tiempos", correct = false, errorTag = "WRONG_FORM")
-                option(id = 983602, text = "la pronóstico del tiempo", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 983602, text = "la pronóstico del tiempo", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 983603, text = "el pronósitico del tiempo", correct = false, errorTag = "WRONG_FORM")
             }
             challenge(id = 94200, lessonId = 904, type = ChallengeType.SELECT, question = "Which one means 'a crowded street'?", orderIndex = 10, grammaticalFocus = "es.vocab.travel", ruleText = " una calle llena de gente is the answer. una calle lleno de gente is a form of the word that cannot fill the slot. una calles llena de gente is the wrong person or number for the slot. una calle llen de gente is a form of the word that cannot fill the slot.") {
@@ -866,23 +866,23 @@ object SpanishVocabularyCurriculumData {
                 option(id = 984002, text = "una calles llena de gente", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 984003, text = "una calle llen de gente", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 94220, lessonId = 904, type = ChallengeType.SELECT, question = "Which one means 'a wide avenue'?", orderIndex = 11, grammaticalFocus = "es.vocab.travel", ruleText = " una avenida ancha is the answer. una avenida anchas is a form of the word that cannot fill the slot. una avenida ancho is a form of the word that cannot fill the slot. un avenida ancha is the wrong person or number for the slot.") {
+            challenge(id = 94220, lessonId = 904, type = ChallengeType.SELECT, question = "Which one means 'a wide avenue'?", orderIndex = 11, grammaticalFocus = "es.vocab.travel", ruleText = " una avenida ancha is the answer. una avenida anchas is a form of the word that cannot fill the slot. una avenida ancho is a form of the word that cannot fill the slot. un avenida ancha is the wrong gender for the slot.") {
                 option(id = 984400, text = "una avenida ancha", correct = true)
                 option(id = 984401, text = "una avenida anchas", correct = false, errorTag = "WRONG_FORM")
                 option(id = 984402, text = "una avenida ancho", correct = false, errorTag = "WRONG_FORM")
-                option(id = 984403, text = "un avenida ancha", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 984403, text = "un avenida ancha", correct = false, errorTag = "WRONG_GENDER")
             }
-            challenge(id = 94240, lessonId = 904, type = ChallengeType.SELECT, question = "Which one means 'the launderette'?", orderIndex = 12, grammaticalFocus = "es.vocab.travel", ruleText = " la lavandería is the answer. el lavandería is the wrong person or number for the slot. la lavanderías is the wrong person or number for the slot. la lavanderes is a form of the word that cannot fill the slot.") {
+            challenge(id = 94240, lessonId = 904, type = ChallengeType.SELECT, question = "Which one means 'the launderette'?", orderIndex = 12, grammaticalFocus = "es.vocab.travel", ruleText = " la lavandería is the answer. el lavandería is the wrong gender for the slot. la lavanderías is the wrong person or number for the slot. la lavanderes is a form of the word that cannot fill the slot.") {
                 option(id = 984800, text = "la lavandería", correct = true)
-                option(id = 984801, text = "el lavandería", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 984801, text = "el lavandería", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 984802, text = "la lavanderías", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 984803, text = "la lavanderes", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 94260, lessonId = 904, type = ChallengeType.SELECT, question = "Which one means 'a ticket machine'?", orderIndex = 13, grammaticalFocus = "es.vocab.travel", ruleText = " la máquina de billetes is the answer. la máquinas de billetes is the wrong person or number for the slot. la máquina de billete is a form of the word that cannot fill the slot. el máquina de billetes is the wrong person or number for the slot.") {
+            challenge(id = 94260, lessonId = 904, type = ChallengeType.SELECT, question = "Which one means 'a ticket machine'?", orderIndex = 13, grammaticalFocus = "es.vocab.travel", ruleText = " la máquina de billetes is the answer. la máquinas de billetes is the wrong person or number for the slot. la máquina de billete is a form of the word that cannot fill the slot. el máquina de billetes is the wrong gender for the slot.") {
                 option(id = 985200, text = "la máquina de billetes", correct = true)
                 option(id = 985201, text = "la máquinas de billetes", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 985202, text = "la máquina de billete", correct = false, errorTag = "WRONG_FORM")
-                option(id = 985203, text = "el máquina de billetes", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 985203, text = "el máquina de billetes", correct = false, errorTag = "WRONG_GENDER")
             }
             challenge(id = 94280, lessonId = 904, type = ChallengeType.SELECT, question = "Which one means 'to get a cold'?", orderIndex = 14, grammaticalFocus = "es.vocab.travel", ruleText = " constiparse is the answer. constipamos is the wrong person or number for the slot. constiparse bien is a form of the word that cannot fill the slot. constipada is a form of the word that cannot fill the slot.") {
                 option(id = 985600, text = "constiparse", correct = true)
@@ -1012,15 +1012,15 @@ object SpanishVocabularyCurriculumData {
                 option(id = 1001606, text = "el informe", correct = true)
                 option(id = 1001607, text = "the report", correct = true)
             }
-            challenge(id = 95100, lessonId = 905, type = ChallengeType.SELECT, question = "Which one means 'the staff'?", orderIndex = 5, grammaticalFocus = "es.vocab.travel", ruleText = " el personal is the answer. la personal is the wrong person or number for the slot. los personal is the wrong person or number for the slot. el personals is the wrong person or number for the slot.") {
+            challenge(id = 95100, lessonId = 905, type = ChallengeType.SELECT, question = "Which one means 'the staff'?", orderIndex = 5, grammaticalFocus = "es.vocab.travel", ruleText = " el personal is the answer. la personal is the wrong gender for the slot. los personal is the wrong person or number for the slot. el personals is the wrong person or number for the slot.") {
                 option(id = 1002000, text = "el personal", correct = true)
-                option(id = 1002001, text = "la personal", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 1002001, text = "la personal", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 1002002, text = "los personal", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 1002003, text = "el personals", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 95120, lessonId = 905, type = ChallengeType.SELECT, question = "Which one means 'the deadline'?", orderIndex = 6, grammaticalFocus = "es.vocab.travel", ruleText = " la fecha límite is the answer. el fecha límite is the wrong person or number for the slot. la fecha límites is a form of the word that cannot fill the slot. la fecha limite is a form of the word that cannot fill the slot.") {
+            challenge(id = 95120, lessonId = 905, type = ChallengeType.SELECT, question = "Which one means 'the deadline'?", orderIndex = 6, grammaticalFocus = "es.vocab.travel", ruleText = " la fecha límite is the answer. el fecha límite is the wrong gender for the slot. la fecha límites is a form of the word that cannot fill the slot. la fecha limite is a form of the word that cannot fill the slot.") {
                 option(id = 1002400, text = "la fecha límite", correct = true)
-                option(id = 1002401, text = "el fecha límite", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 1002401, text = "el fecha límite", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 1002402, text = "la fecha límites", correct = false, errorTag = "WRONG_FORM")
                 option(id = 1002403, text = "la fecha limite", correct = false, errorTag = "WRONG_FORM")
             }
@@ -1036,10 +1036,10 @@ object SpanishVocabularyCurriculumData {
                 option(id = 1003202, text = "pide un día libre", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 1003203, text = "pedir un día de libre", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 95180, lessonId = 905, type = ChallengeType.SELECT, question = "Which one means 'a fixed-term contract'?", orderIndex = 9, grammaticalFocus = "es.vocab.travel", ruleText = " un contrato temporal is the answer. un contrato temporales is a form of the word that cannot fill the slot. una contrato temporal is the wrong person or number for the slot. un contrato de temporal is a form of the word that cannot fill the slot.") {
+            challenge(id = 95180, lessonId = 905, type = ChallengeType.SELECT, question = "Which one means 'a fixed-term contract'?", orderIndex = 9, grammaticalFocus = "es.vocab.travel", ruleText = " un contrato temporal is the answer. un contrato temporales is a form of the word that cannot fill the slot. una contrato temporal is the wrong gender for the slot. un contrato de temporal is a form of the word that cannot fill the slot.") {
                 option(id = 1003600, text = "un contrato temporal", correct = true)
                 option(id = 1003601, text = "un contrato temporales", correct = false, errorTag = "WRONG_FORM")
-                option(id = 1003602, text = "una contrato temporal", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 1003602, text = "una contrato temporal", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 1003603, text = "un contrato de temporal", correct = false, errorTag = "WRONG_FORM")
             }
             challenge(id = 95200, lessonId = 905, type = ChallengeType.SELECT, question = "Which one means 'to get promoted'?", orderIndex = 10, grammaticalFocus = "es.vocab.travel", ruleText = " ascender de puesto is the answer. ascender del puesto is a form of the word that cannot fill the slot. asciende de puesto is the wrong person or number for the slot. ascender de puestos is a form of the word that cannot fill the slot.") {
@@ -1054,10 +1054,10 @@ object SpanishVocabularyCurriculumData {
                 option(id = 1004402, text = "hace horas extra", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 1004403, text = "hacer la hora extra", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 95240, lessonId = 905, type = ChallengeType.SELECT, question = "Which one means 'a full-time job'?", orderIndex = 12, grammaticalFocus = "es.vocab.travel", ruleText = " un trabajo a tiempo completo is the answer. un trabajo a tiempo completos is a form of the word that cannot fill the slot. una trabajo a tiempo completo is the wrong person or number for the slot. un trabajo a tiempo incompletos is a form of the word that cannot fill the slot.") {
+            challenge(id = 95240, lessonId = 905, type = ChallengeType.SELECT, question = "Which one means 'a full-time job'?", orderIndex = 12, grammaticalFocus = "es.vocab.travel", ruleText = " un trabajo a tiempo completo is the answer. un trabajo a tiempo completos is a form of the word that cannot fill the slot. una trabajo a tiempo completo is the wrong gender for the slot. un trabajo a tiempo incompletos is a form of the word that cannot fill the slot.") {
                 option(id = 1004800, text = "un trabajo a tiempo completo", correct = true)
                 option(id = 1004801, text = "un trabajo a tiempo completos", correct = false, errorTag = "WRONG_FORM")
-                option(id = 1004802, text = "una trabajo a tiempo completo", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 1004802, text = "una trabajo a tiempo completo", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 1004803, text = "un trabajo a tiempo incompletos", correct = false, errorTag = "WRONG_FORM")
             }
             challenge(id = 95260, lessonId = 905, type = ChallengeType.SELECT, question = "Which one means 'to apply for a job'?", orderIndex = 13, grammaticalFocus = "es.vocab.travel", ruleText = " solicitar un empleo is the answer. solicitar un empleos is a form of the word that cannot fill the slot. solicita un empleo is the wrong person or number for the slot. solicitar una empleo is the wrong person or number for the slot.") {
@@ -1066,9 +1066,9 @@ object SpanishVocabularyCurriculumData {
                 option(id = 1005202, text = "solicita un empleo", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 1005203, text = "solicitar una empleo", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 95280, lessonId = 905, type = ChallengeType.SELECT, question = "Which one means 'the work experience'?", orderIndex = 14, grammaticalFocus = "es.vocab.travel", ruleText = " la experiencia laboral is the answer. el experiencia laboral is the wrong person or number for the slot. la experiencia laborables is a form of the word that cannot fill the slot. la experiencias laboral is the wrong person or number for the slot.") {
+            challenge(id = 95280, lessonId = 905, type = ChallengeType.SELECT, question = "Which one means 'the work experience'?", orderIndex = 14, grammaticalFocus = "es.vocab.travel", ruleText = " la experiencia laboral is the answer. el experiencia laboral is the wrong gender for the slot. la experiencia laborables is a form of the word that cannot fill the slot. la experiencias laboral is the wrong person or number for the slot.") {
                 option(id = 1005600, text = "la experiencia laboral", correct = true)
-                option(id = 1005601, text = "el experiencia laboral", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 1005601, text = "el experiencia laboral", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 1005602, text = "la experiencia laborables", correct = false, errorTag = "WRONG_FORM")
                 option(id = 1005603, text = "la experiencias laboral", correct = false, errorTag = "WRONG_PERSON")
             }
@@ -1078,10 +1078,10 @@ object SpanishVocabularyCurriculumData {
                 option(id = 1006002, text = "presentar el dimisión", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 1006003, text = "presentar la dimisiónes", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 95320, lessonId = 905, type = ChallengeType.SELECT, question = "Which one means 'a colleague'?", orderIndex = 16, grammaticalFocus = "es.vocab.travel", ruleText = " un compañero de trabajo is the answer. un compañero de trabajos is a form of the word that cannot fill the slot. una compañero de trabajo is the wrong person or number for the slot. un compañero del trabajo is a form of the word that cannot fill the slot.") {
+            challenge(id = 95320, lessonId = 905, type = ChallengeType.SELECT, question = "Which one means 'a colleague'?", orderIndex = 16, grammaticalFocus = "es.vocab.travel", ruleText = " un compañero de trabajo is the answer. un compañero de trabajos is a form of the word that cannot fill the slot. una compañero de trabajo is the wrong gender for the slot. un compañero del trabajo is a form of the word that cannot fill the slot.") {
                 option(id = 1006400, text = "un compañero de trabajo", correct = true)
                 option(id = 1006401, text = "un compañero de trabajos", correct = false, errorTag = "WRONG_FORM")
-                option(id = 1006402, text = "una compañero de trabajo", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 1006402, text = "una compañero de trabajo", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 1006403, text = "un compañero del trabajo", correct = false, errorTag = "WRONG_FORM")
             }
             challenge(id = 95340, lessonId = 905, type = ChallengeType.CONJUGATE, question = "Which present form of entregar goes with 'yo'?", orderIndex = 17, grammaticalFocus = "es.vocab.travel", ruleText = "entregar is a regular -ar verb, and the yo ending is -o: entrego. entrego is the answer. entregas is the wrong person or number for the slot. entrega is the wrong person or number for the slot. entregamos is the wrong person or number for the slot.") {

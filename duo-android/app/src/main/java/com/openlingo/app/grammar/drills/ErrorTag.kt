@@ -18,7 +18,7 @@ package com.openlingo.app.grammar.drills
 object ErrorTag {
 
     /**
-     * The whole shipped `errorTag` vocabulary — the seven tags
+     * The whole shipped `errorTag` vocabulary — the eight tags
      * [com.openlingo.app.data.local.entities.ChallengeOptionEntity] documents and
      * the corpus may put on a distractor. One definition, so a new tag is added
      * here once and every surface that validates the vocabulary follows.
@@ -29,6 +29,7 @@ object ErrorTag {
         "WRONG_FORM",
         "WRONG_COPULA",
         "WRONG_CLASSIFIER",
+        "WRONG_GENDER",
         "WRONG_REGISTER",
         "UNRELATED",
     )

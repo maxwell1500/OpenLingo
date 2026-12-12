@@ -13,6 +13,8 @@ import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlin.math.sin
 class AudioPlayer(private val context: Context) {
 
@@ -235,10 +237,25 @@ class AudioPlayer(private val context: Context) {
             track.notificationMarkerPosition = buffer.size
             track.write(buffer, 0, buffer.size)
             track.play()
+            // The marker callback rides a Looper this background thread may
+            // not have, so also release on a timer sized to the clip.
+            scope.launch {
+                delay((buffer.size * 1000L / sampleRate) + 150L)
+                runCatching { track.release() }
+            }
         } catch (_: Exception) {
             // Chimes are garnish — never crash for a beep.
             runCatching { audioTrack?.release() }
         }
+    }
+
+    /** Releases the native players; call when the owner is destroyed. */
+    fun release() {
+        scope.cancel()
+        runCatching { exoPlayer.release() }
+        tts?.shutdown()
+        tts = null
+        ttsReady = false
     }
 
 }

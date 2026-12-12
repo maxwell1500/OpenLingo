@@ -144,8 +144,8 @@ class CurriculumGrammarTest {
         // Japanese modality frames are the same three every other Japanese
         // focus admits - a wrong form, a plain form where a polite one is
         // asked for, and a tense where the ます form carries one.
-        "es.vocab.everyday_life" to setOf("WRONG_FORM", "WRONG_PERSON", "WRONG_TENSE"),
-        "es.vocab.travel" to setOf("WRONG_FORM", "WRONG_PERSON", "WRONG_TENSE"),
+        "es.vocab.everyday_life" to setOf("WRONG_FORM", "WRONG_PERSON", "WRONG_TENSE", "WRONG_GENDER"),
+        "es.vocab.travel" to setOf("WRONG_FORM", "WRONG_PERSON", "WRONG_TENSE", "WRONG_GENDER"),
         "ja.necessity" to setOf("WRONG_FORM", "WRONG_REGISTER", "WRONG_TENSE"),
         "ja.permission" to setOf("WRONG_FORM", "WRONG_REGISTER", "WRONG_TENSE"),
         "ja.experience" to setOf("WRONG_FORM", "WRONG_REGISTER", "WRONG_TENSE"),

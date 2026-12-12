@@ -27,6 +27,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -76,23 +79,24 @@ internal fun LessonMapScreen(
     courseId: Int,
     onStartCheckpoint: (String) -> Unit,
 ) {
-    val scrollState = rememberScrollState()
+    val listState = rememberLazyListState()
     val allLessons = remember(unitsWithLessons) {
         unitsWithLessons.sortedBy { it.unit.orderIndex }
             .flatMap { it.lessons.sortedBy { l -> l.orderIndex } }
     }
 
-    Column(
+    LazyColumn(
+        state = listState,
         modifier = Modifier
             .fillMaxSize()
             .widthIn(max = 640.dp)
-            .verticalScroll(scrollState)
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
         // Daily quest card
         val questDone = quest.isComplete
+        item {
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
@@ -124,10 +128,12 @@ internal fun LessonMapScreen(
                 )
             }
         }
+        }
 
         // Streak repair card: earn the broken streak back with a replay.
         if (brokenStreak > 0) {
             val repairLessonId = unitsWithLessons.firstOrNull()?.lessons?.firstOrNull()?.id
+            item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
@@ -155,8 +161,9 @@ internal fun LessonMapScreen(
                     }
                 }
             }
+            }
         }
-        unitsWithLessons.forEach { unitWithLessons ->
+        items(unitsWithLessons, key = { it.unit.id }) { unitWithLessons ->
             UnitSection(
                 unitWithLessons = unitWithLessons,
                 ruleTexts = unitRuleTexts[unitWithLessons.unit.id].orEmpty(),
@@ -172,6 +179,7 @@ internal fun LessonMapScreen(
 
         // Checkpoint tests section
         val levels = if (courseId == 1) listOf("A1", "A2", "B1") else listOf("N5", "N4")
+        item {
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
@@ -208,10 +216,11 @@ internal fun LessonMapScreen(
                 }
             }
         }
+        }
 
-        Spacer(modifier = Modifier.height(12.dp))
 
         // Offline data banner
+        item {
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
@@ -238,8 +247,9 @@ internal fun LessonMapScreen(
                 }
             }
         }
+        }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        item { Spacer(modifier = Modifier.height(24.dp)) }
     }
 }
 
@@ -405,16 +415,7 @@ private fun LessonNode(
     onStart: () -> Unit,
 ) {
     val context = LocalContext.current
-    val pulse = rememberInfiniteTransition(label = "activePulse")
-    val scale by pulse.animateFloat(
-        initialValue = 1f,
-        targetValue = if (state == LessonState.ACTIVE) 1.08f else 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(900),
-            repeatMode = androidx.compose.animation.core.RepeatMode.Reverse,
-        ),
-        label = "lessonScale",
-    )
+    val scale = if (state == LessonState.ACTIVE) activePulseScale() else 1f
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -506,4 +507,19 @@ private fun LessonNode(
             )
         }
     }
+}
+
+@Composable
+private fun activePulseScale(): Float {
+    val pulse = rememberInfiniteTransition(label = "activePulse")
+    val scale by pulse.animateFloat(
+        initialValue = 1f,
+        targetValue = 1.08f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(900),
+            repeatMode = androidx.compose.animation.core.RepeatMode.Reverse,
+        ),
+        label = "lessonScale",
+    )
+    return scale
 }

@@ -46,8 +46,8 @@ import com.openlingo.app.data.local.models.ChallengeType
         VocabScheduleEntity::class,
         ExerciseTypeStatsEntity::class,
     ],
-    version = 15,
-    exportSchema = false,
+    version = 16,
+    exportSchema = true,
 )
 abstract class OpenLingoDatabase : RoomDatabase() {
 
@@ -181,6 +181,25 @@ abstract class OpenLingoDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * Adds the unique (userId, challengeId) index on challenge_progress.
+         * Existing duplicates are collapsed first (keeping the lowest row id),
+         * because the old delete-then-insert path could leave more than one
+         * row per user + challenge and the index cannot be created over them.
+         */
+        val MIGRATION_15_16 = object : Migration(15, 16) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "DELETE FROM `challenge_progress` WHERE `id` NOT IN " +
+                        "(SELECT MIN(`id`) FROM `challenge_progress` GROUP BY `userId`, `challengeId`)"
+                )
+                db.execSQL(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS `index_challenge_progress_userId_challengeId` " +
+                        "ON `challenge_progress` (`userId`, `challengeId`)"
+                )
+            }
+        }
+
         @TypeConverter
         @JvmStatic
         fun fromChallengeType(type: ChallengeType): String = type.rawValue
@@ -196,7 +215,7 @@ abstract class OpenLingoDatabase : RoomDatabase() {
                     OpenLingoDatabase::class.java,
                     "openlingo_local.db",
                 )
-                    .addMigrations(MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15)
+                    .addMigrations(MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16)
                     .build()
                     .also { INSTANCE = it }
             }
