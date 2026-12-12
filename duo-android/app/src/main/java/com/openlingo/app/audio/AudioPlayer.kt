@@ -224,7 +224,7 @@ class AudioPlayer(private val context: Context) {
                 .setBufferSizeInBytes(buffer.size * 2)
                 .setTransferMode(AudioTrack.MODE_STATIC)
                 .build()
-            val track = audioTrack ?: return
+            val track = audioTrack
             track.setPlaybackPositionUpdateListener(
                 object : AudioTrack.OnPlaybackPositionUpdateListener {
                     override fun onMarkerReached(t: AudioTrack) {

@@ -180,7 +180,7 @@ class MainActivity : ComponentActivity() {
                                                 onStartLesson = viewModel::startLesson,
                                                 quest = dailyQuest,
                                                 brokenStreak = userProgress?.brokenStreak ?: 0,
-                                                courseId = activeCourseId ?: 1,
+                                                courseId = activeCourseId,
                                                 onStartCheckpoint = viewModel::startCheckpoint,
                                             )
                                         }

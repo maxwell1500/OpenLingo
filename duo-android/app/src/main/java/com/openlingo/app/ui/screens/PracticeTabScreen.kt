@@ -57,61 +57,120 @@ fun PracticeTabScreen(
     modifier: Modifier = Modifier,
 ) {
     var showFlashcards by remember { mutableStateOf(false) }
-    Column(
+    LazyColumn(
         modifier = modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surfaceVariant)
-            .padding(horizontal = 20.dp, vertical = 14.dp),
+            .background(MaterialTheme.colorScheme.surfaceVariant),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 20.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         // Course complete celebration — shown when all lessons done and no mistakes.
         if (courseComplete && mistakes.isEmpty()) {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(20.dp),
-                colors = CardDefaults.cardColors(containerColor = Color(0xFFE8F5E9)),
-                border = androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFF2E9E6B)),
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(18.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+            item(key = "course_complete") {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(20.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    border = androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFF2E9E6B)),
                 ) {
-                    Box(
+                    Row(
                         modifier = Modifier
-                            .size(54.dp)
-                            .background(Color(0xFF2E9E6B), CircleShape),
-                        contentAlignment = Alignment.Center,
+                            .fillMaxWidth()
+                            .padding(18.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(16.dp),
                     ) {
-                        Text(text = "🎉", fontSize = 28.sp)
-                    }
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "Course mastered!",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = Color(0xFF3E8E01),
-                        )
-                        Text(
-                            text = "All lessons complete and no pending mistakes. Keep reviewing with flashcards to stay sharp.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
+                        Box(
+                            modifier = Modifier
+                                .size(54.dp)
+                                .background(Color(0xFF2E9E6B), CircleShape),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(text = "🎉", fontSize = 28.sp)
+                        }
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Course mastered!",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFF2E9E6B),
+                            )
+                            Text(
+                                text = "All lessons complete and no pending mistakes. Keep reviewing with flashcards to stay sharp.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
                     }
                 }
             }
         }
         // Primary action: practice weaknesses (missed challenges) or general review.
         if (mistakes.isNotEmpty()) {
+            item(key = "practice_weaknesses") {
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onStartPractice() },
+                    shape = RoundedCornerShape(20.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    border = androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFFE67E22)),
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(18.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(54.dp)
+                                .background(Color(0xFFE67E22), CircleShape),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(text = "🎯", fontSize = 28.sp)
+                        }
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Practice your ${mistakes.size} weakness${if (mistakes.size == 1) "" else "es"}",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFFE67E22),
+                            )
+                            Text(
+                                text = "Only the challenges you missed — no heart penalty, clears on success",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                        Box(
+                            modifier = Modifier
+                                .background(Color(0xFF2E9E6B), RoundedCornerShape(12.dp))
+                                .padding(horizontal = 14.dp, vertical = 10.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                text = "GO",
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        // Flashcards / vocab review banner (always available).
+        item(key = "fsrs_banner") {
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { onStartPractice() },
+                    .clickable { showFlashcards = true },
                 shape = RoundedCornerShape(20.dp),
-                colors = CardDefaults.cardColors(containerColor = Color(0xFFFFF3E0)),
-                border = androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFFE67E22)),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                border = androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFF3D7EA6)),
             ) {
                 Row(
                     modifier = Modifier
@@ -123,131 +182,82 @@ fun PracticeTabScreen(
                     Box(
                         modifier = Modifier
                             .size(54.dp)
-                            .background(Color(0xFFE67E22), CircleShape),
+                            .background(Color(0xFF3D7EA6), CircleShape),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text(text = "🎯", fontSize = 28.sp)
+                        Text(text = "🃏", fontSize = 28.sp)
                     }
+
                     Column(modifier = Modifier.weight(1f)) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            // `fill = false` and `weight` is the whole fix for the badge.
+                            // A Row measures its *unweighted* children first, so the badge
+                            // below is measured against this Row's full max width and takes
+                            // the width its text needs; only what is left over reaches this
+                            // title, which then wraps. With the title unweighted it claimed
+                            // the whole row first, the badge was measured with a max width of
+                            // zero, and its text laid out one character per line down a
+                            // zero-width pill: a count nobody could read.
+                            Text(
+                                text = "FSRS Spaced Repetition",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFF1899D6),
+                                modifier = Modifier.weight(1f, fill = false),
+                            )
+                            if (dueVocabCount > 0) {
+                                DueBadge(dueVocabCount)
+                            }
+                        }
                         Text(
-                            text = "Practice your ${mistakes.size} weakness${if (mistakes.size == 1) "" else "es"}",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = Color(0xFFE67E22),
-                        )
-                        Text(
-                            text = "Only the challenges you missed — no heart penalty, clears on success",
+                            text = fsrsBannerSummary(vocabList.size, dueVocabCount),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                     }
-                    Box(
-                        modifier = Modifier
-                            .background(Color(0xFF2E9E6B), RoundedCornerShape(12.dp))
-                            .padding(horizontal = 14.dp, vertical = 10.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            text = "GO",
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Color.White,
-                        )
-                    }
-                }
-            }
-        }
-
-        // Flashcards / vocab review banner (always available).
-        Card(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable { showFlashcards = true },
-            shape = RoundedCornerShape(20.dp),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFFE5F5FF)),
-            border = androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFF3D7EA6)),
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(18.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(54.dp)
-                        .background(Color(0xFF3D7EA6), CircleShape),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(text = "🃏", fontSize = 28.sp)
-                }
-
-                Column(modifier = Modifier.weight(1f)) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        // `fill = false` and `weight` is the whole fix for the badge.
-                        // A Row measures its *unweighted* children first, so the badge
-                        // below is measured against this Row's full max width and takes
-                        // the width its text needs; only what is left over reaches this
-                        // title, which then wraps. With the title unweighted it claimed
-                        // the whole row first, the badge was measured with a max width of
-                        // zero, and its text laid out one character per line down a
-                        // zero-width pill: a count nobody could read.
-                        Text(
-                            text = "FSRS Spaced Repetition",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = Color(0xFF1899D6),
-                            modifier = Modifier.weight(1f, fill = false),
-                        )
-                        if (dueVocabCount > 0) {
-                            DueBadge(dueVocabCount)
-                        }
-                    }
+                    Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = fsrsBannerSummary(vocabList.size, dueVocabCount),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        text = "Tap to review",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFF3D7EA6),
                     )
                 }
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = "Tap to review",
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color(0xFF3D7EA6),
-                )
             }
         }
         // Section: Mistakes to review (SRS dumbbell) — retry clears the entry.
         if (mistakes.isNotEmpty()) {
-            MistakesReviewCard(
-                mistakes = mistakes,
-                onClearAllMistakes = onClearAllMistakes,
-            )
+            item(key = "mistakes_review") {
+                MistakesReviewCard(
+                    mistakes = mistakes,
+                    onClearAllMistakes = onClearAllMistakes,
+                )
+            }
         }
 
         // Section: what this learner has actually met, and nothing else.
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = "Vocabulary Bank",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            Text(
-                text = "${unlockedWords.size} ${if (unlockedWords.size == 1) "word" else "words"} unlocked",
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = Color(0xFF2E9E6B),
-            )
+        item(key = "vocab_header") {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = "Vocabulary Bank",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                Text(
+                    text = "${unlockedWords.size} ${if (unlockedWords.size == 1) "word" else "words"} unlocked",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color(0xFF2E9E6B),
+                )
+            }
         }
 
         // The count above and the list below are the same derivation, so they cannot
@@ -255,51 +265,48 @@ fun PracticeTabScreen(
         // A fresh install has completed nothing, so both are empty and the section says so
         // rather than claiming words the learner has not met.
         if (unlockedWords.isEmpty()) {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
+            item(key = "vocab_empty") {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 ) {
-                    Text(
-                        text = "No words unlocked yet",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                    Text(
-                        text = "Every word you answer correctly in a lesson lands here, so " +
-                            "this list starts empty and fills up as you learn.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Text(
+                            text = "No words unlocked yet",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                        Text(
+                            text = "Every word you answer correctly in a lesson lands here, so " +
+                                "this list starts empty and fills up as you learn.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
             }
         } else {
-            LazyColumn(
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.fillMaxWidth().weight(1f),
-            ) {
-                items(unlockedWords) { word ->
-                    UnlockedWordCard(
-                        word = word,
-                        dictionary = dictionary,
-                        onPlayVoice = onPlayVoice,
-                    )
-                }
+            items(unlockedWords) { word ->
+                UnlockedWordCard(
+                    word = word,
+                    dictionary = dictionary,
+                    onPlayVoice = onPlayVoice,
+                )
             }
         }
-        if (showFlashcards) {
-            VocabFlashcardsDialog(
-                vocabList = vocabList,
-                onPlayVoice = onPlayVoice,
-                onReviewVocab = onReviewVocab,
-                onDismiss = { showFlashcards = false },
-            )
-        }
+    }
+    if (showFlashcards) {
+        VocabFlashcardsDialog(
+            vocabList = vocabList,
+            onPlayVoice = onPlayVoice,
+            onReviewVocab = onReviewVocab,
+            onDismiss = { showFlashcards = false },
+        )
     }
 }
 
@@ -663,7 +670,7 @@ private fun MistakesReviewCard(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFFFEDEF)),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFFE67E22)),
     ) {
         Column(
@@ -726,7 +733,7 @@ private fun MistakesReviewCard(
                                 text = rule,
                                 style = MaterialTheme.typography.bodySmall,
                                 lineHeight = 16.sp,
-                                color = Color(0xFF7A5C5C),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(top = 2.dp),
                                 maxLines = 4,
                             )
@@ -738,7 +745,7 @@ private fun MistakesReviewCard(
                 Text(
                     text = "+${mistakes.size - 5} more…",
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFF999999),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
 
@@ -750,7 +757,7 @@ private fun MistakesReviewCard(
                     text = "Clear all",
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFF999999),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.clickable { onClearAllMistakes() },
                 )
             }
@@ -772,7 +779,7 @@ private fun MistakeProvenance(mistake: com.openlingo.app.data.local.entities.Mis
     Text(
         text = line,
         style = MaterialTheme.typography.bodySmall,
-        color = Color(0xFF999999),
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
         maxLines = 1,
     )
 }

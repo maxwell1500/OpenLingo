@@ -989,11 +989,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         // so it writes nothing at all. No heart, no streak, no XP, no completion and no
         // mistake — the screen only has to offer CONTINUE, which advances the lesson.
         if (challenge.type == ChallengeType.INTRO) {
-            if (current.feedback == null) {
-                _activeScreen.value = current.copy(
-                    feedback = FeedbackState.Intro,
-                )
-            }
+            _activeScreen.value = current.copy(
+                feedback = FeedbackState.Intro,
+            )
             return
         }
         if (gradingChallengeId == challenge.id) return

@@ -279,14 +279,14 @@ private fun KanaBlitzDialog(
                             text = currentTarget.character,
                             fontSize = 68.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF1E293B),
+                            color = MaterialTheme.colorScheme.onSurface,
                         )
                     }
 
                     Text(
                         text = "Pick the matching romaji:",
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFF64748B),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
 
                     // 2x2 Option Buttons
@@ -323,12 +323,12 @@ private fun KanaBlitzDialog(
                         text = "Time's Up!",
                         style = MaterialTheme.typography.headlineMedium,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF1E293B),
+                        color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
                         text = "You scored $score correct answers in 60s!",
                         style = MaterialTheme.typography.bodyLarge,
-                        color = Color(0xFF64748B),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Text(
                         text = when {
