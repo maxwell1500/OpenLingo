@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maxwell1500.github.io/OpenLingo/sitemap.xml

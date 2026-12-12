@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenLingo — Free Offline Spanish &amp; Japanese Learning App for Android</title>
+  <meta name="description" content="OpenLingo is a 100% free, offline, open-source Android app to learn Spanish (CEFR A1–B1) and Japanese (JLPT N5–N4) with FSRS flashcards, bundled Kokoro-82M audio, grammar rules, and zero ads or tracking.">
+  <meta name="keywords" content="OpenLingo, free language learning app, offline Spanish app, offline Japanese app, open source Duolingo alternative, FSRS flashcards Android, JLPT N5 N4, CEFR A1 B1, no ads language app">
+  <link rel="canonical" href="https://maxwell1500.github.io/OpenLingo/">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://maxwell1500.github.io/OpenLingo/">
+  <meta property="og:title" content="OpenLingo — Free Offline Spanish &amp; Japanese Learning App">
+  <meta property="og:description" content="100% free, open-source, fully offline Android app for Spanish (A1–B1) and Japanese (N5–N4). Bundled Kokoro TTS audio, FSRS-4.5 spaced repetition, zero ads, no INTERNET permission.">
+  <meta property="og:image" content="https://maxwell1500.github.io/OpenLingo/assets/featureGraphic.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenLingo — Free Offline Spanish &amp; Japanese Learning App">
+  <meta name="twitter:description" content="100% free, open-source, offline Android app for Spanish and Japanese. FSRS spaced repetition, bundled audio, zero tracking.">
+  <meta name="twitter:image" content="https://maxwell1500.github.io/OpenLingo/assets/featureGraphic.png">
+
+  <!-- Structured Data for Search Engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "OpenLingo",
+    "operatingSystem": "Android 8.0+",
+    "applicationCategory": "EducationalApplication",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://maxwell1500.github.io/OpenLingo/",
+    "downloadUrl": "https://github.com/maxwell1500/OpenLingo/releases/latest",
+    "softwareVersion": "1.7.3",
+    "description": "100% free, offline, open-source Android app for learning Spanish (CEFR A1–B1) and Japanese (JLPT N5–N4) with FSRS-4.5 spaced repetition, bundled Kokoro-82M speech audio, and zero tracking.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f8fafb;
+      --surface: #ffffff;
+      --text: #182328;
+      --muted: #4b5e67;
+      --accent: #0f766e;
+      --accent-dark: #0b5c55;
+      --border: #e2e8f0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111b20;
+        --surface: #18262c;
+        --text: #e6eef2;
+        --muted: #9eb0b8;
+        --accent: #2dd4bf;
+        --accent-dark: #14b8a6;
+        --border: #283a42;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    header {
+      text-align: center;
+      padding: 24px 0 36px;
+    }
+    .icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin: 16px 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      max-width: 680px;
+      margin: 0 auto 24px;
+      font-size: 1.12rem;
+      color: var(--muted);
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1416;
+    }
+    @media (prefers-color-scheme: light) {
+      .btn-primary { color: #ffffff; }
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .badges {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 32px 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin: 24px 0 40px;
+    }
+    .shots img {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <img class="icon" src="assets/icon.png" alt="OpenLingo capybara app icon">
+      <h1>OpenLingo</h1>
+      <p class="subtitle">
+        A <strong>100% free, offline, open-source Android app</strong> to learn
+        <strong>Spanish (CEFR A1–B1)</strong> and <strong>Japanese (JLPT N5–N4)</strong> —
+        with zero ads, zero tracking, and no internet permission.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/maxwell1500/OpenLingo/releases/latest">Download Latest APK</a>
+        <a class="btn btn-secondary" href="https://github.com/maxwell1500/OpenLingo">View Source on GitHub</a>
+      </div>
+      <div class="badges">MIT Licensed &bull; Android 8.0+ &bull; 36 Units &bull; 93 Lessons &bull; 810 Challenges &bull; Bundled Kokoro-82M Audio</div>
+    </header>
+
+    <section aria-label="Screenshots">
+      <div class="shots">
+        <img src="assets/1_map.png" alt="OpenLingo S-curve lesson map screen">
+        <img src="assets/2_exercise.png" alt="OpenLingo grammar exercise with rule card">
+        <img src="assets/6_flashcards.png" alt="OpenLingo FSRS spaced repetition flashcards">
+        <img src="assets/7_characters.png" alt="OpenLingo Japanese hiragana and katakana stroke tracing">
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Key Features">
+      <article class="card">
+        <h2>100% Offline &amp; Private</h2>
+        <p>No account, no analytics, no telemetry, and no <code>INTERNET</code> permission. All lessons, 395 Kokoro-82M speech clips, and progress stay on your device with JSON backup export/import.</p>
+      </article>
+      <article class="card">
+        <h2>Production-First Exercises</h2>
+        <p>Verb conjugation, typed fill-in-the-blank, word bank assembly, listening in the target language, match pairs, and story comprehension — with error-specific grammar hints.</p>
+      </article>
+      <article class="card">
+        <h2>FSRS-4.5 Spaced Repetition</h2>
+        <p>Modern Free Spaced Repetition Scheduler flashcards built directly from the words you learn, plus an offline tap-to-lookup dictionary and unit vocabulary lists.</p>
+      </article>
+      <article class="card">
+        <h2>Kana Tracing &amp; Kana Blitz</h2>
+        <p>Guided stroke-order tracing for all 46 Hiragana and 46 Katakana characters, paired with a 60-second Kana Blitz speed drill and customizable daily XP goals.</p>
+      </article>
+    </section>
+
+    <footer>
+      <p>
+        Open-source under the <a href="https://github.com/maxwell1500/OpenLingo/blob/main/LICENSE">MIT License</a> &bull;
+        <a href="https://github.com/maxwell1500/OpenLingo/blob/main/PRIVACY.md">Privacy Policy</a> &bull;
+        <a href="https://github.com/maxwell1500/OpenLingo/releases">All Releases</a>
+      </p>
+    </footer>
+  </main>
+</body>
+</html>

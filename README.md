@@ -1,8 +1,17 @@
 # OpenLingo 🦫
 
-OpenLingo is a 100% free, open-source, native Android app for learning Spanish (CEFR A1 → A2 → B1) and Japanese (JLPT N5 → N4). It works fully offline: no account, no ads, no billing, no tracking, and no `INTERNET` permission at all. Your progress lives entirely on your device — and a chill capybara keeps you company along the way.
+**Free, Offline, Open-Source Spanish & Japanese Learning App for Android**
 
-**Current release:** `v1.7.3` (`versionName 1.7.3`, `versionCode 12`) — [GitHub release](https://github.com/maxwell1500/OpenLingo/releases/tag/v1.7.3). Latest full suite: **256 tests / 22 classes / 0 failures**, `:app:lintDebug` **0 errors**.
+OpenLingo is a 100% free, open-source, native Android app for learning Spanish (CEFR A1 → A2 → B1) and Japanese (JLPT N5 → N4) — an offline-first, privacy-respecting Duolingo alternative with FSRS-4.5 spaced repetition and bundled Kokoro-82M speech audio. There is no account, no ads, no billing, no tracking, and no `INTERNET` permission at all. Your progress lives entirely on your device — and a chill capybara keeps you company along the way.
+
+**Website:** [maxwell1500.github.io/OpenLingo](https://maxwell1500.github.io/OpenLingo/) · **Download APK:** [Latest GitHub Release](https://github.com/maxwell1500/OpenLingo/releases/latest) · **Current release:** `v1.7.3` (`versionName 1.7.3`, `versionCode 12`) — [GitHub release](https://github.com/maxwell1500/OpenLingo/releases/tag/v1.7.3). Latest full suite: **256 tests / 22 classes / 0 failures**, `:app:lintDebug` **0 errors**.
+
+<p align="center">
+  <img src="duo-android/fastlane/metadata/android/en-US/images/phoneScreenshots/1_map.png" width="22%" alt="Lesson map" />
+  <img src="duo-android/fastlane/metadata/android/en-US/images/phoneScreenshots/2_exercise.png" width="22%" alt="Grammar exercise with rule card" />
+  <img src="duo-android/fastlane/metadata/android/en-US/images/phoneScreenshots/6_flashcards.png" width="22%" alt="FSRS flashcards" />
+  <img src="duo-android/fastlane/metadata/android/en-US/images/phoneScreenshots/7_characters.png" width="22%" alt="Kana tracing" />
+</p>
 
 ## Origin & Attribution
 
