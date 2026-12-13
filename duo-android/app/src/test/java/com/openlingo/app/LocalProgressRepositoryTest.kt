@@ -117,7 +117,7 @@ class LocalProgressRepositoryTest {
         // Pool sizes are the README's stated checkpoint contract: A2 draws from
         // 4 held-out items, N4 from 10 — A1 and N5 have no held-out pool at all,
         // which the last assertion pins.
-        assertEquals(4, spanishHeldOut.size)
+        assertEquals(11, spanishHeldOut.size)
         assertEquals(10, japaneseHeldOut.size)
         // A held-out item that carries no rule could not assess generalisation.
         (spanishHeldOut + japaneseHeldOut).forEach {
@@ -134,7 +134,7 @@ class LocalProgressRepositoryTest {
         // A1 and N5 now have their own held-out pools; checkpoints no longer
         // fall back entirely to taught items.
         assertEquals(
-            8,
+            13,
             repository.getHeldOutChallengesForUnits(listOf(10, 11, 12, 13, 14, 15, 16, 17)).size,
         )
     }

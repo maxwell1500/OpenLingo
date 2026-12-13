@@ -957,7 +957,7 @@ object JapaneseN4CurriculumData {
                 option(id = 6500112, text = "the bill", romaji = null, correct = true, errorTag = null)
                 option(id = 6500113, text = "領収書", romaji = "ryoushuusho", correct = true, errorTag = null)
                 option(id = 6500114, text = "receipt", romaji = null, correct = true, errorTag = null)
-                option(id = 6500115, text = "両替", romaji = "riougae", correct = true, errorTag = null)
+                option(id = 6500115, text = "両替", romaji = "ryougae", correct = true, errorTag = null)
                 option(id = 6500116, text = "changing money", romaji = null, correct = true, errorTag = null)
                 option(id = 6500117, text = "カウンター", romaji = "kauntaa", correct = true, errorTag = null)
                 option(id = 6500118, text = "the counter", romaji = null, correct = true, errorTag = null)

@@ -55,6 +55,46 @@ object AdvancedCurriculumData {
                 option(id = 7400052, text = "iba", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 7400053, text = "fui", correct = false, errorTag = "WRONG_TENSE")
             }
+            challenge(id = 110101, lessonId = 110, type = ChallengeType.SELECT, question = "Which one means 'The bathroom'?", orderIndex = 5) {
+                option(id = 8001001, text = "El baño", correct = true)
+                option(id = 8001002, text = "La cocina", correct = false)
+                option(id = 8001003, text = "El dormitorio", correct = false)
+            }
+            challenge(id = 110102, lessonId = 110, type = ChallengeType.FILL_BLANK, question = "El baño ___ aquí.", orderIndex = 6, grammaticalFocus = "es.ser_estar", acceptedAnswers = "está|esta", ruleText = "Location always uses estar: El baño está aquí.\nes is ser (identity/traits), and están is plural.") {
+                option(id = 8001004, text = "está", correct = true)
+                option(id = 8001005, text = "es", correct = false, errorTag = "WRONG_COPULA")
+                option(id = 8001006, text = "están", correct = false, errorTag = "WRONG_PERSON")
+            }
+            challenge(id = 110103, lessonId = 110, type = ChallengeType.MATCH_PAIRS, question = "Match the rooms of the house", orderIndex = 7) {
+                option(id = 8001007, text = "La cocina", correct = true)
+                option(id = 8001008, text = "The kitchen", correct = true)
+                option(id = 8001009, text = "El baño", correct = true)
+                option(id = 8001010, text = "The bathroom", correct = true)
+                option(id = 8001011, text = "La sala", correct = true)
+                option(id = 8001012, text = "The living room", correct = true)
+            }
+            challenge(id = 110104, lessonId = 111, type = ChallengeType.SELECT, question = "Which one means 'The bed'?", orderIndex = 3) {
+                option(id = 8001013, text = "La cama", correct = true)
+                option(id = 8001014, text = "La mesa", correct = false)
+                option(id = 8001015, text = "La silla", correct = false)
+            }
+            challenge(id = 110105, lessonId = 111, type = ChallengeType.CONJUGATE, question = "Which present form of tener goes with 'nosotros'?", orderIndex = 4, grammaticalFocus = "es.tener_present", ruleText = "Present of tener: yo tengo, tú tienes, él tiene, nosotros tenemos, ellos tienen.\nFor nosotros it is tenemos.") {
+                option(id = 8001016, text = "tenemos", correct = true)
+                option(id = 8001017, text = "tengo", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 8001018, text = "tiene", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 8001019, text = "tienen", correct = false, errorTag = "WRONG_PERSON")
+            }
+            challenge(id = 110106, lessonId = 111, type = ChallengeType.SELECT, question = "How do you say 'The house is big'?", orderIndex = 5, grammaticalFocus = "es.ser_estar", ruleText = "Size is a lasting property, so use ser: La casa es grande.\nestá is temporary state/location and son is plural.") {
+                option(id = 8001020, text = "La casa es grande", correct = true)
+                option(id = 8001021, text = "La casa está grande", correct = false, errorTag = "WRONG_COPULA")
+                option(id = 8001022, text = "La casa son grande", correct = false, errorTag = "WRONG_PERSON")
+            }
+            challenge(id = 110107, lessonId = 111, type = ChallengeType.CONJUGATE, question = "Which present form of ser goes with 'ellos'?", orderIndex = 6, heldOut = true, grammaticalFocus = "es.ser_present", ruleText = "The present of ser for ellos is son.\nsoy is yo, eres is tú, and están belongs to estar.") {
+                option(id = 8001023, text = "son", correct = true)
+                option(id = 8001024, text = "soy", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 8001025, text = "eres", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 8001026, text = "están", correct = false, errorTag = "WRONG_COPULA")
+            }
         },
         unit(id = 16, courseId = 1, title = "Unit 7: Shopping & Money", description = "Buy clothes and ask prices: cuánto cuesta, barato, caro", orderIndex = 6) {
             lesson(id = 112, title = "Lesson 12: At the Store", orderIndex = 0)
@@ -100,6 +140,47 @@ object AdvancedCurriculumData {
                 option(id = 7400061, text = "puedo", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 7400062, text = "podía", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 7400063, text = "pudo", correct = false, errorTag = "WRONG_TENSE")
+            }
+            challenge(id = 110110, lessonId = 112, type = ChallengeType.CONJUGATE, question = "Which present form of buscar goes with 'tú'?", orderIndex = 4, grammaticalFocus = "es.present_person", ruleText = "Regular -ar verbs take -as for tú: buscar → buscas.\nbusco is yo and buscamos is nosotros.") {
+                option(id = 8001030, text = "buscas", correct = true)
+                option(id = 8001031, text = "busco", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 8001032, text = "buscamos", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 8001033, text = "buscaste", correct = false, errorTag = "WRONG_TENSE")
+            }
+            challenge(id = 110111, lessonId = 112, type = ChallengeType.FILL_BLANK, question = "¿Cuánto ___ esta camisa?", orderIndex = 5, acceptedAnswers = "cuesta", ruleText = "Use 'cuesta' for a singular item: ¿Cuánto cuesta esta camisa? ('How much does this shirt cost?').") {
+                option(id = 8001034, text = "cuesta", correct = true)
+                option(id = 8001035, text = "barato", correct = false)
+                option(id = 8001036, text = "camisa", correct = false)
+            }
+            challenge(id = 110112, lessonId = 112, type = ChallengeType.MATCH_PAIRS, question = "Match the shopping words", orderIndex = 6) {
+                option(id = 8001037, text = "Barato", correct = true)
+                option(id = 8001038, text = "Cheap", correct = true)
+                option(id = 8001039, text = "Caro", correct = true)
+                option(id = 8001040, text = "Expensive", correct = true)
+                option(id = 8001041, text = "El dinero", correct = true)
+                option(id = 8001042, text = "The money", correct = true)
+            }
+            challenge(id = 110113, lessonId = 113, type = ChallengeType.SELECT, question = "Which one means 'New'?", orderIndex = 3) {
+                option(id = 8001043, text = "Nuevo", correct = true)
+                option(id = 8001044, text = "Barato", correct = false)
+                option(id = 8001045, text = "Viejo", correct = false)
+            }
+            challenge(id = 110114, lessonId = 113, type = ChallengeType.SELECT, question = "How do you say 'The shoes are cheap'?", orderIndex = 4, grammaticalFocus = "es.ser_estar", ruleText = "Plural 'los zapatos' takes plural ser: Los zapatos son baratos.\nes is singular and están is temporary location/state.") {
+                option(id = 8001046, text = "Los zapatos son baratos", correct = true)
+                option(id = 8001047, text = "Los zapatos es baratos", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 8001048, text = "Los zapatos están baratos", correct = false, errorTag = "WRONG_COPULA")
+            }
+            challenge(id = 110115, lessonId = 113, type = ChallengeType.CONJUGATE, question = "Which present form of pagar goes with 'yo'?", orderIndex = 5, grammaticalFocus = "es.present_person", ruleText = "Present of pagar for yo is pago.\npagas is tú, pagan is ellos, and pagué is preterite.") {
+                option(id = 8001049, text = "pago", correct = true)
+                option(id = 8001050, text = "pagas", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 8001051, text = "pagan", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 8001052, text = "pagué", correct = false, errorTag = "WRONG_TENSE")
+            }
+            challenge(id = 110116, lessonId = 113, type = ChallengeType.CONJUGATE, question = "Which present form of costar goes with 'ellos'?", orderIndex = 6, heldOut = true, grammaticalFocus = "es.present_person", ruleText = "The present of costar for plural subjects is cuestan.\ncuesta is singular, costaba is imperfecto, and costaron is preterite.") {
+                option(id = 8001053, text = "cuestan", correct = true)
+                option(id = 8001054, text = "cuesta", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 8001055, text = "costaba", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 8001056, text = "costaron", correct = false, errorTag = "WRONG_TENSE")
             }
         },
         unit(id = 17, courseId = 1, title = "Unit 8: Health & Body", description = "Talk about your body and when you feel unwell", orderIndex = 7) {
@@ -148,6 +229,46 @@ object AdvancedCurriculumData {
                 option(id = 7400071, text = "quiero", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 7400072, text = "quería", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 7400073, text = "quisimos", correct = false, errorTag = "WRONG_TENSE")
+            }
+            challenge(id = 110120, lessonId = 114, type = ChallengeType.CONJUGATE, question = "Which present form of tener goes with 'ella'?", orderIndex = 4, grammaticalFocus = "es.tener_present", ruleText = "Present of tener: yo tengo, tú tienes, él/ella tiene, nosotros tenemos.\nFor ella it is tiene.") {
+                option(id = 8001060, text = "tiene", correct = true)
+                option(id = 8001061, text = "tengo", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 8001062, text = "tienes", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 8001063, text = "tenemos", correct = false, errorTag = "WRONG_PERSON")
+            }
+            challenge(id = 110121, lessonId = 114, type = ChallengeType.FILL_BLANK, question = "Me duele la ___.", orderIndex = 5, acceptedAnswers = "cabeza", ruleText = "'Me duele la cabeza' means 'My head hurts' (literally: the head hurts me).") {
+                option(id = 8001064, text = "cabeza", correct = true)
+                option(id = 8001065, text = "doctor", correct = false)
+                option(id = 8001066, text = "fiebre", correct = false)
+            }
+            challenge(id = 110122, lessonId = 114, type = ChallengeType.MATCH_PAIRS, question = "Match the body parts", orderIndex = 6) {
+                option(id = 8001067, text = "La cabeza", correct = true)
+                option(id = 8001068, text = "The head", correct = true)
+                option(id = 8001069, text = "La mano", correct = true)
+                option(id = 8001070, text = "The hand", correct = true)
+                option(id = 8001071, text = "El ojo", correct = true)
+                option(id = 8001072, text = "The eye", correct = true)
+            }
+            challenge(id = 110123, lessonId = 115, type = ChallengeType.SELECT, question = "Which verb means 'To rest'?", orderIndex = 3) {
+                option(id = 8001073, text = "Descansar", correct = true)
+                option(id = 8001074, text = "Correr", correct = false)
+                option(id = 8001075, text = "Trabajar", correct = false)
+            }
+            challenge(id = 110124, lessonId = 115, type = ChallengeType.FILL_BLANK, question = "Yo ___ medicina cuando tengo fiebre.", orderIndex = 4, grammaticalFocus = "es.present_person", acceptedAnswers = "tomo", ruleText = "Present of tomar for yo: tomo ('I take').\ntomas is tú and toman is ellos.") {
+                option(id = 8001076, text = "tomo", correct = true)
+                option(id = 8001077, text = "tomas", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 8001078, text = "toman", correct = false, errorTag = "WRONG_PERSON")
+            }
+            challenge(id = 110125, lessonId = 115, type = ChallengeType.STORY, question = "📖 En la clínica\n\nDoctor: \"¿Cómo está usted hoy?\"\nMarta: \"Tengo fiebre y me duele la cabeza.\"\nDoctor: \"Necesita descansar y tomar medicina.\"\n\n❓ What does Marta have?", orderIndex = 5) {
+                option(id = 8001079, text = "A fever and a headache", correct = true)
+                option(id = 8001080, text = "A broken leg", correct = false)
+                option(id = 8001081, text = "A cold drink", correct = false)
+            }
+            challenge(id = 110126, lessonId = 115, type = ChallengeType.CONJUGATE, question = "Which present form of tomar goes with 'tú'?", orderIndex = 6, heldOut = true, grammaticalFocus = "es.present_person", ruleText = "The present of tomar for tú is tomas.\ntomo belongs to yo, tomaba is imperfecto, and tomó is preterite.") {
+                option(id = 8001082, text = "tomas", correct = true)
+                option(id = 8001083, text = "tomo", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 8001084, text = "tomaba", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 8001085, text = "tomó", correct = false, errorTag = "WRONG_TENSE")
             }
         },
     )
@@ -272,6 +393,40 @@ object AdvancedCurriculumData {
                 option(id = 7401052, text = "待った", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 7401053, text = "待つ", correct = false, errorTag = "WRONG_FORM")
             }
+            challenge(id = 210101, lessonId = 209, type = ChallengeType.SELECT, question = "What is 'Taxi' in Katakana?", orderIndex = 4) {
+                option(id = 8101001, text = "タクシー", romaji = "Takushii", correct = true)
+                option(id = 8101002, text = "バス", romaji = "Basu", correct = false)
+                option(id = 8101003, text = "ホテル", romaji = "Hoteru", correct = false)
+            }
+            challenge(id = 210102, lessonId = 209, type = ChallengeType.FILL_BLANK, question = "バスで ___。", orderIndex = 5, grammaticalFocus = "ja.polite_verb", acceptedAnswers = "行きます|いきます", ruleText = "バスで行きます means 'I go by bus'. 行く is plain and 行きました is past.") {
+                option(id = 8101004, text = "行きます", romaji = "ikimasu", correct = true)
+                option(id = 8101005, text = "行く", romaji = "iku", correct = false, errorTag = "WRONG_REGISTER")
+                option(id = 8101006, text = "行きました", romaji = "ikimashita", correct = false, errorTag = "WRONG_TENSE")
+            }
+            challenge(id = 210103, lessonId = 209, type = ChallengeType.MATCH_PAIRS, question = "Match the travel words", orderIndex = 6) {
+                option(id = 8101007, text = "駅", romaji = "eki", correct = true)
+                option(id = 8101008, text = "Station", correct = true)
+                option(id = 8101009, text = "空港", romaji = "kuukou", correct = true)
+                option(id = 8101010, text = "Airport", correct = true)
+                option(id = 8101011, text = "タクシー", romaji = "takushii", correct = true)
+                option(id = 8101012, text = "Taxi", correct = true)
+            }
+            challenge(id = 210104, lessonId = 210, type = ChallengeType.SELECT, question = "What is 'Restaurant' in Katakana?", orderIndex = 3) {
+                option(id = 8101013, text = "レストラン", romaji = "Resutoran", correct = true)
+                option(id = 8101014, text = "ホテル", romaji = "Hoteru", correct = false)
+                option(id = 8101015, text = "スーパー", romaji = "Suupaa", correct = false)
+            }
+            challenge(id = 210105, lessonId = 210, type = ChallengeType.CONJUGATE, question = "Which polite negative of 食べます means 'do not eat'?", orderIndex = 4, grammaticalFocus = "ja.negative", ruleText = "Polite negative replaces ます with ません: 食べます → 食べません.\n食べない is plain negative.") {
+                option(id = 8101016, text = "食べません", romaji = "tabemasen", correct = true)
+                option(id = 8101017, text = "食べます", romaji = "tabemasu", correct = false, errorTag = "WRONG_FORM")
+                option(id = 8101018, text = "食べない", romaji = "tabenai", correct = false, errorTag = "WRONG_REGISTER")
+                option(id = 8101019, text = "食べました", romaji = "tabemashita", correct = false, errorTag = "WRONG_TENSE")
+            }
+            challenge(id = 210106, lessonId = 210, type = ChallengeType.FILL_BLANK, question = "レストランで ___。", orderIndex = 5, grammaticalFocus = "ja.polite_verb", acceptedAnswers = "食べます|たべます", ruleText = "レストランで食べます means 'I eat at a restaurant'. で marks the place of action.") {
+                option(id = 8101020, text = "食べます", romaji = "tabemasu", correct = true)
+                option(id = 8101021, text = "食べる", romaji = "taberu", correct = false, errorTag = "WRONG_REGISTER")
+                option(id = 8101022, text = "食べました", romaji = "tabemashita", correct = false, errorTag = "WRONG_TENSE")
+            }
         },
         unit(id = 26, courseId = 2, title = "Unit 7: Kanji Nature & Time", description = "First Kanji: 山, 川, 雨, 火, 日, 月, 時間", orderIndex = 6) {
             lesson(id = 211, title = "Lesson 12: Nature Kanji", orderIndex = 0)
@@ -316,6 +471,44 @@ object AdvancedCurriculumData {
                 option(id = 7401061, text = "走ります", correct = false, errorTag = "WRONG_FORM")
                 option(id = 7401062, text = "走った", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 7401063, text = "走る", correct = false, errorTag = "WRONG_FORM")
+            }
+            challenge(id = 210110, lessonId = 211, type = ChallengeType.SELECT, question = "What does 川 (kawa) mean?", orderIndex = 4) {
+                option(id = 8101030, text = "River", correct = true)
+                option(id = 8101031, text = "Mountain", correct = false)
+                option(id = 8101032, text = "Rain", correct = false)
+            }
+            challenge(id = 210111, lessonId = 211, type = ChallengeType.FILL_BLANK, question = "山が ___。", orderIndex = 5, grammaticalFocus = "ja.potential", acceptedAnswers = "見えます|みえます", ruleText = "山が見えます means 'I can see a mountain'. 見ます is plain 'see' and 見ました is past.") {
+                option(id = 8101033, text = "見えます", romaji = "miemasu", correct = true)
+                option(id = 8101034, text = "見ます", romaji = "mimasu", correct = false, errorTag = "WRONG_FORM")
+                option(id = 8101035, text = "見ました", romaji = "mimashita", correct = false, errorTag = "WRONG_TENSE")
+            }
+            challenge(id = 210112, lessonId = 211, type = ChallengeType.MATCH_PAIRS, question = "Match the nature kanji", orderIndex = 6) {
+                option(id = 8101036, text = "山", romaji = "yama", correct = true)
+                option(id = 8101037, text = "Mountain", correct = true)
+                option(id = 8101038, text = "川", romaji = "kawa", correct = true)
+                option(id = 8101039, text = "River", correct = true)
+                option(id = 8101040, text = "雨", romaji = "ame", correct = true)
+                option(id = 8101041, text = "Rain", correct = true)
+                option(id = 8101042, text = "火", romaji = "hi", correct = true)
+                option(id = 8101043, text = "Fire", correct = true)
+            }
+            challenge(id = 210113, lessonId = 212, type = ChallengeType.SELECT, question = "What does 日 (hi / nichi) mean?", orderIndex = 3) {
+                option(id = 8101044, text = "Day / Sun", correct = true)
+                option(id = 8101045, text = "Month", correct = false)
+                option(id = 8101046, text = "Year", correct = false)
+            }
+            challenge(id = 210114, lessonId = 212, type = ChallengeType.SELECT, question = "Which time counter means '3 o'clock'?", orderIndex = 4, grammaticalFocus = "ja.counter_time", ruleText = "Hours of the day use the counter 時 (じ): 三時 (さんじ, 3 o'clock). 三日 counts days and 三年 counts years.") {
+                option(id = 8101047, text = "三時", romaji = "sanji", correct = true)
+                option(id = 8101048, text = "三日", romaji = "mikka", correct = false, errorTag = "WRONG_CLASSIFIER")
+                option(id = 8101049, text = "三年", romaji = "sannen", correct = false, errorTag = "WRONG_CLASSIFIER")
+            }
+            challenge(id = 210115, lessonId = 212, type = ChallengeType.MATCH_PAIRS, question = "Match the time kanji", orderIndex = 5) {
+                option(id = 8101050, text = "日", romaji = "hi", correct = true)
+                option(id = 8101051, text = "Day", correct = true)
+                option(id = 8101052, text = "月", romaji = "tsuki", correct = true)
+                option(id = 8101053, text = "Month", correct = true)
+                option(id = 8101054, text = "時間", romaji = "jikan", correct = true)
+                option(id = 8101055, text = "Time / Hour", correct = true)
             }
         },
         unit(id = 27, courseId = 2, title = "Unit 8: N5 Politeness", description = "Polite conversation: names, gratitude, requests, 大丈夫, どうも", orderIndex = 7) {
@@ -374,6 +567,24 @@ object AdvancedCurriculumData {
                 option(id = 7401071, text = "起きます", correct = false, errorTag = "WRONG_FORM")
                 option(id = 7401072, text = "起きた", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 7401073, text = "起きる", correct = false, errorTag = "WRONG_FORM")
+            }
+            challenge(id = 210120, lessonId = 213, type = ChallengeType.FILL_BLANK, question = "お名前は ___ ですか。", orderIndex = 4, acceptedAnswers = "何|なに|なん", ruleText = "何 (なん) before です asks 'what': お名前は何ですか ('What is your name?').") {
+                option(id = 8101060, text = "何", romaji = "nan", correct = true)
+                option(id = 8101061, text = "どこ", romaji = "doko", correct = false)
+                option(id = 8101062, text = "いつ", romaji = "itsu", correct = false)
+            }
+            challenge(id = 210121, lessonId = 213, type = ChallengeType.SELECT, question = "How do you say 'Yesterday was sunny' (polite)?", orderIndex = 5, grammaticalFocus = "ja.copula_polite", ruleText = "でした is the polite past of です.\nです is present and だ is plain casual.") {
+                option(id = 8101063, text = "昨日は晴れでした", romaji = "kinou wa hare deshita", correct = true)
+                option(id = 8101064, text = "昨日は晴れです", romaji = "kinou wa hare desu", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 8101065, text = "昨日は晴れだ", romaji = "kinou wa hare da", correct = false, errorTag = "WRONG_REGISTER")
+            }
+            challenge(id = 210122, lessonId = 213, type = ChallengeType.MATCH_PAIRS, question = "Match the polite phrases", orderIndex = 6) {
+                option(id = 8101066, text = "大丈夫です", romaji = "daijoubu desu", correct = true)
+                option(id = 8101067, text = "I'm fine", correct = true)
+                option(id = 8101068, text = "お願いします", romaji = "onegaishimasu", correct = true)
+                option(id = 8101069, text = "Please", correct = true)
+                option(id = 8101070, text = "どちら", romaji = "dochira", correct = true)
+                option(id = 8101071, text = "Which way / who", correct = true)
             }
         },
     )
