@@ -1,0 +1,4 @@
+- Expanded Spanish A1, Spanish A2 (irregular ir/ser preterite, near future ir + a, comparisons & reflexive routine), and Japanese N5 (demonstratives & existence, no more 3-question stub lessons)
+- Expanded held-out checkpoint pools across A1 (13), A2 (11), and N5 (10) — 98 lessons and 901 challenges total
+- Fixed Practice tab scrolling and dark-mode contrast in Practice & Kana Blitz
+- Cleared remaining Kotlin compiler warnings and fixed session-start / grading-latch races

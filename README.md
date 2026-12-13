@@ -4,7 +4,7 @@
 
 OpenLingo is a 100% free, open-source, native Android app for learning Spanish (CEFR A1 → A2 → B1) and Japanese (JLPT N5 → N4) — an offline-first, privacy-respecting Duolingo alternative with FSRS-4.5 spaced repetition and bundled Kokoro-82M speech audio. There is no account, no ads, no billing, no tracking, and no `INTERNET` permission at all. Your progress lives entirely on your device — and a chill capybara keeps you company along the way.
 
-**Website:** [maxwell1500.github.io/OpenLingo](https://maxwell1500.github.io/OpenLingo/) · **Download APK:** [Latest GitHub Release](https://github.com/maxwell1500/OpenLingo/releases/latest) · **Current release:** `v1.7.3` (`versionName 1.7.3`, `versionCode 12`) — [GitHub release](https://github.com/maxwell1500/OpenLingo/releases/tag/v1.7.3). Latest full suite: **256 tests / 22 classes / 0 failures**, `:app:lintDebug` **0 errors**.
+**Website:** [maxwell1500.github.io/OpenLingo](https://maxwell1500.github.io/OpenLingo/) · **Download APK:** [Latest GitHub Release](https://github.com/maxwell1500/OpenLingo/releases/latest) · **Current release:** `v1.7.4` (`versionName 1.7.4`, `versionCode 13`) — [GitHub release](https://github.com/maxwell1500/OpenLingo/releases/tag/v1.7.4). Latest full suite: **256 tests / 22 classes / 0 failures**, `:app:lintDebug` **0 errors**.
 
 <p align="center">
   <img src="duo-android/fastlane/metadata/android/en-US/images/phoneScreenshots/1_map.png" width="22%" alt="Lesson map" />
@@ -23,15 +23,15 @@ Thanks to Sanidhya for building the project this started from, and for licensing
 
 ## Features
 
-- Offline curricula: 36 units, 93 lessons, 810 seeded challenges across Spanish and Japanese (772 of them on a lesson path, 38 held-out checkpoint items), teaching **722 distinct Spanish and 631 distinct Japanese headwords**
+- Offline curricula: 36 units, 98 lessons, 901 seeded challenges across Spanish and Japanese (849 of them on a lesson path, 52 held-out checkpoint items), teaching **799 distinct Spanish and 675 distinct Japanese headwords**
 - **What that headword number counts**: every distinct string at least one lesson-path challenge marks as a **correct answer**, keyed the way the app itself keys them (`trim().lowercase()`) — the exact set the offline dictionary is built from. Wrong answers are excluded, so a word a challenge teaches the learner to reject is never counted. The counts above are measured on the seeded database, lesson-path challenges only, so the held-out pool that tests rather than teaches is excluded. The FSRS `vocab_schedule` table starts with a hand-written seed of **14 review cards (6 Spanish, 8 Japanese)** and gains one card per distinct taught form per language as the learner answers; its due count re-checks time in a long-running session.
-- **Production-first exercises**: 36.9% of the corpus (299 of 810 challenges) makes the learner type, assemble, or conjugate a target-language form instead of only recognising one from the options — word bank assembly, verb conjugation, and typed fill-in-the-blank
+- **Production-first exercises**: 38.8% of the corpus (350 of 901 challenges) makes the learner type, assemble, or conjugate a target-language form instead of only recognising one from the options — word bank assembly, verb conjugation, and typed fill-in-the-blank
 - **Grammar rule cards**: each grammar challenge can carry a short rule that is shown alongside the challenge and repeated in the wrong-answer feedback, so the reason an answer is right arrives at the moment the learner gets it wrong
 - **Verb conjugation** (`CONJUGATE`): the options are inflected forms of a single word rather than translations, so the learner picks the right entry in the paradigm, not the right meaning
 - **Typed fill-in-the-blank** (`FILL_BLANK`): the learner types the missing form into a sentence scaffold. Grading forgives a missing Spanish accent and folds the full-width characters a Japanese IME emits, while still rejecting wrong word order and wrong inflected forms
 - **Listening in the target language**: all 102 listening challenges are answered in the language being learned, not with English glosses
 - Bundled Kokoro-82M TTS audio (Ogg) — every word and phrase is pronounceable, no network needed
-- **Checkpoint tests**: CEFR A1/A2/B1 and JLPT N5/N4 level mastery tests with celebratory pass badges and auto-queueing of missed questions. A session leads with a held-out pool of unseen sentences in the same grammar structures, which never appear on a lesson path, and tops that up with taught items. Every level now has one: A1 8, A2 4, B1 8, N5 8 and N4 10 — still small against a 30-question session, so only the first few questions test generalisation rather than recall.
+- **Checkpoint tests**: CEFR A1/A2/B1 and JLPT N5/N4 level mastery tests with celebratory pass badges and auto-queueing of missed questions. A session leads with a held-out pool of unseen sentences in the same grammar structures, which never appear on a lesson path, and tops that up with taught items. Every level now has one: A1 13, A2 11, B1 8, N5 10 and N4 10.
 - **FSRS-4.5 spaced repetition**: Modern Free Spaced Repetition Scheduler algorithm for vocabulary review with 4-grade rating (Again, Hard, Good, Easy) and due-count badges
 - **Per-unit vocabulary list**: every word a unit teaches as one browsable, listenable list, grouped by the lesson that teaches it, reachable from the unit header on the lesson map. The list is derived from the corpus rather than from the FSRS review schedule, so a unit is never capped by how many review cards happen to be seeded: a Spanish unit that teaches 30 words lists 30
 - **Offline tap-to-lookup dictionary**: tap any word in a question, story line or option — or hold an answer — to get its definition, its audio, and the sentence it came from, with no network and no bundled dictionary asset. The headwords and glosses are the target-language answers the curriculum already teaches and the English the same challenge already pairs them with. A distractor is deliberately not a headword, so a word the unit is teaching the learner to reject never gets an authoritative definition
@@ -172,18 +172,18 @@ This is the portability mechanism that replaces any server-side sync.
 | `PRIVACY.md` | Permissions, local storage, system-backup disclosure | **Current** |
 | `../ROADMAP.md` (workspace root) | Overhaul and audit ledger; §8 is the handoff state | **Current** |
 | `../AUDIT_FOLLOWUP_PLAN.md` (workspace root) | 12-finding audit plan, results and post-plan fixes | **Current** |
-| `duo-android/fastlane/metadata/android/en-US/` | Store copy, screenshots and changelogs (versionCodes 1, 2, 6–12) | **Current** at v1.7.3 |
-| `duo-android/dist/fdroid/com.openlingo.app.yml` | F-Droid build recipe | **Current** at 1.7.3 / code 12; MR not submitted |
+| `duo-android/fastlane/metadata/android/en-US/` | Store copy, screenshots and changelogs (versionCodes 1, 2, 6–13) | **Current** at v1.7.4 |
+| `duo-android/dist/fdroid/com.openlingo.app.yml` | F-Droid build recipe | **Current** at 1.7.4 / code 13; MR not submitted |
 | `duo-android/docs/GRAMMAR_TEACHING_SPEC.md`, `duo-android/docs/AUDIT_*.md`, `duo-android/docs/CURRICULUM_B1_N4_ROADMAP.md` | Historical workstream and audit snapshots | **Historical** — numbers frozen at their dates |
 | `../OverHaul.md`, `../.scratch/audit_*.md` | Pre-overhaul source audits | **Historical** |
 | `docs/content-sourcing.md`, `docs/kokoro-tts.md` | Attribution record and TTS evaluation | **Historical by design** |
 
 ### Handoff checklist
 
-- Release tag `v1.7.3`, versionCode 12; signed APK asset `OpenLingo-1.7.3.apk`, cert `CN=OpenLingo, O=OpenLingo FOSS`. Documentation may have later doc-only commits.
+- Release tag `v1.7.4`, versionCode 13; signed APK asset `OpenLingo-1.7.4.apk`, cert `CN=OpenLingo, O=OpenLingo FOSS`. Documentation may have later doc-only commits.
 - From `duo-android/`, run `cmd.exe /c gradlew.bat :app:testDebugUnitTest --rerun-tasks`; expect 256 tests, 22 classes, 0 failures/errors/skipped. Read totals from `app/build/test-results/testDebugUnitTest/`, not the console. CI also runs `:app:lintDebug` (0 errors).
 - From `duo-android/`, `cmd.exe /c gradlew.bat :app:assembleRelease` requires the gitignored `keystore.properties`; a debug-signed release is only possible with explicit `-PallowDebugSigning`.
-- Corpus contract: 36 units / 93 lessons / 810 challenges / 38 held-out; 722 Spanish and 631 Japanese lesson-path headwords; 299 production challenges.
+- Corpus contract: 36 units / 98 lessons / 901 challenges / 52 held-out; 799 Spanish and 675 Japanese lesson-path headwords; 350 production challenges.
 - Still open: F-Droid MR submission, Samsung SM-S948U device smoke, real TalkBack pass, venv consolidation outside the repo, and curriculum breadth (~2,000 ES / ~800 JA target).
 
 ## Privacy
