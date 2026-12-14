@@ -40,8 +40,8 @@ android {
         applicationId = "com.openlingo.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 13
-        versionName = "1.7.4"
+        versionCode = 14
+        versionName = "1.7.5"
     }
 
     signingConfigs {

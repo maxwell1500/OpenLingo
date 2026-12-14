@@ -98,6 +98,7 @@ internal fun ExerciseScreen(
     onSelectPairTile: (Int) -> Unit = {},
     onRemoveWordTile: (Int) -> Unit,
     onPlayVoice: (String, Float, String?) -> Unit = { _, _, _ -> },
+    onSkipListening: () -> Unit = {},
     onTypedAnswerChange: (String) -> Unit = {},
     onCheckAnswer: () -> Unit,
     onNextChallenge: () -> Unit,
@@ -127,7 +128,6 @@ internal fun ExerciseScreen(
         else -> exercise.selectedOptionId != null
     }
     // Transcript fallback for LISTEN: resets with each new challenge.
-    var transcriptShown by remember(challenge.id) { mutableStateOf(false) }
     val listenAnswer = options.firstOrNull { it.correct }
     // WI-01a: the rule card is a per-challenge disclosure, dismissed for the
     // rest of this challenge's display and reset by the next one.
@@ -328,48 +328,16 @@ internal fun ExerciseScreen(
                         color = Color(0xFF3D7EA6),
                         fontWeight = FontWeight.SemiBold,
                     )
-                    if (!transcriptShown) {
+                    if (exercise.feedback == null) {
                         Text(
-                            text = "🔇 Can't listen right now? Show text",
+                            text = "🔇 Can't listen right now? Skip",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontWeight = FontWeight.Medium,
-                            modifier = Modifier.clickable { transcriptShown = true },
+                            modifier = Modifier
+                                .clickable(onClick = onSkipListening)
+                                .padding(vertical = 4.dp),
                         )
-                    } else if (listenAnswer != null) {
-                        Card(
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(16.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                        ) {
-                            Column(
-                                modifier = Modifier.padding(16.dp),
-                                verticalArrangement = Arrangement.spacedBy(4.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                            ) {
-                                Text(
-                                    text = "What you'll hear:",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                                LookupText(
-                                    text = listenAnswer.text,
-                                    dictionary = dictionary,
-                                    onLookup = onLookup,
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                )
-                                if (showRomaji && listenAnswer.romaji != null) {
-                                    Text(
-                                        text = listenAnswer.romaji,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                }
-                            }
-                        }
                     }
                 }
             } else if (challenge.type == ChallengeType.STORY) {
@@ -1181,11 +1149,17 @@ internal fun shouldSuppressOptionRomaji(
     isChecked: Boolean,
 ): Boolean {
     if (isChecked || challenge.type == ChallengeType.INTRO) return false
-    if (challenge.type == ChallengeType.MATCH_PAIRS) return true
+    if (challenge.type == ChallengeType.MATCH_PAIRS || challenge.type == ChallengeType.LISTEN) return true
     val q = challenge.question.lowercase()
     if ("which kana" in q || "which kanji" in q || "in katakana" in q || "match each kana" in q) {
         return true
     }
+    // Pure kana multiple-choice (no kanji) should show just kana, not romaji underneath.
+    val allPureKana = options.isNotEmpty() && options.all { opt ->
+        com.openlingo.app.ui.components.FuriganaParser.containsJapanese(opt.text) &&
+            !com.openlingo.app.ui.components.FuriganaParser.containsKanji(opt.text)
+    }
+    if (allPureKana) return true
     return options.any { opt ->
         val r = opt.romaji?.trim()?.lowercase().orEmpty()
         r.isNotEmpty() && (

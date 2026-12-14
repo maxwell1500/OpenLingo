@@ -1138,12 +1138,27 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         return ErrorHint.forChoice(chosen, correctSolution, tagSource?.errorTag, challenge.grammaticalFocus)
     }
 
+    /** Skips a LISTEN challenge when the learner can't listen right now (0 XP, no heart loss). */
+    fun skipListeningChallenge() {
+        val current = _activeScreen.value as? ActiveScreen.Exercise ?: return
+        val challenge = current.currentChallenge.challenge
+        if (challenge.type != ChallengeType.LISTEN || current.feedback != null) return
+        if (!isInPracticeSession && !isInCheckpoint) {
+            viewModelScope.launch { repository.skipChallenge(challenge.id) }
+        }
+        advanceFromExercise(current)
+    }
+
     fun nextChallengeOrFinish() {
         val current = _activeScreen.value as? ActiveScreen.Exercise ?: return
         // Only valid from CONTINUE, i.e. after feedback. A double-tap's second
         // call lands on the next challenge, whose feedback is null; INTRO
         // cards are exempt because they now continue straight through.
         if (current.feedback == null && current.currentChallenge.challenge.type != ChallengeType.INTRO) return
+        advanceFromExercise(current)
+    }
+
+    private fun advanceFromExercise(current: ActiveScreen.Exercise) {
         val nextIndex = current.challengeIndex + 1
 
         if (nextIndex < currentLessonChallenges.size) {

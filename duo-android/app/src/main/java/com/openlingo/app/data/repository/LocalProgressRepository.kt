@@ -138,19 +138,12 @@ class LocalProgressRepository(
                 refreshDailyState(existingUser.userId)
             }
 
-            // 2. Seed Spanish & Japanese base courses on a fresh install.
+            // 2. Seed all courses on fresh install or whenever BuildConfig.VERSION_CODE bumps.
             val sampleUnit = courseDao.getUnitsForCourseDirect(1)
-            if (sampleUnit.size < 8) {
+            val seededVersion = seedPrefs?.getInt(KEY_SEED_VERSION, -1) ?: -1
+            if (sampleUnit.size < 8 || seedPrefs == null || seededVersion != BuildConfig.VERSION_CODE) {
                 seedSpanishCourse()
                 seedJapaneseCourse()
-            }
-            // 3. The expanded/advanced/B1 payloads are seeded once per app
-            // version, not on every process start: REPLACE-inserting the
-            // whole corpus on each cold start (and each widget wake) was
-            // pure waste. Content changes ship with a version bump, which
-            // changes BuildConfig.VERSION_CODE and re-seeds exactly once.
-            val seededVersion = seedPrefs?.getInt(KEY_SEED_VERSION, -1) ?: -1
-            if (seedPrefs == null || seededVersion != BuildConfig.VERSION_CODE) {
                 seedExpandedCurricula()
                 seedAdvancedCurricula()
                 seedB1Curricula()
@@ -297,6 +290,11 @@ class LocalProgressRepository(
                 synced = false,
             )
         )
+    }
+
+    /** Marks a skipped listening challenge complete without awarding XP or affecting streaks/hearts. */
+    suspend fun skipChallenge(challengeId: Int) = withContext(Dispatchers.IO) {
+        markChallengeCompletedOnce(challengeId)
     }
 
     suspend fun submitAnswer(challengeId: Int, isCorrect: Boolean, isPractice: Boolean = false): AnswerResult =

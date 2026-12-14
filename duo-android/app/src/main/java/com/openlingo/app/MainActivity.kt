@@ -267,6 +267,7 @@ class MainActivity : ComponentActivity() {
                                     onSelectWordTile = viewModel::selectWordTile,
                                     onRemoveWordTile = viewModel::removeWordTile,
                                     onPlayVoice = { src, speed, fallback -> viewModel.playVoice(src, speed, fallback) },
+                                    onSkipListening = viewModel::skipListeningChallenge,
                                     onTypedAnswerChange = viewModel::updateTypedAnswer,
                                     onSelectPairTile = viewModel::selectPairTile,
                                     onCheckAnswer = viewModel::checkAnswer,
