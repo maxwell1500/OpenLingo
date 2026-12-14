@@ -228,7 +228,7 @@ object BaseCurriculumData {
                 option(id = 200009, text = "え", correct = false)
                 option(id = 200010, text = "お", correct = false)
             }
-            challenge(id = 20005, lessonId = 200, type = ChallengeType.MATCH_PAIRS, question = "Match each kana to its sound", orderIndex = 7) {
+            challenge(id = 20005, lessonId = 200, type = ChallengeType.MATCH_PAIRS, question = "Match each kana to its reading", orderIndex = 7) {
                 option(id = 200011, text = "あ", correct = true)
                 option(id = 200012, text = "a", correct = true)
                 option(id = 200013, text = "い", correct = true)
@@ -286,7 +286,7 @@ object BaseCurriculumData {
                 option(id = 200038, text = "さ", correct = false)
                 option(id = 200039, text = "し", correct = false)
             }
-            challenge(id = 20019, lessonId = 201, type = ChallengeType.MATCH_PAIRS, question = "Match each kana to its sound", orderIndex = 12) {
+            challenge(id = 20019, lessonId = 201, type = ChallengeType.MATCH_PAIRS, question = "Match each kana to its reading", orderIndex = 12) {
                 option(id = 200040, text = "か", correct = true)
                 option(id = 200041, text = "ka", correct = true)
                 option(id = 200042, text = "き", correct = true)

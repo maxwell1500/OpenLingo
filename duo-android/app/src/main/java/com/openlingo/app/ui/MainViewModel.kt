@@ -810,7 +810,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _activeScreen.value = current.copy(selectedOptionId = optionId)
         // Pronounce the tap, so an option with no clip still says itself.
         val option = current.currentChallenge.options.find { it.id == optionId }
-        pronounceOption(option)
+        val isJapanese = userProgress.value?.activeCourseId == 2
+        if (option != null && (option.audioSrc != null || !isJapanese || com.openlingo.app.ui.components.FuriganaParser.containsJapanese(option.text))) {
+            pronounceOption(option)
+        }
     }
 
     /**
@@ -847,7 +850,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (current.feedback != null) return
         if (current.selectedWordTileIds.contains(optionId)) return
         val option = current.currentChallenge.options.find { it.id == optionId }
-        pronounceOption(option)
+        val isJapanese = userProgress.value?.activeCourseId == 2
+        if (option != null && (option.audioSrc != null || !isJapanese || com.openlingo.app.ui.components.FuriganaParser.containsJapanese(option.text))) {
+            pronounceOption(option)
+        }
         _activeScreen.value = current.copy(
             selectedWordTileIds = current.selectedWordTileIds + optionId
         )
@@ -859,7 +865,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (current.matchedPairIds.contains(optionId)) return
 
         val option = current.currentChallenge.options.find { it.id == optionId }
-        pronounceOption(option)
+        val isJapanese = userProgress.value?.activeCourseId == 2
+        if (option != null && (option.audioSrc != null || !isJapanese || com.openlingo.app.ui.components.FuriganaParser.containsJapanese(option.text))) {
+            pronounceOption(option)
+        }
 
         val firstId = current.selectedPairFirstId
         if (firstId == null) {
