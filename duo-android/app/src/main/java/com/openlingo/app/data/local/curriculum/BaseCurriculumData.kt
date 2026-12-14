@@ -219,31 +219,31 @@ object BaseCurriculumData {
                 option(id = 200004, text = "お", romaji = "o", correct = true)
             }
             challenge(id = 20003, lessonId = 200, type = ChallengeType.SELECT, question = "Which kana is 'a'?", orderIndex = 5) {
-                option(id = 200005, text = "あ", romaji = "a", correct = true)
-                option(id = 200006, text = "い", romaji = "i", correct = false)
-                option(id = 200007, text = "う", romaji = "u", correct = false)
+                option(id = 200005, text = "あ", correct = true)
+                option(id = 200006, text = "い", correct = false)
+                option(id = 200007, text = "う", correct = false)
             }
             challenge(id = 20004, lessonId = 200, type = ChallengeType.SELECT, question = "Which kana is 'u'?", orderIndex = 6) {
-                option(id = 200008, text = "う", romaji = "u", correct = true)
-                option(id = 200009, text = "え", romaji = "e", correct = false)
-                option(id = 200010, text = "お", romaji = "o", correct = false)
+                option(id = 200008, text = "う", correct = true)
+                option(id = 200009, text = "え", correct = false)
+                option(id = 200010, text = "お", correct = false)
             }
             challenge(id = 20005, lessonId = 200, type = ChallengeType.MATCH_PAIRS, question = "Match each kana to its sound", orderIndex = 7) {
-                option(id = 200011, text = "あ", romaji = "a", correct = true)
+                option(id = 200011, text = "あ", correct = true)
                 option(id = 200012, text = "a", correct = true)
-                option(id = 200013, text = "い", romaji = "i", correct = true)
+                option(id = 200013, text = "い", correct = true)
                 option(id = 200014, text = "i", correct = true)
-                option(id = 200015, text = "う", romaji = "u", correct = true)
+                option(id = 200015, text = "う", correct = true)
                 option(id = 200016, text = "u", correct = true)
-                option(id = 200017, text = "え", romaji = "e", correct = true)
+                option(id = 200017, text = "え", correct = true)
                 option(id = 200018, text = "e", correct = true)
-                option(id = 200019, text = "お", romaji = "o", correct = true)
+                option(id = 200019, text = "お", correct = true)
                 option(id = 200020, text = "o", correct = true)
             }
-            challenge(id = 20006, lessonId = 200, type = ChallengeType.SELECT, question = "Which kana is 'a'?", orderIndex = 8) {
-                option(id = 200021, text = "あ", romaji = "a", correct = true)
-                option(id = 200022, text = "い", romaji = "i", correct = false)
-                option(id = 200023, text = "う", romaji = "u", correct = false)
+            challenge(id = 20006, lessonId = 200, type = ChallengeType.SELECT, question = "Which kana is 'o'?", orderIndex = 8) {
+                option(id = 200021, text = "お", correct = true)
+                option(id = 200022, text = "え", correct = false)
+                option(id = 200023, text = "あ", correct = false)
             }
             lesson(id = 201, title = "Lesson 2: Consonants か & さ Rows", orderIndex = 1)
             challenge(id = 20007, lessonId = 201, type = ChallengeType.INTRO, question = "か", orderIndex = 0) {
@@ -277,31 +277,31 @@ object BaseCurriculumData {
                 option(id = 200033, text = "そ", romaji = "so", correct = true)
             }
             challenge(id = 20017, lessonId = 201, type = ChallengeType.SELECT, question = "Which kana is 'ka'?", orderIndex = 10) {
-                option(id = 200034, text = "か", romaji = "ka", correct = true)
-                option(id = 200035, text = "き", romaji = "ki", correct = false)
-                option(id = 200036, text = "く", romaji = "ku", correct = false)
+                option(id = 200034, text = "か", correct = true)
+                option(id = 200035, text = "き", correct = false)
+                option(id = 200036, text = "く", correct = false)
             }
             challenge(id = 20018, lessonId = 201, type = ChallengeType.SELECT, question = "Which kana is 'so'?", orderIndex = 11) {
-                option(id = 200037, text = "そ", romaji = "so", correct = true)
-                option(id = 200038, text = "さ", romaji = "sa", correct = false)
-                option(id = 200039, text = "し", romaji = "shi", correct = false)
+                option(id = 200037, text = "そ", correct = true)
+                option(id = 200038, text = "さ", correct = false)
+                option(id = 200039, text = "し", correct = false)
             }
             challenge(id = 20019, lessonId = 201, type = ChallengeType.MATCH_PAIRS, question = "Match each kana to its sound", orderIndex = 12) {
-                option(id = 200040, text = "か", romaji = "ka", correct = true)
+                option(id = 200040, text = "か", correct = true)
                 option(id = 200041, text = "ka", correct = true)
-                option(id = 200042, text = "き", romaji = "ki", correct = true)
+                option(id = 200042, text = "き", correct = true)
                 option(id = 200043, text = "ki", correct = true)
-                option(id = 200044, text = "く", romaji = "ku", correct = true)
+                option(id = 200044, text = "く", correct = true)
                 option(id = 200045, text = "ku", correct = true)
-                option(id = 200046, text = "け", romaji = "ke", correct = true)
+                option(id = 200046, text = "け", correct = true)
                 option(id = 200047, text = "ke", correct = true)
-                option(id = 200048, text = "こ", romaji = "ko", correct = true)
+                option(id = 200048, text = "こ", correct = true)
                 option(id = 200049, text = "ko", correct = true)
             }
-            challenge(id = 20020, lessonId = 201, type = ChallengeType.SELECT, question = "Which kana is 'ka'?", orderIndex = 13) {
-                option(id = 200050, text = "か", romaji = "ka", correct = true)
-                option(id = 200051, text = "き", romaji = "ki", correct = false)
-                option(id = 200052, text = "さ", romaji = "sa", correct = false)
+            challenge(id = 20020, lessonId = 201, type = ChallengeType.SELECT, question = "Which kana is 'shi'?", orderIndex = 13) {
+                option(id = 200050, text = "し", correct = true)
+                option(id = 200051, text = "さ", correct = false)
+                option(id = 200052, text = "す", correct = false)
             }
             lesson(id = 20001, title = "Lesson 3: First Words", orderIndex = 2)
             challenge(id = 20021, lessonId = 20001, type = ChallengeType.INTRO, question = "あい — love", orderIndex = 0) {

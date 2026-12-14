@@ -80,9 +80,22 @@ internal fun LessonMapScreen(
     onStartCheckpoint: (String) -> Unit,
 ) {
     val listState = rememberLazyListState()
-    val allLessons = remember(unitsWithLessons) {
+    val sortedUnits = remember(unitsWithLessons) {
         unitsWithLessons.sortedBy { it.unit.orderIndex }
-            .flatMap { it.lessons.sortedBy { l -> l.orderIndex } }
+    }
+    val allLessons = remember(sortedUnits) {
+        sortedUnits.flatMap { it.lessons.sortedBy { l -> l.orderIndex } }
+    }
+    // Scroll to the unit containing the next uncompleted lesson when entering the map.
+    androidx.compose.runtime.LaunchedEffect(courseId, sortedUnits.isNotEmpty()) {
+        val nextLessonId = allLessons.firstOrNull { it.id !in completedLessonIds }?.id
+        if (nextLessonId != null) {
+            val unitIdx = sortedUnits.indexOfFirst { uwl -> uwl.lessons.any { it.id == nextLessonId } }
+            if (unitIdx > 0) {
+                val itemOffset = 1 + (if (brokenStreak > 0) 1 else 0) + unitIdx
+                listState.scrollToItem(itemOffset)
+            }
+        }
     }
 
     LazyColumn(
@@ -101,8 +114,9 @@ internal fun LessonMapScreen(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(
-                containerColor = if (questDone) Color(0xFFD7FFB8) else MaterialTheme.colorScheme.surfaceVariant,
+                containerColor = MaterialTheme.colorScheme.surfaceVariant,
             ),
+            border = if (questDone) androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFF2E9E6B)) else null,
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(
@@ -113,6 +127,7 @@ internal fun LessonMapScreen(
                     Text(
                         text = if (questDone) "✅ Daily quest complete!" else "🎯 Daily quest",
                         fontWeight = FontWeight.Bold,
+                        color = if (questDone) Color(0xFF2E9E6B) else MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
                         text = "${quest.xp}/${quest.goal} XP",

@@ -682,17 +682,17 @@ object SpanishVocabularyCurriculumData {
                 option(id = 964002, text = "una billete de ida y vuelta", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 964003, text = "un billete de ida y vueltas", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 93220, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'to miss the train'?", orderIndex = 11, grammaticalFocus = "es.vocab.travel", ruleText = "perder el tren is the answer. perder el tren is a form of the word that cannot fill the slot. perdieron el tren puts the verb in a tense the sentence does not ask for. pierde el tren does not agree in number with the noun/article.") {
+            challenge(id = 93220, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'to miss the train'?", orderIndex = 11, grammaticalFocus = "es.vocab.travel", ruleText = "perder el tren is the answer. perdiendo el tren is a form of the word that cannot fill the slot. perdieron el tren puts the verb in a tense the sentence does not ask for. pierde el tren does not agree in number with the noun/article.") {
                 option(id = 964400, text = "perder el tren", correct = true)
-                option(id = 964401, text = "perder el tren", correct = false, errorTag = "WRONG_FORM")
+                option(id = 964401, text = "perdiendo el tren", correct = false, errorTag = "WRONG_FORM")
                 option(id = 964402, text = "perdieron el tren", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 964403, text = "pierde el tren", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 93240, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'to change trains'?", orderIndex = 12, grammaticalFocus = "es.vocab.travel", ruleText = "cambiar de tren is the answer. cambiar del tren is a form of the word that cannot fill the slot. cambia de tren does not agree in number with the noun/article. cambiar del tren is a form of the word that cannot fill the slot.") {
+            challenge(id = 93240, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'to change trains'?", orderIndex = 12, grammaticalFocus = "es.vocab.travel", ruleText = "cambiar de tren is the answer. cambiar del tren is a form of the word that cannot fill the slot. cambia de tren does not agree in number with the noun/article. cambiando de tren is a form of the word that cannot fill the slot.") {
                 option(id = 964800, text = "cambiar de tren", correct = true)
                 option(id = 964801, text = "cambiar del tren", correct = false, errorTag = "WRONG_FORM")
                 option(id = 964802, text = "cambia de tren", correct = false, errorTag = "WRONG_PERSON")
-                option(id = 964803, text = "cambiar del tren", correct = false, errorTag = "WRONG_FORM")
+                option(id = 964803, text = "cambiando de tren", correct = false, errorTag = "WRONG_FORM")
             }
             challenge(id = 93260, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'the journey takes an hour'?", orderIndex = 13, grammaticalFocus = "es.vocab.travel", ruleText = "el viaje dura una hora is the answer. el viaje duran una hora does not agree in number with the noun/article. el viaje dura unas hora is a form of the word that cannot fill the slot. el viajes dura una hora does not agree in number with the noun/article.") {
                 option(id = 965200, text = "el viaje dura una hora", correct = true)
@@ -700,9 +700,9 @@ object SpanishVocabularyCurriculumData {
                 option(id = 965202, text = "el viaje dura unas hora", correct = false, errorTag = "WRONG_FORM")
                 option(id = 965203, text = "el viajes dura una hora", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 93280, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'to check in (at the airport)'?", orderIndex = 14, grammaticalFocus = "es.vocab.travel", ruleText = "facturar el equipaje is the answer. facturar el equipaje is a form of the word that cannot fill the slot. factura el equipaje does not agree in number with the noun/article. facturar la equipaje does not agree in number with the noun/article.") {
+            challenge(id = 93280, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'to check in (at the airport)'?", orderIndex = 14, grammaticalFocus = "es.vocab.travel", ruleText = "facturar el equipaje is the answer. facturando el equipaje is a form of the word that cannot fill the slot. factura el equipaje does not agree in number with the noun/article. facturar la equipaje does not agree in number with the noun/article.") {
                 option(id = 965600, text = "facturar el equipaje", correct = true)
-                option(id = 965601, text = "facturar el equipaje", correct = false, errorTag = "WRONG_FORM")
+                option(id = 965601, text = "facturando el equipaje", correct = false, errorTag = "WRONG_FORM")
                 option(id = 965602, text = "factura el equipaje", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 965603, text = "facturar la equipaje", correct = false, errorTag = "WRONG_PERSON")
             }

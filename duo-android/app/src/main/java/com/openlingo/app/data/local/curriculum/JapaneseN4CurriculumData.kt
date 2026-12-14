@@ -1275,8 +1275,8 @@ object JapaneseN4CurriculumData {
                 option(id = 7500106, text = "a part-timer", romaji = null, correct = true, errorTag = null)
                 option(id = 7500107, text = "退職", romaji = "taishoku", correct = true, errorTag = null)
                 option(id = 7500108, text = "retirement", romaji = null, correct = true, errorTag = null)
-                option(id = 7500109, text = "社員", romaji = "shain", correct = true, errorTag = null)
-                option(id = 7500110, text = "a staff member", romaji = null, correct = true, errorTag = null)
+                option(id = 7500109, text = "社長", romaji = "shachou", correct = true, errorTag = null)
+                option(id = 7500110, text = "company president", romaji = null, correct = true, errorTag = null)
             }
             challenge(id = 65213, lessonId = 854, type = ChallengeType.MATCH_PAIRS, question = "Match the place-of-work words", orderIndex = 3) {
                 option(id = 7500111, text = "事務所", romaji = "jimusho", correct = true, errorTag = null)

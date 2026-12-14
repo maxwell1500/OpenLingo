@@ -1057,8 +1057,8 @@ object B1CurriculumData {
                 option(id = 800531, text = "por", correct = true)
                 option(id = 800532, text = "a purpose or a recipient", correct = true)
                 option(id = 800533, text = "para", correct = true)
-                option(id = 800534, text = "an exchange", correct = true)
-                option(id = 800535, text = "por", correct = true)
+                option(id = 800534, text = "because (conjunction)", correct = true)
+                option(id = 800535, text = "porque", correct = true)
             }
             challenge(id = 80054, lessonId = 705, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/es/lo_hice_por_mi.ogg", orderIndex = 4, grammaticalFocus = "es.por_para", ruleText = "Doing it for someone's sake is an exchange between the two of them, and this course marks that with por: Lo hice por mí.\nLo hice para mí points at a purpose — lo hice para pasar el examen is the sentence that would mean that; Lo hice por ti names tú, and the person in question is the speaker; and Lo hice por hacer puts the infinitive in the slot, which names no reason at all.") {
                 option(id = 800540, text = "Lo hice por mí", romaji = "lo ˈise por mi", correct = true)

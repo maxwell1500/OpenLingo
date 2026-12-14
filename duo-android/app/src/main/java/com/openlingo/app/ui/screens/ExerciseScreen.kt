@@ -171,6 +171,11 @@ internal fun ExerciseScreen(
     // back to it through TTS instead of going silent on a blank src.
     val listenAudioSrc = challenge.audioSrc ?: listenAnswer?.audioSrc ?: ""
     val exerciseScrollState = remember(challenge.id) { androidx.compose.foundation.ScrollState(0) }
+    val showOptionRomaji = showRomaji && !shouldSuppressOptionRomaji(
+        challenge = challenge,
+        options = options,
+        isChecked = exercise.feedback != null,
+    )
 
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -538,7 +543,7 @@ internal fun ExerciseScreen(
                     selectedFirstId = exercise.selectedPairFirstId,
                     matchedIds = exercise.matchedPairIds,
                     hint = exercise.pairMissHint,
-                    showRomaji = showRomaji,
+                    showRomaji = showOptionRomaji,
                     dictionary = dictionary,
                     onLookup = onLookup,
                     onSelect = onSelectPairTile,
@@ -547,7 +552,7 @@ internal fun ExerciseScreen(
                 WordBankContent(
                     options = options,
                     selectedOptionIds = exercise.selectedWordTileIds,
-                    showRomaji = showRomaji,
+                    showRomaji = showOptionRomaji,
                     isChecked = exercise.feedback != null,
                     dictionary = dictionary,
                     onLookup = onLookup,
@@ -581,7 +586,7 @@ internal fun ExerciseScreen(
                         OptionCard(
                             text = option.text,
                             romaji = option.romaji,
-                            showRomaji = showRomaji,
+                            showRomaji = showOptionRomaji,
                             isSelected = isSelected,
                             isChecked = isChecked,
                             hasAudio = option.audioSrc != null,
@@ -1164,4 +1169,31 @@ private fun OptionCard(
         }
     }
 }
+
+/**
+ * Suppresses romaji pronunciation hints on graded options whenever showing them
+ * would give away the answer before the learner submits (e.g. "Which kana is 'a'?",
+ * "What is 'Hotel' in Katakana?", or MATCH_PAIRS boards).
+ */
+internal fun shouldSuppressOptionRomaji(
+    challenge: com.openlingo.app.data.local.entities.ChallengeEntity,
+    options: List<com.openlingo.app.data.local.entities.ChallengeOptionEntity>,
+    isChecked: Boolean,
+): Boolean {
+    if (isChecked || challenge.type == ChallengeType.INTRO) return false
+    if (challenge.type == ChallengeType.MATCH_PAIRS) return true
+    val q = challenge.question.lowercase()
+    if ("which kana" in q || "which kanji" in q || "in katakana" in q || "match each kana" in q) {
+        return true
+    }
+    return options.any { opt ->
+        val r = opt.romaji?.trim()?.lowercase().orEmpty()
+        r.isNotEmpty() && (
+            "'$r'" in q ||
+                "\"$r\"" in q ||
+                Regex("\\b${Regex.escape(r)}\\b").containsMatchIn(q)
+            )
+    }
+}
+
 
