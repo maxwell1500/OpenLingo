@@ -47,7 +47,7 @@ internal fun OnboardingPager(
     var page by remember { androidx.compose.runtime.mutableStateOf(0) }
     val pages = listOf(
         Triple("🦫", "Learn offline. Own your progress.", "Spanish + Japanese lessons work 100% offline with OpenLingo. No ads, no payments, no account needed."),
-        Triple("❤️", "Hearts refill free", "Mistakes cost a heart. Tap the ❤️ badge anytime for a free refill — every midnight refills to full too."),
+        Triple("🔁", "Practice that never punishes", "Mistakes cost a heart. Tap the 🔁 badge anytime for a free refill — every midnight refills to full too."),
         Triple("💾", "Yours to take anywhere", "All progress lives on your device. Export a backup file from Settings and import it on any phone — no account, no cloud."),
     )
     val (emoji, title, body) = pages[page.coerceIn(pages.indices)]

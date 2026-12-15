@@ -1,4 +1,5 @@
 package com.openlingo.app.data.repository
+import com.openlingo.app.domain.LevelStars
 
 import com.openlingo.app.data.local.OpenLingoDatabase
 import android.content.SharedPreferences
@@ -62,8 +63,8 @@ data class DailyQuest(
 }
 
 sealed interface AnswerResult {
-    data class Correct(val pointsGained: Int, val totalPoints: Int, val hearts: Int, val streakRepaired: Boolean = false) : AnswerResult
-    data class Incorrect(val remainingHearts: Int) : AnswerResult
+    data class Correct(val pointsGained: Int, val totalPoints: Int, val streakRepaired: Boolean = false) : AnswerResult
+    data object Incorrect : AnswerResult
 }
 
 class LocalProgressRepository(
@@ -173,10 +174,6 @@ class LocalProgressRepository(
                 // must advance too — otherwise getTodayXp() keeps querying
                 // yesterday's row and shows yesterday's XP all day.
                 userProgressDao.updateStreak(existingUser.userId, existingUser.streak, today.toString())
-            }
-            if (daysBetween >= 1) {
-                // New day: hearts refill to full (daily reset)
-                userProgressDao.updateHearts(existingUser.userId, MAX_HEARTS)
             }
         }
     }
@@ -292,7 +289,7 @@ class LocalProgressRepository(
         )
     }
 
-    /** Marks a skipped listening challenge complete without awarding XP or affecting streaks/hearts. */
+    /** Marks a skipped listening challenge complete without awarding XP or affecting streaks. */
     suspend fun skipChallenge(challengeId: Int) = withContext(Dispatchers.IO) {
         markChallengeCompletedOnce(challengeId)
     }
@@ -354,44 +351,27 @@ class LocalProgressRepository(
                     AnswerResult.Correct(
                         pointsGained = POINTS_PER_CHALLENGE,
                         totalPoints = newPoints,
-                        hearts = user.hearts,
                         streakRepaired = streakRepaired,
                     )
                 } else {
                     AnswerResult.Correct(
                         pointsGained = 0,
                         totalPoints = user.points,
-                        hearts = user.hearts,
                         streakRepaired = false,
                     )
                 }
             } else {
                 if (!isPractice) {
+                    // Record the miss for review — LISTEN mis-hears included.
                     val challenge = lessonDao.getChallengeById(challengeId)
-                    if (challenge?.type == ChallengeType.LISTEN) {
-                        // LISTEN mistakes are audio mis-hears, not knowledge gaps.
-                        // Record the mistake for review but do NOT deduct hearts.
-                        mistakeDao.upsertMistake(
-                            com.openlingo.app.data.local.entities.MistakeEntity(
-                                challengeId = challengeId,
-                                lessonId = challenge.lessonId,
-                            )
+                    mistakeDao.upsertMistake(
+                        com.openlingo.app.data.local.entities.MistakeEntity(
+                            challengeId = challengeId,
+                            lessonId = challenge?.lessonId ?: 0,
                         )
-                        AnswerResult.Incorrect(remainingHearts = user.hearts)
-                    } else {
-                        val newHearts = (user.hearts - 1).coerceAtLeast(0)
-                        userProgressDao.updateHearts(GUEST_USER_ID, newHearts)
-                        mistakeDao.upsertMistake(
-                            com.openlingo.app.data.local.entities.MistakeEntity(
-                                challengeId = challengeId,
-                                lessonId = challenge?.lessonId ?: 0,
-                            )
-                        )
-                        AnswerResult.Incorrect(remainingHearts = newHearts)
-                    }
+                    )
                 } else {
-                    // Practice mode: still record the miss so it stays in the queue,
-                    // but no heart loss.
+                    // Practice mode: still record the miss so it stays in the queue.
                     lessonDao.getChallengeById(challengeId)?.let { challenge ->
                         mistakeDao.upsertMistake(
                             com.openlingo.app.data.local.entities.MistakeEntity(
@@ -400,8 +380,8 @@ class LocalProgressRepository(
                             )
                         )
                     }
-                    AnswerResult.Incorrect(remainingHearts = user.hearts)
                 }
+                AnswerResult.Incorrect
             }
         }
 
@@ -455,9 +435,6 @@ class LocalProgressRepository(
         PERFECT_BONUS
     }
 
-    suspend fun refillHearts() = withContext(Dispatchers.IO) {
-        userProgressDao.updateHearts(GUEST_USER_ID, MAX_HEARTS)
-    }
     suspend fun setSoundEnabled(enabled: Boolean) = withContext(Dispatchers.IO) {
         userProgressDao.setSoundEnabled(GUEST_USER_ID, enabled)
     }
@@ -600,17 +577,6 @@ class LocalProgressRepository(
                 masteredAt = System.currentTimeMillis(),
             )
         )
-    }
-
-    /**
-     * Refunds [amount] hearts, capped at [MAX_HEARTS]. Used when the learner
-     * completes the mistake recovery loop — the heart lost on the original miss
-     * is given back as a reward for clearing the review.
-     */
-    suspend fun refundHeart(amount: Int = 1) = withContext(Dispatchers.IO) {
-        val user = userProgressDao.getUserProgressDirect(GUEST_USER_ID) ?: return@withContext
-        val newHearts = (user.hearts + amount).coerceAtMost(MAX_HEARTS)
-        userProgressDao.updateHearts(GUEST_USER_ID, newHearts)
     }
 
     /**
@@ -776,6 +742,18 @@ class LocalProgressRepository(
             )
         )
     }
+
+    /** Best-ever stars per band for [courseId], derived from every stored attempt. */
+    fun observeLevelScores(userId: String, courseId: Int): Flow<Map<String, Int>> =
+        checkpointScoreDao.getAllScores(userId, courseId)
+            .map { rows ->
+                rows.groupBy { it.level }
+                    .mapValues { (_, attempts) -> LevelStars.bestStars(attempts.map { it.correct to it.total }) }
+            }
+
+    /** Wipes every stored attempt at one band so its star standing restarts from zero. */
+    suspend fun resetLevelScores(userId: String, courseId: Int, level: String) =
+        withContext(Dispatchers.IO) { checkpointScoreDao.deleteScoresForLevel(userId, courseId, level) }
 
     /**
      * Queues missed challenge IDs into the mistakes table for focused practice.

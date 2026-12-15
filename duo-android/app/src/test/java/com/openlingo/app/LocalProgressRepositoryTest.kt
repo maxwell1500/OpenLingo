@@ -33,7 +33,7 @@ import org.robolectric.annotation.Config
 /**
  * Repository integration tests against an in-memory Room database.
  * Locks the content contract (the seeded unit, lesson and lesson-path challenge
- * counts) and the hearts / XP / streak / mistake write paths that previously
+ * counts) and the XP / streak / mistake write paths that previously
  * regressed silently until manual on-device checks.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -449,7 +449,7 @@ class LocalProgressRepositoryTest {
         val result = repository.importBackupJson(json)
         assertTrue(result.isSuccess)
         assertEquals(10, db.userProgressDao().getUserProgressDirect("guest_local")?.points)
-        assertEquals(4, db.userProgressDao().getUserProgressDirect("guest_local")?.hearts)
+        assertEquals(5, db.userProgressDao().getUserProgressDirect("guest_local")?.hearts)
         // ...and the import has to put their chosen goal back, or restoring a
         // backup silently rewrites the quest they set.
         assertEquals(50, repository.getDailyQuestGoalDirect())
@@ -541,14 +541,14 @@ class LocalProgressRepositoryTest {
     }
 
     @Test
-    fun `wrong answer loses a heart and records an SRS mistake`() = runTest {
+    fun `wrong answer records an SRS mistake without touching hearts`() = runTest {
         repository.initializeIfNeeded()
 
+        val heartsBefore = db.userProgressDao().getUserProgressDirect("guest_local")!!.hearts
         val result = repository.submitAnswer(challengeId = 2001, isCorrect = false)
 
         assertTrue(result is AnswerResult.Incorrect)
-        assertEquals(4, (result as AnswerResult.Incorrect).remainingHearts)
-        assertEquals(4, db.userProgressDao().getUserProgressDirect("guest_local")?.hearts)
+        assertEquals(heartsBefore, db.userProgressDao().getUserProgressDirect("guest_local")?.hearts)
         repository.getMistakes(2).test {
             val mistakes = awaitItem()
             assertTrue(mistakes.any { it.challengeId == 2001 })
@@ -617,18 +617,7 @@ class LocalProgressRepositoryTest {
     }
 
     @Test
-    fun `hearts floor at zero and refill restores five`() = runTest {
-        repository.initializeIfNeeded()
-
-        repeat(7) { repository.submitAnswer(challengeId = 2001, isCorrect = false) }
-        assertEquals(0, db.userProgressDao().getUserProgressDirect("guest_local")?.hearts)
-
-        repository.refillHearts()
-        assertEquals(5, db.userProgressDao().getUserProgressDirect("guest_local")?.hearts)
-    }
-
-    @Test
-    fun `missed day resets streak to one and refills hearts`() = runTest {
+    fun `missed day resets streak to one but leaves hearts alone`() = runTest {
         repository.initializeIfNeeded()
         val userDao = db.userProgressDao()
         userDao.updateStreak("guest_local", 9, LocalDate.now().minusDays(2).toString())
@@ -638,7 +627,8 @@ class LocalProgressRepositoryTest {
 
         val user = userDao.getUserProgressDirect("guest_local")
         assertEquals(1, user?.streak)
-        assertEquals(5, user?.hearts)
+        // The daily reset used to top hearts back up; it no longer touches them.
+        assertEquals(2, user?.hearts)
     }
 
     @Test
@@ -676,7 +666,6 @@ class LocalProgressRepositoryTest {
         val result = repository.submitAnswer(challengeId = challengeId, isCorrect = false)
 
         assertTrue(result is AnswerResult.Incorrect)
-        assertEquals(heartsBefore, (result as AnswerResult.Incorrect).remainingHearts)
         assertEquals(heartsBefore, db.userProgressDao().getUserProgressDirect("guest_local")!!.hearts)
         // The mistake is still recorded for review
         repository.getMistakes(1).test {

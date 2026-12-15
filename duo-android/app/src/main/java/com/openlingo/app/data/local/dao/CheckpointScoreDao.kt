@@ -23,4 +23,7 @@ interface CheckpointScoreDao {
 
     @Query("DELETE FROM checkpoint_scores WHERE userId = :userId")
     suspend fun clearAllScoresForUser(userId: String)
+
+    @Query("DELETE FROM checkpoint_scores WHERE userId = :userId AND courseId = :courseId AND level = :level")
+    suspend fun deleteScoresForLevel(userId: String, courseId: Int, level: String)
 }

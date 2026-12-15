@@ -40,6 +40,9 @@ class OpenLingoWidgetProvider : AppWidgetProvider() {
     }
 
     companion object {
+        /** Tap action carried by the widget's PendingIntent; [MainActivity] routes it once. */
+        const val ACTION_OPEN_PRACTICE = "com.openlingo.app.action.OPEN_PRACTICE"
+
         fun updateAll(context: Context) {
             CoroutineScope(Dispatchers.IO).launch {
                 runCatching { updateWidgets(context) }
@@ -59,6 +62,7 @@ class OpenLingoWidgetProvider : AppWidgetProvider() {
 
             val launchIntent = Intent(context, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                action = ACTION_OPEN_PRACTICE
             }
             val pendingIntent = PendingIntent.getActivity(
                 context,

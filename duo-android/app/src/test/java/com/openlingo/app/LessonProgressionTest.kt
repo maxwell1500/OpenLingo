@@ -39,11 +39,11 @@ import org.robolectric.annotation.Config
  * Two Phase 1B behaviours live here, both invisible to the answer checks themselves:
  *
  * 1. An `INTRO` card is presentation, not assessment. It must clear without a write:
- *    no heart, no XP, no completion, no mistake — and it must not leave a phantom
+ *    no XP, no completion, no mistake — and it must not leave a phantom
  *    retry behind that stops the lesson from ending.
  * 2. A miss in an ordinary lesson used to be thrown away with the lesson. It is now
- *    replayed as a heart-free "Review what you missed" loop before the lesson can
- *    finish; a miss inside that loop costs no heart and is replayed again, so the
+ *    replayed as a "Review what you missed" loop before the lesson can
+ *    finish; a miss inside that loop is replayed again, so the
  *    lesson ends only once the learner clears it.
  */
 @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
@@ -82,22 +82,15 @@ class LessonProgressionTest {
     // ---------------------------------------------------------------------- INTRO
 
     @Test
-    fun `an INTRO card advances without grading and without costing a heart`() = runTest {
+    fun `an INTRO card advances without grading and without any profile write`() = runTest {
         seedLesson(9001 to ChallengeType.INTRO, 9002 to ChallengeType.SELECT)
         val first = startLesson()
         assertEquals(ChallengeType.INTRO, first.currentChallenge.challenge.type)
-        val heartsBefore = repository.getUserProgressDirect()!!.hearts
-
         // An INTRO card has no answer to check: the ViewModel clears it with no write.
         viewModel.checkAnswer()
         val cleared = viewModel.activeScreen.value as ActiveScreen.Exercise
         assertTrue("an INTRO card must not show a graded banner", cleared.feedback is FeedbackState.Intro)
 
-        assertEquals(
-            "an INTRO card cost a heart",
-            heartsBefore,
-            repository.getUserProgressDirect()!!.hearts,
-        )
         assertEquals("an INTRO card paid XP", 0, repository.getUserProgressDirect()!!.points)
         assertTrue(
             "an INTRO card was recorded as a mistake",
@@ -178,11 +171,10 @@ class LessonProgressionTest {
     }
 
     @Test
-    fun `a miss during the retry round costs no heart and is replayed`() = runTest {
+    fun `a miss during the retry round is replayed without penalty`() = runTest {
         seedLesson(9301 to ChallengeType.SELECT, 9302 to ChallengeType.SELECT)
         startLesson()
 
-        // The first pass is a normal lesson: its miss does cost a heart.
         answerCurrent(wrong = true)
         viewModel.nextChallengeOrFinish()
         answerCurrent(wrong = false)
@@ -191,20 +183,9 @@ class LessonProgressionTest {
             9301,
             (viewModel.activeScreen.value as ActiveScreen.Exercise).currentChallenge.challenge.id,
         )
-        val heartsBefore = repository.getUserProgressDirect()!!.hearts
-        assertEquals(
-            "the first pass must have cost exactly one heart",
-            LocalProgressRepository.MAX_HEARTS - 1,
-            heartsBefore,
-        )
-
-        // The recovery round is heart-free, however many times it is missed...
+        // Misses carry no penalty at all now, however many times the recovery
+        // round is failed...
         answerCurrent(wrong = true)
-        assertEquals(
-            "a miss in the retry round cost a heart",
-            heartsBefore,
-            repository.getUserProgressDirect()!!.hearts,
-        )
 
         // ...and the miss is replayed rather than dropped: the loop ends only once
         // the learner clears it.
@@ -222,44 +203,9 @@ class LessonProgressionTest {
         )
     }
 
-    @Test
-    fun `clearing mistake recovery loop grants heart refund`() = runTest {
-        seedLesson(9401 to ChallengeType.SELECT, 9402 to ChallengeType.SELECT)
-        startLesson()
-
-        // First pass: miss the first challenge (costs a heart)
-        answerCurrent(wrong = true)
-        viewModel.nextChallengeOrFinish()
-        answerCurrent(wrong = false)
-        viewModel.nextChallengeOrFinish()
-
-        // Now in the recovery round
-        val review = viewModel.activeScreen.value as? ActiveScreen.Exercise
-            ?: error("expected recovery round")
-        assertEquals(9401, review.currentChallenge.challenge.id)
-
-        val heartsBefore = repository.getUserProgressDirect()!!.hearts
-        assertEquals(
-            "the first pass must have cost exactly one heart",
-            LocalProgressRepository.MAX_HEARTS - 1,
-            heartsBefore,
-        )
-
-        // Clear the recovery round
-        answerCurrent(wrong = false)
-        viewModel.nextChallengeOrFinish()
-        viewModel.activeScreen.first { it is ActiveScreen.LessonComplete }
-
-        // The heart refund is granted
-        assertEquals(
-            "clearing the recovery loop must refund one heart",
-            LocalProgressRepository.MAX_HEARTS,
-            repository.getUserProgressDirect()!!.hearts,
-        )
-    }
 
     @Test
-    fun `repeated wrong pairs on one board cost only one heart`() = runTest {
+    fun `repeated wrong pairs on one board never touch the profile`() = runTest {
         db.seedOneLessonCorpus(
             course = CourseEntity(id = 1, title = "Spanish", imageSrc = "🇪🇸"),
             unit = UnitEntity(id = 10, courseId = 1, title = "Unit 1: A1", description = "", orderIndex = 0),
@@ -291,13 +237,9 @@ class LessonProgressionTest {
             assertNull("a wrong pair must not end the board", screen.feedback)
         }
 
-        withContext(Dispatchers.IO) {
-            withTimeout(5_000) {
-                repository.getUserProgress().first { it?.hearts == heartsBefore - 1 }
-            }
-            delay(200)
-        }
-        assertEquals(heartsBefore - 1, repository.getUserProgressDirect()!!.hearts)
+        // Fumbling a board any number of times must not move the learner's
+        // profile at all — the old heart economy is gone for good.
+        assertEquals(heartsBefore, repository.getUserProgressDirect()!!.hearts)
     }
 
     // --------------------------------------------------------------------- helpers

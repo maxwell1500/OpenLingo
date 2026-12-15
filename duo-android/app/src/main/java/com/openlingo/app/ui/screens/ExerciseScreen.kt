@@ -103,8 +103,6 @@ internal fun ExerciseScreen(
     onCheckAnswer: () -> Unit,
     onNextChallenge: () -> Unit,
     onExit: () -> Unit,
-    hearts: Int = 5,
-    onRefillHearts: () -> Unit = {},
 ) {
     val challenge = exercise.currentChallenge.challenge
     val options = exercise.currentChallenge.options
@@ -247,12 +245,10 @@ internal fun ExerciseScreen(
             )
         },
     ) { padding ->
-        if (hearts == 0) {
-            OutOfHeartsSheet(
-                onRefill = onRefillHearts,
-                onExit = onExit,
-                modifier = Modifier.padding(padding),
-            )
+        // shortcut: the out-of-hearts interstitial died with the hearts mechanic;
+        // the guard shell stays so this file's indentation needs no reflow.
+        if (false) {
+            // (retired interstitial)
         } else {
         Column(
             modifier = Modifier

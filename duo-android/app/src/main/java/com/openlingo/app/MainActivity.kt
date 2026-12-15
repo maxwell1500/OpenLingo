@@ -48,8 +48,17 @@ class MainActivity : ComponentActivity() {
             isAppearanceLightStatusBars = true
             isAppearanceLightNavigationBars = true
         }
+        // A widget tap carries this action; consume it once so configuration
+        // changes don't re-fire the routing.
+        val openPracticeFromWidget =
+            intent?.action == com.openlingo.app.widget.OpenLingoWidgetProvider.ACTION_OPEN_PRACTICE
+        intent?.setAction(null)
         setContent {
             val viewModel: MainViewModel = viewModel()
+            androidx.compose.runtime.LaunchedEffect(viewModel) {
+                // One-shot resume after a process kill; safe on recreation (ticket self-clears).
+                viewModel.resumePendingSession()
+            }
             val userProgress by viewModel.userProgress.collectAsStateWithLifecycle()
             val courses by viewModel.courses.collectAsStateWithLifecycle()
             val unitsWithLessons by viewModel.unitsWithLessons.collectAsStateWithLifecycle()
@@ -74,6 +83,10 @@ class MainActivity : ComponentActivity() {
             val typeStats by viewModel.exerciseTypeStats.collectAsStateWithLifecycle()
             val dictionary by viewModel.dictionary.collectAsStateWithLifecycle()
             val placementError by viewModel.placementError.collectAsStateWithLifecycle()
+            val checkpointStars by viewModel.checkpointStars.collectAsStateWithLifecycle()
+            LaunchedEffect(openPracticeFromWidget) {
+                if (openPracticeFromWidget) viewModel.selectTab(MainTab.Practice)
+            }
             // WI-11: which definition sheet is open, if any. Held here rather
             // than in ActiveScreen because a lookup is an overlay on whatever
             // the learner is already doing, not a place they navigated to.
@@ -103,17 +116,6 @@ class MainActivity : ComponentActivity() {
                         viewModel.clearPlacementError()
                     }
                 }
-                // Refilling is silent apart from a haptic tick: the badge this
-                // belongs to re-renders with the new count, and the sheet it was
-                // opened from closes itself. A raw Android toast fired over a
-                // Compose surface for this read as a system message rather than
-                // the app answering a tap.
-                val onFreeRefill: () -> Unit = {
-                    viewModel.refillHearts()
-                    if (userProgress?.hapticsEnabled != false) {
-                        com.openlingo.app.feedback.Haptics.tick(context)
-                    }
-                }
                 // The visible ← buttons cover taps; this covers the hardware
                 // gesture and the system navigation bar. The map is the root,
                 // where back should keep the platform's default exit behaviour.
@@ -137,9 +139,7 @@ class MainActivity : ComponentActivity() {
                             OpenLingoTopAppBar(
                                 courses = courses,
                                 userProgress = userProgress,
-                                mistakeCount = mistakes.size,
                                 onSelectCourse = viewModel::switchCourse,
-                                onRefillHearts = onFreeRefill,
                                 onStartMistakePractice = viewModel::startMistakePractice,
                                 onOpenSettings = viewModel::openSettings,
                             )
@@ -182,6 +182,8 @@ class MainActivity : ComponentActivity() {
                                                 brokenStreak = userProgress?.brokenStreak ?: 0,
                                                 courseId = activeCourseId,
                                                 onStartCheckpoint = viewModel::startCheckpoint,
+                                                checkpointStars = checkpointStars,
+                                                onResetCheckpointStar = viewModel::resetCheckpointScore,
                                             )
                                         }
                                     }
@@ -273,8 +275,6 @@ class MainActivity : ComponentActivity() {
                                     onCheckAnswer = viewModel::checkAnswer,
                                     onNextChallenge = viewModel::nextChallengeOrFinish,
                                     onExit = viewModel::exitExercise,
-                                    hearts = userProgress?.hearts ?: 5,
-                                    onRefillHearts = onFreeRefill,
                                 )
                             }
                             is ActiveScreen.LessonComplete -> {

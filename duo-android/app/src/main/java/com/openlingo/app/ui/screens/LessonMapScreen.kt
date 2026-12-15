@@ -1,4 +1,7 @@
 package com.openlingo.app.ui.screens
+import com.openlingo.app.R
+import androidx.compose.ui.res.stringResource
+import com.openlingo.app.domain.LevelStars
 
 
 import androidx.compose.animation.core.animateFloat
@@ -31,6 +34,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -38,9 +42,12 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
@@ -78,8 +85,16 @@ internal fun LessonMapScreen(
     brokenStreak: Int,
     courseId: Int,
     onStartCheckpoint: (String) -> Unit,
+    checkpointStars: Map<String, Int>,
+    onResetCheckpointStar: (String) -> Unit,
 ) {
     val listState = rememberLazyListState()
+    // Reset flow for checkpoint stars: the picker only lists bands that actually
+    // hold a star, and erasing one band asks for confirmation first.
+    var resetPickerOpen by remember { mutableStateOf(false) }
+    var resetConfirmLevel by remember { mutableStateOf<String?>(null) }
+    val levels = if (courseId == 1) listOf("A1", "A2", "B1") else listOf("N5", "N4")
+    val resettableLevels = levels.filter { (checkpointStars[it] ?: 0) > 0 }
     val sortedUnits = remember(unitsWithLessons) {
         unitsWithLessons.sortedBy { it.unit.orderIndex }
     }
@@ -193,7 +208,6 @@ internal fun LessonMapScreen(
         }
 
         // Checkpoint tests section
-        val levels = if (courseId == 1) listOf("A1", "A2", "B1") else listOf("N5", "N4")
         item {
         Card(
             modifier = Modifier.fillMaxWidth(),
@@ -218,14 +232,25 @@ internal fun LessonMapScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    levels.forEach { level ->
+                    levels.forEachIndexed { index, level ->
+                        val unlocked = LevelStars.isBandUnlocked(level, levels, checkpointStars)
+                        val stars = checkpointStars[level] ?: 0
                         Button(
-                            onClick = { onStartCheckpoint(level) },
+                            onClick = { if (unlocked) onStartCheckpoint(level) },
+                            enabled = unlocked,
                             modifier = Modifier.weight(1f),
                             shape = RoundedCornerShape(12.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E7D32)),
                         ) {
-                            Text(text = "$level Test", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                            Text(
+                                text = if (unlocked)
+                                    "$level Test ${"★".repeat(stars)}${"☆".repeat(3 - stars)}"
+                                else
+                                    "🔒 " + stringResource(R.string.checkpoint_band_locked, levels[index - 1], level),
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 14.sp,
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                            )
                         }
                     }
                 }
@@ -233,6 +258,14 @@ internal fun LessonMapScreen(
         }
         }
 
+
+        if (resettableLevels.isNotEmpty()) {
+            item {
+                TextButton(onClick = { resetPickerOpen = true }) {
+                    Text("Reset star progress…", fontSize = 12.sp, color = MaterialTheme.colorScheme.error)
+                }
+            }
+        }
 
         // Offline data banner
         item {
@@ -255,7 +288,7 @@ internal fun LessonMapScreen(
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = "All XP, hearts, and lessons save automatically to your phone. Export a backup in Settings to move them to another device.",
+                        text = "All XP, mistakes, and lessons save automatically to your phone. Export a backup in Settings to move them to another device.",
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -265,6 +298,45 @@ internal fun LessonMapScreen(
         }
 
         item { Spacer(modifier = Modifier.height(24.dp)) }
+    }
+    if (resetPickerOpen) {
+        AlertDialog(
+            onDismissRequest = { resetPickerOpen = false },
+            confirmButton = { TextButton(onClick = { resetPickerOpen = false }) { Text("Done") } },
+            title = { Text("Reset star progress") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    resettableLevels.forEach { level ->
+                        val stars = checkpointStars[level] ?: 0
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text("$level Test  ${"★".repeat(stars)}${"☆".repeat(3 - stars)}")
+                            TextButton(onClick = {
+                                resetPickerOpen = false
+                                resetConfirmLevel = level
+                            }) { Text("Reset", color = MaterialTheme.colorScheme.error) }
+                        }
+                    }
+                }
+            },
+        )
+    }
+    resetConfirmLevel?.let { level ->
+        AlertDialog(
+            onDismissRequest = { resetConfirmLevel = null },
+            confirmButton = {
+                TextButton(onClick = {
+                    onResetCheckpointStar(level)
+                    resetConfirmLevel = null
+                }) { Text("Erase", color = MaterialTheme.colorScheme.error) }
+            },
+            dismissButton = { TextButton(onClick = { resetConfirmLevel = null }) { Text("Cancel") } },
+            title = { Text("Erase $level stars?") },
+            text = { Text("This deletes every stored attempt at the $level test and restarts its ★ rating from zero.") },
+        )
     }
 }
 

@@ -33,7 +33,6 @@ import com.openlingo.app.data.local.entities.CourseEntity
 import com.openlingo.app.data.local.entities.UserProgressEntity
 import com.openlingo.app.data.repository.LocalProgressRepository
 import com.openlingo.app.ui.MainTab
-import com.openlingo.app.ui.screens.HeartRefillSheet
 
 @Composable
 internal fun OpenLingoBottomNavigationBar(
@@ -133,20 +132,17 @@ internal fun OpenLingoBottomNavigationBar(
 }
 
 // -------------------------------------------------------------------------
-// Top App Bar: Course Switcher, Streak, XP, Hearts
+// Top App Bar: course switcher, streak & XP stats
 // -------------------------------------------------------------------------
 @Composable
 internal fun OpenLingoTopAppBar(
     courses: List<CourseEntity>,
     userProgress: UserProgressEntity?,
-    mistakeCount: Int,
     onSelectCourse: (Int) -> Unit,
-    onRefillHearts: () -> Unit,
     onStartMistakePractice: () -> Unit,
     onOpenSettings: () -> Unit,
 ) {
     val activeCourseId = userProgress?.activeCourseId ?: 1
-    val hearts = userProgress?.hearts ?: 5
     val points = userProgress?.points ?: 0
     val streak = userProgress?.streak ?: 1
     Surface(
@@ -189,7 +185,7 @@ internal fun OpenLingoTopAppBar(
                 }
             }
 
-            // Stats: Points & Hearts
+            // Stats
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -215,50 +211,6 @@ internal fun OpenLingoTopAppBar(
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFFE8A93C),
                         fontSize = 15.sp,
-                    )
-                }
-
-                // Hearts. A pill that reads `❤️ 5/5` and opens a sheet — no green
-                // `+` badge sitting on the emoji and no 1.25x pulse. The pulse was
-                // an attention trick that fired on every frame the learner spent on
-                // this bar, and the `+` overlapped the glyph it was annotating, so
-                // a refilled heart still looked half-empty. Refilling is free and
-                // always available, so the badge's job is to *explain* hearts, not
-                // to beg.
-                var showHearts by remember { mutableStateOf(false) }
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    modifier = Modifier
-                        .background(
-                            color = Color(0xFFFDEDEC),
-                            shape = RoundedCornerShape(999.dp),
-                        )
-                        .clickable { showHearts = true }
-                        .padding(horizontal = 10.dp, vertical = 4.dp),
-                ) {
-                    Text(text = "❤️", fontSize = 14.sp)
-                    Text(
-                        text = "$hearts/${LocalProgressRepository.MAX_HEARTS}",
-                        fontWeight = FontWeight.Bold,
-                        color = Color(0xFFC0392B),
-                        fontSize = 14.sp,
-                    )
-                }
-
-                if (showHearts) {
-                    HeartRefillSheet(
-                        hearts = hearts,
-                        mistakeCount = mistakeCount,
-                        onRefill = {
-                            showHearts = false
-                            onRefillHearts()
-                        },
-                        onPracticeMistakes = {
-                            showHearts = false
-                            onStartMistakePractice()
-                        },
-                        onDismiss = { showHearts = false },
                     )
                 }
 

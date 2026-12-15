@@ -139,7 +139,7 @@ fun PracticeTabScreen(
                                 color = Color(0xFFE67E22),
                             )
                             Text(
-                                text = "Only the challenges you missed — no heart penalty, clears on success",
+                                text = "Review your mistakes — each one leaves the list once you answer it correctly",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurface,
                             )

@@ -1,8 +1,10 @@
 package com.openlingo.app.ui
+import com.openlingo.app.domain.LevelStars
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.openlingo.app.data.ResumeSessionStore
 import com.openlingo.app.OpenLingoApplication
 import com.openlingo.app.data.local.entities.CourseEntity
 import com.openlingo.app.data.local.entities.ChallengeOptionEntity
@@ -132,6 +134,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val repository = (application as OpenLingoApplication).repository
     private val audioPlayer = (application as OpenLingoApplication).audioPlayer
+
+    /** One-shot ticket letting a killed process reopen the lesson/checkpoint it died in. */
+    private val resumeStore = ResumeSessionStore(application)
+
 
     val userProgress: StateFlow<UserProgressEntity?> = repository.getUserProgress()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
@@ -496,7 +502,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     /**
      * Challenges missed during the current pass of the lesson, in the order they were
-     * missed. When the pass ends this is replayed as a heart-free "Review what you
+     * missed. When the pass ends this is replayed as a "Review what you
      * missed" round rather than finishing the lesson; a challenge is queued at most
      * once however many times it is missed.
      */
@@ -504,7 +510,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     /**
      * True while [lessonRetryQueue] is being replayed. A miss in this round is still
-     * recorded for the persistent review list but costs no heart, so recovery can
+     * recorded for the persistent review list and nothing else is charged for it, so recovery can
      * never leave the learner worse off than the lesson already did.
      */
     private var isReviewingMistakes = false
@@ -588,6 +594,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private var checkpointCorrect: Int = 0
     private var checkpointMissedIds: List<Int> = emptyList()
 
+    /** Best-ever mastery stars per band of the active course, derived from stored attempts. */
+    val checkpointStars: StateFlow<Map<String, Int>> = userProgress
+        .flatMapLatest { p -> repository.observeLevelScores(p?.userId ?: "guest_local", p?.activeCourseId ?: 1) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
+
+    /** True when [band] is the first band, or the band before it holds at least one star. */
+    fun isBandUnlocked(band: String, courseId: Int = userProgress.value?.activeCourseId ?: 1): Boolean =
+        LevelStars.isBandUnlocked(band, LevelStars.levelsForCourse(courseId), checkpointStars.value)
+
+    /** Clears a band's stored attempts so its star standing restarts from zero. */
+    fun resetCheckpointScore(level: String) {
+        val userId = userProgress.value?.userId ?: "guest_local"
+        val courseId = userProgress.value?.activeCourseId ?: 1
+        viewModelScope.launch { repository.resetLevelScores(userId, courseId, level) }
+    }
+
     /**
      * Starts a checkpoint assessment for a given level.
      *
@@ -599,6 +621,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      */
     fun startCheckpoint(level: String) {
         val courseId = userProgress.value?.activeCourseId ?: 1
+        if (!isBandUnlocked(level, courseId)) return
         isInCheckpoint = true
         checkpointLevel = level
         checkpointCourseId = courseId
@@ -610,6 +633,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val unitIds = getUnitIdsForLevel(courseId, level)
             if (unitIds.isEmpty()) {
                 isInCheckpoint = false
+                _placementError.value = "No questions are available for this level right now"
                 return@launch
             }
             val heldOut = repository.getHeldOutChallengesForUnits(unitIds).shuffled()
@@ -619,6 +643,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 .shuffled()
             if (heldOut.isEmpty() && taught.isEmpty()) {
                 isInCheckpoint = false
+                _placementError.value = "No questions are available for this level right now"
                 return@launch
             }
             // Every held-out item is included; taught items top the session up to the cap.
@@ -637,6 +662,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 totalChallenges = sample.size,
                 currentChallenge = firstChallenge,
             )
+            resumeStore.save(ResumeSessionStore.KIND_CHECKPOINT, level)
         }
     }
 
@@ -753,6 +779,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Consumes a saved resume ticket, if one exists: one-shot recovery for a process
+     * killed mid-lesson. Idempotent by construction -- whoever reads the pair clears it
+     * first, so activity recreation or a second call is a no-op rather than a re-resume.
+     */
+    fun resumePendingSession() {
+        val saved = resumeStore.read() ?: return
+        // Consume immediately: resuming is a one-time recovery, not a standing rule.
+        resumeStore.clear()
+        when (saved.first) {
+            ResumeSessionStore.KIND_LESSON ->
+                saved.second.toIntOrNull()?.let { startLesson(it) }
+            ResumeSessionStore.KIND_CHECKPOINT -> startCheckpoint(saved.second)
+        }
+    }
+
     fun startLesson(lessonId: Int) {
         isInPracticeSession = false
         isInCheckpoint = false
@@ -761,20 +803,24 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         sessionStartJob?.cancel()
         sessionStartJob = viewModelScope.launch {
             val challenges = repository.getChallengesForLesson(lessonId)
-            if (challenges.isNotEmpty()) {
-                currentLessonChallenges = challenges
-                lessonPointsAccumulated = 0
-                lessonMistakes = 0
-                lessonCombo = 0
-                val firstChallenge = challenges[0]
-                firstChallenge.challenge.audioSrc?.let { playVoiceIfEnabled(it) }
-                _activeScreen.value = ActiveScreen.Exercise(
-                    lessonId = lessonId,
-                    challengeIndex = 0,
-                    totalChallenges = challenges.size,
-                    currentChallenge = firstChallenge,
-                )
+            if (challenges.isEmpty()) {
+                // The placement-error channel doubles as the generic session-start toast.
+                _placementError.value = "This lesson has no challenges yet"
+                return@launch
             }
+            currentLessonChallenges = challenges
+            lessonPointsAccumulated = 0
+            lessonMistakes = 0
+            lessonCombo = 0
+            val firstChallenge = challenges[0]
+            firstChallenge.challenge.audioSrc?.let { playVoiceIfEnabled(it) }
+            _activeScreen.value = ActiveScreen.Exercise(
+                lessonId = lessonId,
+                challengeIndex = 0,
+                totalChallenges = challenges.size,
+                currentChallenge = firstChallenge,
+            )
+            resumeStore.save(ResumeSessionStore.KIND_LESSON, lessonId.toString())
         }
     }
 
@@ -915,17 +961,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
         } else {
             if (hapticsOn()) com.openlingo.app.feedback.Haptics.incorrect(getApplication())
-            val chargeHeart = !current.pairMissCharged
+            val firstBoardMiss = !current.pairMissCharged
             _activeScreen.value = current.copy(
                 selectedPairFirstId = null,
                 pairMissCharged = true,
                 pairMissHint = "Not a pair — try another tile.",
             )
-            // A board is one challenge: the first wrong pair books the miss and
-            // costs a heart; later mis-taps still clear the selection but must
-            // not drain the learner's five hearts before the board is finished.
+            // A board is one challenge: the first wrong pair books the miss once;
+            // later mis-taps only clear the selection.
             recordCheckpointAnswer(current.currentChallenge.challenge.id, isCorrect = false)
-            if (chargeHeart) {
+            if (firstBoardMiss) {
                 if (!isInPracticeSession && !isInCheckpoint) {
                     val missed = current.currentChallenge
                     if (lessonRetryQueue.none { it.challenge.id == missed.challenge.id }) {
@@ -995,7 +1040,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (current.feedback != null) return
 
         // An INTRO card presents a new word, kana or concept: there is nothing to grade,
-        // so it writes nothing at all. No heart, no streak, no XP, no completion and no
+        // so it writes nothing at all. No streak, no XP, no completion and no
         // mistake — the screen only has to offer CONTINUE, which advances the lesson.
         if (challenge.type == ChallengeType.INTRO) {
             _activeScreen.value = current.copy(
@@ -1061,8 +1106,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         gradingChallengeId = challenge.id
         viewModelScope.launch {
             try {
-            // A recovery-round miss is heart-free: it is still recorded for the
-            // persistent review list, but practice mode stops it from taking a heart.
+            // A recovery-round miss carries no further charge: it is still recorded
+            // for the persistent review list, and that is the whole cost.
             // A recovery-round *correct* answer is graded normally, so the challenge it
             // recovers is marked complete and the lesson it belongs to can finish.
             val isPracticeWrite = isInPracticeSession || (isReviewingMistakes && !isCorrect)
@@ -1236,20 +1281,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             )
         } else {
             // Regular lesson completed.
-            val wasReviewingMistakes = isReviewingMistakes
             isReviewingMistakes = false
             if (soundOn()) audioPlayer.playFanfare()
             if (hapticsOn()) com.openlingo.app.feedback.Haptics.celebrate(getApplication())
             refreshProfileStats()
             viewModelScope.launch {
-                // Recovery round refunds the heart the original miss cost, and
-                // kana mastery is recorded on every completion — perfect ones
+                // Kana mastery is recorded on every completion — perfect ones
                 // included; it used to hide inside the recovery branch, so
-                // 0-mistake lessons never recorded any. Both land before the
+                // 0-mistake lessons never recorded any. It lands before the
                 // completion screen below is shown.
-                if (wasReviewingMistakes) repository.refundHeart(1)
                 repository.recordKanaMasteryForLesson(current.lessonId)
                 val bonus = if (lessonMistakes == 0) repository.awardPerfectBonus() else 0
+                // A finished lesson leaves nothing to resume; drop any pending ticket.
+                resumeStore.clear()
                 _activeScreen.value = ActiveScreen.LessonComplete(
                     lessonId = current.lessonId,
                     pointsGained = lessonPointsAccumulated + bonus,
@@ -1293,12 +1337,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         isInPracticeSession = false
         isReviewingMistakes = false
         lessonRetryQueue.clear()
+        // Deliberately leaving must not resurrect the session on next launch.
+        resumeStore.clear()
         _activeScreen.value = ActiveScreen.LessonMap
     }
 
-    fun refillHearts() {
-        viewModelScope.launch {
-            repository.refillHearts()
-        }
-    }
 }

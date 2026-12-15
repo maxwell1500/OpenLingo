@@ -355,7 +355,7 @@ internal fun SettingsScreen(
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { showResetConfirm = false },
             title = { Text(text = "Reset everything?") },
-            text = { Text(text = "XP, streak, hearts, mistakes, and kana stars go back to zero. Lessons stay on the device.") },
+            text = { Text(text = "XP, streak, mistakes, and kana stars go back to zero. Lessons stay on the device.") },
             confirmButton = {
                 TextButton(onClick = { showResetConfirm = false; onResetProgress() }) {
                     Text(text = "RESET", color = Color(0xFFC0392B), fontWeight = FontWeight.Bold)
