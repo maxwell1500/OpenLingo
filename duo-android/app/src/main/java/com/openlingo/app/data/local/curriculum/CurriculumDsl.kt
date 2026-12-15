@@ -3,6 +3,7 @@ package com.openlingo.app.data.local.curriculum
 import com.openlingo.app.data.local.entities.ChallengeEntity
 import com.openlingo.app.data.local.entities.ChallengeOptionEntity
 import com.openlingo.app.data.local.entities.LessonEntity
+import com.openlingo.app.data.local.entities.ReadingPassageEntity
 import com.openlingo.app.data.local.entities.UnitEntity
 import com.openlingo.app.data.local.models.ChallengeType
 
@@ -46,6 +47,7 @@ fun unit(
         lessons = scope.lessons,
         challenges = scope.challenges,
         options = scope.options,
+        passages = scope.passages,
     )
 }
 
@@ -54,6 +56,27 @@ class UnitScope(private val unitId: Int) {
     val lessons = mutableListOf<LessonEntity>()
     val challenges = mutableListOf<ChallengeEntity>()
     val options = mutableListOf<ChallengeOptionEntity>()
+    val passages = mutableListOf<ReadingPassageEntity>()
+
+    /** Adds a graded reading passage to this unit. */
+    fun passage(
+        id: Int,
+        title: String,
+        body: String,
+        orderIndex: Int = 0,
+        lessonId: Int? = null,
+        audioSrc: String? = null,
+    ) {
+        passages += ReadingPassageEntity(
+            id = id,
+            unitId = unitId,
+            lessonId = lessonId,
+            title = title,
+            body = body,
+            audioSrc = audioSrc,
+            orderIndex = orderIndex,
+        )
+    }
 
     /** Adds a lesson to this unit. [unitId] is implied by the enclosing unit. */
     fun lesson(id: Int, title: String, orderIndex: Int) {
@@ -73,6 +96,7 @@ class UnitScope(private val unitId: Int) {
         ruleText: String? = null,
         acceptedAnswers: String? = null,
         heldOut: Boolean = false,
+        passageId: Int? = null,
         block: ChallengeScope.() -> Unit = {},
     ) {
         val scope = ChallengeScope(id)
@@ -89,6 +113,7 @@ class UnitScope(private val unitId: Int) {
             ruleText = ruleText,
             acceptedAnswers = acceptedAnswers,
             heldOut = heldOut,
+            passageId = passageId,
         )
         options += scope.options
     }

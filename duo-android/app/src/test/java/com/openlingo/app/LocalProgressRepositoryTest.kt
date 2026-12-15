@@ -6,6 +6,7 @@ import app.cash.turbine.test
 import com.openlingo.app.data.local.OpenLingoDatabase
 import com.openlingo.app.data.local.entities.ChallengeEntity
 import com.openlingo.app.data.local.entities.ChallengeOptionEntity
+import com.openlingo.app.data.local.entities.ReadingPassageEntity
 import com.openlingo.app.data.local.models.ChallengeType
 import com.openlingo.app.data.repository.AnswerResult
 import com.openlingo.app.data.repository.LocalProgressRepository
@@ -745,6 +746,38 @@ class LocalProgressRepositoryTest {
             completedBefore,
             db.challengeProgressDao().getCompletedChallengeIdsDirect("guest_local").toSet(),
         )
+    }
+
+    @Test
+    fun `a story challenge linked to a reading passage loads its title and body`() = runTest {
+        repository.initializeIfNeeded()
+        db.lessonDao().insertReadingPassages(
+            listOf(
+                ReadingPassageEntity(
+                    id = 990001,
+                    unitId = 10,
+                    lessonId = 100,
+                    title = "Una mañana",
+                    body = "Me despierto a las siete y desayuno.",
+                ),
+            ),
+        )
+        db.lessonDao().insertChallenges(
+            listOf(
+                ChallengeEntity(
+                    id = 990001,
+                    lessonId = 100,
+                    type = ChallengeType.STORY,
+                    question = "¿Cuándo desayuna?",
+                    orderIndex = 99,
+                    passageId = 990001,
+                ),
+            ),
+        )
+
+        val loaded = repository.getChallengesForLesson(100).first { it.challenge.id == 990001 }
+        assertEquals("Una mañana", loaded.passage?.title)
+        assertEquals("Me despierto a las siete y desayuno.", loaded.passage?.body)
     }
 
     @Test

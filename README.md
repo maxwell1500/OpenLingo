@@ -4,7 +4,7 @@
 
 OpenLingo is a 100% free, open-source, native Android app for learning Spanish (CEFR A1 → A2 → B1) and Japanese (JLPT N5 → N4) — an offline-first, privacy-respecting Duolingo alternative with FSRS-4.5 spaced repetition and bundled Kokoro-82M speech audio. There is no account, no ads, no billing, no tracking, and no `INTERNET` permission at all. Your progress lives entirely on your device — and a chill capybara keeps you company along the way.
 
-**Website:** [maxwell1500.github.io/OpenLingo](https://maxwell1500.github.io/OpenLingo/) · **Download APK:** [Latest GitHub Release](https://github.com/maxwell1500/OpenLingo/releases/latest) · **Current release:** `v1.7.5` (`versionName 1.7.5`, `versionCode 14`) — [GitHub release](https://github.com/maxwell1500/OpenLingo/releases/tag/v1.7.5). Latest full suite: **274 tests / 25 classes / 0 failures**, `:app:lintDebug` **0 errors**.
+**Website:** [maxwell1500.github.io/OpenLingo](https://maxwell1500.github.io/OpenLingo/) · **Download APK:** [Latest GitHub Release](https://github.com/maxwell1500/OpenLingo/releases/latest) · **Current release:** `v1.7.5` (`versionName 1.7.5`, `versionCode 14`) — [GitHub release](https://github.com/maxwell1500/OpenLingo/releases/tag/v1.7.5). Latest full suite: **278 tests / 26 classes / 0 failures**, `:app:lintDebug` **0 errors**.
 
 <p align="center">
   <img src="duo-android/fastlane/metadata/android/en-US/images/phoneScreenshots/1_map.png" width="22%" alt="Lesson map" />
@@ -176,11 +176,12 @@ This is the portability mechanism that replaces any server-side sync.
 | `duo-android/docs/GRAMMAR_TEACHING_SPEC.md`, `duo-android/docs/AUDIT_*.md`, `duo-android/docs/CURRICULUM_B1_N4_ROADMAP.md` | Historical workstream and audit snapshots | **Historical** — numbers frozen at their dates |
 | `../OverHaul.md`, `../.scratch/audit_*.md` | Pre-overhaul source audits | **Historical** |
 | `docs/content-sourcing.md`, `docs/kokoro-tts.md` | Attribution record and TTS evaluation | **Historical by design** |
+| `docs/curriculum-scope/` | Level targets (lemmas, kanji, passages), kanji scope lists and the census baseline contract | **Active build contract** (Phase 1) |
 
 ### Handoff checklist
 
 - Release tag `v1.7.5`, versionCode 14; signed APK asset `OpenLingo-1.7.5.apk`, cert `CN=OpenLingo, O=OpenLingo FOSS`. Documentation may have later doc-only commits.
-- From `duo-android/`, run `cmd.exe /c gradlew.bat :app:testDebugUnitTest --rerun-tasks`; expect 274 tests, 25 classes, 0 failures/errors/skipped. Read totals from `app/build/test-results/testDebugUnitTest/`, not the console. CI also runs `:app:lintDebug` (0 errors).
+- From `duo-android/`, run `cmd.exe /c gradlew.bat :app:testDebugUnitTest --rerun-tasks`; expect 278 tests, 26 classes, 0 failures/errors/skipped. Read totals from `app/build/test-results/testDebugUnitTest/`, not the console. CI also runs `:app:lintDebug` (0 errors).
 - From `duo-android/`, `cmd.exe /c gradlew.bat :app:assembleRelease` requires the gitignored `keystore.properties`; a debug-signed release is only possible with explicit `-PallowDebugSigning`.
 - Corpus contract: 36 units / 98 lessons / 901 challenges / 52 held-out; 799 Spanish and 675 Japanese lesson-path headwords; 350 production challenges.
 - Still open: F-Droid MR submission, Samsung SM-S948U device smoke, real TalkBack pass, venv consolidation outside the repo, and curriculum breadth (~2,000 ES / ~800 JA target).

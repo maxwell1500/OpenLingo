@@ -14,7 +14,7 @@ State flows in one direction:
 │  MainViewModel ──── reads ──── LocalProgressRepository     │
 │                                  │  (suspend / Flow ops)    │
 │                                  ▼                          │
-│                      OpenLingoDatabase (Room v17)          │
+│                      OpenLingoDatabase (Room v18)          │
 │     courses · units · lessons · challenges ·               │
 │     challenge_options · user_progress ·                    │
 │     challenge_progress · character_mastery ·               │
@@ -25,17 +25,18 @@ State flows in one direction:
 
 `OpenLingoApplication.onCreate` initializes the repository (seed + day rollover), arms the `AlarmManager` midnight reset and the 7 PM reminder, and refreshes the widget on resume.
 
-## 2. Persistence (Room v17)
+## 2. Persistence (Room v18)
 
-`OpenLingoDatabase` (`openlingo_local.db`) exposes thirteen tables:
+`OpenLingoDatabase` (`openlingo_local.db`) exposes fourteen tables:
 
 | Table | Entity | Purpose |
 |-------|--------|---------|
 | `courses` | `CourseEntity` | The two language courses (id 1 = Spanish, id 2 = Japanese) |
 | `units` | `UnitEntity` | 36 units (18 per course), each with a theme and `orderIndex` |
 | `lessons` | `LessonEntity` | 98 lessons, ordered within a unit |
-| `challenges` | `ChallengeEntity` | 901 challenges (`SELECT`, `ASSIST`, `WORD_BANK`, `LISTEN`, `MATCH_PAIRS`, `STORY`, `CONJUGATE`, `FILL_BLANK`, `INTRO`), each with an optional `audioSrc` plus optional grammar columns (`grammaticalFocus`, `ruleText`, `acceptedAnswers`) and a `heldOut` flag that keeps an item off the lesson path so only a checkpoint can reach it |
+| `challenges` | `ChallengeEntity` | 901 challenges (`SELECT`, `ASSIST`, `WORD_BANK`, `LISTEN`, `MATCH_PAIRS`, `STORY`, `CONJUGATE`, `FILL_BLANK`, `INTRO`), each with an optional `audioSrc` plus optional grammar columns (`grammaticalFocus`, `ruleText`, `acceptedAnswers`) a `heldOut` flag that keeps an item off the lesson path so only a checkpoint can reach it, and an optional `passageId` linking a `STORY` item to a graded reading passage |
 | `challenge_options` | `ChallengeOptionEntity` | Choices/word-bank fragments with `correct` flags, optional romaji and audio |
+| `reading_passages` | `ReadingPassageEntity` | First-class graded reading passages (`title`, `body`, optional `audioSrc`), seeded from curriculum payloads; linked from a `STORY` challenge via `challenges.passageId` |
 | `user_progress` | `UserProgressEntity` | Single local guest profile (`guest_local`): points, streak, `brokenStreak`, `activeCourseId`, sound/haptics/romaji settings, `themeAccent`, `themeMode`, `dailyQuestGoal` |
 | `challenge_progress` | `ChallengeProgressEntity` | Per-challenge completion for the guest user |
 | `character_mastery` | `CharacterMasteryEntity` | Kana tracing progress: attempts + `masteredAt` per character and script |
@@ -58,7 +59,9 @@ Migrations preserve user data (all additive — `ADD COLUMN` / `CREATE TABLE IF 
 - `12 → 13` adds `grammaticalFocus`, `ruleText`, `acceptedAnswers` to `challenges` and `errorTag` to `challenge_options`
 - `13 → 14` adds `heldOut` to `challenges` (default `0`)
 - `14 → 15` adds `dailyQuestGoal` to `user_progress` (default `30`)
-- `15 → 16` adds the unique `(userId, challengeId)` index on `challenge_progress`, collapsing duplicate rows first — current version. Schema is exported (`exportSchema = true`, schemas under `app/schemas/`)
+- `15 → 16` adds the unique `(userId, challengeId)` index on `challenge_progress`, collapsing duplicate rows first
+- `16 → 17` recreates `user_progress` without the retired `hearts` column
+- `17 → 18` creates `reading_passages` and adds `challenges.passageId` — current version. Schema is exported (`exportSchema = true`, schemas under `app/schemas/`)
 
 ### 2.1 Which vocabulary count is which
 
@@ -136,12 +139,13 @@ All alarms are local `AlarmManager` `RTC_WAKEUP` intents — no FCM, no network:
 
 ## 10. Tests
 
-The test suite is pure JVM — Robolectric, so no emulator — across 25 classes and 274 tests (0 failures). Android Lint (`:app:lintDebug`, 0 errors) runs in CI alongside the tests. Most classes use `Room.inMemoryDatabaseBuilder`, which builds the current schema directly and never runs a migration; `MigrationTest` instead writes real on-disk v12 and v14 database files and opens them through Room, so the migrations are exercised against a real upgrade:
+The test suite is pure JVM — Robolectric, so no emulator — across 26 classes and 278 tests (0 failures). Android Lint (`:app:lintDebug`, 0 errors) runs in CI alongside the tests. Most classes use `Room.inMemoryDatabaseBuilder`, which builds the current schema directly and never runs a migration; `MigrationTest` instead writes real on-disk v12 and v14 database files and opens them through Room, so the migrations are exercised against a real upgrade:
 
 - `CurriculumStructureTest`, `CurriculumIntroTest`, `CurriculumGrammarTest`, `CurriculumAudioTest`, `CurriculumHeldOutTest` — the split successors of the old kitchen-sink integrity test: global ID uniqueness, foreign keys, contiguous order indexes, answerability, INTRO-before-grading, grammar tags, audio existence, and per-level held-out pools.
 - `LocalProgressRepositoryTest` — seeding, day rollover, streaks/repair, backup export/import, transactional restore, FSRS card creation/dedupe/live due state.
 - `AchievementsTest` — achievement unlock logic.
-- `MigrationTest` — real on-disk upgrades: v12 → v17 through the whole chain, `MIGRATION_12_13` alone from v12, `MIGRATION_15_16` alone from v15 (duplicate collapse + unique index), `MIGRATION_16_17` alone from v16 (hearts column dropped, row preserved), and the v14 → v17 chain.
+- `MigrationTest` — real on-disk upgrades: v12 → v18 through the whole chain, `MIGRATION_12_13` alone from v12, `MIGRATION_15_16` alone from v15 (duplicate collapse + unique index), `MIGRATION_16_17` alone from v16 (hearts column dropped, row preserved), `MIGRATION_17_18` alone from v17 (passage table + `passageId`), and the v14 → v18 chain.
+- `CurriculumCensusTest` — level contract against `docs/curriculum-scope/`: targets parse, kanji scope lists are cumulative and well-formed, and no level metric falls below `baseline.tsv`; prints current counts and the gap to the real B1/N4 targets.
 - `DictionaryIndexTest`, `DictionaryRepositoryTest` — the offline dictionary's index and its database-backed lookups.
 - `UnitVocabularyIndexTest` — the per-unit vocabulary list joined to `vocab_schedule`.
 - `FsrsSchedulerTest`, `LessonProgressionTest`, `PlacementFlowTest` — scheduling weights, lesson/retry flow, and placement/checkpoint isolation.

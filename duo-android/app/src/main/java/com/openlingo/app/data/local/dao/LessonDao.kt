@@ -6,6 +6,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import com.openlingo.app.data.local.entities.ChallengeEntity
 import com.openlingo.app.data.local.entities.ChallengeOptionEntity
+import com.openlingo.app.data.local.entities.ReadingPassageEntity
 
 @Dao
 interface LessonDao {
@@ -58,6 +59,15 @@ interface LessonDao {
 
     @Query("SELECT * FROM challenge_options WHERE challengeId IN (:challengeIds)")
     suspend fun getOptionsForChallenges(challengeIds: List<Int>): List<ChallengeOptionEntity>
+
+    @Query("SELECT * FROM reading_passages WHERE id IN (:passageIds)")
+    suspend fun getReadingPassagesByIds(passageIds: List<Int>): List<ReadingPassageEntity>
+
+    @Query("SELECT * FROM reading_passages ORDER BY unitId ASC, orderIndex ASC, id ASC")
+    suspend fun getAllReadingPassages(): List<ReadingPassageEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertReadingPassages(passages: List<ReadingPassageEntity>)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertChallenges(challenges: List<ChallengeEntity>)

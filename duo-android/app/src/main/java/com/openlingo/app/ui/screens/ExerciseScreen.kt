@@ -352,6 +352,26 @@ internal fun ExerciseScreen(
                                 )
                             }
                         }
+                        val passage = exercise.currentChallenge.passage
+                        if (passage != null) {
+                            if (passage.title.isNotBlank()) {
+                                Text(
+                                    text = passage.title,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color(0xFF8C6B1F),
+                                )
+                            }
+                            LookupText(
+                                text = passage.body,
+                                dictionary = dictionary,
+                                onLookup = onLookup,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = Color(0xFF2C2C2C),
+                                lineHeight = 22.sp,
+                            )
+                            HorizontalDivider(color = Color(0xFFE5D8B8))
+                        }
                         LookupText(
                             text = challenge.question,
                             dictionary = dictionary,

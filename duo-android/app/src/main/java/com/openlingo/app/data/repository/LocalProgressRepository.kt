@@ -10,6 +10,7 @@ import androidx.room.withTransaction
 import com.openlingo.app.data.local.entities.ChallengeEntity
 import com.openlingo.app.data.local.entities.ChallengeOptionEntity
 import com.openlingo.app.data.local.entities.ChallengeProgressEntity
+import com.openlingo.app.data.local.entities.ReadingPassageEntity
 import com.openlingo.app.data.local.entities.CourseEntity
 import com.openlingo.app.data.local.entities.LessonEntity
 import com.openlingo.app.data.local.entities.UnitEntity
@@ -48,6 +49,8 @@ data class ChallengeWithOptions(
     val challenge: ChallengeEntity,
     val options: List<ChallengeOptionEntity>,
     val isCompleted: Boolean,
+    /** The graded passage a STORY challenge renders above its question, if linked. */
+    val passage: ReadingPassageEntity? = null,
 )
 
 /**
@@ -213,11 +216,13 @@ class LocalProgressRepository(
         withContext(Dispatchers.IO) {
             val challenges = lessonDao.getChallengesForLesson(lessonId)
             val optionsByChallenge = loadOptionsByChallenge(challenges)
+            val passagesByChallenge = loadPassagesByChallenge(challenges)
             challenges.map { challenge ->
                 ChallengeWithOptions(
                     challenge = challenge,
                     options = optionsByChallenge[challenge.id].orEmpty(),
                     isCompleted = challengeProgressDao.isChallengeCompleted(GUEST_USER_ID, challenge.id),
+                    passage = passagesByChallenge[challenge.id],
                 )
             }
         }
@@ -241,11 +246,13 @@ class LocalProgressRepository(
                 statsMap[challenge.type.rawValue]?.accuracyPercent ?: 100
             }
             val optionsByChallenge = loadOptionsByChallenge(sortedChallenges)
+            val passagesByChallenge = loadPassagesByChallenge(sortedChallenges)
             sortedChallenges.map { challenge ->
                 ChallengeWithOptions(
                     challenge = challenge,
                     options = optionsByChallenge[challenge.id].orEmpty(),
                     isCompleted = challengeProgressDao.isChallengeCompleted(GUEST_USER_ID, challenge.id),
+                    passage = passagesByChallenge[challenge.id],
                 )
             }
         }
@@ -598,6 +605,7 @@ class LocalProgressRepository(
             courseDao.insertLessons(payload.lessons)
             lessonDao.insertChallenges(payload.challenges)
             lessonDao.insertOptions(payload.options)
+            lessonDao.insertReadingPassages(payload.passages)
         }
     }
 
@@ -612,6 +620,7 @@ class LocalProgressRepository(
             courseDao.insertLessons(payload.lessons)
             lessonDao.insertChallenges(payload.challenges)
             lessonDao.insertOptions(payload.options)
+            lessonDao.insertReadingPassages(payload.passages)
         }
     }
 
@@ -624,6 +633,7 @@ class LocalProgressRepository(
             courseDao.insertLessons(payload.lessons)
             lessonDao.insertChallenges(payload.challenges)
             lessonDao.insertOptions(payload.options)
+            lessonDao.insertReadingPassages(payload.passages)
         }
     }
 
@@ -636,6 +646,7 @@ class LocalProgressRepository(
             courseDao.insertLessons(payload.lessons)
             lessonDao.insertChallenges(payload.challenges)
             lessonDao.insertOptions(payload.options)
+            lessonDao.insertReadingPassages(payload.passages)
         }
     }
 
@@ -650,6 +661,7 @@ class LocalProgressRepository(
             courseDao.insertLessons(payload.lessons)
             lessonDao.insertChallenges(payload.challenges)
             lessonDao.insertOptions(payload.options)
+            lessonDao.insertReadingPassages(payload.passages)
         }
     }
 
@@ -660,11 +672,13 @@ class LocalProgressRepository(
         withContext(Dispatchers.IO) {
             val challenges = lessonDao.getChallengesForUnits(unitIds)
             val optionsByChallenge = loadOptionsByChallenge(challenges)
+            val passagesByChallenge = loadPassagesByChallenge(challenges)
             challenges.map { challenge ->
                 ChallengeWithOptions(
                     challenge = challenge,
                     options = optionsByChallenge[challenge.id].orEmpty(),
                     isCompleted = false,
+                    passage = passagesByChallenge[challenge.id],
                 )
             }
         }
@@ -679,11 +693,13 @@ class LocalProgressRepository(
             if (ids.isEmpty()) return@withContext emptyList()
             val challenges = lessonDao.getChallengesByIds(ids.toList())
             val optionsByChallenge = loadOptionsByChallenge(challenges)
+            val passagesByChallenge = loadPassagesByChallenge(challenges)
             challenges.map { challenge ->
                 ChallengeWithOptions(
                     challenge = challenge,
                     options = optionsByChallenge[challenge.id].orEmpty(),
                     isCompleted = false,
+                    passage = passagesByChallenge[challenge.id],
                 )
             }
         }
@@ -700,11 +716,13 @@ class LocalProgressRepository(
         withContext(Dispatchers.IO) {
             val challenges = lessonDao.getHeldOutChallengesForUnits(unitIds)
             val optionsByChallenge = loadOptionsByChallenge(challenges)
+            val passagesByChallenge = loadPassagesByChallenge(challenges)
             challenges.map { challenge ->
                 ChallengeWithOptions(
                     challenge = challenge,
                     options = optionsByChallenge[challenge.id].orEmpty(),
                     isCompleted = false,
+                    passage = passagesByChallenge[challenge.id],
                 )
             }
         }
@@ -716,6 +734,18 @@ class LocalProgressRepository(
         if (challenges.isEmpty()) return emptyMap()
         return lessonDao.getOptionsForChallenges(challenges.map { it.id })
             .groupBy { it.challengeId }
+    }
+
+    /** One query for the reading passages linked to [challenges], keyed by challenge id. */
+    private suspend fun loadPassagesByChallenge(
+        challenges: List<ChallengeEntity>,
+    ): Map<Int, ReadingPassageEntity> {
+        val passageIds = challenges.mapNotNull { it.passageId }.distinct()
+        if (passageIds.isEmpty()) return emptyMap()
+        val byId = lessonDao.getReadingPassagesByIds(passageIds).associateBy { it.id }
+        return challenges.mapNotNull { challenge ->
+            byId[challenge.passageId]?.let { challenge.id to it }
+        }.toMap()
     }
 
     /**

@@ -1,0 +1,6 @@
+course	level	target_lemmas	target_kanji	target_passages	min_passage_units	max_passage_units	unit_kind
+Spanish	A1	500	0	25	25	60	words
+Spanish	A2	1200	0	25	80	150	words
+Spanish	B1	2500	0	30	180	350	words
+Japanese	N5	800	100	20	40	120	chars
+Japanese	N4	1600	300	25	120	300	chars

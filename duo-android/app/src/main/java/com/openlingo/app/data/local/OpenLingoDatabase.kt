@@ -27,6 +27,7 @@ import com.openlingo.app.data.local.entities.LessonEntity
 import com.openlingo.app.data.local.entities.MistakeEntity
 import com.openlingo.app.data.local.entities.UnitEntity
 import com.openlingo.app.data.local.entities.UserProgressEntity
+import com.openlingo.app.data.local.entities.ReadingPassageEntity
 import com.openlingo.app.data.local.entities.VocabScheduleEntity
 import com.openlingo.app.data.local.entities.ExerciseTypeStatsEntity
 import com.openlingo.app.data.local.models.ChallengeType
@@ -45,8 +46,9 @@ import com.openlingo.app.data.local.models.ChallengeType
         CheckpointScoreEntity::class,
         VocabScheduleEntity::class,
         ExerciseTypeStatsEntity::class,
+        ReadingPassageEntity::class,
     ],
-    version = 17,
+    version = 18,
     exportSchema = true,
 )
 abstract class OpenLingoDatabase : RoomDatabase() {
@@ -237,6 +239,24 @@ abstract class OpenLingoDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * Adds first-class graded reading passages and the optional link from a
+         * STORY challenge to one. Existing STORY rows keep `passageId = null`
+         * and continue to render their embedded text.
+         */
+        val MIGRATION_17_18 = object : Migration(17, 18) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `reading_passages` (" +
+                        "`id` INTEGER NOT NULL, `unitId` INTEGER NOT NULL, " +
+                        "`lessonId` INTEGER, `title` TEXT NOT NULL, `body` TEXT NOT NULL, " +
+                        "`audioSrc` TEXT, `orderIndex` INTEGER NOT NULL, " +
+                        "`lastSynced` INTEGER NOT NULL, PRIMARY KEY(`id`))"
+                )
+                db.execSQL("ALTER TABLE `challenges` ADD COLUMN `passageId` INTEGER")
+            }
+        }
+
         @TypeConverter
         @JvmStatic
         fun fromChallengeType(type: ChallengeType): String = type.rawValue
@@ -252,7 +272,7 @@ abstract class OpenLingoDatabase : RoomDatabase() {
                     OpenLingoDatabase::class.java,
                     "openlingo_local.db",
                 )
-                    .addMigrations(MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16, MIGRATION_16_17)
+                    .addMigrations(MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16, MIGRATION_16_17, MIGRATION_17_18)
                     .build()
                     .also { INSTANCE = it }
             }

@@ -27,4 +27,6 @@ data class ChallengeEntity(
      * a grammar structure the learner was taught but never saw a sentence of.
      */
     val heldOut: Boolean = false,
+    /** When set, a STORY challenge shows this passage above [question]. */
+    val passageId: Int? = null,
 )

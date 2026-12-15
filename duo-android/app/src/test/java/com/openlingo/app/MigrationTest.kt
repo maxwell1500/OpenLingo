@@ -21,8 +21,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * WI-08/WI-13: the 12 -> 13 -> 14 -> 15 -> 16 -> 17 upgrade, exercised against a
- * real on-disk database.
+ * WI-08/WI-13: the 12 -> 13 -> 14 -> 15 -> 16 -> 17 -> 18 upgrade, exercised
+ * against a real on-disk database.
  *
  * The repository tests all use `Room.inMemoryDatabaseBuilder`, which creates the
  * current schema directly and therefore never runs a migration. A broken
@@ -160,6 +160,61 @@ class MigrationTest {
     }
 
     /**
+     * Minimal v17 fixture for MIGRATION_17_18 in isolation: only the columns the
+     * migration touches. It predates first-class reading passages.
+     */
+    private fun createV17Database() {
+        val db = SQLiteDatabase.openOrCreateDatabase(dbFile, null)
+        db.use {
+            it.execSQL("CREATE TABLE IF NOT EXISTS `challenges` (`id` INTEGER NOT NULL, `lessonId` INTEGER NOT NULL, PRIMARY KEY(`id`))")
+            it.version = 17
+        }
+    }
+
+    @Test
+    fun `MIGRATION_17_18 alone adds the reading passages table and passageId column`() {
+        createV17Database()
+        val helper = FrameworkSQLiteOpenHelperFactory().create(
+            SupportSQLiteOpenHelper.Configuration
+                .builder(ApplicationProvider.getApplicationContext())
+                .name(dbName)
+                .callback(
+                    object : SupportSQLiteOpenHelper.Callback(17) {
+                        override fun onCreate(db: SupportSQLiteDatabase) = Unit
+                        override fun onUpgrade(db: SupportSQLiteDatabase, oldVersion: Int, newVersion: Int) = Unit
+                    },
+                )
+                .build(),
+        )
+        val migrated = helper.writableDatabase
+        try {
+            OpenLingoDatabase.MIGRATION_17_18.migrate(migrated)
+
+            val challenges = migrated.columnInfo("challenges")
+            val passageId = requireNotNull(challenges["passageId"]) {
+                "MIGRATION_17_18 did not add challenges.passageId"
+            }
+            assertEquals("INTEGER", passageId.first)
+            assertTrue("challenges.passageId must be nullable", !passageId.second)
+
+            val passages = migrated.columnInfo("reading_passages")
+            for (column in listOf("id", "unitId", "lessonId", "title", "body", "audioSrc", "orderIndex", "lastSynced")) {
+                assertTrue("reading_passages.$column missing", passages.containsKey(column))
+            }
+            migrated.execSQL(
+                "INSERT INTO `reading_passages` (`id`,`unitId`,`lessonId`,`title`,`body`,`audioSrc`,`orderIndex`,`lastSynced`) " +
+                    "VALUES (1, 10, NULL, 'T', 'B', NULL, 0, 111)"
+            )
+            migrated.query("SELECT `body` FROM `reading_passages` WHERE `id` = 1").use { cursor ->
+                assertTrue(cursor.moveToFirst())
+                assertEquals("B", cursor.getString(0))
+            }
+        } finally {
+            helper.close()
+        }
+    }
+
+    /**
      * Minimal v16 fixture for MIGRATION_16_17 in isolation: only `user_progress`
      * exists, because the migration is run directly (no Room open, no schema
      * validation of other tables). It carries the hearts column and one row.
@@ -275,7 +330,7 @@ class MigrationTest {
      * it were dropped from `addMigrations`, or if its column name drifted.
      */
     @Test
-    fun `a real v14 database upgrades to v17 and keeps the learner's data`() = runTest {
+    fun `a real v14 database upgrades to v18 and keeps the learner's data`() = runTest {
         createV14Database()
 
         val db = Room.databaseBuilder(
@@ -287,12 +342,17 @@ class MigrationTest {
                 OpenLingoDatabase.MIGRATION_14_15,
                 OpenLingoDatabase.MIGRATION_15_16,
                 OpenLingoDatabase.MIGRATION_16_17,
+                OpenLingoDatabase.MIGRATION_17_18,
             )
             .allowMainThreadQueries()
             .build()
 
         try {
-            assertEquals(17, db.openHelper.readableDatabase.version)
+            assertEquals(18, db.openHelper.readableDatabase.version)
+            assertNull(
+                "fresh challenges must have no reading passage link",
+                db.lessonDao().getChallengeById(2001)!!.passageId,
+            )
             assertNull(
                 "hearts column survived the upgrade",
                 db.openHelper.readableDatabase.columnInfo("user_progress")["hearts"],
@@ -464,7 +524,7 @@ class MigrationTest {
     }
 
     @Test
-    fun `a real v12 database upgrades to v17 and keeps the learner's data`() = runTest {
+    fun `a real v12 database upgrades to v18 and keeps the learner's data`() = runTest {
         createV12Database()
 
         // Opening runs MIGRATION_12_13, MIGRATION_13_14 then MIGRATION_14_15,
@@ -481,12 +541,13 @@ class MigrationTest {
                 OpenLingoDatabase.MIGRATION_14_15,
                 OpenLingoDatabase.MIGRATION_15_16,
                 OpenLingoDatabase.MIGRATION_16_17,
+                OpenLingoDatabase.MIGRATION_17_18,
             )
             .allowMainThreadQueries()
             .build()
 
         try {
-            assertEquals(17, db.openHelper.readableDatabase.version)
+            assertEquals(18, db.openHelper.readableDatabase.version)
 
             // Pre-upgrade rows survived the ALTER TABLE chain untouched.
             val challenge = db.lessonDao().getChallengeById(1001)

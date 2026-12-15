@@ -2,6 +2,7 @@ package com.openlingo.app.data.local.curriculum
 import com.openlingo.app.data.local.entities.ChallengeEntity
 import com.openlingo.app.data.local.entities.ChallengeOptionEntity
 import com.openlingo.app.data.local.entities.LessonEntity
+import com.openlingo.app.data.local.entities.ReadingPassageEntity
 import com.openlingo.app.data.local.entities.UnitEntity
 import com.openlingo.app.data.local.models.ChallengeType
 data class UnitPayload(
@@ -9,6 +10,7 @@ data class UnitPayload(
     val lessons: List<LessonEntity>,
     val challenges: List<ChallengeEntity>,
     val options: List<ChallengeOptionEntity>,
+    val passages: List<ReadingPassageEntity> = emptyList(),
 )
 
 object ExpandedCurriculumData {
