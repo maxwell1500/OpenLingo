@@ -34,9 +34,9 @@ RepoType: git
 Repo: https://github.com/maxwell1500/OpenLingo.git
 
 Builds:
-  - versionName: '1.7.4'
-    versionCode: 13
-    commit: 104da220a38f5a5ad749837361278995210c77cb
+  - versionName: '1.7.5'
+    versionCode: 14
+    commit: 21005b5b02eb53a01ae96a861f3d91ee020a9c39
     subdir: duo-android
     # A cold build — Gradle 9.6.0 download, AGP 9.4.0, KSP, Room, Compose —
     # has no warm cache to lean on, so drop the 2-hour server default.
@@ -50,8 +50,8 @@ Builds:
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
 
-CurrentVersion: '1.7.4'
-CurrentVersionCode: 13
+CurrentVersion: '1.7.5'
+CurrentVersionCode: 14
 
 MaintainerNotes: |-
   Signing: -PallowDebugSigning is mandatory, not a shortcut.
