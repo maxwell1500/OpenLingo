@@ -1,0 +1,515 @@
+lemma	gloss	part_of_speech
+cabeza	head	noun
+cara	face	noun
+ojo	eye	noun
+nariz	nose	noun
+boca	mouth	noun
+oreja	ear	noun
+diente	tooth	noun
+pelo	hair	noun
+cuello	neck	noun
+brazo	arm	noun
+mano	hand	noun
+dedo	finger	noun
+pierna	leg	noun
+pie	foot	noun
+espalda	back	noun
+estómago	stomach	noun
+corazón	heart	noun
+cuerpo	body	noun
+salud	health	noun
+dolor	pain	noun
+fiebre	fever	noun
+catarro	cold	noun
+medicina	medicine	noun
+pastilla	pill	noun
+receta	prescription	noun
+descanso	rest	noun
+sueño	sleep / dream	noun
+color	colour	noun
+animal	animal	noun
+perro	dog	noun
+gato	cat	noun
+pájaro	bird	noun
+caballo	horse	noun
+flor	flower	noun
+árbol	tree	noun
+hoja	leaf	noun
+rojo	red	adj
+azul	blue	adj
+verde	green	adj
+amarillo	yellow	adj
+negro	black	adj
+blanco	white	adj
+gris	grey	adj
+marrón	brown	adj
+rosa	pink	adj
+naranja	orange	adj
+grande	big	adj
+pequeño	small	adj
+nuevo	new	adj
+viejo	old	adj
+bueno	good	adj
+malo	bad	adj
+bonito	pretty	adj
+feo	ugly	adj
+alto	tall	adj
+bajo	short / low	adj
+largo	long	adj
+corto	short	adj
+gordo	fat	adj
+delgado	thin	adj
+joven	young	adj
+mayor	older	adj
+feliz	happy	adj
+triste	sad	adj
+cansado	tired	adj
+contento	glad	adj
+enfermo	ill	adj
+ocupado	busy	adj
+fácil	easy	adj
+difícil	difficult	adj
+caro	expensive	adj
+barato	cheap	adj
+limpio	clean	adj
+sucio	dirty	adj
+abierto	open	adj
+cerrado	closed	adj
+caliente	hot	adj
+frío	cold	adj
+rápido	fast	adj
+lento	slow	adj
+ser	to be	verb
+estar	to be (state/place)	verb
+tener	to have	verb
+haber	there is / to have (auxiliary)	verb
+hacer	to do / make	verb
+ir	to go	verb
+venir	to come	verb
+ver	to see	verb
+mirar	to look	verb
+oír	to hear	verb
+escuchar	to listen	verb
+hablar	to speak	verb
+decir	to say	verb
+contestar	to answer	verb
+preguntar	to ask	verb
+leer	to read	verb
+escribir	to write	verb
+aprender	to learn	verb
+estudiar	to study	verb
+trabajar	to work	verb
+descansar	to rest	verb
+vivir	to live	verb
+comer	to eat	verb
+beber	to drink	verb
+tomar	to take / drink	verb
+cocinar	to cook	verb
+preparar	to prepare	verb
+comprar	to buy	verb
+pagar	to pay	verb
+vender	to sell	verb
+abrir	to open	verb
+cerrar	to close	verb
+dar	to give	verb
+traer	to bring	verb
+llevar	to carry / take	verb
+poner	to put	verb
+sacar	to take out	verb
+entrar	to enter	verb
+salir	to leave / go out	verb
+llegar	to arrive	verb
+volver	to return	verb
+caminar	to walk	verb
+correr	to run	verb
+viajar	to travel	verb
+conducir	to drive	verb
+esperar	to wait / hope	verb
+buscar	to look for	verb
+encontrar	to find	verb
+necesitar	to need	verb
+querer	to want / love	verb
+poder	to be able to	verb
+saber	to know	verb
+conocer	to know / meet	verb
+gustar	to like	verb
+preferir	to prefer	verb
+dormir	to sleep	verb
+despertar	to wake up	verb
+levantarse	to get up	verb
+ducharse	to shower	verb
+vestirse	to get dressed	verb
+lavar	to wash	verb
+limpiar	to clean	verb
+ayudar	to help	verb
+llamar	to call	verb
+usar	to use	verb
+empezar	to begin	verb
+terminar	to finish	verb
+jugar	to play	verb
+cantar	to sing	verb
+bailar	to dance	verb
+pensar	to think	verb
+entender	to understand	verb
+recordar	to remember	verb
+olvidar	to forget	verb
+amar	to love	verb
+llorar	to cry	verb
+reír	to laugh	verb
+sonreír	to smile	verb
+doler	to hurt	verb
+toser	to cough	verb
+nadar	to swim	verb
+dibujar	to draw	verb
+subir	to go up	verb
+bajar	to go down	verb
+pasear	to stroll	verb
+visitar	to visit	verb
+invitar	to invite	verb
+quedar	to stay / arrange	verb
+sentarse	to sit down	verb
+pararse	to stop	verb
+seguir	to follow / continue	verb
+probar	to try / taste	verb
+pedir	to ask for / order	verb
+felicitar	to congratulate	verb
+yo	I	pron
+tú	you (informal)	pron
+usted	you (formal)	pron
+él	he	pron
+ella	she	pron
+nosotros	we	pron
+vosotros	you all	pron
+ellos	they	pron
+ellas	they (female)	pron
+me	me	pron
+te	you	pron
+se	himself / herself	pron
+nos	us	pron
+lo	it / him	pron
+la	her / it	pron
+los	them	pron
+las	them	pron
+mi	my	pron
+tu	your	pron
+su	his / her / their	pron
+nuestro	our	pron
+este	this	pron
+ese	that	pron
+aquel	that (far)	pron
+algo	something	pron
+nada	nothing	pron
+alguien	someone	pron
+nadie	nobody	pron
+todo	everything / all	pron
+otro	other	pron
+mismo	same	pron
+el	the	det
+un	a	det
+una	a	det
+unos	some	det
+unas	some	det
+mucho	much	det
+poco	little	det
+cada	each	det
+algún	some	det
+ningún	no	det
+en	in / on	prep
+de	of / from	prep
+a	to	prep
+con	with	prep
+sin	without	prep
+por	for / by	prep
+para	for / in order to	prep
+hacia	towards	prep
+hasta	until	prep
+desde	from / since	prep
+entre	between	prep
+sobre	on / about	prep
+delante	in front	prep
+detrás	behind	prep
+cerca	near	prep
+lejos	far	prep
+y	and	conj
+e	and (before i)	conj
+o	or	conj
+pero	but	conj
+porque	because	conj
+si	if	conj
+que	that / than	conj
+como	as / like	conj
+cuando	when	conj
+donde	where	conj
+muy	very	adv
+también	also	adv
+tampoco	neither	adv
+aquí	here	adv
+allí	there	adv
+ahora	now	adv
+hoy	today	adv
+ayer	yesterday	adv
+mañana	tomorrow	adv
+siempre	always	adv
+nunca	never	adv
+bien	well	adv
+mal	badly	adv
+así	like this	adv
+luego	then / later	adv
+después	after	adv
+antes	before	adv
+ya	already	adv
+todavía	still	adv
+solo	only	adv
+claro	of course	adv
+qué	what	pron
+quién	who	pron
+dónde	where	pron
+cuándo	when	pron
+cómo	how	pron
+cuánto	how much	pron
+cuántos	how many	pron
+cuál	which	pron
+por qué	why	pron
+cero	zero	num
+uno	one	num
+dos	two	num
+tres	three	num
+cuatro	four	num
+cinco	five	num
+seis	six	num
+siete	seven	num
+ocho	eight	num
+nueve	nine	num
+diez	ten	num
+once	eleven	num
+doce	twelve	num
+trece	thirteen	num
+catorce	fourteen	num
+quince	fifteen	num
+dieciséis	sixteen	num
+diecisiete	seventeen	num
+dieciocho	eighteen	num
+diecinueve	nineteen	num
+veinte	twenty	num
+veintiuno	twenty-one	num
+treinta	thirty	num
+cuarenta	forty	num
+cincuenta	fifty	num
+sesenta	sixty	num
+setenta	seventy	num
+ochenta	eighty	num
+noventa	ninety	num
+cien	one hundred	num
+mil	one thousand	num
+primero	first	num
+segundo	second	num
+tercero	third	num
+alumno	student (male)	noun
+alumna	student (female)	noun
+aula	classroom	noun
+bocadillo	sandwich	noun
+botella	bottle	noun
+caja	box	noun
+camión	truck	noun
+campo	countryside	noun
+canción	song	noun
+cartera	wallet	noun
+compañero	classmate / companion	noun
+curso	course / school year	noun
+cuadro	picture	noun
+dependiente	shop assistant	noun
+deporte	sport	noun
+edificio	building	noun
+ejemplo	example	noun
+ejercicio	exercise	noun
+entrada	entrance / ticket	noun
+fiesta	party	noun
+fútbol	football	noun
+galleta	biscuit	noun
+grupo	group	noun
+guitarra	guitar	noun
+historia	story / history	noun
+invierno	winter	noun
+jugo	juice	noun
+lección	lesson	noun
+lengua	language / tongue	noun
+letra	letter / lyrics	noun
+lista	list	noun
+luz	light	noun
+maestro	teacher (male)	noun
+marido	husband	noun
+miel	honey	noun
+minuto	minute	noun
+mundo	world	noun
+naturaleza	nature	noun
+nieto	grandson	noun
+norte	north	noun
+nota	note / grade	noun
+número	number	noun
+nube	cloud	noun
+oeste	west	noun
+ola	wave	noun
+otoño	autumn	noun
+oveja	sheep	noun
+país	country	noun
+palabra	word	noun
+pariente	relative	noun
+paz	peace	noun
+piedra	stone	noun
+policía	police	noun
+pregunta	question	noun
+premio	prize	noun
+primavera	spring	noun
+programa	programme	noun
+razón	reason	noun
+regalo	present / gift	noun
+regla	rule / ruler	noun
+revista	magazine	noun
+ruido	noise	noun
+sabor	flavour	noun
+sendero	path	noun
+sitio	place	noun
+sobrino	nephew	noun
+sorpresa	surprise	noun
+sur	south	noun
+tarea	task / homework	noun
+televisión	television	noun
+tierra	earth / land	noun
+toro	bull	noun
+verano	summer	noun
+vida	life	noun
+vino	wine	noun
+visita	visit	noun
+voz	voice	noun
+zona	area	noun
+andar	to walk	verb
+apagar	to switch off	verb
+arreglar	to fix	verb
+barrer	to sweep	verb
+cambiar	to change	verb
+cenar	to have dinner	verb
+comenzar	to begin	verb
+compartir	to share	verb
+contar	to count / tell	verb
+cortar	to cut	verb
+cuidar	to look after	verb
+desayunar	to have breakfast	verb
+encender	to switch on	verb
+enseñar	to teach / show	verb
+explicar	to explain	verb
+fumar	to smoke	verb
+ganar	to win / earn	verb
+gastar	to spend	verb
+guardar	to keep	verb
+llenar	to fill	verb
+llover	to rain	verb
+parar	to stop	verb
+perder	to lose	verb
+prestar	to lend	verb
+quitar	to remove	verb
+regresar	to return	verb
+romper	to break	verb
+sentir	to feel	verb
+tocar	to touch / play	verb
+alegre	cheerful	adj
+amable	kind	adj
+antiguo	old / ancient	adj
+atento	attentive	adj
+cercano	nearby	adj
+cómodo	comfortable	adj
+correcto	correct	adj
+débil	weak	adj
+divertido	fun	adj
+dulce	sweet	adj
+duro	hard	adj
+encantado	delighted	adj
+enorme	huge	adj
+equivocado	wrong	adj
+estrecho	narrow	adj
+estupendo	great	adj
+fino	fine / thin	adj
+frágil	fragile	adj
+fuerte	strong	adj
+guapo	handsome	adj
+igual	equal / same	adj
+inteligente	intelligent	adj
+listo	clever / ready	adj
+lleno	full	adj
+mejor	better	adj
+menor	younger	adj
+moderno	modern	adj
+necesario	necessary	adj
+oscuro	dark	adj
+perfecto	perfect	adj
+pobre	poor	adj
+peligroso	dangerous	adj
+peor	worse	adj
+pesado	heavy	adj
+plano	flat	adj
+precioso	beautiful	adj
+rico	rich / tasty	adj
+rubio	blond	adj
+sano	healthy	adj
+seco	dry	adj
+serio	serious	adj
+simpático	nice	adj
+suave	soft	adj
+tarde	late	adj
+temprano	early	adj
+tranquilo	calm	adj
+último	last	adj
+único	only	adj
+útil	useful	adj
+verdadero	true	adj
+abajo	below / downstairs	adv
+afuera	outside	adv
+ahora mismo	right now	adv
+anoche	last night	adv
+antes de	before	adv
+arriba	upstairs / up	adv
+aún	still / yet	adv
+bastante	quite / enough	adv
+casi	almost	adv
+demasiado	too much	adv
+despacio	slowly	adv
+después de	after	adv
+enfrente	opposite	adv
+entonces	then	adv
+esta noche	tonight	adv
+esta tarde	this afternoon	adv
+esta mañana	this morning	adv
+hoy en día	nowadays	adv
+juntos	together	adv
+lejos de	far from	adv
+mañana por la mañana	tomorrow morning	adv
+otra vez	again	adv
+poco a poco	little by little	adv
+pronto	soon	adv
+quien	who	pron
+tiempo	time	noun
+semana	week	noun
+mes	month	noun
+año	year	noun
+hora	hour	noun
+día	day	noun
+noche	night	noun
+vaca	cow	noun
+pez	fish	noun
+mariposa	butterfly	noun
+estrella	star	noun
+luna	moon	noun
+bosque	forest	noun
+hierba	grass	noun
+carpeta	folder	noun
+bolsa	bag	noun
+paraguas	umbrella	noun
+gafas	glasses	noun
+traje	suit	noun
+corbata	tie	noun
+guante	glove	noun
+bufanda	scarf	noun
+pijama	pyjamas	noun
+cinturón	belt	noun
+anillo	ring	noun
+juguete	toy	noun
+pelota	ball	noun

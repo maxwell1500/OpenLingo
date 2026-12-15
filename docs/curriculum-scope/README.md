@@ -39,7 +39,11 @@ directory are ours and are reviewed like all other content.
 - Word scope lists (`es-a1.tsv`, `es-a2.tsv`, `es-b1.tsv`, `ja-n5.tsv`,
   `ja-n4.tsv`) are added level by level as content is authored. Format: one
   entry per line, `lemma<TAB>gloss<TAB>part-of-speech`, cumulative by level, no
-  duplicate lemmas within a file.
+  duplicate lemmas within a file. A scope list is the allowed vocabulary and may
+  be larger than `target_lemmas`, which is the minimum number that must actually
+  be taught by the end of the level.
+- Spanish A1/A2 word scope lists are in place (514 A1; 1,954 cumulative A2).
+  Japanese and Spanish B1 word scope lists ship with their content phases.
 
 ## Running the census
 
@@ -61,4 +65,8 @@ strings including inflected forms and phrases) — it is not a lemma count.
   `challenges.passageId`), seeded from curriculum payloads, loaded with
   challenges, and rendered by the exercise screen. No graded passages are
   authored yet — that starts in Phase 2.
-- Word lemma scope lists and content expansion: Phase 2 onward.
+- Reading content: first batch shipped — 5 Spanish A1 passages + 5 A2 passages,
+  each with 3 comprehension questions (30 new STORY challenges, linked via
+  `passageId`).
+- Word lemma scope lists: Spanish A1/A2 authored; the taught-vs-scope coverage
+  check and remaining content expansion continue in Phase 2.

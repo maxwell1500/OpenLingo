@@ -113,6 +113,35 @@ class CurriculumCensusTest {
         )
     }
 
+    private fun readWordScope(name: String): List<Triple<String, String, String>> {
+        val lines = scopeFile(name).readLines().filter { it.isNotBlank() }
+        assertEquals("scope header in $name", "lemma\tgloss\tpart_of_speech", lines.first())
+        return lines.drop(1).map { line ->
+            val cells = line.split('\t')
+            assertEquals("column count in $name: $line", 3, cells.size)
+            Triple(cells[0], cells[1], cells[2])
+        }
+    }
+
+    @Test
+    fun `spanish A1 and A2 word scope lists are cumulative and well formed`() {
+        val targets = readTsv("targets.tsv").associateBy { it.getValue("course") to it.getValue("level") }
+        val a1 = readWordScope("es-a1.tsv")
+        val a2 = readWordScope("es-a2.tsv")
+        val allowedPos = setOf("noun", "verb", "adj", "adv", "pron", "prep", "conj", "det", "interj", "num", "phrase")
+
+        assertTrue("A1 scope below target", a1.size >= targets.getValue("Spanish" to "A1").getValue("target_lemmas").toInt())
+        assertTrue("A2 cumulative scope below target", a2.size >= targets.getValue("Spanish" to "A2").getValue("target_lemmas").toInt())
+        assertEquals("duplicate A1 lemmas", a1.size, a1.map { it.first }.toSet().size)
+        assertEquals("duplicate A2 lemmas", a2.size, a2.map { it.first }.toSet().size)
+        assertTrue("A2 scope must be cumulative and include every A1 entry", a2.containsAll(a1))
+        (a1 + a2).forEach { (lemma, gloss, pos) ->
+            assertTrue("blank or uppercase lemma: '$lemma'", lemma.isNotBlank() && lemma == lemma.lowercase(Locale.ROOT))
+            assertTrue("blank gloss for $lemma", gloss.isNotBlank())
+            assertTrue("unknown part of speech '$pos' for $lemma", pos in allowedPos)
+        }
+    }
+
     @Test
     fun `shipped corpus meets the Phase 1 baseline and reports the gap to targets`() {
         val payloads = Corpus.allPayloads

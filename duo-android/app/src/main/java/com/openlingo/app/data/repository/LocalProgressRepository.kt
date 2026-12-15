@@ -35,6 +35,7 @@ import com.openlingo.app.data.local.models.UserProgressBackup
 import com.openlingo.app.data.local.models.CheckpointScoreBackup
 import com.openlingo.app.data.local.models.VocabScheduleBackup
 import com.openlingo.app.data.local.models.ChallengeType
+import com.openlingo.app.data.local.curriculum.SpanishReadingA1A2Data
 import com.openlingo.app.data.local.entities.CharacterMasteryEntity
 import com.openlingo.app.data.local.entities.MistakeEntity
 import com.openlingo.app.data.local.entities.CheckpointScoreEntity
@@ -149,6 +150,7 @@ class LocalProgressRepository(
                 seedExpandedCurricula()
                 seedAdvancedCurricula()
                 seedB1Curricula()
+                seedSpanishReading()
                 seedInitialVocabSchedule()
                 seedPrefs?.edit()?.putInt(KEY_SEED_VERSION, BuildConfig.VERSION_CODE)?.apply()
             }
@@ -797,6 +799,15 @@ class LocalProgressRepository(
                 )
             }
         }
+
+    private suspend fun seedSpanishReading() {
+        for (payload in SpanishReadingA1A2Data.payloads) {
+            courseDao.insertLessons(payload.lessons)
+            lessonDao.insertReadingPassages(payload.passages)
+            lessonDao.insertChallenges(payload.challenges)
+            lessonDao.insertOptions(payload.options)
+        }
+    }
 
     private suspend fun seedInitialVocabSchedule() {
         if (vocabScheduleDao.getTotalCount() > 0) return

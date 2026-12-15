@@ -5,6 +5,7 @@ import com.openlingo.app.data.local.curriculum.BaseCurriculumData
 import com.openlingo.app.data.local.curriculum.B1CurriculumData
 import com.openlingo.app.data.local.curriculum.ExpandedCurriculumData
 import com.openlingo.app.data.local.curriculum.JapaneseN4CurriculumData
+import com.openlingo.app.data.local.curriculum.SpanishReadingA1A2Data
 import com.openlingo.app.data.local.curriculum.UnitPayload
 import com.openlingo.app.data.local.entities.ChallengeEntity
 import com.openlingo.app.data.local.entities.ChallengeOptionEntity
@@ -27,7 +28,7 @@ import org.junit.Assert.assertTrue
  * failure class the suite exists to hunt. One list, imported everywhere.
  */
 object Corpus {
-    val allPayloads: List<UnitPayload> =
+    private val basePayloads: List<UnitPayload> =
         BaseCurriculumData.spanishBaseUnits +
             BaseCurriculumData.japaneseBaseUnits +
         ExpandedCurriculumData.spanishExpandedUnits +
@@ -38,6 +39,20 @@ object Corpus {
             B1CurriculumData.spanishB1Units +
             B1CurriculumData.japaneseN4Units +
             JapaneseN4CurriculumData.japaneseN4ExtensionUnits
+
+    /** The live corpus tests validate: the base payloads plus supplemental reading content. */
+    val allPayloads: List<UnitPayload> by lazy {
+        val readingByUnit = SpanishReadingA1A2Data.payloads.associateBy { it.unitId }
+        basePayloads.map { payload ->
+            val reading = readingByUnit[payload.unit.id] ?: return@map payload
+            payload.copy(
+                lessons = payload.lessons + reading.lessons,
+                challenges = payload.challenges + reading.challenges,
+                options = payload.options + reading.options,
+                passages = payload.passages + reading.passages,
+            )
+        }
+    }
 }
 
 /**
