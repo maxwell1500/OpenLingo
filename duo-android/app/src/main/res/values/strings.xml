@@ -1,5 +1,5 @@
 <resources>
     <string name="app_name">OpenLingo</string>
-    <!-- Level-band checkpoint gating (hearts replacement) -->
+    <!-- Level-band checkpoint gating -->
     <string name="checkpoint_band_locked">Earn at least one star on %1$s to unlock the %2$s checkpoint.</string>
 </resources>

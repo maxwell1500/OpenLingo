@@ -21,8 +21,8 @@ enum class ChallengeType(val rawValue: String) {
 
     /**
      * An ungraded presentation card: a new word, kana or concept shown before the learner
-     * is asked to do anything with it. It has no answer to check, so it costs no heart,
-     * pays no XP and is never queued as a mistake — the learner reads it and continues.
+     * is asked to do anything with it. It has no answer to check, so it is never marked
+     * wrong, pays no XP and is never queued as a mistake — the learner reads it and continues.
      * Added after the other constants, so it has no pre-existing wire form; a row simply
      * carries "INTRO".
      */

@@ -19,9 +19,6 @@ interface UserProgressDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertUserProgress(progress: UserProgressEntity)
 
-    @Query("UPDATE user_progress SET hearts = :hearts, lastSynced = :timestamp WHERE userId = :userId")
-    suspend fun updateHearts(userId: String, hearts: Int, timestamp: Long = System.currentTimeMillis())
-
     @Query("UPDATE user_progress SET points = points + :pointsDelta, lastSynced = :timestamp WHERE userId = :userId")
     suspend fun addPoints(userId: String, pointsDelta: Int, timestamp: Long = System.currentTimeMillis())
 

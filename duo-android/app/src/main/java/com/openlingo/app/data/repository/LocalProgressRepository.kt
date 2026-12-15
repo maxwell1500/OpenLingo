@@ -82,6 +82,7 @@ class LocalProgressRepository(
 
     companion object {
         const val GUEST_USER_ID = "guest_local"
+        /** Legacy backup-format bound only; the hearts mechanic is gone. */
         const val MAX_HEARTS = 5
         const val POINTS_PER_CHALLENGE = 10
         /**
@@ -129,7 +130,6 @@ class LocalProgressRepository(
                         userName = "Guest Learner",
                         userImageSrc = "/mascot.svg",
                         activeCourseId = 1, // Default to Spanish
-                        hearts = MAX_HEARTS,
                         points = 0,
                         streak = 1,
                         lastActiveDate = java.time.LocalDate.now().toString(),
@@ -154,8 +154,8 @@ class LocalProgressRepository(
         }
     }
     /**
-     * Day rollover: reset streak when a full day was missed, refill hearts every
-     * new day. Safe to call from app start and from the midnight alarm.
+     * Day rollover: reset streak when a full day was missed. Safe to call from app
+     * start and from the midnight alarm.
      */
     suspend fun refreshDailyState(userId: String = GUEST_USER_ID) = withContext(Dispatchers.IO) {
         val existingUser = userProgressDao.getUserProgressDirect(userId) ?: return@withContext
@@ -297,7 +297,7 @@ class LocalProgressRepository(
     suspend fun submitAnswer(challengeId: Int, isCorrect: Boolean, isPractice: Boolean = false): AnswerResult =
         withContext(Dispatchers.IO) {
             val user = userProgressDao.getUserProgressDirect(GUEST_USER_ID)
-                ?: UserProgressEntity(userId = GUEST_USER_ID, activeCourseId = 1, hearts = MAX_HEARTS, points = 0)
+                ?: UserProgressEntity(userId = GUEST_USER_ID, activeCourseId = 1, points = 0)
 
             val challenge = lessonDao.getChallengeById(challengeId)
             // Track accuracy per exercise type with one atomic UPDATE (the
@@ -504,7 +504,6 @@ class LocalProgressRepository(
                     userName = "Guest Learner",
                     userImageSrc = "/mascot.svg",
                     activeCourseId = 1,
-                    hearts = MAX_HEARTS,
                     points = 0,
                     streak = 1,
                     lastActiveDate = java.time.LocalDate.now().toString(),

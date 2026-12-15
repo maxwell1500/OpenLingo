@@ -31,7 +31,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Midnight streak-reset + heart-refill alarm (Section: Streaks) -->
+        <!-- Midnight streak-reset alarm (Section: Streaks) -->
         <receiver
             android:name=".alarm.DailyResetReceiver"
             android:exported="false">

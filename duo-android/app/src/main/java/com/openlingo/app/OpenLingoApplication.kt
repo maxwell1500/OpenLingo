@@ -30,8 +30,8 @@ open class OpenLingoApplication : Application() {
             repository.initializeIfNeeded()
         }
 
-        // Arm the midnight streak-reset + heart-refill alarm (refreshDailyState
-        // also runs on every app start, so a missed alarm is harmless).
+        // Arm the midnight streak-reset alarm (refreshDailyState also runs on
+        // every app start, so a missed alarm is harmless).
         com.openlingo.app.alarm.DailyResetScheduler.schedule(this)
         com.openlingo.app.alarm.StreakReminderScheduler.schedule(this)
     }

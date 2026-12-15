@@ -1,7 +1,9 @@
 package com.openlingo.app
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.viewModels
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -39,8 +41,19 @@ import com.openlingo.app.ui.screens.SettingsScreen
 import com.openlingo.app.ui.screens.OnboardingPager
 import com.openlingo.app.ui.screens.OpenLingoBottomNavigationBar
 import com.openlingo.app.ui.screens.OpenLingoTopAppBar
+import com.openlingo.app.widget.OpenLingoWidgetProvider
+
+/**
+ * True when [action] came from a tap on the home-screen widget. Lives at file level
+ * (not inside the activity) so a plain JVM test can pin the routing contract without
+ * standing up an Activity.
+ */
+fun isPracticeLaunch(action: String?): Boolean =
+    action == OpenLingoWidgetProvider.ACTION_OPEN_PRACTICE
 
 class MainActivity : ComponentActivity() {
+    private val mainViewModel: MainViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -48,10 +61,9 @@ class MainActivity : ComponentActivity() {
             isAppearanceLightStatusBars = true
             isAppearanceLightNavigationBars = true
         }
-        // A widget tap carries this action; consume it once so configuration
-        // changes don't re-fire the routing.
-        val openPracticeFromWidget =
-            intent?.action == com.openlingo.app.widget.OpenLingoWidgetProvider.ACTION_OPEN_PRACTICE
+        // A tap on the widget carries ACTION_OPEN_PRACTICE; consume it once here and again
+        // in onNewIntent below, so config changes or repeated warm taps don't re-fire.
+        val openPracticeFromWidget = isPracticeLaunch(intent?.action)
         intent?.setAction(null)
         setContent {
             val viewModel: MainViewModel = viewModel()
@@ -349,6 +361,20 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+    /**
+     * With standard launch mode, a tap on the widget while the app is backgrounded is
+     * delivered here rather than through [onCreate]. Without forwarding it, every tap
+     * after the first would be silently dropped.
+     */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent) // keep getIntent() fresh for later recreation paths
+        if (isPracticeLaunch(intent.action)) {
+            intent.action = null // consume once, same as onCreate does
+            mainViewModel.selectTab(MainTab.Practice)
+        }
+    }
+
     override fun onResume() {
         super.onResume()
         com.openlingo.app.widget.OpenLingoWidgetProvider.updateAll(this)

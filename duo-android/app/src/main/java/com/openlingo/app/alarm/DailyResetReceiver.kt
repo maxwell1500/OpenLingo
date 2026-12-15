@@ -13,7 +13,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 /**
- * Midnight day-rollover: streak reset when a day was missed + daily heart refill.
+ * Midnight day-rollover: streak reset when a day was missed.
  * Fires via AlarmManager (exact when permitted, inexact otherwise), then reschedules
  * itself for the next midnight. App start ([LocalProgressRepository.refreshDailyState]
  * from `initializeIfNeeded`) covers the same path, so a missed alarm is harmless.

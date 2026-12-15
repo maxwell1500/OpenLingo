@@ -621,7 +621,7 @@ class LocalProgressRepositoryTest {
         repository.initializeIfNeeded()
         val userDao = db.userProgressDao()
         userDao.updateStreak("guest_local", 9, LocalDate.now().minusDays(2).toString())
-        userDao.updateHearts("guest_local", 2)
+        userDao.upsertUserProgress(userDao.getUserProgressDirect("guest_local")!!.copy(hearts = 2))
 
         repository.refreshDailyState()
 

@@ -1183,7 +1183,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         return ErrorHint.forChoice(chosen, correctSolution, tagSource?.errorTag, challenge.grammaticalFocus)
     }
 
-    /** Skips a LISTEN challenge when the learner can't listen right now (0 XP, no heart loss). */
+    /** Skips a LISTEN challenge when the learner can't listen right now (0 XP, never a mistake). */
     fun skipListeningChallenge() {
         val current = _activeScreen.value as? ActiveScreen.Exercise ?: return
         val challenge = current.currentChallenge.challenge
@@ -1262,8 +1262,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             _currentTab.value = MainTab.Practice
             com.openlingo.app.widget.OpenLingoWidgetProvider.updateAll(getApplication())
         } else if (lessonRetryQueue.isNotEmpty()) {
-            // The pass ended with misses: replay them as a heart-free "Review what you
-            // missed" round instead of finishing. A miss in that round is queued again,
+            // The pass ended with misses: replay them as a "Review what you missed"
+            // round instead of finishing. A miss in that round is queued again,
             // so this repeats until the learner clears the queue. Reached only for an
             // ordinary lesson — the checkpoint and practice branches above returned for
             // their own sessions.
