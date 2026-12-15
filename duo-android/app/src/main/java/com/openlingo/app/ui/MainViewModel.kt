@@ -430,8 +430,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private fun soundOn(): Boolean = userProgress.value?.soundEnabled != false
     private fun hapticsOn(): Boolean = userProgress.value?.hapticsEnabled != false
 
+    private fun ttsLanguage(): String = when (userProgress.value?.activeCourseId) {
+        2 -> "ja"
+        3 -> "es-mx"
+        else -> "es"
+    }
+
     private fun playVoiceIfEnabled(audioSrc: String, speed: Float = 1.0f, fallbackText: String? = null) {
-        val lang = if (userProgress.value?.activeCourseId == 2) "ja" else "es"
+        val lang = ttsLanguage()
         if (soundOn()) audioPlayer.playVoice(audioSrc, speed, fallbackText, lang)
     }
 
@@ -1350,7 +1356,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun speakText(text: String, speed: Float = 1.0f) {
-        val lang = if (userProgress.value?.activeCourseId == 2) "ja" else "es"
+        val lang = ttsLanguage()
         if (soundOn()) audioPlayer.speakText(text, lang, speed)
     }
     fun stopVoice() {

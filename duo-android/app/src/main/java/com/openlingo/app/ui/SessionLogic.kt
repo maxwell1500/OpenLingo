@@ -1,5 +1,7 @@
 package com.openlingo.app.ui
 
+import com.openlingo.app.data.local.curriculum.LatinAmericanSpanishData
+
 /**
  * Pure session-planning logic extracted from MainViewModel (god-file split):
  * which units a level draws on, placement bands, and placement outcomes.
@@ -34,10 +36,12 @@ internal object SessionLogic {
      * at A2 4, B1 8 and N4 10 and are still drawn from units 30-31 and 28-29/40-41.
      */
     fun getUnitIdsForLevel(courseId: Int, level: String): List<Int> {
+        val offset = if (courseId == 3) 1000 else 0
+        val spanish = courseId == 1 || courseId == 3
         return when (level) {
-            "A1" -> if (courseId == 1) listOf(10, 11, 12, 13, 14, 15, 16, 17) else emptyList()
-            "A2" -> if (courseId == 1) listOf(18, 19) else emptyList()
-            "B1" -> if (courseId == 1) listOf(30, 31, 32, 33, 34, 35, 36, 37) else emptyList()
+            "A1" -> if (spanish) listOf(10, 11, 12, 13, 14, 15, 16, 17).map { it + offset } else emptyList()
+            "A2" -> if (spanish) listOf(18, 19).map { it + offset } else emptyList()
+            "B1" -> if (spanish) listOf(30, 31, 32, 33, 34, 35, 36, 37).map { it + offset } else emptyList()
             "N5" -> if (courseId == 2) listOf(20, 21, 22, 23, 24, 25, 26, 27) else emptyList()
             "N4" -> if (courseId == 2) listOf(28, 29, 40, 41, 42, 43, 44, 45, 46, 47) else emptyList()
             else -> emptyList()
@@ -50,7 +54,7 @@ internal object SessionLogic {
      * visible "unavailable" instead of silently drawing the Japanese pool.
      */
     fun placementBands(courseId: Int): List<Pair<String, Int>> = when (courseId) {
-        1 -> listOf("A1" to 12, "A2" to 8, "B1" to 5)
+        1, 3 -> listOf("A1" to 12, "A2" to 8, "B1" to 5)
         2 -> listOf("N5" to 14, "N4" to 11)
         else -> error("placement has no band map for course $courseId")
     }
@@ -66,7 +70,7 @@ internal object SessionLogic {
     internal fun placementOutcome(courseId: Int, correct: Int, total: Int): PlacementOutcome {
         val percent = if (total > 0) (correct * 100) / total else 0
         val level = when (courseId) {
-            1 -> "A1"
+            1, 3 -> "A1"
             2 -> "N5"
             else -> error("placement has no fast-forward level for course $courseId")
         }

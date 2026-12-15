@@ -1232,7 +1232,7 @@ cabina|cabin|noun
 cable|cable|noun
 caja fuerte|safe|noun
 calefacción|heating|noun
-calendario|calendar|noun
+zumo|juice|noun
         """.trimIndent(),
     )
 

@@ -643,6 +643,7 @@ personalmente|personally|adv
 repetir|to repeat|verb
 reunir|to gather|verb
 probarse|to try on|verb
+calendario|calendar|noun
 calidad|quality|noun
 calor|heat|noun
 callejón|alley|noun
@@ -1321,7 +1322,6 @@ ruta|route|noun
 sábana|sheet|noun
 saco|sack|noun
 salario|salary|noun
-salchicha|sausage|noun
         """.trimIndent(),
     )
 

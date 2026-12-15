@@ -1,10 +1,10 @@
 # OpenLingo 🦫
 
-**Free, Offline, Open-Source Spanish & Japanese Learning App for Android**
+**Free, Offline, Open-Source Castilian & Latin American Spanish + Japanese Learning App for Android**
 
-OpenLingo is a 100% free, open-source, native Android app for learning Castilian Spanish (Spain; CEFR A1 → A2 → B1) and Japanese (standard Tokyo; JLPT N5 → N4) — an offline-first, privacy-respecting Duolingo alternative with FSRS-4.5 spaced repetition and bundled Kokoro-82M speech audio. There is no account, no ads, no billing, no tracking, and no `INTERNET` permission at all. Your progress lives entirely on your device — and a chill capybara keeps you company along the way.
+OpenLingo is a 100% free, open-source, native Android app for learning Castilian Spanish (Spain; CEFR A1 → A2 → B1), Latin American Spanish (Mexico; CEFR A1 → A2 → B1) and Japanese (standard Tokyo; JLPT N5 → N4) — an offline-first, privacy-respecting Duolingo alternative with FSRS-4.5 spaced repetition and bundled Kokoro-82M speech audio. There is no account, no ads, no billing, no tracking, and no `INTERNET` permission at all. Your progress lives entirely on your device — and a chill capybara keeps you company along the way.
 
-**Website:** [maxwell1500.github.io/OpenLingo](https://maxwell1500.github.io/OpenLingo/) · **Download APK:** [Latest GitHub Release](https://github.com/maxwell1500/OpenLingo/releases/latest) · **Current release:** `v1.7.5` (`versionName 1.7.5`, `versionCode 14`) — [GitHub release](https://github.com/maxwell1500/OpenLingo/releases/tag/v1.7.5). Latest full suite: **279 tests / 26 classes / 0 failures**, `:app:lintDebug` **0 errors**.
+**Website:** [maxwell1500.github.io/OpenLingo](https://maxwell1500.github.io/OpenLingo/) · **Download APK:** [Latest GitHub Release](https://github.com/maxwell1500/OpenLingo/releases/latest) · **Current release:** `v1.7.5` (`versionName 1.7.5`, `versionCode 14`) — [GitHub release](https://github.com/maxwell1500/OpenLingo/releases/tag/v1.7.5). Latest full suite: **283 tests / 27 classes / 0 failures**, `:app:lintDebug` **0 errors**.
 
 <p align="center">
   <img src="duo-android/fastlane/metadata/android/en-US/images/phoneScreenshots/1_map.png" width="22%" alt="Lesson map" />
@@ -23,7 +23,7 @@ Thanks to Sanidhya for building the project this started from, and for licensing
 
 ## Features
 
-- Offline curricula: 36 units, 450 lessons, 6,223 seeded challenges across Spanish and Japanese (6,163 on a lesson path, 52 held-out grammar checkpoint items plus 8 held-out B1 reading questions). Spanish **A1, A2 and B1 now meet the scope contract** in `docs/curriculum-scope/`: 2,500 cumulative lemmas by B1 and **84 graded reading passages** (25 A1, 25 A2, 30 B1 visible + 4 B1 held-out); Japanese N5/N4 expansion is still in progress
+- Offline curricula: **three courses** — Castilian Spanish (Spain), Latin American Spanish (Mexico), and Japanese — with 54 units, 851 lessons and 12,069 seeded challenges (11,969 on lesson paths). The Latin American Spanish course is a complete mirror of Castilian Spanish with separate progress and regional vocabulary/grammar tweaks. Each Spanish course meets the A1–B1 scope contract in `docs/curriculum-scope/`: 2,500 cumulative lemmas by B1 and 84 graded reading passages each; Japanese N5/N4 expansion is still in progress
 - **How vocabulary is measured**: `docs/curriculum-scope/` defines per-level lemma targets, graded-passage targets and kanji scope lists; `CurriculumCensusTest` reports taught lemmas, passage sizes and grammar coverage against them. The old distinct-correct-string count (`target_strings` in the census) is only an upper-bound proxy, not a level claim. The FSRS `vocab_schedule` table still starts as a 14-card seed (6 Spanish, 8 Japanese) and gains one card per distinct taught form per language as the learner answers.
 - **Production-first exercises**: word bank assembly, verb conjugation, and typed fill-in-the-blank make the learner produce a target-language form instead of only recognising one from the options
 - **Grammar rule cards**: each grammar challenge can carry a short rule that is shown alongside the challenge and repeated in the wrong-answer feedback, so the reason an answer is right arrives at the moment the learner gets it wrong
@@ -54,8 +54,10 @@ Thanks to Sanidhya for building the project this started from, and for licensing
 
 ## Language standard, dialect and QA
 
-- **Spanish is Castilian Spanish (Spain).** The course standard uses Peninsular forms (`vosotros`, `coche`, `ordenador`, `billete`, `móvil`, `zumo`) and the bundled audio uses the Castilian `es-ES` voice. Latin-American equivalents appear only where a lesson explicitly contrasts them (for example `billete` / `boleto`); the taught A1–B1 vocabulary excludes Latin-American-only items, and a dialect linter in the QA script checks for them.
+- **Two Spanish courses.** **Castilian Spanish (Spain)** uses Peninsular forms (`vosotros`, `coche`, `ordenador`, `billete`, `móvil`, `zumo`) and the bundled `es-ES` audio. **Latin American Spanish** is a mirrored course tweaked for Mexico (`carro`, `computadora`, `celular`, `boleto`, `jugo`, `papas`, `ustedes` replacing `vosotros`, and so on) with separate units, lessons, progress and checkpoints (unit/lesson/challenge IDs offset; course id 3).
+- **Audio caveat for the Mexico course:** challenges whose text changed drop the Castilian clip and fall back to the device's `es-MX` TTS voice; unchanged items still use the bundled Castilian clips. A full Mexican-accent audio set is not yet generated.
 - **Japanese is standard Tokyo Japanese.**
+- **Mirrored-course contract:** `LatinAmericanSpanishMirrorTest` checks the mirror 1:1 (unit/lesson/challenge/passage/option counts and IDs), asserts no Castilian-only markers survive, checks regional words are present and that no challenge repeats an option text.
 - **No native-speaker review has been performed.** Content is checked by structural tests, LanguageTool (`es`) grammar/spelling, scope-vocabulary coverage (≥95% per passage) and comprehension-question triage via `duo-android/tools/curriculum/check_spanish_content.py`. These are strong safety nets for typos, agreement, level and answer-key mistakes, not proof of naturalness; release copy avoids claiming native review.
 
 ## Curriculum
@@ -187,7 +189,7 @@ This is the portability mechanism that replaces any server-side sync.
 ### Handoff checklist
 
 - Release tag `v1.7.5`, versionCode 14; signed APK asset `OpenLingo-1.7.5.apk`, cert `CN=OpenLingo, O=OpenLingo FOSS`. Documentation may have later doc-only commits.
-- From `duo-android/`, run `cmd.exe /c gradlew.bat :app:testDebugUnitTest --rerun-tasks`; expect 279 tests, 26 classes, 0 failures/errors/skipped. Read totals from `app/build/test-results/testDebugUnitTest/`, not the console. CI also runs `:app:lintDebug` (0 errors).
+- From `duo-android/`, run `cmd.exe /c gradlew.bat :app:testDebugUnitTest --rerun-tasks`; expect 283 tests, 27 classes, 0 failures/errors/skipped. Read totals from `app/build/test-results/testDebugUnitTest/`, not the console. CI also runs `:app:lintDebug` (0 errors).
 - From `duo-android/`, `cmd.exe /c gradlew.bat :app:assembleRelease` requires the gitignored `keystore.properties`; a debug-signed release is only possible with explicit `-PallowDebugSigning`.
 - Corpus contract: 36 units / 450 lessons / 6,223 challenges / 52 held-out grammar items + 8 held-out B1 reading questions; Spanish A1-B1 now meet lemma/passage/grammar targets; Japanese targets still open.
 - Still open: F-Droid MR submission, Samsung SM-S948U device smoke, real TalkBack pass, venv consolidation outside the repo, and curriculum breadth (~2,000 ES / ~800 JA target).

@@ -8,7 +8,7 @@ data class UserProgressEntity(
     @PrimaryKey val userId: String,
     val userName: String = "Guest",
     val userImageSrc: String = "/mascot.svg",
-    val activeCourseId: Int = 1, // 1 = Spanish, 2 = Japanese
+    val activeCourseId: Int = 1, // 1 = Castilian Spanish, 2 = Japanese, 3 = Latin American Spanish
     val points: Int = 0,
     val streak: Int = 1,
     val lastActiveDate: String = java.time.LocalDate.now().toString(),

@@ -57,6 +57,7 @@ class CurriculumCensusTest {
             in 28..29, in 40..47 -> "N4"
             else -> null
         }
+        3 -> levelOf(1, unitId - 1000)
         else -> null
     }
 
@@ -221,7 +222,7 @@ class CurriculumCensusTest {
                         pathChallenges = path.size,
                         targetStrings = targetStrings,
                         readingPassages = payloads
-                            .filter { levelOf(it.unit.courseId, it.unit.id) == level }
+                            .filter { it.unit.courseId == courseId && levelOf(it.unit.courseId, it.unit.id) == level }
                             .sumOf { it.passages.size },
                         storyChallenges = story.size,
                         storyChars = story.sumOf { it.question.length },

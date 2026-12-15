@@ -5,6 +5,7 @@ import com.openlingo.app.data.local.curriculum.BaseCurriculumData
 import com.openlingo.app.data.local.curriculum.B1CurriculumData
 import com.openlingo.app.data.local.curriculum.ExpandedCurriculumData
 import com.openlingo.app.data.local.curriculum.JapaneseN4CurriculumData
+import com.openlingo.app.data.local.curriculum.LatinAmericanSpanishData
 import com.openlingo.app.data.local.curriculum.SpanishA1A2VocabData
 import com.openlingo.app.data.local.curriculum.SpanishA2GrammarData
 import com.openlingo.app.data.local.curriculum.SpanishB1GrammarData
@@ -52,7 +53,7 @@ object Corpus {
             SpanishReadingA1A2MoreData.payloads + SpanishA2GrammarData.payloads +
             SpanishB1VocabData.payloads + SpanishB1ReadingData.payloads + SpanishB1GrammarData.payloads)
             .groupBy { it.unitId }
-        basePayloads.map { payload ->
+        val spanish = basePayloads.map { payload ->
             val extra = supplementalByUnit[payload.unit.id] ?: return@map payload
             payload.copy(
                 lessons = payload.lessons + extra.flatMap { it.lessons },
@@ -61,6 +62,7 @@ object Corpus {
                 passages = payload.passages + extra.flatMap { it.passages },
             )
         }
+        spanish + LatinAmericanSpanishData.payloads
     }
 }
 

@@ -1,0 +1,323 @@
+package com.openlingo.app.data.local.curriculum
+
+import com.openlingo.app.data.local.entities.ChallengeEntity
+import com.openlingo.app.data.local.entities.ChallengeOptionEntity
+import com.openlingo.app.data.local.entities.CourseEntity
+import com.openlingo.app.data.local.entities.LessonEntity
+import com.openlingo.app.data.local.entities.ReadingPassageEntity
+import com.openlingo.app.data.local.entities.UnitEntity
+
+/**
+ * Course 3: Latin American Spanish (Mexico), a mirror of the Castilian Spanish
+ * course with regional vocabulary and grammar tweaks.
+ *
+ * Nothing is re-authored: the course is derived from every Spanish payload
+ * (base curriculum, vocabulary, reading and grammar phases) with dedicated ID
+ * blocks, so progress, mistakes and checkpoints are completely separate from the
+ * Spain course. Text is transformed with a small, explicit Peninsular ->
+ * Mexican mapping; challenges whose stored Castilian audio would contradict the
+ * new text drop their clip and fall back to the device's `es-MX` TTS voice.
+ */
+object LatinAmericanSpanishData {
+    const val COURSE_ID = 3
+    const val LESSON_OFFSET = 1_000_000
+    const val CHALLENGE_OFFSET = 20_000_000
+    const val OPTION_OFFSET = 200_000_000
+    const val PASSAGE_OFFSET = 20_000_000
+    private const val UNIT_OFFSET = 1000
+
+    val course: CourseEntity = CourseEntity(
+        id = COURSE_ID,
+        title = "Latin American Spanish",
+        imageSrc = "🇲🇽",
+    )
+
+    val payloads: List<UnitPayload> by lazy {
+        val basePayloads = BaseCurriculumData.spanishBaseUnits +
+            ExpandedCurriculumData.spanishExpandedUnits +
+            AdvancedCurriculumData.spanishAdvancedUnits +
+            B1CurriculumData.spanishA2Units +
+            B1CurriculumData.spanishB1Units
+        val supplementalByUnit = (
+            SpanishReadingA1A2Data.payloads +
+                SpanishA1A2VocabData.payloads +
+                SpanishReadingA1A2MoreData.payloads +
+                SpanishA2GrammarData.payloads +
+                SpanishB1VocabData.payloads +
+                SpanishB1ReadingData.payloads +
+                SpanishB1GrammarData.payloads
+            ).groupBy { it.unitId }
+
+        basePayloads.map { base ->
+            val extra = supplementalByUnit[base.unit.id].orEmpty()
+            val full = base.copy(
+                lessons = base.lessons + extra.flatMap { it.lessons },
+                challenges = base.challenges + extra.flatMap { it.challenges },
+                options = base.options + extra.flatMap { it.options },
+                passages = base.passages + extra.flatMap { it.passages },
+            )
+            mirror(full)
+        }
+    }
+
+    private fun mirror(source: UnitPayload): UnitPayload {
+        val newUnitId = source.unit.id + UNIT_OFFSET
+        val unit = source.unit.copy(
+            id = newUnitId,
+            courseId = COURSE_ID,
+            title = mx(source.unit.title),
+            description = mx(source.unit.description),
+        )
+        val lessons = source.lessons.map { lesson ->
+            lesson.copy(
+                id = lesson.id + LESSON_OFFSET,
+                unitId = newUnitId,
+                title = mx(lesson.title),
+            )
+        }
+        val passages = source.passages.map { passage ->
+            val newTitle = mx(passage.title)
+            val newBody = mx(passage.body)
+            val changed = newTitle != passage.title || newBody != passage.body
+            passage.copy(
+                id = passage.id + PASSAGE_OFFSET,
+                unitId = newUnitId,
+                lessonId = passage.lessonId?.plus(LESSON_OFFSET),
+                title = newTitle,
+                body = newBody,
+                audioSrc = if (changed) null else passage.audioSrc,
+            )
+        }
+        val optionsByChallenge = source.options.groupBy { it.challengeId }
+        val challenges = mutableListOf<ChallengeEntity>()
+        val options = mutableListOf<ChallengeOptionEntity>()
+        source.challenges.forEach { challenge ->
+            val rawOptions = optionsByChallenge[challenge.id].orEmpty()
+            val preserveBillete = rawOptions.any { it.text.contains("boleto", ignoreCase = true) } ||
+                challenge.ruleText.orEmpty().contains("boleto", ignoreCase = true)
+            val ctx = Ctx(challengeId = challenge.id, preserveBillete = preserveBillete)
+
+            val newQuestion = mx(challenge.question, ctx)
+            val newRule = if (challenge.id == 70015) RULE_70015
+            else if (challenge.id == 80024) RULE_80024
+            else if (challenge.id == 93380) challenge.ruleText
+            else mx(challenge.ruleText.orEmpty(), ctx).takeIf { challenge.ruleText != null }
+            val newAccepted = if (challenge.id == 80042) "tomó"
+            else challenge.acceptedAnswers?.split('|')?.joinToString("|") { mx(it, ctx) }
+
+            val newOptions = rawOptions.map { option ->
+                var text = mx(option.text, ctx)
+                var correct = option.correct
+                var tag = option.errorTag
+                when {
+                    challenge.id == 70015 && option.text == "estéis" -> {
+                        text = "estés"
+                        correct = false
+                        tag = "WRONG_PERSON"
+                    }
+                    challenge.id == 80024 && option.text == "hubieseis" -> {
+                        text = "hubiera"
+                        correct = false
+                        tag = "WRONG_PERSON"
+                    }
+                    challenge.id == 80024 && option.text == "hubierais" -> {
+                        text = "hubieras"
+                        correct = false
+                        tag = "WRONG_PERSON"
+                    }
+                    challenge.id == 9300004 && option.text == "han" && !option.correct -> {
+                        text = "habían"
+                        tag = "WRONG_TENSE"
+                    }
+                    challenge.id == 9300008 && option.text == "habéis" && !option.correct -> {
+                        text = "hemos"
+                        tag = "WRONG_PERSON"
+                    }
+                    challenge.id == 9300024 && option.text == "os" && option.correct -> {
+                        text = "les"
+                    }
+                    challenge.id == 94400 && option.text == "hacéis" -> {
+                        text = "hacían"
+                        tag = "WRONG_TENSE"
+                    }
+                }
+                val changed = text != option.text
+                option.copy(
+                    id = option.id + OPTION_OFFSET,
+                    challengeId = challenge.id + CHALLENGE_OFFSET,
+                    text = text,
+                    correct = correct,
+                    romaji = if (changed) null else option.romaji,
+                    audioSrc = if (changed) null else option.audioSrc,
+                    errorTag = tag,
+                )
+            }
+            options += newOptions
+
+            val correctChanged = rawOptions.filter { it.correct }.map { it.text } !=
+                newOptions.filter { it.correct }.map { it.text }
+            val acceptedChanged = newAccepted != challenge.acceptedAnswers
+            val questionChanged = newQuestion != challenge.question
+            val newAudio = if (questionChanged || correctChanged || acceptedChanged) null else challenge.audioSrc
+            val newRomaji = if (questionChanged || correctChanged) null else challenge.romaji
+            challenges += challenge.copy(
+                id = challenge.id + CHALLENGE_OFFSET,
+                lessonId = challenge.lessonId + LESSON_OFFSET,
+                question = newQuestion,
+                ruleText = newRule,
+                acceptedAnswers = newAccepted,
+                audioSrc = newAudio,
+                romaji = newRomaji,
+                passageId = challenge.passageId?.plus(PASSAGE_OFFSET),
+            )
+        }
+        return UnitPayload(
+            unit = unit,
+            lessons = lessons,
+            challenges = challenges,
+            options = options,
+            passages = passages,
+        )
+    }
+
+    private data class Ctx(
+        val challengeId: Int = -1,
+        val preserveBillete: Boolean = false,
+    )
+
+    private val PHRASES: List<Pair<String, String>> = listOf(
+        "El ordenador prestado" to "La computadora prestada",
+        "un ordenador moderno" to "una computadora moderna",
+        "he, has, ha, hemos, habéis, han" to "he, has, ha, hemos, han",
+        "me, te, le, nos, os, les" to "me, te, le, nos, les",
+    )
+
+    private val WORDS: List<Pair<String, String>> = listOf(
+        "ordenador prestado" to "computadora prestada",
+        "ordenadores" to "computadoras",
+        "ordenador" to "computadora",
+        "coche" to "carro",
+        "coches" to "carros",
+        "móvil" to "celular",
+        "móviles" to "celulares",
+        "zumo" to "jugo",
+        "zumos" to "jugos",
+        "aparcamiento" to "estacionamiento",
+        "aparcar" to "estacionar",
+        "patatas" to "papas",
+        "patata" to "papa",
+        "chaqueta" to "chamarra",
+        "camarero" to "mesero",
+        "camarera" to "mesera",
+        "camareros" to "meseros",
+        "camareras" to "meseras",
+        "billete" to "boleto",
+        "billetes" to "boletos",
+        "euro" to "peso",
+        "euros" to "pesos",
+        "las gafas" to "los lentes",
+        "unas gafas" to "unos lentes",
+        "gafas" to "lentes",
+        "la tarta" to "el pastel",
+        "una tarta" to "un pastel",
+        "las tartas" to "los pasteles",
+        "tarta" to "pastel",
+        "los pisos" to "los departamentos",
+        "el piso" to "el departamento",
+        "un piso" to "un departamento",
+        "del piso" to "del departamento",
+        "al piso" to "al departamento",
+        "piso" to "departamento",
+        "cogería" to "tomaría",
+        "cogiera" to "tomara",
+        "cogieron" to "tomaron",
+        "cogiendo" to "tomando",
+        "cogemos" to "tomamos",
+        "cogido" to "tomado",
+        "coger" to "tomar",
+        "cogí" to "tomé",
+        "cogió" to "tomó",
+        "cogio" to "tomo",
+        "coge" to "toma",
+        "cogen" to "toman",
+        "conducir" to "manejar",
+        "conducimos" to "manejamos",
+        "conduzco" to "manejo",
+        "conduces" to "manejas",
+        "conduce" to "maneja",
+        "vosotros" to "ustedes",
+        "vosotras" to "ustedes",
+        "vuestro" to "su",
+        "vuestra" to "su",
+        "vuestros" to "sus",
+        "vuestras" to "sus",
+        "habéis" to "han",
+        "hacéis" to "hacen",
+        "estéis" to "estén",
+        "estáis" to "están",
+        "corráis" to "corran",
+        "visitaréis" to "visitarán",
+        "hablaréis" to "hablarán",
+        "comeréis" to "comerán",
+        "llegáis" to "llegan",
+        "viviríais" to "vivirían",
+        "compraríais" to "comprarían",
+        "sabíais" to "sabían",
+        "hubieseis" to "hubieran",
+        "hubierais" to "hubieran",
+        "tenéis" to "tienen",
+        "podéis" to "pueden",
+        "queréis" to "quieren",
+        "sois" to "son",
+        "vais" to "van",
+        "coméis" to "comen",
+        "vivís" to "viven",
+        "venís" to "vienen",
+        "habláis" to "hablan",
+        "venid" to "vengan",
+        "escuchad" to "escuchen",
+    )
+
+    private const val RULE_70015 =
+        "The subjunctive plural of estar for ustedes is estén: it takes the -én ending where the present están takes í.\n" +
+            "están is the present indicative, which is a fact rather than a hope, and estar is the infinitive; " +
+            "esté is the subjunctive but the wrong person, because that form is for él/ella/usted."
+
+    private const val RULE_80024 =
+        "Como si takes the subjunctive perfect, and for ustedes the form is hubieran: the -iera spelling carries the plural.\n" +
+            "sabían is the imperfect indicative, which would make the knowing real; haber is the infinitive; " +
+            "hubiera and hubieras are singular, and hubiese is singular too."
+
+    private fun mx(text: String, ctx: Ctx = Ctx()): String {
+        if (text.isEmpty()) return text
+        var out = text
+        for ((from, to) in PHRASES) {
+            out = replaceLiteral(out, from, to)
+        }
+        if (ctx.challengeId == 93380) {
+            // Keep the conducir conjugation lesson intact: its rule teaches a c -> z
+            // spelling change that belongs to conducir, not to the regular manejar.
+            return out
+        }
+        for ((from, to) in WORDS) {
+            if ((from == "billete" || from == "billetes") && ctx.preserveBillete) continue
+            out = replaceWord(out, from, to)
+        }
+        return out
+    }
+
+    private fun replaceLiteral(text: String, from: String, to: String): String =
+        text.replace(from, to, ignoreCase = true)
+
+    private fun replaceWord(text: String, from: String, to: String): String {
+        val pattern = Regex("(?<![\\p{L}\\p{N}])" + Regex.escape(from) + "(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE)
+        return pattern.replace(text) { match ->
+            val matched = match.value
+            when {
+                matched.length > 1 && matched.all { it.isUpperCase() } -> to.uppercase()
+                matched.first().isUpperCase() -> to.replaceFirstChar { it.uppercaseChar() }
+                else -> to
+            }
+        }
+    }
+}

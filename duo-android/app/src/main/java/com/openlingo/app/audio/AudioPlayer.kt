@@ -103,6 +103,7 @@ class AudioPlayer(private val context: Context) {
             runCatching { exoPlayer.stop() }
             val locale = when (languageCode.lowercase()) {
                 "es", "spanish" -> Locale.forLanguageTag("es-ES")
+                "es-mx", "es_mx" -> Locale.forLanguageTag("es-MX")
                 "ja", "japanese" -> Locale.JAPANESE
                 else -> Locale.getDefault()
             }

@@ -1,4 +1,4 @@
-OpenLingo is a 100% free, privacy-first, open-source language learning client for Android with offline Castilian Spanish (Spain; CEFR A1–B1) and Japanese (standard Tokyo; JLPT N5–N4) curricula.
+OpenLingo is a 100% free, privacy-first, open-source language learning client for Android with offline Castilian Spanish (Spain; CEFR A1–B1), Latin American Spanish (Mexico; CEFR A1–B1) and Japanese (standard Tokyo; JLPT N5–N4) curricula.
 
 Key Features:
 • 100% Free & Open-Source: zero ads, zero tracking, no subscriptions, no in-app purchases.

@@ -114,7 +114,8 @@ class CurriculumHeldOutTest {
 
     @Test
     fun `held-out items are reachable by a checkpoint and leave their lesson intact`() {
-        val checkpointUnits = (10..33).toSet() + setOf(40, 41, 42, 43)
+        val baseCheckpointUnits = (10..33).toSet() + setOf(40, 41, 42, 43)
+        val checkpointUnits = baseCheckpointUnits + baseCheckpointUnits.map { it + 1000 }
         val unitOfLesson = allPayloads
             .flatMap { payload -> payload.lessons.map { it.id to payload.unit.id } }
             .toMap()

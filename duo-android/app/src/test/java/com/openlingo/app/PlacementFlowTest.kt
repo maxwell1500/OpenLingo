@@ -310,8 +310,13 @@ class PlacementFlowTest {
         assertEquals((10..17).toList(), viewModel.placementOutcome(1, 80, 100).units)
         assertEquals(listOf(10, 11, 12, 13), viewModel.placementOutcome(1, 50, 100).units)
         assertTrue(viewModel.placementOutcome(1, 49, 100).units.isEmpty())
+        // Latin American Spanish mirrors the same tiers with its own unit ids.
+        assertEquals("A2", viewModel.placementOutcome(3, 80, 100).label)
+        assertEquals((1010..1017).toList(), viewModel.placementOutcome(3, 80, 100).units)
+        assertEquals(listOf(1010, 1011, 1012, 1013), viewModel.placementOutcome(3, 50, 100).units)
+        assertEquals("A1", viewModel.placementOutcome(3, 49, 100).label)
         // An unknown course fails closed instead of borrowing Spanish levels.
-        val unknown = runCatching { viewModel.placementOutcome(3, 80, 100) }.exceptionOrNull()
+        val unknown = runCatching { viewModel.placementOutcome(4, 80, 100) }.exceptionOrNull()
         assertTrue("an unknown course must fail closed, was $unknown", unknown is IllegalStateException)
     }
 

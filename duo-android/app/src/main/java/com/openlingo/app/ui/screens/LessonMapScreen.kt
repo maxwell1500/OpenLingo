@@ -93,7 +93,7 @@ internal fun LessonMapScreen(
     // hold a star, and erasing one band asks for confirmation first.
     var resetPickerOpen by remember { mutableStateOf(false) }
     var resetConfirmLevel by remember { mutableStateOf<String?>(null) }
-    val levels = if (courseId == 1) listOf("A1", "A2", "B1") else listOf("N5", "N4")
+    val levels = if (courseId == 1 || courseId == 3) listOf("A1", "A2", "B1") else listOf("N5", "N4")
     val resettableLevels = levels.filter { (checkpointStars[it] ?: 0) > 0 }
     val sortedUnits = remember(unitsWithLessons) {
         unitsWithLessons.sortedBy { it.unit.orderIndex }

@@ -35,6 +35,7 @@ import com.openlingo.app.data.local.models.UserProgressBackup
 import com.openlingo.app.data.local.models.CheckpointScoreBackup
 import com.openlingo.app.data.local.models.VocabScheduleBackup
 import com.openlingo.app.data.local.models.ChallengeType
+import com.openlingo.app.data.local.curriculum.LatinAmericanSpanishData
 import com.openlingo.app.data.local.curriculum.SpanishA1A2VocabData
 import com.openlingo.app.data.local.curriculum.SpanishA2GrammarData
 import com.openlingo.app.data.local.curriculum.SpanishB1GrammarData
@@ -157,6 +158,7 @@ class LocalProgressRepository(
                 seedAdvancedCurricula()
                 seedB1Curricula()
                 seedSpanishReading()
+                seedLatinAmericanSpanish()
                 seedInitialVocabSchedule()
                 seedPrefs?.edit()?.putInt(KEY_SEED_VERSION, BuildConfig.VERSION_CODE)?.apply()
             }
@@ -605,7 +607,7 @@ class LocalProgressRepository(
     private suspend fun seedSpanishCourse() {
         courseDao.insertCourses(
             listOf(
-                CourseEntity(id = 1, title = "Spanish (Spain)", imageSrc = "🇪🇸")
+                CourseEntity(id = 1, title = "Castilian Spanish (Spain)", imageSrc = "🇪🇸")
             )
         )
         for (payload in com.openlingo.app.data.local.curriculum.BaseCurriculumData.spanishBaseUnits) {
@@ -817,6 +819,17 @@ class LocalProgressRepository(
             SpanishA2GrammarData.payloads + SpanishB1VocabData.payloads +
             SpanishB1ReadingData.payloads + SpanishB1GrammarData.payloads
         for (payload in supplemental) {
+            courseDao.insertLessons(payload.lessons)
+            lessonDao.insertReadingPassages(payload.passages)
+            lessonDao.insertChallenges(payload.challenges)
+            lessonDao.insertOptions(payload.options)
+        }
+    }
+
+    private suspend fun seedLatinAmericanSpanish() {
+        courseDao.insertCourses(listOf(LatinAmericanSpanishData.course))
+        for (payload in LatinAmericanSpanishData.payloads) {
+            courseDao.insertUnits(listOf(payload.unit))
             courseDao.insertLessons(payload.lessons)
             lessonDao.insertReadingPassages(payload.passages)
             lessonDao.insertChallenges(payload.challenges)

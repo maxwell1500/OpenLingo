@@ -110,6 +110,30 @@ class LocalProgressRepositoryTest {
     }
 
     @Test
+    fun `three courses are seeded and latin american progress is isolated`() = runTest {
+        repository.initializeIfNeeded()
+
+        val courses = db.courseDao().getAllCourses().first()
+        assertEquals(listOf(1, 2, 3), courses.map { it.id })
+        assertEquals(
+            listOf("Castilian Spanish (Spain)", "Japanese", "Latin American Spanish"),
+            courses.map { it.title },
+        )
+        assertEquals(18, db.courseDao().getUnitsForCourseDirect(3).size)
+        val course3Units = db.courseDao().getUnitsForCourseDirect(3).map { it.id }
+        assertEquals((1010..1019).toList() + (1030..1037).toList(), course3Units)
+
+        val mirrorChallenge = repository.getChallengesForUnits(listOf(1010)).first().challenge.id
+        repository.submitAnswer(mirrorChallenge, isCorrect = true)
+        val completed = repository.getCompletedChallengeIds().first()
+        assertTrue("mirror challenge did not complete", mirrorChallenge in completed)
+        assertTrue(
+            "Latin American progress leaked into the Castilian course",
+            (mirrorChallenge - 20_000_000) !in completed,
+        )
+    }
+
+    @Test
     fun `held-out checkpoint items are seeded but never appear on a lesson path`() = runTest {
         repository.initializeIfNeeded()
 
@@ -786,7 +810,7 @@ class LocalProgressRepositoryTest {
         repository.submitAnswer(challengeId = 2001, isCorrect = true)
         val pointsBefore = repository.getUserProgressDirect()!!.points
 
-        val bad = """{"version":2,"userProgress":{"points":999,"streak":2,"lastActiveDate":"2026-09-01","activeCourseId":3}}"""
+        val bad = """{"version":2,"userProgress":{"points":999,"streak":2,"lastActiveDate":"2026-09-01","activeCourseId":4}}"""
         assertTrue("unknown course id must be rejected", repository.importBackupJson(bad).isFailure)
         assertEquals(pointsBefore, repository.getUserProgressDirect()!!.points)
     }
