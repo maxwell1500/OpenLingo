@@ -60,11 +60,15 @@ strings including inflected forms and phrases) — it is not a lemma count.
 ## Current status — Phase 3 complete for Spanish A1-B1
 
 - Target contract and baseline ratchet: in place (`CurriculumCensusTest`).
-- Kanji scope lists: in place (125 N5, 360 cumulative N4; extra shipped characters scheduled for clean-up in Phases 4–5).
+- Kanji scope lists: in place (125 N5, 360 cumulative N4).
 - First-class reading passages: schema v18; reading card renders title/body/question from `reading_passages`.
-- Word scope lists: Spanish A1 (514), A2 (1,954 cumulative), B1 (2,500 cumulative) in place; Japanese lists ship with Phases 4–5.
-- Spanish A1: 514/500 lemmas, 25/25 passages (25–60 words).
+- Word scope lists: Spanish A1 (783), A2 (2,337 cumulative), B1 (2,958 cumulative) — curated from authored content plus an automated missing-word audit; Japanese lists ship with Phases 4–5.
+- Spanish A1: 750/500 lemmas taught, 25/25 passages (25–60 words).
 - Spanish A2: 1,201/1,200 cumulative lemmas, 25/25 passages (80–150 words), present perfect, future, object pronouns, por/para.
-- Spanish B1: **2,500/2,500 cumulative lemmas**, **34 passages** (30 visible of 180–350 words + 4 held-out checkpoint passages), imperfect subjunctive, more reporting verbs and reported commands. B1 gate in `CurriculumCensusTest` enforces lemma, passage-size, passage-count, grammar-focus and held-out-reading targets.
-- Known debt: 27 legacy A1 / 26 legacy A2 INTRO surface forms outside the lemma scope lists; the B1 reading passages have not yet been reviewed by a native speaker and the optional ≥95% scope-vocabulary readability check is still to be added.
+- Spanish B1: **2,501/2,500 cumulative lemmas**, **34 passages** (30 visible of 180–350 words + 4 held-out checkpoint passages), imperfect subjunctive, more reporting verbs and reported commands.
+- Automated QA tool: `duo-android/tools/curriculum/check_spanish_content.py` runs LanguageTool (`es`), spaCy (`es_core_news_md`) scope-coverage and multilingual sentence-embedding QA triage over all 84 Spanish passages and the B1 grammar items. Latest run:
+  - LanguageTool: 0 errors on passage bodies (5 flags reviewed as false positives/style), 0 errors on correct-form-filled B1 grammar sentences.
+  - Content-word scope coverage: **98.5% overall**, 0/84 passages below 95%.
+  - QA grounding: 20/98 B1 questions flagged for manual triage; all reviewed manually and confirmed correct (cross-lingual embedding heuristic is noisy; treat as a review queue, not an error gate).
+- Known debt: 21 legacy A1 / 20 legacy A2 INTRO surface forms outside the lemma scope lists; native-speaker review still recommended; the ≥95% scope-vocabulary readability check is implemented in the QA script, not yet a Gradle test.
 - Next: Phase 4 Japanese N5, then Phase 5 Japanese N4.

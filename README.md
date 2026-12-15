@@ -23,7 +23,7 @@ Thanks to Sanidhya for building the project this started from, and for licensing
 
 ## Features
 
-- Offline curricula: 36 units, 448 lessons, 6,221 seeded challenges across Spanish and Japanese (6,161 on a lesson path, 52 held-out grammar checkpoint items plus 8 held-out B1 reading questions). Spanish **A1, A2 and B1 now meet the scope contract** in `docs/curriculum-scope/`: 2,500 cumulative lemmas by B1 and **84 graded reading passages** (25 A1, 25 A2, 30 B1 visible + 4 B1 held-out); Japanese N5/N4 expansion is still in progress
+- Offline curricula: 36 units, 450 lessons, 6,223 seeded challenges across Spanish and Japanese (6,163 on a lesson path, 52 held-out grammar checkpoint items plus 8 held-out B1 reading questions). Spanish **A1, A2 and B1 now meet the scope contract** in `docs/curriculum-scope/`: 2,500 cumulative lemmas by B1 and **84 graded reading passages** (25 A1, 25 A2, 30 B1 visible + 4 B1 held-out); Japanese N5/N4 expansion is still in progress
 - **How vocabulary is measured**: `docs/curriculum-scope/` defines per-level lemma targets, graded-passage targets and kanji scope lists; `CurriculumCensusTest` reports taught lemmas, passage sizes and grammar coverage against them. The old distinct-correct-string count (`target_strings` in the census) is only an upper-bound proxy, not a level claim. The FSRS `vocab_schedule` table still starts as a 14-card seed (6 Spanish, 8 Japanese) and gains one card per distinct taught form per language as the learner answers.
 - **Production-first exercises**: word bank assembly, verb conjugation, and typed fill-in-the-blank make the learner produce a target-language form instead of only recognising one from the options
 - **Grammar rule cards**: each grammar challenge can carry a short rule that is shown alongside the challenge and repeated in the wrong-answer feedback, so the reason an answer is right arrives at the moment the learner gets it wrong
@@ -183,7 +183,7 @@ This is the portability mechanism that replaces any server-side sync.
 - Release tag `v1.7.5`, versionCode 14; signed APK asset `OpenLingo-1.7.5.apk`, cert `CN=OpenLingo, O=OpenLingo FOSS`. Documentation may have later doc-only commits.
 - From `duo-android/`, run `cmd.exe /c gradlew.bat :app:testDebugUnitTest --rerun-tasks`; expect 279 tests, 26 classes, 0 failures/errors/skipped. Read totals from `app/build/test-results/testDebugUnitTest/`, not the console. CI also runs `:app:lintDebug` (0 errors).
 - From `duo-android/`, `cmd.exe /c gradlew.bat :app:assembleRelease` requires the gitignored `keystore.properties`; a debug-signed release is only possible with explicit `-PallowDebugSigning`.
-- Corpus contract: 36 units / 448 lessons / 6,221 challenges / 52 held-out grammar items + 8 held-out B1 reading questions; Spanish A1-B1 now meet lemma/passage/grammar targets; Japanese targets still open.
+- Corpus contract: 36 units / 450 lessons / 6,223 challenges / 52 held-out grammar items + 8 held-out B1 reading questions; Spanish A1-B1 now meet lemma/passage/grammar targets; Japanese targets still open.
 - Still open: F-Droid MR submission, Samsung SM-S948U device smoke, real TalkBack pass, venv consolidation outside the repo, and curriculum breadth (~2,000 ES / ~800 JA target).
 
 ## Privacy

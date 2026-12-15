@@ -145,7 +145,7 @@ object LearnerVocabulary {
         if (units.isEmpty() || completedChallengeIds.isEmpty()) return emptyList()
         val taught = repository.getChallengesWithOptionsByIds(completedChallengeIds)
         return bucketByUnit(taught, units).values.flatten()
-            .distinctBy { it.term.trim().lowercase() }
+            .distinctBy { UnitVocabularyIndex.key(it.term) }
     }
 }
 

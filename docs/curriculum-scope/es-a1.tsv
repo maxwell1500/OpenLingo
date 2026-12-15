@@ -513,3 +513,272 @@ cinturón	belt	noun
 anillo	ring	noun
 juguete	toy	noun
 pelota	ball	noun
+hola	hello	interj
+adiós	goodbye	interj
+buenos días	good morning	interj
+buenas tardes	good afternoon	interj
+buenas noches	good night	interj
+gracias	thank you	interj
+de nada	you're welcome	interj
+por favor	please	interj
+perdón	sorry / excuse me	interj
+sí	yes	interj
+no	no	interj
+vale	okay	interj
+muy bien	very well	interj
+mucho gusto	nice to meet you	interj
+hasta luego	see you later	interj
+hasta mañana	see you tomorrow	interj
+bienvenido	welcome	interj
+señor	Mr / sir	interj
+señora	Mrs / madam	interj
+señorita	miss	interj
+amigo	friend	interj
+amiga	friend (female)	interj
+chico	boy	noun
+chica	girl	noun
+hombre	man	noun
+mujer	woman	noun
+persona	person	noun
+gente	people	noun
+familia	family	noun
+padre	father	noun
+madre	mother	noun
+papá	dad	noun
+mamá	mom	noun
+hijo	son	noun
+hija	daughter	noun
+hermano	brother	noun
+hermana	sister	noun
+abuelo	grandfather	noun
+abuela	grandmother	noun
+tío	uncle	noun
+tía	aunt	noun
+primo	cousin (male)	noun
+prima	cousin (female)	noun
+esposo	husband	noun
+esposa	wife	noun
+niño	boy / child	noun
+niña	girl / child	noun
+bebé	baby	noun
+nombre	name	noun
+apellido	surname	noun
+edad	age	noun
+cumpleaños	birthday	noun
+novio	boyfriend	noun
+novia	girlfriend	noun
+vecino	neighbour	noun
+agua	water	noun
+café	coffee	noun
+té	tea	noun
+leche	milk	noun
+pan	bread	noun
+arroz	rice	noun
+huevo	egg	noun
+queso	cheese	noun
+carne	meat	noun
+pollo	chicken	noun
+pescado	fish	noun
+fruta	fruit	noun
+manzana	apple	noun
+plátano	banana	noun
+fresa	strawberry	noun
+uva	grape	noun
+verdura	vegetable	noun
+tomate	tomato	noun
+cebolla	onion	noun
+patata	potato	noun
+ensalada	salad	noun
+sopa	soup	noun
+comida	food / meal	noun
+desayuno	breakfast	noun
+almuerzo	lunch	noun
+cena	dinner	noun
+restaurante	restaurant	noun
+cafetería	café	noun
+bar	bar	noun
+mesa	table	noun
+silla	chair	noun
+plato	plate / dish	noun
+vaso	glass	noun
+taza	cup	noun
+tenedor	fork	noun
+cuchara	spoon	noun
+cuchillo	knife	noun
+servilleta	napkin	noun
+cuenta	bill	noun
+carta	menu / letter	noun
+camarero	waiter	noun
+cocina	kitchen / cooking	noun
+sal	salt	noun
+azúcar	sugar	noun
+aceite	oil	noun
+panadería	bakery	noun
+mercado	market	noun
+menú	menu	noun
+postre	dessert	noun
+helado	ice cream	noun
+pastel	cake	noun
+hambre	hunger	noun
+sed	thirst	noun
+casa	house / home	noun
+piso	flat / floor	noun
+habitación	room	noun
+dormitorio	bedroom	noun
+salón	living room	noun
+baño	bathroom	noun
+puerta	door	noun
+ventana	window	noun
+pared	wall	noun
+suelo	floor	noun
+techo	ceiling	noun
+cama	bed	noun
+sofá	sofa	noun
+armario	wardrobe	noun
+estantería	shelf	noun
+lámpara	lamp	noun
+espejo	mirror	noun
+reloj	clock / watch	noun
+llave	key	noun
+nevera	fridge	noun
+lavadora	washing machine	noun
+planta	plant	noun
+jardín	garden	noun
+balcón	balcony	noun
+escalera	stairs	noun
+llamada	call	noun
+teléfono	telephone	noun
+libro	book	noun
+cuaderno	notebook	noun
+bolígrafo	pen	noun
+lápiz	pencil	noun
+papel	paper	noun
+foto	photo	noun
+música	music	noun
+película	film	noun
+juego	game	noun
+ropa	clothes	noun
+camisa	shirt	noun
+camiseta	T-shirt	noun
+pantalón	trousers	noun
+falda	skirt	noun
+vestido	dress	noun
+zapato	shoe	noun
+calcetín	sock	noun
+abrigo	coat	noun
+chaqueta	jacket	noun
+sombrero	hat	noun
+bolso	bag	noun
+dinero	money	noun
+precio	price	noun
+tienda	shop	noun
+supermercado	supermarket	noun
+compra	purchase	noun
+tarjeta	card	noun
+efectivo	cash	noun
+ciudad	city	noun
+pueblo	village / town	noun
+calle	street	noun
+plaza	square	noun
+parque	park	noun
+museo	museum	noun
+teatro	theatre	noun
+cine	cinema	noun
+hotel	hotel	noun
+estación	station	noun
+aeropuerto	airport	noun
+autobús	bus	noun
+tren	train	noun
+coche	car	noun
+metro	underground	noun
+bicicleta	bicycle	noun
+avión	plane	noun
+barco	boat	noun
+taxi	taxi	noun
+camino	path / way	noun
+dirección	address / direction	noun
+centro	centre	noun
+izquierda	left	noun
+derecha	right	noun
+recto	straight	noun
+mapa	map	noun
+viaje	journey / trip	noun
+billete	ticket	noun
+maleta	suitcase	noun
+playa	beach	noun
+montaña	mountain	noun
+río	river	noun
+mar	sea	noun
+puente	bridge	noun
+iglesia	church	noun
+hospital	hospital	noun
+farmacia	pharmacy	noun
+banco	bank	noun
+escuela	school	noun
+universidad	university	noun
+trabajo	work / job	noun
+oficina	office	noun
+clase	class	noun
+examen	exam	noun
+deberes	homework	noun
+profesor	teacher	noun
+estudiante	student	noun
+médico	doctor	noun
+enfermera	nurse	noun
+cielo	sky	noun
+sol	sun	noun
+lluvia	rain	noun
+nieve	snow	noun
+viento	wind	noun
+lunes	Monday	noun
+martes	Tuesday	noun
+miércoles	Wednesday	noun
+jueves	Thursday	noun
+viernes	Friday	noun
+sábado	Saturday	noun
+domingo	Sunday	noun
+enero	January	noun
+febrero	February	noun
+marzo	March	noun
+abril	April	noun
+mayo	May	noun
+junio	June	noun
+julio	July	noun
+agosto	August	noun
+septiembre	September	noun
+octubre	October	noun
+noviembre	November	noun
+diciembre	December	noun
+encima	above	adv
+favorito	favourite	adj
+lado	side	noun
+lugar	place	noun
+ordenado	tidy	adj
+costar	to cost	verb
+fresco	fresh	adj
+vendedor	seller	noun
+dibujo	drawing	noun
+patio	playground / courtyard	noun
+maestra	teacher (female)	noun
+profesora	teacher (female)	noun
+chocolate	chocolate	noun
+tarta	cake	noun
+momento	moment	noun
+inglés	English	noun
+estudio	study	noun
+giro	turn	noun
+regar	to water	verb
+vez	time (occasion)	noun
+veces	times	noun
+acostar	to put to bed	verb
+levantar	to lift	verb
+tostar	to toast	verb
+recoger	to pick up	verb
+pasta	pasta	noun
+farmacéutico	pharmacist	noun
+doctora	doctor (female)	noun
+más	more	adv
+menos	less	adv
+durante	during	prep
+cosa	thing	noun
+fin	end	noun

@@ -542,6 +542,242 @@ cinturón|belt|noun
 anillo|ring|noun
 juguete|toy|noun
 pelota|ball|noun
+hola|hello|interj
+adiós|goodbye|interj
+buenos días|good morning|interj
+buenas tardes|good afternoon|interj
+buenas noches|good night|interj
+gracias|thank you|interj
+de nada|you're welcome|interj
+por favor|please|interj
+perdón|sorry / excuse me|interj
+sí|yes|interj
+no|no|interj
+vale|okay|interj
+muy bien|very well|interj
+mucho gusto|nice to meet you|interj
+hasta luego|see you later|interj
+hasta mañana|see you tomorrow|interj
+bienvenido|welcome|interj
+señor|Mr / sir|interj
+señora|Mrs / madam|interj
+señorita|miss|interj
+amigo|friend|interj
+amiga|friend (female)|interj
+chico|boy|noun
+chica|girl|noun
+hombre|man|noun
+mujer|woman|noun
+persona|person|noun
+gente|people|noun
+familia|family|noun
+padre|father|noun
+madre|mother|noun
+papá|dad|noun
+mamá|mom|noun
+hijo|son|noun
+hija|daughter|noun
+hermano|brother|noun
+hermana|sister|noun
+abuelo|grandfather|noun
+abuela|grandmother|noun
+tío|uncle|noun
+tía|aunt|noun
+primo|cousin (male)|noun
+prima|cousin (female)|noun
+esposo|husband|noun
+esposa|wife|noun
+niño|boy / child|noun
+niña|girl / child|noun
+bebé|baby|noun
+nombre|name|noun
+apellido|surname|noun
+edad|age|noun
+cumpleaños|birthday|noun
+novio|boyfriend|noun
+novia|girlfriend|noun
+vecino|neighbour|noun
+agua|water|noun
+café|coffee|noun
+té|tea|noun
+leche|milk|noun
+pan|bread|noun
+arroz|rice|noun
+huevo|egg|noun
+queso|cheese|noun
+carne|meat|noun
+pollo|chicken|noun
+pescado|fish|noun
+fruta|fruit|noun
+manzana|apple|noun
+plátano|banana|noun
+fresa|strawberry|noun
+uva|grape|noun
+verdura|vegetable|noun
+tomate|tomato|noun
+cebolla|onion|noun
+patata|potato|noun
+ensalada|salad|noun
+sopa|soup|noun
+comida|food / meal|noun
+desayuno|breakfast|noun
+almuerzo|lunch|noun
+cena|dinner|noun
+restaurante|restaurant|noun
+cafetería|café|noun
+bar|bar|noun
+mesa|table|noun
+silla|chair|noun
+plato|plate / dish|noun
+vaso|glass|noun
+taza|cup|noun
+tenedor|fork|noun
+cuchara|spoon|noun
+cuchillo|knife|noun
+servilleta|napkin|noun
+cuenta|bill|noun
+carta|menu / letter|noun
+camarero|waiter|noun
+cocina|kitchen / cooking|noun
+sal|salt|noun
+azúcar|sugar|noun
+aceite|oil|noun
+panadería|bakery|noun
+mercado|market|noun
+menú|menu|noun
+postre|dessert|noun
+helado|ice cream|noun
+pastel|cake|noun
+hambre|hunger|noun
+sed|thirst|noun
+casa|house / home|noun
+piso|flat / floor|noun
+habitación|room|noun
+dormitorio|bedroom|noun
+salón|living room|noun
+baño|bathroom|noun
+puerta|door|noun
+ventana|window|noun
+pared|wall|noun
+suelo|floor|noun
+techo|ceiling|noun
+cama|bed|noun
+sofá|sofa|noun
+armario|wardrobe|noun
+estantería|shelf|noun
+lámpara|lamp|noun
+espejo|mirror|noun
+reloj|clock / watch|noun
+llave|key|noun
+nevera|fridge|noun
+lavadora|washing machine|noun
+planta|plant|noun
+jardín|garden|noun
+balcón|balcony|noun
+escalera|stairs|noun
+llamada|call|noun
+teléfono|telephone|noun
+libro|book|noun
+cuaderno|notebook|noun
+bolígrafo|pen|noun
+lápiz|pencil|noun
+papel|paper|noun
+foto|photo|noun
+música|music|noun
+película|film|noun
+juego|game|noun
+ropa|clothes|noun
+camisa|shirt|noun
+camiseta|T-shirt|noun
+pantalón|trousers|noun
+falda|skirt|noun
+vestido|dress|noun
+zapato|shoe|noun
+calcetín|sock|noun
+abrigo|coat|noun
+chaqueta|jacket|noun
+sombrero|hat|noun
+bolso|bag|noun
+dinero|money|noun
+precio|price|noun
+tienda|shop|noun
+supermercado|supermarket|noun
+compra|purchase|noun
+tarjeta|card|noun
+efectivo|cash|noun
+ciudad|city|noun
+pueblo|village / town|noun
+calle|street|noun
+plaza|square|noun
+parque|park|noun
+museo|museum|noun
+teatro|theatre|noun
+cine|cinema|noun
+hotel|hotel|noun
+estación|station|noun
+aeropuerto|airport|noun
+autobús|bus|noun
+tren|train|noun
+coche|car|noun
+metro|underground|noun
+bicicleta|bicycle|noun
+avión|plane|noun
+barco|boat|noun
+taxi|taxi|noun
+camino|path / way|noun
+dirección|address / direction|noun
+centro|centre|noun
+izquierda|left|noun
+derecha|right|noun
+recto|straight|noun
+mapa|map|noun
+viaje|journey / trip|noun
+billete|ticket|noun
+maleta|suitcase|noun
+playa|beach|noun
+montaña|mountain|noun
+río|river|noun
+mar|sea|noun
+puente|bridge|noun
+iglesia|church|noun
+hospital|hospital|noun
+farmacia|pharmacy|noun
+banco|bank|noun
+escuela|school|noun
+universidad|university|noun
+trabajo|work / job|noun
+oficina|office|noun
+clase|class|noun
+examen|exam|noun
+deberes|homework|noun
+profesor|teacher|noun
+estudiante|student|noun
+médico|doctor|noun
+enfermera|nurse|noun
+cielo|sky|noun
+sol|sun|noun
+lluvia|rain|noun
+nieve|snow|noun
+viento|wind|noun
+lunes|Monday|noun
+martes|Tuesday|noun
+miércoles|Wednesday|noun
+jueves|Thursday|noun
+viernes|Friday|noun
+sábado|Saturday|noun
+domingo|Sunday|noun
+enero|January|noun
+febrero|February|noun
+marzo|March|noun
+abril|April|noun
+mayo|May|noun
+junio|June|noun
+julio|July|noun
+agosto|August|noun
+septiembre|September|noun
+octubre|October|noun
+noviembre|November|noun
+diciembre|December|noun
         """.trimIndent(),
     )
 
@@ -976,7 +1212,6 @@ aventura|adventure|noun
 aviso|notice|noun
 ayuda|help|noun
 baile|dance|noun
-balcón|balcony|noun
 bandera|flag|noun
 bañador|swimsuit|noun
 barrio|neighbourhood|noun
@@ -998,241 +1233,6 @@ brisa|breeze|noun
 brújula|compass|noun
 buzón|mailbox|noun
 cabello|hair|noun
-cabina|cabin|noun
-cable|cable|noun
-caja fuerte|safe|noun
-calefacción|heating|noun
-calendario|calendar|noun
-calidad|quality|noun
-calor|heat|noun
-callejón|alley|noun
-cámara|camera|noun
-camarera|waitress|noun
-camello|camel|noun
-campana|bell|noun
-cancelación|cancellation|noun
-cangrejo|crab|noun
-cansancio|tiredness|noun
-cantidad|amount|noun
-cantina|canteen|noun
-capital|capital|noun
-carácter|character|noun
-caramelo|sweet|noun
-carbón|coal|noun
-carnicería|butcher's|noun
-carretera|road|noun
-carrito|trolley|noun
-cartero|postman|noun
-casa de campo|country house|noun
-cascada|waterfall|noun
-casco|helmet|noun
-castillo|castle|noun
-catedral|cathedral|noun
-causa|cause|noun
-ceja|eyebrow|noun
-cementerio|cemetery|noun
-cerebro|brain|noun
-cereza|cherry|noun
-cerveza|beer|noun
-césped|grass|noun
-cesta|basket|noun
-cicatriz|scar|noun
-ciencia|science|noun
-científico|scientist|noun
-cima|summit|noun
-cintura|waist|noun
-circo|circus|noun
-cirujano|surgeon|noun
-cita|appointment|noun
-ciudadano|citizen|noun
-cliente|customer|noun
-clima|climate|noun
-cocodrilo|crocodile|noun
-codo|elbow|noun
-col|cabbage|noun
-colección|collection|noun
-colegio|school|noun
-colina|hill|noun
-collar|necklace|noun
-columna|column|noun
-comedia|comedy|noun
-comedor|dining room|noun
-comentario|comment|noun
-comerciante|merchant|noun
-comercio|trade|noun
-comisaría|police station|noun
-comisión|commission|noun
-compañía|company|noun
-comparación|comparison|noun
-competencia|competition|noun
-comportamiento|behaviour|noun
-competición|competition|noun
-compromiso|commitment|noun
-comunidad|community|noun
-concierto|concert|noun
-conclusión|conclusion|noun
-condición|condition|noun
-conductor|driver|noun
-conferencia|lecture|noun
-confianza|trust|noun
-conflicto|conflict|noun
-congreso|congress|noun
-conjunto|set|noun
-conocimiento|knowledge|noun
-consecuencia|consequence|noun
-consejo|advice|noun
-contacto|contact|noun
-contaminación|pollution|noun
-continente|continent|noun
-contrario|opposite|noun
-contrato|contract|noun
-control|control|noun
-copa|glass|noun
-copia|copy|noun
-cordero|lamb|noun
-cordillera|mountain range|noun
-coro|choir|noun
-correo|mail|noun
-corriente|current|noun
-cortina|curtain|noun
-cosecha|harvest|noun
-costa|coast|noun
-costumbre|custom|noun
-crema|cream|noun
-crimen|crime|noun
-crisis|crisis|noun
-cristal|glass material|noun
-cruz|cross|noun
-cuadra|stable|noun
-cualidad|quality|noun
-cuarto|room|noun
-cuenta bancaria|bank account|noun
-cuerda|rope|noun
-cuestión|matter|noun
-cuidado|care|noun
-culpa|blame|noun
-cultura|culture|noun
-cuna|cot|noun
-cuota|fee|noun
-charla|chat|noun
-cheque|cheque|noun
-chocolate|chocolate|noun
-chuleta|chop|noun
-dama|lady|noun
-daño|damage|noun
-danza|dance|noun
-datos|data|noun
-decano|dean|noun
-decisión|decision|noun
-declaración|statement|noun
-decoración|decoration|noun
-derecho|right|noun
-desarrollo|development|noun
-desastre|disaster|noun
-descripción|description|noun
-descubrimiento|discovery|noun
-descuento|discount|noun
-deseo|wish|noun
-desgracia|misfortune|noun
-desierto|desert|noun
-despacho|office|noun
-despedida|farewell|noun
-destino|destination|noun
-detalle|detail|noun
-detergente|detergent|noun
-diario|newspaper|noun
-dibujo|drawing|noun
-diccionario|dictionary|noun
-diferencia|difference|noun
-dificultad|difficulty|noun
-dinero en efectivo|cash|noun
-director|director|noun
-disco|record|noun
-discusión|argument|noun
-diseño|design|noun
-disgusto|upset|noun
-distancia|distance|noun
-división|division|noun
-documento|document|noun
-dominó|dominoes|noun
-droga|drug|noun
-ducha|shower|noun
-dueño|owner|noun
-duda|doubt|noun
-durazno|peach|noun
-eco|echo|noun
-economía|economy|noun
-editorial|publisher|noun
-educación|education|noun
-efecto|effect|noun
-eficacia|efficiency|noun
-elefante|elephant|noun
-elemento|element|noun
-embajada|embassy|noun
-embarazo|pregnancy|noun
-emergencia|emergency|noun
-emoción|emotion|noun
-empresa|company|noun
-encomienda|parcel|noun
-enemigo|enemy|noun
-energía|energy|noun
-enfermedad|illness|noun
-engaño|deception|noun
-ensayo|essay|noun
-entrega|delivery|noun
-entrevista|interview|noun
-envase|container|noun
-envío|shipment|noun
-equipaje|luggage|noun
-equipo|team|noun
-error|error|noun
-escándalo|scandal|noun
-escena|scene|noun
-escenario|stage|noun
-escritor|writer|noun
-escritorio|desk|noun
-escultura|sculpture|noun
-espacio|space|noun
-especie|species|noun
-espectáculo|show|noun
-esperanza|hope|noun
-espía|spy|noun
-espina|thorn|noun
-espíritu|spirit|noun
-esquina|corner|noun
-estación de autobuses|bus station|noun
-estado|state|noun
-estanque|pond|noun
-estatua|statue|noun
-estilo|style|noun
-estudio|study|noun
-etapa|stage|noun
-euro|euro|noun
-evidencia|evidence|noun
-excepción|exception|noun
-éxito|success|noun
-explicación|explanation|noun
-exportación|export|noun
-exposición|exhibition|noun
-expresión|expression|noun
-extranjero|foreigner|noun
-fábrica|factory|noun
-fachada|facade|noun
-falda|skirt|noun
-fallo|failure|noun
-fama|fame|noun
-faro|lighthouse|noun
-fase|phase|noun
-favor|favour|noun
-fecha|date|noun
-felicidad|happiness|noun
-feria|fair|noun
-festival|festival|noun
-figura|figure|noun
-fila|row|noun
-filosofía|philosophy|noun
-final|end|noun
-firma|signature|noun
         """.trimIndent(),
     )
 
@@ -1340,15 +1340,47 @@ firma|signature|noun
             }
             lessons.add(chunk)
         }
-        if (lessons.size >= 2 && lessons.last().size == 1) {
-            val tiny = lessons.removeAt(lessons.size - 1).first()
-            val prev = lessons.last()
-            val key = tiny.gloss.trim().lowercase(Locale.ROOT)
-            if (prev.none { it.gloss.trim().lowercase(Locale.ROOT) == key } && prev.size < 12) {
-                prev.add(tiny)
-            } else {
-                lessons.add(mutableListOf(tiny))
+        // Guarantee every lesson has at least two distinct-gloss words: repair any
+        // singleton by swapping in a word from another lesson of size >= 3.
+        var idx = 0
+        while (idx < lessons.size) {
+            val chunk = lessons[idx]
+            if (chunk.size >= 2) {
+                idx++
+                continue
             }
+            val tiny = chunk.first()
+            val tinyKey = tiny.gloss.trim().lowercase(Locale.ROOT)
+            var repaired = false
+            for (j in lessons.indices) {
+                if (j == idx) continue
+                val donor = lessons[j]
+                if (donor.size < 3) continue
+                for (k in donor.indices) {
+                    val candidate = donor[k]
+                    val candidateKey = candidate.gloss.trim().lowercase(Locale.ROOT)
+                    if (candidateKey == tinyKey) continue
+                    val donorKeysAfter = donor.mapIndexedNotNull { di, d ->
+                        if (di == k) null else d.gloss.trim().lowercase(Locale.ROOT)
+                    }.toSet()
+                    if (tinyKey in donorKeysAfter) continue
+                    donor[k] = tiny
+                    chunk.add(candidate)
+                    repaired = true
+                    break
+                }
+                if (repaired) break
+            }
+            if (!repaired) {
+                val other = if (idx + 1 < lessons.size) idx + 1 else idx - 1
+                if (other in lessons.indices) {
+                    lessons[other].addAll(chunk)
+                    lessons.removeAt(idx)
+                    if (other < idx) idx--
+                    continue
+                }
+            }
+            idx++
         }
         return lessons
     }
