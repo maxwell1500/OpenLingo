@@ -1,0 +1,839 @@
+lemma	gloss	part_of_speech
+私	I	pron
+あなた	you	pron
+彼	he	pron
+彼女	she	pron
+私たち	we	pron
+人	person	noun
+男	man	noun
+女	woman	noun
+男の人	man	noun
+女の人	woman	noun
+子供	child	noun
+大人	adult	noun
+友達	friend	noun
+家族	family	noun
+父	father	noun
+母	mother	noun
+両親	parents	noun
+兄	older brother	noun
+姉	older sister	noun
+弟	younger brother	noun
+妹	younger sister	noun
+お父さん	father	noun
+お母さん	mother	noun
+お兄さん	older brother	noun
+お姉さん	older sister	noun
+弟さん	younger brother	noun
+妹さん	younger sister	noun
+おじいさん	grandfather	noun
+おばあさん	grandmother	noun
+おじさん	uncle	noun
+おばさん	aunt	noun
+主人	husband	noun
+奥さん	wife	noun
+赤ちゃん	baby	noun
+先生	teacher	noun
+学生	student	noun
+留学生	international student	noun
+医者	doctor	noun
+看護師	nurse	noun
+会社員	company employee	noun
+銀行員	bank employee	noun
+警察	police officer	noun
+店員	shop assistant	noun
+運転手	driver	noun
+料理人	cook	noun
+この	this	det
+その	that	det
+あの	that over there	det
+どの	which	det
+ここ	here	pron
+そこ	there	pron
+あそこ	over there	pron
+どこ	where	pron
+こちら	this way	phrase
+そちら	that way	phrase
+あちら	that way over there	phrase
+どちら	which way	phrase
+これ	this one	pron
+それ	that one	pron
+あれ	that one over there	pron
+どれ	which one	pron
+誰	who	pron
+何	what	pron
+いつ	when	adv
+どこで	where	phrase
+なぜ	why	adv
+どう	how	adv
+どんな	what kind	det
+いくら	how much	phrase
+いくつ	how many	phrase
+どれくらい	how long	phrase
+はい	yes	interj
+いいえ	no	interj
+そうです	that is right	phrase
+違います	that is wrong	phrase
+お願いします	please	phrase
+ありがとうございます	thank you	phrase
+ありがとう	thanks	phrase
+すみません	excuse me	phrase
+ごめんなさい	I am sorry	phrase
+はじめまして	nice to meet you	phrase
+どうぞ	please go ahead	phrase
+いただきます	thank you for the meal	phrase
+ごちそうさまでした	thank you for the meal	phrase
+おやすみなさい	good night	phrase
+さようなら	goodbye	phrase
+行ってきます	I am leaving	phrase
+ただいま	I am home	phrase
+おかえりなさい	welcome back	phrase
+名前	name	noun
+姓	surname	noun
+年	year	noun
+歳	years old	noun
+月	month	noun
+日	day	noun
+曜日	day of the week	noun
+今日	today	noun
+明日	tomorrow	noun
+昨日	yesterday	noun
+一昨日	the day before yesterday	noun
+明後日	the day after tomorrow	noun
+毎日	every day	noun
+毎朝	every morning	noun
+毎晩	every night	noun
+毎週	every week	noun
+毎月	every month	noun
+毎年	every year	noun
+今	now	noun
+朝	morning	noun
+昼	noon	noun
+夜	night	noun
+晩	evening	noun
+午前	AM	noun
+午後	PM	noun
+時間	time	noun
+時	o'clock	noun
+分	minute	noun
+半	half	noun
+今朝	this morning	noun
+今晩	this evening	noun
+来週	next week	noun
+先週	last week	noun
+再来週	week after next	noun
+来月	next month	noun
+先月	last month	noun
+来年	next year	noun
+去年	last year	noun
+一昨年	year before last	noun
+月曜日	Monday	noun
+火曜日	Tuesday	noun
+水曜日	Wednesday	noun
+木曜日	Thursday	noun
+金曜日	Friday	noun
+土曜日	Saturday	noun
+日曜日	Sunday	noun
+週末	weekend	noun
+誕生日	birthday	noun
+休み	holiday	noun
+夏休み	summer holiday	noun
+春休み	spring holiday	noun
+冬休み	winter holiday	noun
+一	one	num
+二	two	num
+三	three	num
+四	four	num
+五	five	num
+六	six	num
+七	seven	num
+八	eight	num
+九	nine	num
+十	ten	num
+十一	eleven	num
+十二	twelve	num
+二十	twenty	num
+百	hundred	num
+千	thousand	num
+万	ten thousand	num
+零	zero	num
+一番	number one	num
+二番	number two	num
+一つ	one thing	num
+二つ	two things	num
+三つ	three things	num
+四つ	four things	num
+五つ	five things	num
+六つ	six things	num
+七つ	seven things	num
+八つ	eight things	num
+九つ	nine things	num
+一人	one person	num
+二人	two people	num
+三人	three people	num
+四人	four people	num
+五人	five people	num
+何人	how many people	phrase
+一本	one long object	num
+二本	two long objects	num
+一枚	one flat object	num
+二枚	two flat objects	num
+一冊	one book	num
+二冊	two books	num
+一台	one machine	num
+二台	two machines	num
+一個	one small object	num
+二個	two small objects	num
+一杯	one cup	num
+二杯	two cups	num
+匹	small animal counter	phrase
+一匹	one small animal	num
+二匹	two small animals	num
+回	times	noun
+一回	one time	num
+二回	two times	num
+時々	sometimes	adv
+朝ごはん	breakfast	noun
+昼ごはん	lunch	noun
+晩ごはん	dinner	noun
+今週	this week	noun
+何日	what day	phrase
+何時	what time	phrase
+何分	what minute	phrase
+何歳	how old	phrase
+何月	what month	phrase
+何曜日	what day of the week	phrase
+前	before	noun
+後	after	noun
+先	previous	noun
+次	next	noun
+最近	recently	adv
+すぐ	soon	adv
+もう	already	adv
+まだ	not yet	adv
+あとで	later	adv
+いま	now	adv
+いつも	always	adv
+たいてい	usually	adv
+たまに	occasionally	adv
+決して	never	adv
+必ず	certainly	adv
+きっと	surely	adv
+ごはん	rice	noun
+米	rice	noun
+パン	bread	noun
+肉	meat	noun
+牛肉	beef	noun
+豚肉	pork	noun
+鶏肉	chicken	noun
+魚	fish	noun
+卵	egg	noun
+野菜	vegetable	noun
+果物	fruit	noun
+りんご	apple	noun
+みかん	mandarin orange	noun
+ぶどう	grape	noun
+バナナ	banana	noun
+桃	peach	noun
+いちご	strawberry	noun
+野菜サラダ	vegetable salad	noun
+サラダ	salad	noun
+スープ	soup	noun
+みそ汁	miso soup	noun
+ご飯	cooked rice	noun
+おかず	side dish	noun
+寿司	sushi	noun
+天ぷら	tempura	noun
+ラーメン	ramen	noun
+うどん	udon	noun
+そば	soba	noun
+カレー	curry	noun
+ハンバーグ	hamburger steak	noun
+サンドイッチ	sandwich	noun
+ピザ	pizza	noun
+ケーキ	cake	noun
+チョコレート	chocolate	noun
+アイスクリーム	ice cream	noun
+砂糖	sugar	noun
+塩	salt	noun
+しょうゆ	soy sauce	noun
+こしょう	pepper	noun
+バター	butter	noun
+牛乳	milk	noun
+ミルク	milk	noun
+お茶	green tea	noun
+紅茶	black tea	noun
+コーヒー	coffee	noun
+コーラ	cola	noun
+ジュース	juice	noun
+ビール	beer	noun
+お酒	alcohol	noun
+水	water	noun
+お湯	hot water	noun
+湯	hot water	noun
+氷	ice	noun
+お皿	plate	noun
+皿	plate	noun
+茶碗	rice bowl	noun
+コップ	glass	noun
+グラス	glass	noun
+箸	chopsticks	noun
+スプーン	spoon	noun
+フォーク	fork	noun
+ナイフ	knife	noun
+はし	chopsticks	noun
+食器	tableware	noun
+鍋	pot	noun
+フライパン	frying pan	noun
+やかん	kettle	noun
+冷蔵庫	refrigerator	noun
+電子レンジ	microwave	noun
+台所	kitchen	noun
+キッチン	kitchen	noun
+食堂	dining hall	noun
+レストラン	restaurant	noun
+喫茶店	coffee shop	noun
+カフェ	cafe	noun
+店	shop	noun
+お店	shop	noun
+本屋	bookstore	noun
+花屋	flower shop	noun
+魚屋	fish shop	noun
+肉屋	butcher	noun
+八百屋	vegetable shop	noun
+パン屋	bakery	noun
+薬屋	pharmacy	noun
+薬局	pharmacy	noun
+スーパー	supermarket	noun
+コンビニ	convenience store	noun
+デパート	department store	noun
+銀行	bank	noun
+郵便局	post office	noun
+病院	hospital	noun
+歯医者	dentist	noun
+学校	school	noun
+小学校	elementary school	noun
+中学校	junior high school	noun
+高校	high school	noun
+大学	university	noun
+教室	classroom	noun
+図書館	library	noun
+公園	park	noun
+動物園	zoo	noun
+遊園地	amusement park	noun
+博物館	museum	noun
+美術館	art museum	noun
+映画館	cinema	noun
+劇場	theatre	noun
+会場	venue	noun
+ホテル	hotel	noun
+旅館	Japanese inn	noun
+家	house	noun
+うち	home	noun
+部屋	room	noun
+お風呂	bath	noun
+風呂	bath	noun
+トイレ	toilet	noun
+お手洗い	toilet	noun
+洗面所	washroom	noun
+玄関	entrance	noun
+窓	window	noun
+ドア	door	noun
+戸	door	noun
+壁	wall	noun
+床	floor	noun
+天井	ceiling	noun
+屋根	roof	noun
+庭	garden	noun
+駐車場	parking lot	noun
+階段	stairs	noun
+エレベーター	elevator	noun
+エスカレーター	escalator	noun
+アパート	apartment	noun
+マンション	apartment building	noun
+ビル	building	noun
+建物	building	noun
+駅	station	noun
+空港	airport	noun
+港	port	noun
+市場	market	noun
+道	road	noun
+通り	street	noun
+交差点	intersection	noun
+角	corner	noun
+橋	bridge	noun
+信号	traffic light	noun
+車	car	noun
+自動車	car	noun
+電車	train	noun
+地下鉄	subway	noun
+新幹線	bullet train	noun
+バス	bus	noun
+タクシー	taxi	noun
+自転車	bicycle	noun
+バイク	motorcycle	noun
+船	ship	noun
+飛行機	airplane	noun
+乗り物	vehicle	noun
+切符	ticket	noun
+定期券	commuter pass	noun
+地図	map	noun
+荷物	baggage	noun
+かばん	bag	noun
+鞄	bag	noun
+スーツケース	suitcase	noun
+旅行	trip	noun
+観光	sightseeing	noun
+道順	route	noun
+右	right	noun
+左	left	noun
+後ろ	back	noun
+上	top	noun
+下	below	noun
+中	inside	noun
+外	outside	noun
+隣	next to	noun
+近く	nearby	noun
+向こう	beyond	noun
+東	east	noun
+西	west	noun
+南	south	noun
+北	north	noun
+山	mountain	noun
+川	river	noun
+海	sea	noun
+湖	lake	noun
+池	pond	noun
+森	forest	noun
+林	woods	noun
+木	tree	noun
+花	flower	noun
+草	grass	noun
+空	sky	noun
+天気	weather	noun
+雨	rain	noun
+雪	snow	noun
+風	wind	noun
+雲	cloud	noun
+晴れ	clear weather	noun
+曇り	cloudy weather	noun
+台風	typhoon	noun
+春	spring	noun
+夏	summer	noun
+秋	autumn	noun
+冬	winter	noun
+季節	season	noun
+太陽	sun	noun
+星	star	noun
+犬	dog	noun
+猫	cat	noun
+鳥	bird	noun
+馬	horse	noun
+牛	cow	noun
+豚	pig	noun
+羊	sheep	noun
+象	elephant	noun
+熊	bear	noun
+兎	rabbit	noun
+虫	insect	noun
+動物	animal	noun
+ペット	pet	noun
+服	clothes	noun
+着物	kimono	noun
+洋服	Western clothes	noun
+シャツ	shirt	noun
+Tシャツ	T-shirt	noun
+ワイシャツ	white shirt	noun
+上着	jacket	noun
+コート	coat	noun
+セーター	sweater	noun
+ズボン	trousers	noun
+スカート	skirt	noun
+ワンピース	one-piece dress	noun
+帽子	hat	noun
+靴	shoes	noun
+くつ	shoes	noun
+靴下	socks	noun
+ネクタイ	necktie	noun
+手袋	gloves	noun
+眼鏡	glasses	noun
+財布	wallet	noun
+時計	watch	noun
+傘	umbrella	noun
+鍵	key	noun
+かぎ	key	noun
+箱	box	noun
+紙	paper	noun
+ノート	notebook	noun
+手帳	notebook	noun
+鉛筆	pencil	noun
+えんぴつ	pencil	noun
+ペン	pen	noun
+ボールペン	ballpoint pen	noun
+万年筆	fountain pen	noun
+消しゴム	eraser	noun
+定規	ruler	noun
+本	book	noun
+辞書	dictionary	noun
+雑誌	magazine	noun
+新聞	newspaper	noun
+手紙	letter	noun
+はがき	postcard	noun
+封筒	envelope	noun
+切手	stamp	noun
+写真	photograph	noun
+絵	picture	noun
+絵本	picture book	noun
+シーディー	CD	noun
+テープ	tape	noun
+ビデオ	video	noun
+ラジオ	radio	noun
+テレビ	television	noun
+カメラ	camera	noun
+電話	telephone	noun
+携帯電話	mobile phone	noun
+パソコン	personal computer	noun
+コンピューター	computer	noun
+電灯	electric light	noun
+電気	electricity	noun
+明かり	light	noun
+ストーブ	heater	noun
+エアコン	air conditioner	noun
+扇風機	electric fan	noun
+洗濯機	washing machine	noun
+掃除機	vacuum cleaner	noun
+プール	pool	noun
+シャワー	shower	noun
+石鹸	soap	noun
+タオル	towel	noun
+ハンカチ	handkerchief	noun
+ティッシュ	tissue	noun
+歯ブラシ	toothbrush	noun
+鏡	mirror	noun
+櫛	comb	noun
+道具	tool	noun
+ゴミ	trash	noun
+ごみ	trash	noun
+物	thing	noun
+品物	goods	noun
+お金	money	noun
+金	money	noun
+円	yen	noun
+お札	banknote	noun
+硬貨	coin	noun
+値段	price	noun
+安い円	cheap yen	phrase
+エーティーエム	ATM	noun
+行く	to go	verb
+来る	to come	verb
+帰る	to return home	verb
+行きます	to go (polite)	verb
+来ます	to come (polite)	verb
+帰ります	to return home (polite)	verb
+食べる	to eat	verb
+飲む	to drink	verb
+見る	to see	verb
+聞く	to listen	verb
+読む	to read	verb
+書く	to write	verb
+話す	to speak	verb
+言う	to say	verb
+買う	to buy	verb
+売る	to sell	verb
+作る	to make	verb
+使う	to use	verb
+待つ	to wait	verb
+入る	to enter	verb
+出る	to exit	verb
+開ける	to open	verb
+閉める	to close	verb
+開く	to open	verb
+閉まる	to close	verb
+起きる	to get up	verb
+寝る	to sleep	verb
+着る	to wear	verb
+脱ぐ	to take off	verb
+履く	to put on footwear	verb
+かぶる	to put on headwear	verb
+かける	to put on glasses	verb
+洗う	to wash	verb
+掃除する	to clean	verb
+料理する	to cook	verb
+勉強する	to study	verb
+働く	to work	verb
+休む	to rest	verb
+遊ぶ	to play	verb
+運動する	to exercise	verb
+散歩する	to take a walk	verb
+買い物する	to shop	verb
+旅行する	to travel	verb
+電話する	to call	verb
+会う	to meet	verb
+分かる	to understand	verb
+知る	to know	verb
+教える	to teach	verb
+覚える	to memorize	verb
+忘れる	to forget	verb
+思い出す	to remember	verb
+考える	to think	verb
+思う	to think	verb
+見せる	to show	verb
+貸す	to lend	verb
+借りる	to borrow	verb
+返す	to return	verb
+渡す	to hand over	verb
+受け取る	to receive	verb
+もらう	to receive	verb
+あげる	to give	verb
+くれる	to give me	verb
+送る	to send	verb
+届ける	to deliver	verb
+持つ	to hold	verb
+置く	to place	verb
+取る	to take	verb
+拾う	to pick up	verb
+捨てる	to throw away	verb
+探す	to search	verb
+見つける	to find	verb
+なくす	to lose	verb
+落とす	to drop	verb
+落ちる	to fall	verb
+立つ	to stand	verb
+座る	to sit	verb
+横になる	to lie down	verb
+歩く	to walk	verb
+走る	to run	verb
+飛ぶ	to fly	verb
+泳ぐ	to swim	verb
+乗る	to ride	verb
+降りる	to get off	verb
+止まる	to stop	verb
+曲がる	to turn	verb
+渡る	to cross	verb
+通る	to pass through	verb
+入れる	to put in	verb
+出す	to take out	verb
+つける	to turn on	verb
+消す	to turn off	verb
+始める	to begin	verb
+始まる	to begin	verb
+終わる	to finish	verb
+終える	to finish	verb
+続ける	to continue	verb
+やめる	to stop	verb
+決める	to decide	verb
+変える	to change	verb
+変わる	to change	verb
+増える	to increase	verb
+減る	to decrease	verb
+上がる	to rise	verb
+下がる	to fall	verb
+動く	to move	verb
+動かす	to move something	verb
+止める	to stop something	verb
+急ぐ	to hurry	verb
+間に合う	to be in time	verb
+遅れる	to be late	verb
+予約する	to reserve	verb
+予定する	to plan	verb
+用意する	to prepare	verb
+準備する	to prepare	verb
+片付ける	to tidy up	verb
+思いつく	to think of	verb
+調べる	to investigate	verb
+質問する	to ask a question	verb
+答える	to answer	verb
+説明する	to explain	verb
+練習する	to practice	verb
+復習する	to review	verb
+予習する	to prepare for class	verb
+発表する	to present	verb
+参加する	to participate	verb
+招待する	to invite	verb
+紹介する	to introduce	verb
+案内する	to guide	verb
+運転する	to drive	verb
+利用する	to use	verb
+注意する	to be careful	verb
+心配する	to worry	verb
+安心する	to feel relieved	verb
+喜ぶ	to rejoice	verb
+泣く	to cry	verb
+笑う	to laugh	verb
+怒る	to get angry	verb
+疲れる	to get tired	verb
+寝坊する	to oversleep	verb
+風邪を引く	to catch a cold	verb
+熱がある	to have a fever	phrase
+痛い	to hurt	adj
+怪我する	to get injured	verb
+入院する	to be hospitalized	verb
+退院する	to leave hospital	verb
+死ぬ	to die	verb
+生きる	to live	verb
+生まれる	to be born	verb
+育つ	to grow up	verb
+太る	to gain weight	verb
+痩せる	to lose weight	verb
+似合う	to suit	verb
+似ている	to resemble	phrase
+違う	to differ	verb
+間違える	to make a mistake	verb
+直す	to fix	verb
+治る	to recover	verb
+汚れる	to become dirty	verb
+汚す	to dirty	verb
+壊れる	to break	verb
+壊す	to break something	verb
+割れる	to break	verb
+割る	to break something	verb
+切る	to cut	verb
+切れる	to tear	verb
+貼る	to paste	verb
+結ぶ	to tie	verb
+縛る	to bind	verb
+包む	to wrap	verb
+運ぶ	to carry	verb
+押す	to push	verb
+引く	to pull	verb
+引っ張る	to pull	verb
+投げる	to throw	verb
+打つ	to hit	verb
+触る	to touch	verb
+感じる	to feel	verb
+信じる	to believe	verb
+疑う	to doubt	verb
+望む	to wish	verb
+欲しい	to want	adj
+ほしい	to want	adj
+好き	to like	adj
+嫌い	to dislike	adj
+上手	to be good at	adj
+下手	to be bad at	adj
+得意	to be good at	adj
+苦手	to be poor at	adj
+大丈夫	all right	adj
+大変	hard	adj
+元気	healthy	adj
+静か	quiet	adj
+賑やか	lively	adj
+有名	famous	adj
+親切	kind	adj
+便利	convenient	adj
+不便	inconvenient	adj
+安全	safe	adj
+危ない	dangerous	adj
+簡単	easy	adj
+難しい	difficult	adj
+優しい	kind	adj
+厳しい	strict	adj
+面白い	interesting	adj
+つまらない	boring	adj
+楽しい	fun	adj
+嬉しい	happy	adj
+悲しい	sad	adj
+寂しい	lonely	adj
+怖い	scary	adj
+可愛い	cute	adj
+美しい	beautiful	adj
+きれい	beautiful	adj
+汚い	dirty	adj
+新しい	new	adj
+古い	old	adj
+若い	young	adj
+いい	good	adj
+良い	good	adj
+悪い	bad	adj
+高い	tall or expensive	adj
+安い	cheap	adj
+低い	low	adj
+長い	long	adj
+短い	short	adj
+大きい	big	adj
+小さい	small	adj
+太い	thick	adj
+細い	thin	adj
+重い	heavy	adj
+軽い	light	adj
+広い	wide	adj
+狭い	narrow	adj
+遠い	far	adj
+近い	near	adj
+暑い	hot	adj
+熱い	hot	adj
+暖かい	warm	adj
+寒い	cold	adj
+冷たい	cold	adj
+涼しい	cool	adj
+速い	fast	adj
+早い	early	adj
+遅い	slow or late	adj
+多い	many	adj
+少ない	few	adj
+明るい	bright	adj
+暗い	dark	adj
+強い	strong	adj
+弱い	weak	adj
+白い	white	adj
+黒い	black	adj
+赤い	red	adj
+青い	blue	adj
+黄色い	yellow	adj
+茶色い	brown	adj
+緑	green	noun
+色	color	noun
+同じ	same	adj
+特別	special	adj
+大切	important	adj
+必要	necessary	adj
+十分	enough	adj
+全部	all	noun
+半分	half	noun
+少し	a little	adv
+ちょっと	a little	adv
+たくさん	many	adv
+大勢	many people	adv
+みんな	everyone	pron
+みなさん	everyone	noun
+だいたい	mostly	adv
+とても	very	adv
+すごく	very	adv
+あまり	not very	adv
+全然	not at all	adv
+もっと	more	adv
+最も	most	adv
+早く	early	adv
+遅く	late	adv
+遠く	far away	adv
+ゆっくり	slowly	adv
+はっきり	clearly	adv
+しっかり	firmly	adv
+きれいに	neatly	adv
+一緒に	together	adv
+別に	separately	adv
+一人で	alone	adv
+自分で	by oneself	adv
+もう一度	once more	phrase
+初めて	for the first time	adv
+はじめて	for the first time	adv
+もちろん	of course	adv
+たぶん	probably	adv
+やはり	as expected	adv
+突然	suddenly	adv
+急に	suddenly	adv
+だんだん	gradually	adv
+そろそろ	soon	adv
+ちょうど	just	adv
+まっすぐ	straight	adv
+右へ	to the right	phrase
+左へ	to the left	phrase
+ゆっくりと	slowly	phrase
+口	mouth	noun
+国	country	noun
+字	letter or character	noun
+文	sentence	noun
+田	rice field	noun
+目	eye	noun
+耳	ear	noun
+語	language	noun
+足	foot or leg	noun

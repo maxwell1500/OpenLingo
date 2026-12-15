@@ -157,6 +157,7 @@ class LocalProgressRepository(
                 seedExpandedCurricula()
                 seedAdvancedCurricula()
                 seedB1Curricula()
+                seedJapaneseN5()
                 seedSpanishReading()
                 seedLatinAmericanSpanish()
                 seedInitialVocabSchedule()
@@ -644,6 +645,17 @@ class LocalProgressRepository(
             lessonDao.insertChallenges(payload.challenges)
             lessonDao.insertOptions(payload.options)
             lessonDao.insertReadingPassages(payload.passages)
+        }
+    }
+
+    private suspend fun seedJapaneseN5() {
+        val payloads = com.openlingo.app.data.local.curriculum.JapaneseN5VocabData.payloads +
+            com.openlingo.app.data.local.curriculum.JapaneseN5ReadingData.payloads
+        for (payload in payloads) {
+            courseDao.insertLessons(payload.lessons)
+            lessonDao.insertReadingPassages(payload.passages)
+            lessonDao.insertChallenges(payload.challenges)
+            lessonDao.insertOptions(payload.options)
         }
     }
 

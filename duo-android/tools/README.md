@@ -85,6 +85,8 @@ python tools/audio/generate_audio.py --input tools/audio/spanish_passages.tsv --
 python tools/audio/generate_audio.py --input tools/audio/spanish_mx.tsv --bitrate 32k
 python tools/audio/generate_audio.py --input tools/audio/spanish_mx_changed.tsv --bitrate 32k
 python tools/audio/generate_audio.py --input tools/audio/spanish_legacy_intro.tsv --bitrate 32k
+python tools/audio/generate_audio.py --input tools/audio/japanese_n5_vocab.tsv --bitrate 32k
+python tools/audio/generate_audio.py --input tools/audio/japanese_n5_passages.tsv --bitrate 32k
 ```
 
 `--limit N` is for a smoke test, `--force` overwrites an existing clip whose manifest text/voice no
@@ -92,6 +94,8 @@ longer matches, and existing manifest rows for other batches are preserved. The 
 all 2,500 taught Spanish scope lemmas and 84 reading passages in Castilian Spanish (`es`,
 `ef_dora`) and Mexican Spanish (`es_mx`, `em_alex`, seseo + yeísmo via `dialect="mx"` in
 `g2p_fixes.make_pipeline`). Plans: `spanish_vocab.tsv`, `spanish_passages.tsv`, `spanish_mx.tsv`,
-`spanish_mx_changed.tsv`, `spanish_legacy_intro.tsv`. `CurriculumAudioTest` verifies manifest hashes, declared text, and
+`spanish_mx_changed.tsv`, `spanish_legacy_intro.tsv`, `japanese_n5_vocab.tsv`,
+`japanese_n5_passages.tsv`. Japanese clips use `jf_alpha` and the fixed Japanese G2P.
+`CurriculumAudioTest` verifies manifest hashes, declared text, and
 coverage of generated vocabulary options and reading passages; `LatinAmericanSpanishMirrorTest`
 checks mirrored audio lives in `es_mx`. `python tools/test_g2p_fixes.py` covers the Mexican G2P.

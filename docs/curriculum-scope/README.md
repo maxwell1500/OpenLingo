@@ -44,7 +44,7 @@ directory are ours and are reviewed like all other content.
   be taught by the end of the level.
 - Castilian Spanish word scope lists are in place (782 A1; 2,333 cumulative A2;
   2,954 cumulative B1). Latin American Spanish inherits them via the mirror.
-  Japanese word scope lists ship with Phases 4–5.
+  Japanese N5 word scope list is in place (838 entries); N4 word scope list is still pending.
 
 ## Running the census
 
@@ -78,4 +78,4 @@ strings including inflected forms and phrases) — it is not a lemma count.
   - Content-word scope coverage: **98.5% overall**, 0/84 passages below 95%.
   - QA grounding: 20/98 B1 questions flagged for manual triage; all reviewed manually and confirmed correct (cross-lingual embedding heuristic is noisy; treat as a review queue, not an error gate).
 - Known debt: 21 legacy A1 / 20 legacy A2 INTRO surface forms outside the lemma scope lists; native-speaker review still recommended; the ≥95% scope-vocabulary readability check is implemented in the QA script, not yet a Gradle test.
-- Next: Phase 4 Japanese N5, then Phase 5 Japanese N4. The broader fluency backlog (vocabulary depth, audio coverage, speaking/listening/writing, assessment) is in `docs/fluency-roadmap.md`.
+- Phase 4 Japanese N5 content shipped (838 taught lemmas, 20 passages, audio); next is Phase 5 Japanese N4, then example sentences and scope/review cleanup. The broader fluency backlog (vocabulary depth, audio coverage, speaking/listening/writing, assessment) is in `docs/fluency-roadmap.md`.

@@ -145,6 +145,8 @@ def encode_opus(wav_path: Path, out_path: Path, bitrate: str) -> None:
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--input", required=True, help="TSV plan: lang, voice, text, file")
     ap.add_argument("--assets-dir", default=str(ROOT / "app/src/main/assets/audio"))
