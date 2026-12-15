@@ -1,0 +1,376 @@
+# Fluency roadmap — what OpenLingo still needs
+
+Status snapshot: **v1.7.5 (versionCode 14)**, main at `57e44ab82`, 283 tests / 27 classes passing, `:app:lintDebug` 0 errors.
+
+This document is the working backlog for turning OpenLingo from a solid recognition and
+grammar trainer into an app that can actually help someone reach conversational fluency.
+It covers the gaps, the words/audio question, concrete tickets, acceptance criteria and
+risks.
+
+---
+
+## 1. Where the app stands today
+
+### 1.1 Courses and content
+
+| Course | Level claim | Taught lemmas | Graded passages | Notes |
+|---|---|---:|---:|---|
+| Castilian Spanish (Spain) | A1–B1 | 2,500 cumulative by B1 | 84 (25 A1, 25 A2, 30 B1 visible + 4 B1 held-out) | Meets the scope contract in `docs/curriculum-scope/targets.tsv`. Grammar gaps closed through imperfect subjunctive, reporting verbs and reported commands. |
+| Latin American Spanish (Mexico) | A1–B1 | Mirrors course 1 (2,500 cumulative) | 84 mirrored | Derived 1:1 from Castilian with offset IDs, regional lexicon and `ustedes` grammar tweaks. Separate progress/checkpoints. |
+| Japanese | N5–N4 (claimed, not delivered) | Far below target | 0 | Kanji scope lists exist (125 N5 / 360 cumulative N4, targets 100 / 300). Word scope lists, N5 passages and the full N5/N4 content build are still missing. |
+
+Corpus totals: **54 units / 851 lessons / 12,069 seeded challenges** (11,969 on lesson paths,
+100 held-out). Spanish scope lists hold A1 782 / A2 2,333 cumulative / B1 2,954 cumulative
+lemmas and are larger than the 2,500 minimum taught.
+
+### 1.2 What the learner can practise today
+
+- Multiple choice (`SELECT`, `ASSIST`, `MATCH_PAIRS`, `CONJUGATE`, `STORY`, `LISTEN`).
+- Constrained production (`WORD_BANK`, `FILL_BLANK`).
+- Ungraded `INTRO` cards.
+- Reading passages are first-class content for Spanish (title → body → question).
+- FSRS-4.5 spaced repetition exists, but vocabulary is only taught as **INTRO → SELECT**:
+  recognition of isolated words, no example sentences, no productive recall.
+- Checkpoints use held-out grammar and B1 reading items.
+
+### 1.3 What is missing entirely
+
+- No speaking practice, no microphone permission, no recording/playback, no speech recognition.
+- No dialogue/listening-comprehension units; almost no listening exercises.
+- No free writing/translation practice; production is limited to word banks and single blanks.
+- No audio for reading passages, vocabulary example sentences or dialogues.
+- No skill-based checkpoints (listening, speaking, writing).
+- No Japanese automated QA (LanguageTool has no Japanese) and no Japanese reading content.
+- No native-speaker review for Spanish, Mexican Spanish or Japanese.
+- No content beyond B1 Spanish / N4 Japanese, so no path from "independent user" to
+  comfortable everyday fluency.
+
+### 1.4 Vocabulary/audio numbers checked for this roadmap
+
+| Metric | Current value |
+|---|---:|
+| Bundled audio clips | 395 (196 `es`, 199 `ja`) |
+| Audio bundle size | 5.4 MB (`~14 KB` per clip average) |
+| `audioSrc` declarations in curriculum source | 618 |
+| `LISTEN` challenge definitions in curriculum source | 102 |
+| Seeded challenges | 12,069 |
+| Reading passages | 168 (84 per Spanish course; 0 Japanese) |
+| Spanish legacy INTRO surface forms outside scope | 41 (21 A1, 20 A2) |
+
+The 618/102 counts are source-level declarations before the derived Mexican course is
+applied; the mirror keeps clips only where text is unchanged and clears clips where text
+changed, falling back to device `es-MX` TTS.
+
+### 1.5 What "fluency" requires beyond the current claims
+
+B1 Spanish and N4 Japanese are useful milestones, not fluency. A realistic planning target
+for comfortable everyday conversation is roughly **CEFR B2 Spanish** and **JLPT N3** (with
+N2 for comfortable reading), plus a large amount of listening, speaking and free production.
+The exact vocabulary counts vary by source; treat B2/N3 as directional targets, not official
+lists.
+
+Fluency needs four skills trained together:
+
+1. **Vocabulary breadth and depth** — recall words in context, not just recognise them.
+2. **Listening** — connected speech at natural speed across accents.
+3. **Speaking** — production, rhythm and pronunciation feedback.
+4. **Writing** — free production with tolerant feedback.
+5. **Grammar automaticity** — plenty of spaced, varied practice and review.
+6. **Assessment** — checkpoints that test skills, not only grammar recall.
+
+---
+
+## 2. Gap analysis (ranked)
+
+### Gap 1 — Japanese N5/N4 is unfinished
+
+**Current:** N5/N4 remains below the target contract: missing word scope lists, taught
+vocabulary, kanji lessons, graded reading passages and Japanese automated QA. Kanji scope
+lists alone exist. There are 0 Japanese passages and no Japanese QA script.
+
+**Why it matters:** It is the single biggest mismatch between the app's claims and its
+content. A learner choosing Japanese currently gets a much thinner course than Spanish.
+
+**What to build:**
+- `ja-n5.tsv` and `ja-n4.tsv` word scope lists.
+- N5: 800 cumulative lemmas / 100 kanji / 20 passages (40–120 chars, furigana).
+- N4: 1,600 cumulative lemmas / 300 kanji / 25 passages (120–300 chars).
+- Kana → N5 → N4 path with no dead ends.
+- Automated Japanese QA: MeCab/UniDic lemmatisation, kanji/furigana coverage, kana-only
+  readings, grammar checks where possible.
+
+**Done when:** `CurriculumCensusTest` passes its N5/N4 gates (lemmas, kanji, passage counts
+and sizes, grammar focuses, held-out reading) and Japanese QA runs in CI with 0 errors.
+
+### Gap 2 — Vocabulary is recognition-only
+
+**Current:** A new word is shown on an `INTRO` card, then tested with `SELECT` multiple
+choice. There are no example sentences, no contextual audio, no typed recall and no
+sentence-level production. 41 legacy A1/A2 surface forms sit outside the lemma lists.
+FSRS starts from a 14-card seed and grows per distinct taught form.
+
+**Why it matters:** Recognising *la manzana* among four options does not let a learner
+produce *Quiero una manzana* in conversation. Word count alone does not fix this.
+
+**What to build:**
+- One short natural example sentence per taught lemma (per Spanish course; Japanese too
+  once the word list exists).
+- Production exercises: cloze with context, target-language typing, English → target
+  translation prompts with hints.
+- FSRS vocabulary reviews that test the word in context (sentence cloze / production),
+  not only bare-card recognition.
+- Clean up the 41 legacy INTRO surface forms.
+- Only after that, extend Spanish toward B2 (planning heuristic ~4,000–5,000 lemmas).
+
+**Done when:** every taught lemma has an example sentence and at least one production
+exercise; a census/QA check verifies sentence coverage; no legacy out-of-scope INTRO items.
+
+### Gap 3 — Audio coverage is tiny and sentence-poor
+
+**Current:** 395 clips / 5.4 MB across 12,069 challenges; only 618 `audioSrc` declarations
+and 102 `LISTEN` definitions in the source curriculum. Most audio depends on device TTS.
+The Mexican course uses device `es-MX` TTS wherever text changed. Reading passages have no
+audio. There is no speaking/listening audio bed beyond individual challenges.
+
+**Why it matters:** Listening is the skill most often missing in reading-heavy apps. Device
+TTS voices vary, may be absent offline, and the Mexican voice may not exist on a given
+device. A learner cannot learn natural rhythm from isolated word clips alone.
+
+**What to build:** see section 3.2 (audio plan). Priority order:
+1. Every taught word + its example sentence.
+2. Every `LISTEN` exercise.
+3. Every A1/A2 reading passage read-along; then B1.
+4. Japanese N5/N4 vocab, readings and listening once content exists.
+5. Full Mexican-Spanish audio set (do not keep Castilian clips where text differs).
+
+**Done when:** a checked-in audio manifest covers the agreed tier with no missing files, a
+Gradle test enforces coverage and stale-clip invalidation, and the APK-size budget is met.
+
+### Gap 4 — No speaking or pronunciation practice
+
+**Current:** no microphone permission, no recorder, no speech recognition, no shadowing.
+
+**Why it matters:** You cannot learn to speak by only tapping options. Learners need to
+repeat, compare their output and get feedback.
+
+**What to build:**
+- Repeat-after-audio exercises: play the native clip, record the learner, play both back
+  at 0.5×/0.75×/1.0× (player already supports speed control).
+- Shadowing mode in lessons and reading passages.
+- Optional on-device speech recognition for pronunciation/keyword scoring; keep the app
+  fully offline and add `RECORD_AUDIO` as a runtime permission with an honest privacy note.
+- If on-device recognition is unavailable, still ship record-and-compare rather than nothing.
+
+**Done when:** speaking exercises exist in A1/A2/B1 and Japanese; recording works offline;
+microphone permission is optional and clearly explained; behaviour is verified on an
+emulator/device.
+
+### Gap 5 — Listening and reading comprehension are narrow
+
+**Current:** reading passages exist only for Spanish; no listening passages, no dialogues,
+no dictation, no read-along; Japanese has no passages at all.
+
+**What to build:**
+- Graded dialogues (transactional and social) with audio and comprehension questions.
+- Dictation exercises (short audio → type what you hear).
+- Read-along: passage audio plus sentence highlighting.
+- Japanese N5/N4 graded passages with furigana and questions.
+- B1/B2-length reading and listening variety, not just standalone sentences.
+
+**Done when:** each level has reading + listening comprehension items with audio and
+exercises; Japanese reaches its passage targets.
+
+### Gap 6 — Writing / free production is scaffolded only
+
+**Current:** `WORD_BANK` and `FILL_BLANK` are production, but both are tightly scaffolded.
+There is no free typing or translation from English into the target language.
+
+**What to build:**
+- Typed translation/production prompts with tolerant grading (accent tolerance, punctuation
+  and whitespace normalisation, accepted alternatives).
+- Useful error hints rather than only right/wrong.
+- Short guided writing tasks (e.g. describe your day) with model answers and rubric.
+
+**Done when:** free-production exercise type exists and is used across A1–B1 and Japanese;
+grading tests cover accents, alternatives and common mistakes.
+
+### Gap 7 — Checkpoints test grammar, not all four skills
+
+**Current:** held-out grammar and B1 reading questions feed checkpoints.
+
+**What to build:**
+- Skill checkpoints: listening, reading, writing and speaking, in addition to grammar.
+- End-of-level can-do statements aligned to CEFR/JLPT.
+- Optional timed mock sections in DELE/JLPT style.
+- Placement updated for the new skill dimensions where appropriate.
+
+**Done when:** a level checkpoint samples all four skills and a learner's pass/fail is based
+on those skills, not only held-out grammar.
+
+### Gap 8 — No native-speaker review
+
+**Current:** automated gates (LanguageTool, spaCy coverage, embeddings triage, mirror tests)
+are in place, but no native speaker has reviewed Spanish, Mexican Spanish or Japanese, and
+store copy must not claim otherwise.
+
+**What to build:**
+- Review batches using `duo-android/tools/review/` or an external review workflow.
+- Native review of Mexican dialect transformations, example sentences, audio pronunciations
+  and Japanese N5/N4.
+- Fix findings and record who reviewed what and when.
+
+**Done when:** each course has a documented review pass and remaining known issues are
+listed honestly.
+
+### Gap 9 — Beyond B1/N4
+
+**Current:** no content above B1 Spanish or N4 Japanese. B1/N4 is not fluency.
+
+**What to build (after the above):**
+- B2 Spanish (~4,000–5,000 lemmas) and N3/N2 Japanese scope targets, new passages, complex
+  grammar, natural-speed audio, debate/opinion/negotiation tasks.
+- Extended reading/listening (podcasts, articles, short fiction) with comprehension tasks.
+
+**Done when:** `targets.tsv` and the content build reach B2/N3 levels with the same
+contract and QA gates.
+
+---
+
+## 3. Words and sounds: detailed plan
+
+### 3.1 Words — do we need more?
+
+**Spanish:** not primarily. The two Spanish courses already teach 2,500 cumulative lemmas
+against a 2,954-lemma vetted scope list. The urgent work is depth: example sentences,
+contextual audio, production drills and fixing the 41 out-of-scope legacy INTRO forms.
+Add words only when extending to B2.
+
+**Japanese:** yes, a lot. N5 needs 800 lemmas (and 100 kanji / 20 passages); N4 needs 1,600
+cumulative lemmas (and 300 kanji / 25 passages). Word scope lists and taught content are the
+main missing pieces.
+
+**Mexican Spanish:** same lemma count as Castilian, but regional vocabulary must actually be
+taught, not only swapped in text. The mirror covers `carro`, `computadora`, `celular`,
+`boleto`, `jugo`, `papas`, `mesero` and `ustedes`; continue auditing for regional gaps and
+avoid teaching words that are only Castilian unless explicitly contrastive.
+
+### 3.2 Sounds — do we need more?
+
+**Yes — thousands of clips, and sentence audio matters more than isolated word clips.**
+At ~14 KB/clip currently, audio size must be planned before generation because the app has
+**no INTERNET permission**, so clips must ship in the APK.
+
+#### Audio tiers
+
+| Tier | Content | Why first |
+|---|---|---|
+| T1 | Every taught word + one example sentence for both Spanish courses and Japanese | Core vocabulary and listening foundation; unlocks production and listening |
+| T1 | Every `LISTEN` challenge | Existing listening exercises must never depend on device TTS |
+| T1 | A1/A2 reading passage read-along | Early listening comprehension; high learner value |
+| T2 | B1 passages, dialogues and dictation | Longer connected speech, natural speed |
+| T2 | Japanese N5/N4 vocab, passages and listening | Needed when Japanese content ships |
+| T3 | Extra recordings, slow/fast versions, full dialogue variants | Polish and accessibility |
+
+#### Rough size estimates
+
+- 2,500 lemmas × 2 Spanish courses = 5,000 sentence clips; Japanese N4 target 1,600 =
+  6,600 sentence clips. At current ~14 KB/clip: **~90 MB**; at a reduced mono Opus bitrate
+  (~4–8 KB/clip): **~25–55 MB**.
+- Isolated word clips double that count if bundled too (another ~90 MB at current rate).
+  Recommendation: bundle sentences first; use word clips only where needed for `INTRO`, or
+  trim bitrate to fit.
+- Passages/dialogues add tens of MB depending on bitrate and completeness; compute after a
+  test encode before generating the full set.
+
+#### Audio pipeline requirements
+
+- Generate via the Kokoro-82M workflow documented in `docs/kokoro-tts.md` or an equivalent
+  offline-capable TTS; automate with a checked-in script and a manifest
+  (`challengeId/text hash/voice/lang/file/sha256`).
+- Invalidate clips whenever source text changes; never ship a clip whose text differs from
+  the current challenge. The mirror already does this per item; the manifest should enforce
+  it globally.
+- Confirm the Spanish voice actually matches the intended accent. Kokoro's Spanish voices
+  may not provide an authentic Mexican voice; if not, use a separate licensed `es-MX` voice
+  or recordings rather than mislabelling Castilian output as Mexican.
+- Keep device TTS as an emergency fallback only, not the acceptance target; test on a
+  device with no TTS voices installed.
+- Deduplicate identical text/voice pairs and choose mono Opus/bitrate deliberately; measure
+  APK size in CI or a release checklist.
+- Add a Gradle test that every T1 item has a manifest entry, the file exists on disk and
+  hashes match; extend `CurriculumAudioTest` rather than replacing it.
+
+### 3.3 Speech tools
+
+- Audio playback already has speed control (`0.5×/0.75×/1.0×`) and ExoPlayer/TTS fallback.
+- Speaking work adds optional `RECORD_AUDIO`; if on-device `SpeechRecognizer` is used,
+  verify offline availability per device. Keep the no-INTERNET promise and update privacy
+  text before release.
+
+---
+
+## 4. Ticket breakdown
+
+Ordering note: finalise the text for vocabulary example sentences **before** batch audio
+generation so clips are not generated twice.
+
+| Ticket | Scope | Depends on | Exit criteria |
+|---|---|---|---|
+| **CUR-4** | Japanese N5 content: word scope list, 800 lemmas, kanji, 20 passages, kana→N5 path | — | N5 census gates pass; Japanese QA script exists and passes |
+| **CUR-5** | Japanese N4 content: 1,600 cumulative lemmas, 300 kanji, 25 passages, grammar gaps | CUR-4 | N4 census gates pass; held-out reading checks pass; QA passes |
+| **VOC-1** | Example sentence per taught lemma + sentence QA | Current Spanish content; best after CUR-4/5 for shared tooling | Coverage test reports 100% of taught lemmas have a sentence; QA clean |
+| **VOC-2** | Production exercises for vocabulary (cloze, typing, translation prompts) | VOC-1 | Production item type(s) in use; accent-tolerant grading tests |
+| **VOC-3** | FSRS reviews use contextual/production cards | VOC-2 | Review queue includes sentence/production forms; unit tests |
+| **VOC-4** | Clean up 41 legacy A1/A2 INTRO surface forms | — | 0 `introOutOfScope` entries; census stays green |
+| **AUD-1** | Audio manifest + generation tooling + bitrate/size decision | — | Script produces manifest and files; hash check test; budget documented |
+| **AUD-2** | T1 audio: vocab words/sentences, all LISTEN, A1/A2 passages | VOC-1 for sentences; CUR-4/5 for Japanese | Manifest 100% T1 coverage; offline device test passes; APK within size budget |
+| **AUD-3** | Mexican Spanish voice/accent verification and T1/T2 regen | AUD-1; voice decision | Chosen `es-MX` voice verified/reviewed; no changed-text Castilian clip reuse |
+| **AUD-4** | T2 audio: B1 passages, dialogues, Japanese passages; T3 optional | AUD-2; LISTEN-1 | Manifest coverage; size check |
+| **LISTEN-1** | Graded dialogues + listening comprehension + dictation + read-along UI | AUD-1 | New exercise content and screens tested; device playback check |
+| **SPEAK-1** | Recording + playback/shadowing + optional on-device speech scoring | — | Runtime permission flow; offline recording works; emulator/device verified |
+| **WRITE-1** | Free typed translation/production with tolerant grading and error hints | — | New exercise type + grading tests for accents/alternatives |
+| **ASSESS-1** | Skill-based checkpoints and CEFR/JLPT can-do statements | LISTEN-1, SPEAK-1, WRITE-1 | Checkpoint samples all skills; tests; migration if schema changes |
+| **REVIEW-1** | Native review of Spanish, Mexican Spanish and Japanese content/audio | CUR-4/5, VOC-1, AUD-3 | Review notes recorded; findings fixed or listed |
+| **BEYOND-1** | B2 Spanish / N3 Japanese scope targets and content phases | All above | New `targets.tsv` rows and content build meet gates |
+
+---
+
+## 5. Release gates and measurement
+
+A release can claim a level/skill only when:
+
+1. `CurriculumCensusTest` gates pass for that course/level.
+2. Structural/grammar/audio/dictionary tests pass, including the mirror contract.
+3. Automated content QA passes (Spanish: LanguageTool + scope coverage; Japanese: the new
+   Japanese QA; mirror: `LatinAmericanSpanishMirrorTest`).
+4. Audio manifest coverage for the agreed tier is 100% and hashes match.
+5. The APK stays within an explicit size budget and works offline with no TTS voice
+   installed (fallback paths tested).
+6. Store/README claims match tested content and explicitly state whether native review has
+   been done.
+
+Metrics to track over time: taught lemmas vs target, passage count/size, percentage of
+taught lemmas with example sentences, audio manifest coverage, APK size, listening/speaking/
+writing exercise count, skill-checkpoint coverage, and native-review status per course.
+
+---
+
+## 6. Risks and open decisions
+
+- **APK size vs audio completeness.** Full sentence/passage audio can add 100+ MB. Decide
+  bitrate, tiering (sentences before isolated words), and whether any optional on-demand
+  audio is possible (currently impossible without INTERNET; local import could be explored).
+- **Mexican voice availability.** Confirm whether the chosen TTS provides authentic Mexican
+  Spanish; otherwise budget for another voice or recordings.
+- **Device TTS inconsistency.** Not a substitute for core audio; test devices with no
+  offline TTS voices.
+- **No native review yet.** Automated QA cannot judge naturalness or dialect authenticity;
+  label claims honestly until review is done.
+- **Rule-based mirroring.** The Mexican course is derived from Castilian text; even with
+  tests and overrides, some phrases may sound stiff. Native review is needed.
+- **Privacy promise.** Adding microphone/speech recognition requires careful permission
+  handling and updated copy while keeping the no-INTERNET guarantee.
+- **Japanese QA gap.** LanguageTool has no Japanese support; without MeCab/UniDic + review,
+  N5/N4 quality is unproven.
+- **Scope creep.** B1/N4 is not fluency; finish depth and skills before extending to B2/N3,
+  unless the product goal explicitly requires B2/N3 next.
