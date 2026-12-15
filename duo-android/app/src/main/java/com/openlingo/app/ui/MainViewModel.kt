@@ -16,6 +16,7 @@ import com.openlingo.app.data.local.models.ChallengeType
 import com.openlingo.app.data.repository.AnswerResult
 import com.openlingo.app.data.repository.ChallengeWithOptions
 import com.openlingo.app.data.repository.DailyQuest
+import com.openlingo.app.data.repository.LocalProgressRepository
 import com.openlingo.app.grammar.AnswerGrader
 import com.openlingo.app.grammar.ErrorHint
 import com.openlingo.app.grammar.drills.StructureDrill
@@ -26,6 +27,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
@@ -619,18 +622,23 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      * now has a held-out pool (A1 8, A2 4, B1 8, N5 8, N4 10), so a checkpoint leads
      * with generalisation before it falls back to taught recall.
      */
-    fun startCheckpoint(level: String) {
-        val courseId = userProgress.value?.activeCourseId ?: 1
-        if (!isBandUnlocked(level, courseId)) return
+    fun startCheckpoint(
+        level: String,
+        courseId: Int? = null,
+        stars: Map<String, Int>? = null,
+    ) {
+        val resolvedCourseId = courseId ?: userProgress.value?.activeCourseId ?: 1
+        val starMap = stars ?: checkpointStars.value
+        if (!LevelStars.isBandUnlocked(level, LevelStars.levelsForCourse(resolvedCourseId), starMap)) return
         isInCheckpoint = true
         checkpointLevel = level
-        checkpointCourseId = courseId
+        checkpointCourseId = resolvedCourseId
         checkpointCorrect = 0
         checkpointMissedIds = emptyList()
         sessionStartJob?.cancel()
         sessionStartJob = viewModelScope.launch {
             // Determine unit IDs for this level
-            val unitIds = getUnitIdsForLevel(courseId, level)
+            val unitIds = getUnitIdsForLevel(resolvedCourseId, level)
             if (unitIds.isEmpty()) {
                 isInCheckpoint = false
                 _placementError.value = "No questions are available for this level right now"
@@ -781,17 +789,34 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     /**
      * Consumes a saved resume ticket, if one exists: one-shot recovery for a process
-     * killed mid-lesson. Idempotent by construction -- whoever reads the pair clears it
-     * first, so activity recreation or a second call is a no-op rather than a re-resume.
+     * killed mid-lesson. A checkpoint ticket waits for the real profile and star rows
+     * before deciding whether the band is unlocked, because on cold start those flows
+     * have not emitted yet and the wrong course / an empty star map would silently
+     * drop the resume. The ticket is cleared once it has been consumed or refused.
      */
     fun resumePendingSession() {
         val saved = resumeStore.read() ?: return
-        // Consume immediately: resuming is a one-time recovery, not a standing rule.
-        resumeStore.clear()
         when (saved.first) {
-            ResumeSessionStore.KIND_LESSON ->
+            ResumeSessionStore.KIND_LESSON -> {
+                // Consume immediately: resuming is a one-time recovery, not a standing rule.
+                resumeStore.clear()
                 saved.second.toIntOrNull()?.let { startLesson(it) }
-            ResumeSessionStore.KIND_CHECKPOINT -> startCheckpoint(saved.second)
+            }
+            ResumeSessionStore.KIND_CHECKPOINT -> viewModelScope.launch {
+                val progress = repository.getUserProgress().filterNotNull().first()
+                val stars = repository
+                    .observeLevelScores(progress.userId, progress.activeCourseId)
+                    .first()
+                val unlocked = LevelStars.isBandUnlocked(
+                    saved.second,
+                    LevelStars.levelsForCourse(progress.activeCourseId),
+                    stars,
+                )
+                resumeStore.clear()
+                if (unlocked) {
+                    startCheckpoint(saved.second, progress.activeCourseId, stars)
+                }
+            }
         }
     }
 
@@ -1216,7 +1241,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 currentChallenge = nextChallenge,
             )
         } else if (isInCheckpoint) {
-            // Checkpoint done — save score, show results.
+            // Checkpoint done — show results now so a second CONTINUE tap cannot
+            // re-enter this flow, then persist in the background.
             isInCheckpoint = false
             isInPracticeSession = false
             val total = currentLessonChallenges.size
@@ -1229,9 +1255,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val placement = if (level == "Placement") placementOutcome(courseId, correct, total) else null
             val passed = placement?.passed
                 ?: (total > 0 && (correct * 100) / total >= CHECKPOINT_PASS_PERCENT)
+            audioPlayer.stopVoice()
             if (soundOn()) audioPlayer.playFanfare()
             if (hapticsOn()) com.openlingo.app.feedback.Haptics.celebrate(getApplication())
             refreshProfileStats()
+            resumeStore.clear()
+            _activeScreen.value = ActiveScreen.CheckpointResult(
+                level = level,
+                correct = correct,
+                total = total,
+                passed = passed,
+                tierLabel = placement?.label,
+            )
             viewModelScope.launch {
                 val userId = userProgress.value?.userId ?: "guest_local"
                 // A placement is not a level checkpoint: its row would carry the
@@ -1243,18 +1278,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 if (missedIds.isNotEmpty()) {
                     repository.queueMistakes(missedIds)
                 }
-                _activeScreen.value = ActiveScreen.CheckpointResult(
-                    level = level,
-                    correct = correct,
-                    total = total,
-                    passed = passed,
-                    tierLabel = placement?.label,
-                )
                 com.openlingo.app.widget.OpenLingoWidgetProvider.updateAll(getApplication())
             }
         } else if (isInPracticeSession) {
             // Practice session done — back to Practice tab, no lesson credit.
             isInPracticeSession = false
+            audioPlayer.stopVoice()
             if (soundOn()) audioPlayer.playCorrectSound()
             if (hapticsOn()) com.openlingo.app.feedback.Haptics.correct(getApplication())
             refreshProfileStats()
@@ -1280,25 +1309,27 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 currentChallenge = first,
             )
         } else {
-            // Regular lesson completed.
+            // Regular lesson completed. Show the screen synchronously so a second
+            // CONTINUE tap cannot award the perfect bonus twice.
             isReviewingMistakes = false
+            audioPlayer.stopVoice()
             if (soundOn()) audioPlayer.playFanfare()
             if (hapticsOn()) com.openlingo.app.feedback.Haptics.celebrate(getApplication())
             refreshProfileStats()
+            // A finished lesson leaves nothing to resume; drop any pending ticket.
+            resumeStore.clear()
+            val bonus = if (lessonMistakes == 0) LocalProgressRepository.PERFECT_BONUS else 0
+            _activeScreen.value = ActiveScreen.LessonComplete(
+                lessonId = current.lessonId,
+                pointsGained = lessonPointsAccumulated + bonus,
+                perfectBonus = bonus,
+            )
             viewModelScope.launch {
                 // Kana mastery is recorded on every completion — perfect ones
                 // included; it used to hide inside the recovery branch, so
-                // 0-mistake lessons never recorded any. It lands before the
-                // completion screen below is shown.
+                // 0-mistake lessons never recorded any.
                 repository.recordKanaMasteryForLesson(current.lessonId)
-                val bonus = if (lessonMistakes == 0) repository.awardPerfectBonus() else 0
-                // A finished lesson leaves nothing to resume; drop any pending ticket.
-                resumeStore.clear()
-                _activeScreen.value = ActiveScreen.LessonComplete(
-                    lessonId = current.lessonId,
-                    pointsGained = lessonPointsAccumulated + bonus,
-                    perfectBonus = bonus,
-                )
+                if (bonus > 0) repository.awardPerfectBonus()
                 com.openlingo.app.widget.OpenLingoWidgetProvider.updateAll(getApplication())
             }
         }
@@ -1309,6 +1340,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun closeCheckpointResult() {
+        resumeStore.clear()
         val current = _activeScreen.value as? ActiveScreen.CheckpointResult
         if (current != null && current.level == "Placement") {
             applyPlacementScore(current.correct, current.total)
@@ -1332,6 +1364,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      * for a test the learner never finished.
      */
     fun exitExercise() {
+        audioPlayer.stopVoice()
         sessionStartJob?.cancel()
         isInCheckpoint = false
         isInPracticeSession = false

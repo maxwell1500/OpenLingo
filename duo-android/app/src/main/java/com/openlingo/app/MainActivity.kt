@@ -226,10 +226,7 @@ class MainActivity : ComponentActivity() {
                                         )
                                     }
                                     is MainTab.Profile -> {
-                                        val correct = completedChallengeIds.size
-                                        val wrong = mistakes.size
-                                        val accuracy =
-                                            if (correct + wrong == 0) 100 else (correct * 100) / (correct + wrong)
+                                        val accuracy = com.openlingo.app.ui.overallAccuracyPercent(typeStats)
                                         com.openlingo.app.ui.screens.ProfileTabScreen(
                                             userName = userProgress?.userName ?: "Guest",
                                             courseName = if (isJapanese) "Japanese" else "Spanish",

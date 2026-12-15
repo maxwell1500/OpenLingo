@@ -139,6 +139,8 @@ internal fun CheckpointScreen(
                 )
             }
         }
-        CelebrationConfetti(modifier = Modifier.fillMaxSize())
+        if (passed) {
+            CelebrationConfetti(modifier = Modifier.fillMaxSize())
+        }
     }
 }

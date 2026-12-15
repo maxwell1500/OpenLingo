@@ -478,9 +478,11 @@ class LocalProgressRepository(
     }
 
     /**
-     * Full local reset: wipes completions, mistakes, kana mastery and the day's
-     * quest progress, then restores a fresh guest profile. Curriculum seeds are
-     * preserved.
+     * Full local reset: wipes completions, mistakes, kana mastery, the day's quest
+     * progress and the profile's learning totals (points, streak, broken streak).
+     * The learner's course, theme, daily goal and other preferences are preserved,
+     * because the reset dialog only promises learning progress goes back to zero.
+     * Curriculum seeds are preserved.
      *
      * The daily-activity wipe is part of the reset, not an oversight: the reset
      * dialog promises that XP goes back to zero, and leaving the day row behind
@@ -496,18 +498,14 @@ class LocalProgressRepository(
             checkpointScoreDao.clearAllScoresForUser(GUEST_USER_ID)
             exerciseTypeStatsDao.clearAllStats()
             vocabScheduleDao.clearAll()
+            val current = userProgressDao.getUserProgressDirect(GUEST_USER_ID)
+                ?: UserProgressEntity(userId = GUEST_USER_ID)
             userProgressDao.upsertUserProgress(
-                UserProgressEntity(
-                    userId = GUEST_USER_ID,
-                    userName = "Guest Learner",
-                    userImageSrc = "/mascot.svg",
-                    activeCourseId = 1,
+                current.copy(
                     points = 0,
                     streak = 1,
                     lastActiveDate = java.time.LocalDate.now().toString(),
-                    themeAccent = "TEAL",
-                    themeMode = "SYSTEM",
-                    dailyQuestGoal = DAILY_QUEST_XP,
+                    brokenStreak = 0,
                 )
             )
             // Restore the 14-card seed deck the schedule started with; clearing

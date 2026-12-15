@@ -118,6 +118,9 @@ internal class BackupManager(
             val progress = backup.userProgress
             require((progress?.points ?: 0) >= 0) { "backup points cannot be negative" }
             require((progress?.streak ?: 1) > 0) { "backup streak must be positive" }
+            require(progress == null || progress.activeCourseId in 1..2) {
+                "backup activeCourseId must be 1 or 2"
+            }
             require(progress == null || progress.dailyQuestGoal in LocalProgressRepository.DAILY_QUEST_XP_OPTIONS) {
                 "backup daily goal must be one of ${LocalProgressRepository.DAILY_QUEST_XP_OPTIONS}"
             }

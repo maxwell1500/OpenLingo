@@ -136,7 +136,7 @@ All alarms are local `AlarmManager` `RTC_WAKEUP` intents — no FCM, no network:
 
 ## 10. Tests
 
-The test suite is pure JVM — Robolectric, so no emulator — across 24 classes and 263 tests (0 failures). Android Lint (`:app:lintDebug`, 0 errors) runs in CI alongside the tests. Most classes use `Room.inMemoryDatabaseBuilder`, which builds the current schema directly and never runs a migration; `MigrationTest` instead writes real on-disk v12 and v14 database files and opens them through Room, so the migrations are exercised against a real upgrade:
+The test suite is pure JVM — Robolectric, so no emulator — across 25 classes and 273 tests (0 failures). Android Lint (`:app:lintDebug`, 0 errors) runs in CI alongside the tests. Most classes use `Room.inMemoryDatabaseBuilder`, which builds the current schema directly and never runs a migration; `MigrationTest` instead writes real on-disk v12 and v14 database files and opens them through Room, so the migrations are exercised against a real upgrade:
 
 - `CurriculumStructureTest`, `CurriculumIntroTest`, `CurriculumGrammarTest`, `CurriculumAudioTest`, `CurriculumHeldOutTest` — the split successors of the old kitchen-sink integrity test: global ID uniqueness, foreign keys, contiguous order indexes, answerability, INTRO-before-grading, grammar tags, audio existence, and per-level held-out pools.
 - `LocalProgressRepositoryTest` — seeding, day rollover, streaks/repair, backup export/import, transactional restore, FSRS card creation/dedupe/live due state.
@@ -146,7 +146,7 @@ The test suite is pure JVM — Robolectric, so no emulator — across 24 classes
 - `UnitVocabularyIndexTest` — the per-unit vocabulary list joined to `vocab_schedule`.
 - `FsrsSchedulerTest`, `LessonProgressionTest`, `PlacementFlowTest` — scheduling weights, lesson/retry flow, and placement/checkpoint isolation.
 - `AnswerGraderTest`, `ErrorHintTest`, `BlankScaffoldTest`, `StructureDrillTest`, `MatchPairsTest`, `FuriganaTest`, `PracticeTabScreenTest` — grading, hints, drills, pairing, furigana and practice UI.
-- `LevelStarsTest`, `ResumeSessionTest`, `WidgetDeepLinkTest` — star gating, process-death session resume, and widget deep-link routing.
+- `LevelStarsTest`, `ResumeSessionTest`, `WidgetDeepLinkTest`, `ProfileMetricsTest` — star gating, process-death session resume, widget deep-link routing, and overall accuracy aggregation.
 
 ## 11. Build & signing
 

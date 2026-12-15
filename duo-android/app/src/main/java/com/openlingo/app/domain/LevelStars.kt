@@ -34,7 +34,8 @@ internal object LevelStars {
      */
     fun isBandUnlocked(band: String, orderedBands: List<String>, stars: Map<String, Int>): Boolean {
         val index = orderedBands.indexOf(band)
-        if (index <= 0) return true
+        if (index < 0) return false
+        if (index == 0) return true
         return (stars[orderedBands[index - 1]] ?: 0) >= 1
     }
 

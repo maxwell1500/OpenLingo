@@ -335,6 +335,29 @@ class LocalProgressRepositoryTest {
         // Curriculum seeds survive the wipe.
         assertEquals(18, db.courseDao().getUnitsForCourseDirect(1).size)
     }
+
+    @Test
+    fun `reset keeps course and preferences while clearing progress`() = runTest {
+        repository.initializeIfNeeded()
+        repository.switchCourse(2)
+        repository.setThemeAccent("SAKURA")
+        repository.setThemeMode("DARK")
+        repository.setDailyQuestGoal(50)
+        repository.setShowRomaji(false)
+        repository.submitAnswer(challengeId = 2001, isCorrect = true)
+        assertTrue(repository.getUserProgressDirect()!!.points > 0)
+
+        repository.resetAllProgress()
+
+        val user = repository.getUserProgressDirect()!!
+        assertEquals(0, user.points)
+        assertEquals(1, user.streak)
+        assertEquals(2, user.activeCourseId)
+        assertEquals("SAKURA", user.themeAccent)
+        assertEquals("DARK", user.themeMode)
+        assertEquals(50, user.dailyQuestGoal)
+        assertFalse(user.showRomaji)
+    }
     @Test
     fun `lesson count starts at zero and completes a full lesson`() = runTest {
         repository.initializeIfNeeded()
@@ -437,12 +460,13 @@ class LocalProgressRepositoryTest {
         val afterExport = db.vocabScheduleDao().getVocabById(sampleVocab.id)!!
         assertTrue("the post-export review did not change the schedule", afterExport.stability != reviewed.stability)
 
-        // Wipe progress to test restoration
+        // Wipe progress to test restoration; the learner's chosen goal survives the reset.
         repository.resetAllProgress()
         assertEquals(0, db.userProgressDao().getUserProgressDirect("guest_local")?.points)
         assertTrue(db.challengeProgressDao().getCompletedChallengeIdsDirect("guest_local").isEmpty())
-        // The reset puts the learner back on the default goal...
-        assertEquals(30, repository.getDailyQuestGoalDirect())
+        assertEquals(50, repository.getDailyQuestGoalDirect())
+        // Move the live goal after export so the import has to put the exported 50 back.
+        repository.setDailyQuestGoal(10)
 
         // Import and verify restoration
         val result = repository.importBackupJson(json)
@@ -721,6 +745,17 @@ class LocalProgressRepositoryTest {
             completedBefore,
             db.challengeProgressDao().getCompletedChallengeIdsDirect("guest_local").toSet(),
         )
+    }
+
+    @Test
+    fun `a backup with an unknown course id is rejected`() = runTest {
+        repository.initializeIfNeeded()
+        repository.submitAnswer(challengeId = 2001, isCorrect = true)
+        val pointsBefore = repository.getUserProgressDirect()!!.points
+
+        val bad = """{"version":2,"userProgress":{"points":999,"streak":2,"lastActiveDate":"2026-09-01","activeCourseId":3}}"""
+        assertTrue("unknown course id must be rejected", repository.importBackupJson(bad).isFailure)
+        assertEquals(pointsBefore, repository.getUserProgressDirect()!!.points)
     }
 
     @Test

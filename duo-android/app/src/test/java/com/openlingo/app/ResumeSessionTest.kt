@@ -1,6 +1,7 @@
 package com.openlingo.app
 
 import androidx.test.core.app.ApplicationProvider
+import com.openlingo.app.data.ResumeSessionStore
 import com.openlingo.app.data.local.OpenLingoDatabase
 import com.openlingo.app.data.local.entities.ChallengeEntity
 import com.openlingo.app.data.local.entities.ChallengeOptionEntity
@@ -12,6 +13,7 @@ import com.openlingo.app.data.repository.LocalProgressRepository
 import com.openlingo.app.ui.ActiveScreen
 import com.openlingo.app.ui.MainViewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -22,6 +24,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -59,6 +62,7 @@ class ResumeSessionTest {
         repository.initializeIfNeeded()
         repository.setSoundEnabled(false)
         repository.setHapticsEnabled(false)
+        ResumeSessionStore(app).clear()
     }
 
     @After
@@ -104,6 +108,77 @@ class ResumeSessionTest {
         assertTrue("a consumed ticket must not resurrect anything", third.activeScreen.value is ActiveScreen.LessonMap)
     }
 
+    @Test
+    fun `a finished checkpoint clears its resume ticket and never reopens`() = runTest {
+        seedRealLesson(304)
+        val first = MainViewModel(app)
+        first.userProgress.first { it?.soundEnabled == false }
+        first.startCheckpoint("A1")
+        val started = awaitReal {
+            first.activeScreen.first { it is ActiveScreen.Exercise }
+        } as ActiveScreen.Exercise
+        assertEquals(2, started.totalChallenges)
+
+        repeat(started.totalChallenges) {
+            val screen = awaitReal {
+                first.activeScreen.first { it is ActiveScreen.Exercise }
+            } as ActiveScreen.Exercise
+            val correct = screen.currentChallenge.options.first { it.correct }
+            first.selectOption(correct.id)
+            first.checkAnswer()
+            awaitReal {
+                first.activeScreen.first { (it as? ActiveScreen.Exercise)?.feedback != null }
+            }
+            first.nextChallengeOrFinish()
+        }
+
+        val result = first.activeScreen.value
+        assertTrue("checkpoint should end on its result screen: $result", result is ActiveScreen.CheckpointResult)
+        assertEquals(2, (result as ActiveScreen.CheckpointResult).correct)
+        assertNull("a finished checkpoint must clear its resume ticket", ResumeSessionStore(app).read())
+
+        val nextLaunch = MainViewModel(app)
+        nextLaunch.resumePendingSession()
+        assertTrue(
+            "a finished checkpoint must not reopen on the next launch",
+            nextLaunch.activeScreen.value is ActiveScreen.LessonMap,
+        )
+    }
+
+    @Test
+    fun `a later-band checkpoint resumes after cold-start data loads`() = runTest {
+        seedRealLesson(305, unitId = 18, unitTitle = "Unit 2: A2")
+        repository.saveCheckpointScore("guest_local", 1, "A1", 9, 10)
+        ResumeSessionStore(app).save(ResumeSessionStore.KIND_CHECKPOINT, "A2")
+
+        // Fresh ViewModel with nothing loaded yet: the resume must wait for the
+        // profile and the star row instead of checking before they arrive.
+        val resumed = MainViewModel(app)
+        resumed.resumePendingSession()
+
+        val screen = awaitReal {
+            resumed.activeScreen.first { it is ActiveScreen.Exercise }
+        } as ActiveScreen.Exercise
+        assertEquals(-1, screen.lessonId)
+        assertEquals(2, screen.totalChallenges)
+    }
+
+    @Test
+    fun `a checkpoint ticket for an unknown band is refused and stays on the map`() = runTest {
+        seedRealLesson(306)
+        ResumeSessionStore(app).save(ResumeSessionStore.KIND_CHECKPOINT, "N5")
+        val vm = MainViewModel(app)
+        vm.resumePendingSession()
+
+        awaitReal {
+            while (ResumeSessionStore(app).read() != null) delay(10)
+        }
+        assertTrue(
+            "an N5 ticket on the Spanish course must be refused",
+            vm.activeScreen.value is ActiveScreen.LessonMap,
+        )
+    }
+
     private suspend fun seedEmptyLesson(id: Int) {
         db.seedOneLessonCorpus(
             course = CourseEntity(id = 1, title = "Spanish", imageSrc = "ES"),
@@ -115,11 +190,15 @@ class ResumeSessionTest {
         )
     }
 
-    private suspend fun seedRealLesson(id: Int) {
+    private suspend fun seedRealLesson(
+        id: Int,
+        unitId: Int = 10,
+        unitTitle: String = "Unit 1: A1",
+    ) {
         db.seedOneLessonCorpus(
             course = CourseEntity(id = 1, title = "Spanish", imageSrc = "ES"),
-            unit = UnitEntity(id = 10, courseId = 1, title = "Unit 1: A1", description = "", orderIndex = 0),
-            lesson = LessonEntity(id = id, unitId = 10, title = "Resumable lesson", orderIndex = 0),
+            unit = UnitEntity(id = unitId, courseId = 1, title = unitTitle, description = "", orderIndex = 0),
+            lesson = LessonEntity(id = id, unitId = unitId, title = "Resumable lesson", orderIndex = 0),
             challenges = listOf(
                 ChallengeEntity(id = 9100 + id, lessonId = id, type = ChallengeType.SELECT, question = "Q${id}a", orderIndex = 0),
                 ChallengeEntity(id = 9200 + id, lessonId = id, type = ChallengeType.SELECT, question = "Q${id}b", orderIndex = 1),

@@ -47,4 +47,11 @@ class LevelStarsTest {
         assertFalse(LevelStars.isBandUnlocked("B1", bands, mapOf("A1" to 3, "A2" to 0)))
         assertTrue(LevelStars.isBandUnlocked("B1", bands, mapOf("A1" to 3, "A2" to 2)))
     }
+
+    @Test
+    fun unknownBandIsLocked() {
+        val bands = listOf("A1", "A2", "B1")
+        assertFalse(LevelStars.isBandUnlocked("N5", bands, mapOf("A1" to 3)))
+        assertFalse(LevelStars.isBandUnlocked("BOGUS", bands, emptyMap()))
+    }
 }

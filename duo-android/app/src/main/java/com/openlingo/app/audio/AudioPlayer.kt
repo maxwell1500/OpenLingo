@@ -68,6 +68,8 @@ class AudioPlayer(private val context: Context) {
             }
         }
         try {
+            // A clip replacing a spoken word must silence it first.
+            runCatching { tts?.stop() }
             val uri = when {
                 audioSource.startsWith("http://") ||
                 audioSource.startsWith("https://") ||
@@ -97,6 +99,8 @@ class AudioPlayer(private val context: Context) {
     fun speakText(text: String, languageCode: String = "ja", speed: Float = 1.0f) {
         if (text.isBlank() || tts == null) return
         try {
+            // Speech replacing a clip must silence the clip first.
+            runCatching { exoPlayer.stop() }
             val locale = when (languageCode.lowercase()) {
                 "es", "spanish" -> Locale.forLanguageTag("es-ES")
                 "ja", "japanese" -> Locale.JAPANESE
@@ -113,6 +117,9 @@ class AudioPlayer(private val context: Context) {
     fun stopVoice() {
         try {
             exoPlayer.stop()
+        } catch (_: Exception) {}
+        try {
+            tts?.stop()
         } catch (_: Exception) {}
     }
 

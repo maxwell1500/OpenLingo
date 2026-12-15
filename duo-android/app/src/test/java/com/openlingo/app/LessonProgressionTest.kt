@@ -1,6 +1,7 @@
 package com.openlingo.app
 
 import androidx.test.core.app.ApplicationProvider
+import com.openlingo.app.data.ResumeSessionStore
 import com.openlingo.app.data.local.OpenLingoDatabase
 import com.openlingo.app.data.local.entities.ChallengeEntity
 import com.openlingo.app.data.local.entities.ChallengeOptionEntity
@@ -240,7 +241,50 @@ class LessonProgressionTest {
         assertTrue(viewModel.activeScreen.value is ActiveScreen.Exercise)
     }
 
+    @Test
+    fun `a double tap on the final CONTINUE grants the perfect bonus once`() = runTest {
+        seedLesson(9601 to ChallengeType.SELECT)
+        startLesson()
+        answerCurrent(wrong = false)
+        val pointsAfterAnswer = repository.getUserProgressDirect()!!.points
+
+        viewModel.nextChallengeOrFinish()
+        val done = viewModel.activeScreen.value
+        assertTrue("finish must change the screen synchronously: $done", done is ActiveScreen.LessonComplete)
+        viewModel.nextChallengeOrFinish() // second tap of a fast double-tap
+
+        val expected = pointsAfterAnswer + 5
+        awaitReal {
+            while (repository.getUserProgressDirect()!!.points < expected) delay(10)
+        }
+        awaitReal { delay(150) }
+        assertEquals("the perfect bonus must be awarded exactly once", expected, repository.getUserProgressDirect()!!.points)
+        assertEquals(5, (done as ActiveScreen.LessonComplete).perfectBonus)
+    }
+
+    @Test
+    fun `a double tap on the final checkpoint CONTINUE cannot become a lesson completion`() = runTest {
+        seedLesson(9701 to ChallengeType.SELECT)
+        viewModel.startCheckpoint("A1")
+        awaitReal { viewModel.activeScreen.first { it is ActiveScreen.Exercise } }
+        answerCurrent(wrong = false)
+        val pointsBefore = repository.getUserProgressDirect()!!.points
+
+        viewModel.nextChallengeOrFinish()
+        viewModel.nextChallengeOrFinish() // second tap of a fast double-tap
+        awaitReal { delay(200) }
+
+        val screen = viewModel.activeScreen.value
+        assertTrue("checkpoint must end on its result screen: $screen", screen is ActiveScreen.CheckpointResult)
+        assertEquals(1, (screen as ActiveScreen.CheckpointResult).correct)
+        assertNull("a finished checkpoint must clear its ticket", ResumeSessionStore(app).read())
+        assertEquals("a checkpoint must not pay a lesson bonus", pointsBefore, repository.getUserProgressDirect()!!.points)
+    }
+
     // --------------------------------------------------------------------- helpers
+
+    private suspend fun <T> awaitReal(block: suspend () -> T): T =
+        withContext(Dispatchers.IO) { withTimeout(10_000) { block() } }
 
     /**
      * A Spanish course with exactly one lesson and the given challenges, so a lesson's
