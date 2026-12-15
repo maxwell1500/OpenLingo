@@ -568,11 +568,81 @@ fortalecer|to strengthen|verb
 forzar|to force|verb
 fotocopiar|to photocopy|verb
 fotografiar|to photograph|verb
-cabina|cabin|noun
-cable|cable|noun
-caja fuerte|safe|noun
-calefacción|heating|noun
-calendario|calendar|noun
+amabilidad|kindness|noun
+columpio|swing|noun
+definitivo|definitive|adj
+infantil|children's|adj
+mural|mural|noun
+práctico|practical|adj
+vacío|empty|adj
+capaz|capable|adj
+carrera|career / degree|noun
+completamente|completely|adv
+diferente|different|adj
+instituto|secondary school|noun
+opción|option|noun
+impresionante|impressive|adj
+unido|united / close|adj
+par|pair|noun
+abuso|abuse|noun
+atención|attention|noun
+enfado|anger|noun
+ingresar|to deposit / enter|verb
+mínimo|minimum|noun
+sucursal|branch|noun
+cabra|goat|noun
+cerámica|ceramics|noun
+lavanda|lavender|noun
+tradicional|traditional|adj
+acceso|access|noun
+antelación|advance|noun
+cola|queue|noun
+sonrisa|smile|noun
+ventanilla|ticket window|noun
+broma|joke|noun
+consulta|consultation|noun
+debajo|underneath|adv
+espera|wait|noun
+garganta|throat|noun
+jarabe|syrup|noun
+recetar|to prescribe|verb
+actual|current|adj
+deportivo|sporty|adj
+manera|way|noun
+material|material|noun
+encanto|charm|noun
+reformado|renovated|adj
+dispuesto|willing|adj
+encantador|charming|adj
+mueble|piece of furniture|noun
+reforma|renovation|noun
+reformar|to renovate|verb
+apetecer|to feel like|verb
+máster|master's degree|noun
+posible|possible|adj
+encuentro|meeting|noun
+importancia|importance|noun
+inesperado|unexpected|adj
+magisterio|teaching degree|noun
+agricultor|farmer|noun
+canal|canal|noun
+depósito|deposit / tank|noun
+procurar|to try to|verb
+riego|irrigation|noun
+valorar|to value|verb
+agotador|exhausting|adj
+apunte|note|noun
+familiar|family / familiar|adj
+fotografía|photography|noun
+huerta|vegetable garden|noun
+inmediatamente|immediately|adv
+intercambiar|to exchange|verb
+interesante|interesting|adj
+japonés|Japanese|adj
+personalmente|personally|adv
+repetir|to repeat|verb
+reunir|to gather|verb
+probarse|to try on|verb
 calidad|quality|noun
 calor|heat|noun
 callejón|alley|noun
@@ -686,7 +756,6 @@ cuna|cot|noun
 cuota|fee|noun
 charla|chat|noun
 cheque|cheque|noun
-chocolate|chocolate|noun
 chuleta|chop|noun
 dama|lady|noun
 daño|damage|noun
@@ -711,7 +780,6 @@ destino|destination|noun
 detalle|detail|noun
 detergente|detergent|noun
 diario|newspaper|noun
-dibujo|drawing|noun
 diccionario|dictionary|noun
 diferencia|difference|noun
 dificultad|difficulty|noun
@@ -775,7 +843,6 @@ estado|state|noun
 estanque|pond|noun
 estatua|statue|noun
 estilo|style|noun
-estudio|study|noun
 etapa|stage|noun
 euro|euro|noun
 evidencia|evidence|noun
@@ -880,7 +947,6 @@ infancia|childhood|noun
 información|information|noun
 informe|report|noun
 ingeniero|engineer|noun
-inglés|English|noun
 inicio|beginning|noun
 inmigrante|immigrant|noun
 invitación|invitation|noun
@@ -899,7 +965,6 @@ junta|board|noun
 justicia|justice|noun
 juventud|youth|noun
 laboratorio|laboratory|noun
-lado|side|noun
 ladrón|thief|noun
 lago|lake|noun
 lágrima|tear|noun
@@ -933,7 +998,6 @@ lógica|logic|noun
 lona|canvas|noun
 lote|lot|noun
 lucha|fight|noun
-lugar|place|noun
 madera|wood|noun
 madrugada|dawn|noun
 maíz|maize|noun
@@ -985,7 +1049,6 @@ modelo|model|noun
 modo|way|noun
 molde|mould|noun
 molino|mill|noun
-momento|moment|noun
 moneda|coin|noun
 mono|monkey|noun
 monstruo|monster|noun
@@ -1090,9 +1153,7 @@ pasaporte|passport|noun
 paseo|walk|noun
 pasillo|corridor|noun
 paso|step|noun
-pasta|pasta|noun
 pata|animal leg|noun
-patio|courtyard|noun
 patria|homeland|noun
 pavo|turkey|noun
 peatón|pedestrian|noun
@@ -1261,67 +1322,6 @@ sábana|sheet|noun
 saco|sack|noun
 salario|salary|noun
 salchicha|sausage|noun
-salida|exit|noun
-salto|jump|noun
-saludo|greeting|noun
-salvavidas|lifeboat|noun
-sangre|blood|noun
-sartén|frying pan|noun
-sastre|tailor|noun
-secador|hairdryer|noun
-secretario|secretary|noun
-sector|sector|noun
-seda|silk|noun
-selva|jungle|noun
-semilla|seed|noun
-sensación|feeling|noun
-sentido|sense|noun
-sentimiento|feeling|noun
-señal|sign|noun
-sepultura|grave|noun
-serie|series|noun
-serpiente|snake|noun
-servicio|service|noun
-servidor|server|noun
-sesión|session|noun
-seta|mushroom|noun
-siglo|century|noun
-significado|meaning|noun
-signo|sign|noun
-sillón|armchair|noun
-símbolo|symbol|noun
-simpatía|friendliness|noun
-síntoma|symptom|noun
-sirena|siren|noun
-sistema|system|noun
-situación|situation|noun
-sociedad|society|noun
-socorro|help|noun
-soldado|soldier|noun
-solución|solution|noun
-sombra|shadow|noun
-sospecha|suspicion|noun
-sótano|basement|noun
-suavidad|softness|noun
-sueldo|salary|noun
-suerte|luck|noun
-sujeto|subject|noun
-suma|sum|noun
-superficie|surface|noun
-suplemento|supplement|noun
-susto|fright|noun
-tabaco|tobacco|noun
-tabla|plank|noun
-tablero|board|noun
-talento|talent|noun
-talla|size|noun
-taller|workshop|noun
-tapa|lid|noun
-tarifa|fare|noun
-tarta|cake|noun
-tecla|key|noun
-teclado|keyboard|noun
-tecnología|technology|noun
         """.trimIndent(),
     )
 

@@ -359,7 +359,6 @@ grupo|group|noun
 guitarra|guitar|noun
 historia|story / history|noun
 invierno|winter|noun
-jugo|juice|noun
 lección|lesson|noun
 lengua|language / tongue|noun
 letra|letter / lyrics|noun
@@ -778,6 +777,7 @@ septiembre|September|noun
 octubre|October|noun
 noviembre|November|noun
 diciembre|December|noun
+encima|above|adv
         """.trimIndent(),
     )
 
@@ -890,7 +890,6 @@ convertirse|to become|verb
 convivir|to live together|verb
 copiar|to copy|verb
 corregir|to correct|verb
-costar|to cost|verb
 crear|to create|verb
 crecer|to grow|verb
 creer|to believe|verb
@@ -949,7 +948,6 @@ encontrarse|to meet|verb
 enfadarse|to get angry|verb
 enfrentarse|to face|verb
 engañar|to deceive|verb
-enojarse|to get angry|verb
 enterarse|to find out|verb
 entregar|to deliver|verb
 entrenar|to train|verb
@@ -959,7 +957,6 @@ escaparse|to escape|verb
 escoger|to choose|verb
 esconder|to hide|verb
 esperar a|to wait for|verb
-estacionar|to park|verb
 evitar|to avoid|verb
 exigir|to demand|verb
 existir|to exist|verb
@@ -1019,7 +1016,6 @@ luchar|to fight|verb
 lucir|to wear|verb
 madrugar|to get up early|verb
 mandar|to send|verb
-manejar|to drive|verb
 mantener|to maintain|verb
 maquillarse|to put on makeup|verb
 marcar|to mark|verb
@@ -1095,7 +1091,6 @@ realizar|to carry out|verb
 rechazar|to reject|verb
 recibir|to receive|verb
 reciclar|to recycle|verb
-recoger|to pick up|verb
 recomendar|to recommend|verb
 reconocer|to recognise|verb
 recostarse|to lie down|verb
@@ -1233,6 +1228,11 @@ brisa|breeze|noun
 brújula|compass|noun
 buzón|mailbox|noun
 cabello|hair|noun
+cabina|cabin|noun
+cable|cable|noun
+caja fuerte|safe|noun
+calefacción|heating|noun
+calendario|calendar|noun
         """.trimIndent(),
     )
 

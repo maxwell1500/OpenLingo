@@ -139,6 +139,22 @@ def extract_spanish_sentence(prompt: str) -> str | None:
     return None
 
 
+# Castilian Spanish (Spain) is the course standard. These are the common
+# Latin-American-only forms checked against passages, B1 grammar items and scope lists.
+DIALECT_MARKERS = {
+    "carro": "coche", "computadora": "ordenador", "computador": "ordenador",
+    "celular": "móvil", "jugo": "zumo", "platicar": "charlar",
+    "enojarse": "enfadarse", "enojado": "enfadado", "estacionar": "aparcar",
+    "manejar": "conducir", "acá": "aquí", "frutilla": "fresa",
+    "maní": "cacahuete", "palta": "aguacate", "colectivo": "autobús",
+    "subte": "metro", "heladera": "nevera", "remera": "camiseta",
+    "frijol": "judía", "frijoles": "judías", "boleto": "billete",
+    "papa": "patata",
+}
+DIALECT_RE = re.compile(r"\b(" + "|".join(re.escape(w) for w in DIALECT_MARKERS) + r")\b", re.IGNORECASE)
+VOSEO_RE = re.compile(r"\b(vos|tenés|podés|querés|sabés|hacés|decís|venís|andá|mirá|escuchá|hablá|comé|viví)\b", re.IGNORECASE)
+
+
 def main():
     import language_tool_python
     import spacy
@@ -203,6 +219,30 @@ def main():
             for m in hard:
                 print(f"     {m.rule_id}: {m.message} | '{m.matched_text}' -> {m.replacements[:3]}")
     print(f"Grammar filled-sentence LanguageTool matches: {g_total}")
+
+    print("\n=== Castilian Spanish dialect lint ===")
+    dialect_hits = []
+    for p in passages:
+        for m in DIALECT_RE.finditer(p["body"]):
+            dialect_hits.append(f"passage {p['pid']} {p['title']}: '{m.group(0)}' -> {DIALECT_MARKERS[m.group(0).lower()]}")
+        for m in VOSEO_RE.finditer(p["body"]):
+            dialect_hits.append(f"passage {p['pid']} {p['title']}: voseo '{m.group(0)}'")
+    for idx, item in enumerate(grammar_items):
+        blob = " ".join([item["prompt"], item["correct"], item["wrong1"], item["wrong2"]])
+        for m in DIALECT_RE.finditer(blob):
+            dialect_hits.append(f"B1 grammar[{idx}]: '{m.group(0)}' -> {DIALECT_MARKERS[m.group(0).lower()]}")
+        for m in VOSEO_RE.finditer(blob):
+            dialect_hits.append(f"B1 grammar[{idx}]: voseo '{m.group(0)}'")
+    for lvl, name in [("A1", "es-a1.tsv"), ("A2", "es-a2.tsv"), ("B1", "es-b1.tsv")]:
+        with open(SCOPE / name, encoding="utf-8") as f:
+            next(f)
+            for line in f:
+                lemma = line.split("\t")[0].strip()
+                if lemma.lower() in DIALECT_MARKERS:
+                    dialect_hits.append(f"scope {lvl} {name}: '{lemma}' -> {DIALECT_MARKERS[lemma.lower()]}")
+    for hit in dialect_hits:
+        print("  " + hit)
+    print(f"Dialect lint issues: {len(dialect_hits)}")
 
     print("\n=== Scope coverage (content words: lemmas vs cumulative scope) ===")
     content_pos = {"NOUN", "VERB", "ADJ", "ADV"}

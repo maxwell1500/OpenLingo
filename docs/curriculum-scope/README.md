@@ -57,12 +57,18 @@ and gaps. Until the vocabulary scope lists ship, the `target_strings` column of
 the census is an upper-bound proxy (distinct correct target-language answer
 strings including inflected forms and phrases) — it is not a lemma count.
 
+## Dialect and review policy
+
+- Standard: **Castilian Spanish (Spain)** (`vosotros`, `coche`, `ordenador`, `billete`, `móvil`, `zumo`), matching the bundled `es-ES` audio. Latin-American-only vocabulary is excluded from the taught lists and flagged by the QA script's dialect lint; regional variants stay only where an existing lesson explains them explicitly.
+- Japanese standard: Tokyo Japanese.
+- **No native-speaker review has been performed.** The QA script and tests are automated safety nets; a native review is still recommended before release-level claims.
+
 ## Current status — Phase 3 complete for Spanish A1-B1
 
 - Target contract and baseline ratchet: in place (`CurriculumCensusTest`).
 - Kanji scope lists: in place (125 N5, 360 cumulative N4).
 - First-class reading passages: schema v18; reading card renders title/body/question from `reading_passages`.
-- Word scope lists: Spanish A1 (783), A2 (2,337 cumulative), B1 (2,958 cumulative) — curated from authored content plus an automated missing-word audit; Japanese lists ship with Phases 4–5.
+- Word scope lists: Spanish A1 (782), A2 (2,333 cumulative), B1 (2,954 cumulative) — curated from authored content plus an automated missing-word audit; Japanese lists ship with Phases 4–5.
 - Spanish A1: 750/500 lemmas taught, 25/25 passages (25–60 words).
 - Spanish A2: 1,201/1,200 cumulative lemmas, 25/25 passages (80–150 words), present perfect, future, object pronouns, por/para.
 - Spanish B1: **2,501/2,500 cumulative lemmas**, **34 passages** (30 visible of 180–350 words + 4 held-out checkpoint passages), imperfect subjunctive, more reporting verbs and reported commands.

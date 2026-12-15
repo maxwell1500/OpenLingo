@@ -605,7 +605,7 @@ class LocalProgressRepository(
     private suspend fun seedSpanishCourse() {
         courseDao.insertCourses(
             listOf(
-                CourseEntity(id = 1, title = "Spanish", imageSrc = "🇪🇸")
+                CourseEntity(id = 1, title = "Spanish (Spain)", imageSrc = "🇪🇸")
             )
         )
         for (payload in com.openlingo.app.data.local.curriculum.BaseCurriculumData.spanishBaseUnits) {

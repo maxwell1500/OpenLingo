@@ -229,7 +229,7 @@ class MainActivity : ComponentActivity() {
                                         val accuracy = com.openlingo.app.ui.overallAccuracyPercent(typeStats)
                                         com.openlingo.app.ui.screens.ProfileTabScreen(
                                             userName = userProgress?.userName ?: "Guest",
-                                            courseName = if (isJapanese) "Japanese" else "Spanish",
+                                            courseName = if (isJapanese) "Japanese" else "Spanish (Spain)",
                                             points = userProgress?.points ?: 0,
                                             streak = userProgress?.streak ?: 1,
                                             completedLessons = completedLessonCount,

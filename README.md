@@ -2,7 +2,7 @@
 
 **Free, Offline, Open-Source Spanish & Japanese Learning App for Android**
 
-OpenLingo is a 100% free, open-source, native Android app for learning Spanish (CEFR A1 → A2 → B1) and Japanese (JLPT N5 → N4) — an offline-first, privacy-respecting Duolingo alternative with FSRS-4.5 spaced repetition and bundled Kokoro-82M speech audio. There is no account, no ads, no billing, no tracking, and no `INTERNET` permission at all. Your progress lives entirely on your device — and a chill capybara keeps you company along the way.
+OpenLingo is a 100% free, open-source, native Android app for learning Castilian Spanish (Spain; CEFR A1 → A2 → B1) and Japanese (standard Tokyo; JLPT N5 → N4) — an offline-first, privacy-respecting Duolingo alternative with FSRS-4.5 spaced repetition and bundled Kokoro-82M speech audio. There is no account, no ads, no billing, no tracking, and no `INTERNET` permission at all. Your progress lives entirely on your device — and a chill capybara keeps you company along the way.
 
 **Website:** [maxwell1500.github.io/OpenLingo](https://maxwell1500.github.io/OpenLingo/) · **Download APK:** [Latest GitHub Release](https://github.com/maxwell1500/OpenLingo/releases/latest) · **Current release:** `v1.7.5` (`versionName 1.7.5`, `versionCode 14`) — [GitHub release](https://github.com/maxwell1500/OpenLingo/releases/tag/v1.7.5). Latest full suite: **279 tests / 26 classes / 0 failures**, `:app:lintDebug` **0 errors**.
 
@@ -51,6 +51,12 @@ Thanks to Sanidhya for building the project this started from, and for licensing
 - Optional 7 PM offline streak reminder
 - JSON backup export/import (v2 with checkpoints and FSRS schedules) for moving progress between devices — no cloud required
 - Fully offline: no `INTERNET` permission, no telemetry, and nothing is sent by the app. The only copy that leaves the device through OpenLingo is a JSON export you share yourself; Android's own system backup may also include the app's database and preferences under your device backup settings (see [PRIVACY.md](PRIVACY.md#5-your-backups-are-yours)).
+
+## Language standard, dialect and QA
+
+- **Spanish is Castilian Spanish (Spain).** The course standard uses Peninsular forms (`vosotros`, `coche`, `ordenador`, `billete`, `móvil`, `zumo`) and the bundled audio uses the Castilian `es-ES` voice. Latin-American equivalents appear only where a lesson explicitly contrasts them (for example `billete` / `boleto`); the taught A1–B1 vocabulary excludes Latin-American-only items, and a dialect linter in the QA script checks for them.
+- **Japanese is standard Tokyo Japanese.**
+- **No native-speaker review has been performed.** Content is checked by structural tests, LanguageTool (`es`) grammar/spelling, scope-vocabulary coverage (≥95% per passage) and comprehension-question triage via `duo-android/tools/curriculum/check_spanish_content.py`. These are strong safety nets for typos, agreement, level and answer-key mistakes, not proof of naturalness; release copy avoids claiming native review.
 
 ## Curriculum
 
