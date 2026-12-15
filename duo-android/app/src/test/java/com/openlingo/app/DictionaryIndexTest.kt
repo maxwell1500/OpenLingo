@@ -266,8 +266,29 @@ class DictionaryIndexTest {
      */
     @Test
     fun `a word with no gloss and no word class still opens and shows what is known`() {
-        val conjunction = dictionary.lookup("y")
-        assertNotNull("`y` is a correct tile of challenge 1018", conjunction)
+        // A word-bank tile is glossed by its sentence, not by a meaning of its own.
+        // Built in isolation: since Phase 2 the full corpus also teaches `y` on
+        // an INTRO card, so the corpus dictionary is no longer an example of the
+        // empty-gloss shape.
+        val index = DictionaryIndex.build(
+            listOf(
+                ChallengeEntity(
+                    id = 1,
+                    lessonId = 1,
+                    type = ChallengeType.WORD_BANK,
+                    question = "Assemble: 'Water and bread'",
+                    orderIndex = 0,
+                ),
+            ),
+            listOf(
+                ChallengeOptionEntity(id = 10, challengeId = 1, text = "Agua", correct = true),
+                ChallengeOptionEntity(id = 11, challengeId = 1, text = "y", correct = true),
+                ChallengeOptionEntity(id = 12, challengeId = 1, text = "pan", correct = true),
+            ),
+            emptyList(),
+        )
+        val conjunction = index.lookup("y")
+        assertNotNull("`y` is a correct tile of the word bank", conjunction)
         assertNull(conjunction!!.gloss)
         assertNull(conjunction.partOfSpeech)
         assertEquals("Agua y pan", conjunction.example)

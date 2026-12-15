@@ -1,5 +1,6 @@
 package com.openlingo.app
 
+import com.openlingo.app.data.local.curriculum.SpanishA1A2VocabData
 import com.openlingo.app.data.local.entities.ChallengeEntity
 import com.openlingo.app.data.local.models.ChallengeType
 import java.io.File
@@ -39,6 +40,8 @@ class CurriculumCensusTest {
         val storyChars: Int,
         val taughtKanji: Set<Char>,
         val grammarFocuses: Int,
+        val taughtLemmas: Set<String>,
+        val grammarFocusSet: Set<String>,
     )
 
     private fun levelOf(courseId: Int, unitId: Int): String? = when (courseId) {
@@ -160,8 +163,17 @@ class CurriculumCensusTest {
             )
         }
 
+        val measured = mutableMapOf<Pair<String, String>, LevelMetrics>()
         val n5Scope = readKanjiList("ja-n5-kanji.txt").toSet()
         val n4Scope = readKanjiList("ja-n4-kanji.txt").toSet()
+        val esA1Scope = readWordScope("es-a1.tsv").map { it.first.trim().lowercase(Locale.ROOT) }.toSet()
+        val esA2Scope = readWordScope("es-a2.tsv").map { it.first.trim().lowercase(Locale.ROOT) }.toSet()
+        fun introTargetsOf(courseId: Int, levels: Set<String>): Set<String> =
+            payloads.filter { levelOf(it.unit.courseId, it.unit.id) in levels && it.unit.courseId == courseId }
+                .flatMap { payload ->
+                    payload.challenges.filter { it.type == ChallengeType.INTRO }
+                        .flatMap { c -> optionsByChallenge[c.id].orEmpty().filter { it.correct }.map { it.text.trim().lowercase(Locale.ROOT) } }
+                }.toSet()
 
         listOf("Spanish" to 1 to listOf("A1", "A2", "B1"), "Japanese" to 2 to listOf("N5", "N4"))
             .forEach { (courseAndId, levels) ->
@@ -198,6 +210,7 @@ class CurriculumCensusTest {
                             .toSet()
                     } else emptySet()
 
+                    val grammarFocusSet = path.mapNotNull { it.grammaticalFocus }.toSet()
                     val metrics = LevelMetrics(
                         pathChallenges = path.size,
                         targetStrings = targetStrings,
@@ -207,8 +220,31 @@ class CurriculumCensusTest {
                         storyChallenges = story.size,
                         storyChars = story.sumOf { it.question.length },
                         taughtKanji = kanji,
-                        grammarFocuses = path.mapNotNull { it.grammaticalFocus }.distinct().size,
+                        grammarFocuses = grammarFocusSet.size,
+                        taughtLemmas = when {
+                            courseId == 1 && level == "A1" -> introTargetsOf(1, setOf("A1")).intersect(esA1Scope)
+                            courseId == 1 && level == "A2" -> introTargetsOf(1, setOf("A1", "A2")).intersect(esA2Scope)
+                            else -> emptySet()
+                        },
+                        grammarFocusSet = grammarFocusSet,
                     )
+                    measured[course to level] = metrics
+
+                    val target = targets.getValue(course to level)
+                    // Passage readability: every graded passage must sit inside its level band.
+                    val minPassage = target.getValue("min_passage_units").toInt()
+                    val maxPassage = target.getValue("max_passage_units").toInt()
+                    if (courseId == 1) {
+                        payloads.filter { it.unit.courseId == 1 && levelOf(it.unit.courseId, it.unit.id) == level }
+                            .flatMap { it.passages }
+                            .forEach { passage ->
+                                val words = passage.body.trim().split(Regex("\\s+")).size
+                                assertTrue(
+                                    "$course $level passage '${passage.title}' has $words words, outside $minPassage..$maxPassage",
+                                    words in minPassage..maxPassage,
+                                )
+                            }
+                    }
 
                     val baseline = baselines.getValue(course to level)
                     fun atLeast(field: String, actual: Int) {
@@ -225,19 +261,30 @@ class CurriculumCensusTest {
                     atLeast("story_chars", metrics.storyChars)
                     atLeast("taught_kanji", metrics.taughtKanji.size)
                     atLeast("grammar_focuses", metrics.grammarFocuses)
+                    atLeast("taught_lemmas", metrics.taughtLemmas.size)
 
-                    val target = targets.getValue(course to level)
-                    val lemmaGap = target.getValue("target_lemmas").toInt() - metrics.targetStrings.size
+                    val lemmaTarget = target.getValue("target_lemmas").toInt()
+                    val lemmaGap = lemmaTarget - metrics.taughtLemmas.size
+                    val stringGap = lemmaTarget - metrics.targetStrings.size
                     val kanjiGap = target.getValue("target_kanji").toInt() - metrics.taughtKanji.size
                     val passageGap = target.getValue("target_passages").toInt() - metrics.readingPassages
                     println(
                         "CENSUS|$course|$level|exercises=${metrics.pathChallenges}|" +
-                            "targetStrings=${metrics.targetStrings.size}/${target.getValue("target_lemmas")} (gap $lemmaGap)|" +
+                            "lemmas=${metrics.taughtLemmas.size}/$lemmaTarget (gap $lemmaGap)|" +
+                            "targetStrings=${metrics.targetStrings.size} (gap $stringGap)|" +
                             "kanji=${metrics.taughtKanji.size}/${target.getValue("target_kanji")} (gap $kanjiGap)|" +
                             "passages=${metrics.readingPassages}/${target.getValue("target_passages")} (gap $passageGap)|" +
                             "stories=${metrics.storyChallenges} (${metrics.storyChars} chars)|" +
                             "grammarFocuses=${metrics.grammarFocuses}",
                     )
+                    if (courseId == 1) {
+                        val scope = if (level == "A1") esA1Scope else esA2Scope
+                        val intros = if (level == "A1") introTargetsOf(1, setOf("A1")) else introTargetsOf(1, setOf("A1", "A2"))
+                        val outOfScope = intros.filter { it !in scope }
+                        if (outOfScope.isNotEmpty()) {
+                            println("CENSUS|$course|$level|introOutOfScope=${outOfScope.size}:${outOfScope.sorted().joinToString(" | ")}")
+                        }
+                    }
 
                     if (courseId == 2) {
                         val scope = if (level == "N5") n5Scope else n4Scope
@@ -248,5 +295,41 @@ class CurriculumCensusTest {
                     }
                 }
             }
+
+        println(
+            "CENSUS|TOTAL|units=${payloads.size}|lessons=${payloads.sumOf { it.lessons.size }}|" +
+                "challenges=${challenges.size}|pathChallenges=${challenges.count { !it.heldOut }}|" +
+                "passages=${payloads.sumOf { it.passages.size }}",
+        )
+
+        // Phase 2 gate: Spanish A1/A2 must meet their vocabulary, passage and grammar targets.
+        val a1 = measured.getValue("Spanish" to "A1")
+        val a2 = measured.getValue("Spanish" to "A2")
+        assertTrue("Spanish A1 lemma target missed: ${a1.taughtLemmas.size}/500", a1.taughtLemmas.size >= 500)
+        assertTrue("Spanish A2 lemma target missed: ${a2.taughtLemmas.size}/1200", a2.taughtLemmas.size >= 1200)
+        assertTrue("Spanish A1 passage target missed: ${a1.readingPassages}/25", a1.readingPassages >= 25)
+        assertTrue("Spanish A2 passage target missed: ${a2.readingPassages}/25", a2.readingPassages >= 25)
+        val requiredA2Focuses = setOf(
+            "es.present_perfect",
+            "es.future.regular",
+            "es.object_pronoun.direct",
+            "es.object_pronoun.indirect",
+            "es.por_para",
+        )
+        val missingFocuses = requiredA2Focuses - a2.grammarFocusSet
+        assertTrue("Spanish A2 grammar gaps still open: $missingFocuses", missingFocuses.isEmpty())
+
+        // Generated vocabulary is scope-exact: every new INTRO card teaches a scope lemma.
+        val newCorrectByChallenge = SpanishA1A2VocabData.payloads
+            .flatMap { it.options }
+            .filter { it.correct }
+            .associateBy { it.challengeId }
+        SpanishA1A2VocabData.payloads.forEach { payload ->
+            val scope = if (payload.unitId <= 17) esA1Scope else esA2Scope
+            payload.challenges.filter { it.type == ChallengeType.INTRO }.forEach { intro ->
+                val term = newCorrectByChallenge.getValue(intro.id).text.trim().lowercase(Locale.ROOT)
+                assertTrue("new vocabulary INTRO ${intro.id} teaches out-of-scope '$term'", term in scope)
+            }
+        }
     }
 }

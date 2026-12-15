@@ -5,7 +5,10 @@ import com.openlingo.app.data.local.curriculum.BaseCurriculumData
 import com.openlingo.app.data.local.curriculum.B1CurriculumData
 import com.openlingo.app.data.local.curriculum.ExpandedCurriculumData
 import com.openlingo.app.data.local.curriculum.JapaneseN4CurriculumData
+import com.openlingo.app.data.local.curriculum.SpanishA1A2VocabData
+import com.openlingo.app.data.local.curriculum.SpanishA2GrammarData
 import com.openlingo.app.data.local.curriculum.SpanishReadingA1A2Data
+import com.openlingo.app.data.local.curriculum.SpanishReadingA1A2MoreData
 import com.openlingo.app.data.local.curriculum.UnitPayload
 import com.openlingo.app.data.local.entities.ChallengeEntity
 import com.openlingo.app.data.local.entities.ChallengeOptionEntity
@@ -42,14 +45,16 @@ object Corpus {
 
     /** The live corpus tests validate: the base payloads plus supplemental reading content. */
     val allPayloads: List<UnitPayload> by lazy {
-        val readingByUnit = SpanishReadingA1A2Data.payloads.associateBy { it.unitId }
+        val supplementalByUnit = (SpanishReadingA1A2Data.payloads + SpanishA1A2VocabData.payloads +
+            SpanishReadingA1A2MoreData.payloads + SpanishA2GrammarData.payloads)
+            .groupBy { it.unitId }
         basePayloads.map { payload ->
-            val reading = readingByUnit[payload.unit.id] ?: return@map payload
+            val extra = supplementalByUnit[payload.unit.id] ?: return@map payload
             payload.copy(
-                lessons = payload.lessons + reading.lessons,
-                challenges = payload.challenges + reading.challenges,
-                options = payload.options + reading.options,
-                passages = payload.passages + reading.passages,
+                lessons = payload.lessons + extra.flatMap { it.lessons },
+                challenges = payload.challenges + extra.flatMap { it.challenges },
+                options = payload.options + extra.flatMap { it.options },
+                passages = payload.passages + extra.flatMap { it.passages },
             )
         }
     }

@@ -45,6 +45,8 @@ object GrammarFocus {
 
         // --- Spanish: the present ----------------------------------------
         "es.present_person" to "Present person endings",
+        "es.present_perfect" to "Present perfect",
+        "es.future.regular" to "Regular future",
 
         // --- Spanish: the preterite and imperfecto ----------------------
         "es.preterito.regular" to "Regular preterite",

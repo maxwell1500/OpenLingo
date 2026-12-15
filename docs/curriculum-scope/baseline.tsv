@@ -1,6 +1,6 @@
-course	level	path_challenges	target_strings	reading_passages	story_challenges	story_chars	taught_kanji	grammar_focuses
-Spanish	A1	132	109	5	16	598	0	4
-Spanish	A2	60	56	5	19	1450	0	6
-Spanish	B1	330	309	0	13	2704	0	27
-Japanese	N5	130	100	0	0	0	44	9
-Japanese	N4	227	371	0	6	804	294	29
+course	level	path_challenges	target_strings	reading_passages	story_challenges	story_chars	taught_kanji	grammar_focuses	taught_lemmas
+Spanish	A1	1220	601	25	76	2314	0	4	514
+Spanish	A2	1538	752	25	79	3563	0	11	1201
+Spanish	B1	330	309	0	13	2704	0	27	0
+Japanese	N5	130	100	0	0	0	44	9	0
+Japanese	N4	227	371	0	6	804	294	29	0

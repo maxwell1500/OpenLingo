@@ -35,7 +35,10 @@ import com.openlingo.app.data.local.models.UserProgressBackup
 import com.openlingo.app.data.local.models.CheckpointScoreBackup
 import com.openlingo.app.data.local.models.VocabScheduleBackup
 import com.openlingo.app.data.local.models.ChallengeType
+import com.openlingo.app.data.local.curriculum.SpanishA1A2VocabData
+import com.openlingo.app.data.local.curriculum.SpanishA2GrammarData
 import com.openlingo.app.data.local.curriculum.SpanishReadingA1A2Data
+import com.openlingo.app.data.local.curriculum.SpanishReadingA1A2MoreData
 import com.openlingo.app.data.local.entities.CharacterMasteryEntity
 import com.openlingo.app.data.local.entities.MistakeEntity
 import com.openlingo.app.data.local.entities.CheckpointScoreEntity
@@ -802,6 +805,12 @@ class LocalProgressRepository(
 
     private suspend fun seedSpanishReading() {
         for (payload in SpanishReadingA1A2Data.payloads) {
+            courseDao.insertLessons(payload.lessons)
+            lessonDao.insertReadingPassages(payload.passages)
+            lessonDao.insertChallenges(payload.challenges)
+            lessonDao.insertOptions(payload.options)
+        }
+        for (payload in SpanishA1A2VocabData.payloads + SpanishReadingA1A2MoreData.payloads + SpanishA2GrammarData.payloads) {
             courseDao.insertLessons(payload.lessons)
             lessonDao.insertReadingPassages(payload.passages)
             lessonDao.insertChallenges(payload.challenges)

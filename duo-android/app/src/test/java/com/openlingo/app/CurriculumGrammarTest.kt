@@ -21,6 +21,8 @@ class CurriculumGrammarTest {
         // Spanish verbs: right frame, wrong ending - person, number or tense.
         "es.imperfecto" to setOf("WRONG_TENSE", "WRONG_PERSON"),
         "es.present_person" to setOf("WRONG_PERSON", "WRONG_TENSE"),
+        "es.present_perfect" to setOf("WRONG_TENSE", "WRONG_PERSON", "WRONG_FORM"),
+        "es.future.regular" to setOf("WRONG_TENSE", "WRONG_PERSON", "WRONG_FORM"),
         "es.preterito.regular" to setOf("WRONG_TENSE", "WRONG_PERSON"),
         "es.tener_present" to setOf("WRONG_PERSON"),
         // Irregular and stem-changing preterites: right tense, wrong person or

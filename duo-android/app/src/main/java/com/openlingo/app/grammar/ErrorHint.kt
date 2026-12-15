@@ -75,6 +75,14 @@ object ErrorHint {
             "the Spanish present tense",
             "Every person has its own present ending, so the verb has to match the subject.",
         ),
+        "es.present_perfect" to FocusProfile(
+            "the Spanish present perfect",
+            "The present perfect is haber in the present plus a participle: he comido, has vivido.",
+        ),
+        "es.future.regular" to FocusProfile(
+            "the Spanish future",
+            "The future adds -é, -ás, -á, -emos, -éis, -án to the whole infinitive.",
+        ),
         "es.tener_present" to FocusProfile(
             "the present of tener",
             "tener inflects by person exactly like any other Spanish verb.",
