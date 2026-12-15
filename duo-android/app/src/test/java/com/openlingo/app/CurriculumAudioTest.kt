@@ -5,6 +5,8 @@ import com.openlingo.app.data.local.models.ChallengeType
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
+import java.security.MessageDigest
 
 /**
  * Audio integrity: every referenced clip exists in the bundle, LISTEN
@@ -146,6 +148,98 @@ class CurriculumAudioTest {
             emptyMap<String, String>(),
             mismatched.toMap(),
         )
+    }
+
+    private data class AudioManifestRow(
+        val lang: String,
+        val voice: String,
+        val text: String,
+        val file: String,
+        val sha256: String,
+    )
+
+    private fun readAudioManifest(): List<AudioManifestRow> {
+        val manifest = File("../tools/audio/audio_manifest.tsv")
+        assertTrue("audio manifest is missing at ${manifest.absolutePath}", manifest.isFile)
+        val lines = manifest.readLines(Charsets.UTF_8).filter { it.isNotBlank() && !it.startsWith("#") }
+        assertEquals(listOf("lang", "voice", "text", "file", "sha256"), lines.first().split("\t"))
+        return lines.drop(1).map { line ->
+            val parts = line.split("\t")
+            assertEquals("bad manifest row: $line", 5, parts.size)
+            AudioManifestRow(parts[0], parts[1], parts[2], parts[3], parts[4])
+        }
+    }
+
+    @Test
+    fun `every manifest clip exists matches its hash and declares the corpus text`() {
+        val rows = readAudioManifest()
+        assertTrue("audio manifest has no entries", rows.isNotEmpty())
+        assertEquals(
+            "duplicate manifest entries",
+            rows.size,
+            rows.map { it.lang to it.file }.toSet().size,
+        )
+        val optionTextsByPath = mutableMapOf<String, MutableList<String>>()
+        allPayloads.flatMap { it.options }.forEach { option ->
+            val src = option.audioSrc ?: return@forEach
+            if (src.startsWith("asset:///audio/")) {
+                optionTextsByPath.getOrPut(src.removePrefix("asset:///audio/")) { mutableListOf() } += option.text
+            }
+        }
+        rows.forEach { row ->
+            assertTrue("unsupported manifest lang ${row.lang}", row.lang in setOf("es", "ja"))
+            assertTrue("manifest voice is empty for ${row.file}", row.voice.isNotBlank())
+            val clip = File("src/main/assets/audio/${row.lang}/${row.file}")
+            assertTrue("manifest clip missing from assets: ${row.lang}/${row.file}", clip.isFile)
+            val digest = MessageDigest.getInstance("SHA-256")
+                .digest(clip.readBytes())
+                .joinToString("") { "%02x".format(it) }
+            assertEquals("stale sha256 for ${row.file}", row.sha256, digest)
+            val reference = "${row.lang}/${row.file}"
+            val texts = optionTextsByPath[reference].orEmpty()
+            assertTrue("manifest clip $reference is not referenced by any corpus option", texts.isNotEmpty())
+            assertTrue(
+                "manifest text '${row.text}' does not match any option for $reference: $texts",
+                row.text in texts,
+            )
+        }
+    }
+
+    @Test
+    fun `pilot unit 13 vocabulary carries bundled clips for every word`() {
+        val unit = allPayloads.single { it.unit.courseId == 1 && it.unit.id == 13 }
+        val vocabLessonIds = unit.lessons
+            .filter { it.title.startsWith("Vocabulary:") }
+            .map { it.id }
+            .toSet()
+        val vocabChallenges = unit.challenges.filter { it.lessonId in vocabLessonIds }
+        val intros = vocabChallenges.filter { it.type == ChallengeType.INTRO }
+        val selects = vocabChallenges.filter { it.type == ChallengeType.SELECT }
+        assertEquals("pilot vocab INTRO count", 93, intros.size)
+        assertTrue("pilot vocab SELECT challenges missing", selects.isNotEmpty())
+        val optionsByChallenge = unit.options.groupBy { it.challengeId }
+        val manifestRefs = readAudioManifest().map { "${it.lang}/${it.file}" }.toSet()
+
+        fun assertBundled(challengeId: Int, option: com.openlingo.app.data.local.entities.ChallengeOptionEntity) {
+            val src = option.audioSrc
+            assertTrue(
+                "vocabulary option ${option.id} (${option.text}) in challenge $challengeId has no bundled clip",
+                src != null && src.startsWith("asset:///audio/") && src.endsWith(".ogg"),
+            )
+            val ref = src!!.removePrefix("asset:///audio/")
+            assertTrue("$ref is not declared in the audio manifest", ref in manifestRefs)
+        }
+
+        intros.forEach { challenge ->
+            val options = optionsByChallenge[challenge.id].orEmpty()
+            assertEquals("INTRO ${challenge.id} should have one option", 1, options.size)
+            assertBundled(challenge.id, options.first())
+        }
+        selects.forEach { challenge ->
+            val options = optionsByChallenge[challenge.id].orEmpty()
+            assertTrue("SELECT ${challenge.id} has no options", options.isNotEmpty())
+            options.forEach { assertBundled(challenge.id, it) }
+        }
     }
 
 }

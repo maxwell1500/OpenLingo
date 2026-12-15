@@ -1,6 +1,6 @@
 # Fluency roadmap — what OpenLingo still needs
 
-Status snapshot: **v1.7.5 (versionCode 14)**, main at `57e44ab82`, 283 tests / 27 classes passing, `:app:lintDebug` 0 errors.
+Status snapshot: **v1.7.5 (versionCode 14)**, main at `57e44ab82`, 285 tests / 28 classes passing, `:app:lintDebug` 0 errors.
 
 This document is the working backlog for turning OpenLingo from a solid recognition and
 grammar trainer into an app that can actually help someone reach conversational fluency.
@@ -49,8 +49,9 @@ lemmas and are larger than the 2,500 minimum taught.
 
 | Metric | Current value |
 |---|---:|
-| Bundled audio clips | 395 (196 `es`, 199 `ja`) |
-| Audio bundle size | 5.4 MB (`~14 KB` per clip average) |
+| Bundled audio clips | 488 (289 `es`, 199 `ja`) |
+| Audio bundle size | 4,997,459 bytes (`~4.8 MiB`; pilot clips average ~3.2 KB) |
+| Audio manifest | 93 clips (Spanish unit 13 pilot, 301,874 bytes, 32 kbps Opus) |
 | `audioSrc` declarations in curriculum source | 618 |
 | `LISTEN` challenge definitions in curriculum source | 102 |
 | Seeded challenges | 12,069 |
@@ -60,6 +61,13 @@ lemmas and are larger than the 2,500 minimum taught.
 The 618/102 counts are source-level declarations before the derived Mexican course is
 applied; the mirror keeps clips only where text is unchanged and clears clips where text
 changed, falling back to device `es-MX` TTS.
+
+**Pilot batch shipped (Spanish course 1, unit 13 vocabulary):** 93 word clips generated on CUDA through
+`tools/g2p_fixes.make_pipeline()` and 32 kbps Opus by `duo-android/tools/audio/generate_audio.py`
+(plan `pilot_unit13.tsv`, manifest `audio_manifest.tsv`). Total 301,874 bytes, average 3,245 bytes,
+durations 0.55–1.18 s. `CurriculumAudioTest` validates manifest existence, SHA-256, declared text and
+coverage of every unit-13 vocabulary option. All other vocabulary units, all passages and changed Mexican
+content still fall back to TTS; the full T1 batch has not started.
 
 ### 1.5 What "fluency" requires beyond the current claims
 
@@ -127,7 +135,7 @@ exercise; a census/QA check verifies sentence coverage; no legacy out-of-scope I
 
 ### Gap 3 — Audio coverage is tiny and sentence-poor
 
-**Current:** 395 clips / 5.4 MB across 12,069 challenges; only 618 `audioSrc` declarations
+**Current:** 488 clips / 4.8 MiB across 12,069 challenges (93 are the unit-13 vocabulary pilot); only 618 `audioSrc` declarations
 and 102 `LISTEN` definitions in the source curriculum. Most audio depends on device TTS.
 The Mexican course uses device `es-MX` TTS wherever text changed. Reading passages have no
 audio. There is no speaking/listening audio bed beyond individual challenges.
