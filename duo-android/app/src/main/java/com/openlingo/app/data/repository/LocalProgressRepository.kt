@@ -37,6 +37,9 @@ import com.openlingo.app.data.local.models.VocabScheduleBackup
 import com.openlingo.app.data.local.models.ChallengeType
 import com.openlingo.app.data.local.curriculum.SpanishA1A2VocabData
 import com.openlingo.app.data.local.curriculum.SpanishA2GrammarData
+import com.openlingo.app.data.local.curriculum.SpanishB1GrammarData
+import com.openlingo.app.data.local.curriculum.SpanishB1ReadingData
+import com.openlingo.app.data.local.curriculum.SpanishB1VocabData
 import com.openlingo.app.data.local.curriculum.SpanishReadingA1A2Data
 import com.openlingo.app.data.local.curriculum.SpanishReadingA1A2MoreData
 import com.openlingo.app.data.local.entities.CharacterMasteryEntity
@@ -810,7 +813,10 @@ class LocalProgressRepository(
             lessonDao.insertChallenges(payload.challenges)
             lessonDao.insertOptions(payload.options)
         }
-        for (payload in SpanishA1A2VocabData.payloads + SpanishReadingA1A2MoreData.payloads + SpanishA2GrammarData.payloads) {
+        val supplemental = SpanishA1A2VocabData.payloads + SpanishReadingA1A2MoreData.payloads +
+            SpanishA2GrammarData.payloads + SpanishB1VocabData.payloads +
+            SpanishB1ReadingData.payloads + SpanishB1GrammarData.payloads
+        for (payload in supplemental) {
             courseDao.insertLessons(payload.lessons)
             lessonDao.insertReadingPassages(payload.passages)
             lessonDao.insertChallenges(payload.challenges)

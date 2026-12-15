@@ -7,6 +7,9 @@ import com.openlingo.app.data.local.curriculum.ExpandedCurriculumData
 import com.openlingo.app.data.local.curriculum.JapaneseN4CurriculumData
 import com.openlingo.app.data.local.curriculum.SpanishA1A2VocabData
 import com.openlingo.app.data.local.curriculum.SpanishA2GrammarData
+import com.openlingo.app.data.local.curriculum.SpanishB1GrammarData
+import com.openlingo.app.data.local.curriculum.SpanishB1ReadingData
+import com.openlingo.app.data.local.curriculum.SpanishB1VocabData
 import com.openlingo.app.data.local.curriculum.SpanishReadingA1A2Data
 import com.openlingo.app.data.local.curriculum.SpanishReadingA1A2MoreData
 import com.openlingo.app.data.local.curriculum.UnitPayload
@@ -46,7 +49,8 @@ object Corpus {
     /** The live corpus tests validate: the base payloads plus supplemental reading content. */
     val allPayloads: List<UnitPayload> by lazy {
         val supplementalByUnit = (SpanishReadingA1A2Data.payloads + SpanishA1A2VocabData.payloads +
-            SpanishReadingA1A2MoreData.payloads + SpanishA2GrammarData.payloads)
+            SpanishReadingA1A2MoreData.payloads + SpanishA2GrammarData.payloads +
+            SpanishB1VocabData.payloads + SpanishB1ReadingData.payloads + SpanishB1GrammarData.payloads)
             .groupBy { it.unitId }
         basePayloads.map { payload ->
             val extra = supplementalByUnit[payload.unit.id] ?: return@map payload

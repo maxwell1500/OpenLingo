@@ -47,6 +47,10 @@ object GrammarFocus {
         "es.present_person" to "Present person endings",
         "es.present_perfect" to "Present perfect",
         "es.future.regular" to "Regular future",
+        "es.subjunctive.imperfect" to "Imperfect subjunctive",
+        "es.reported_speech.reporting_verbs" to "More reporting verbs",
+        "es.reported_speech.command" to "Reported commands",
+        "es.reading.b1" to "B1 reading comprehension",
 
         // --- Spanish: the preterite and imperfecto ----------------------
         "es.preterito.regular" to "Regular preterite",

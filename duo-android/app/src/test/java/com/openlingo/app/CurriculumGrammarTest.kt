@@ -23,6 +23,10 @@ class CurriculumGrammarTest {
         "es.present_person" to setOf("WRONG_PERSON", "WRONG_TENSE"),
         "es.present_perfect" to setOf("WRONG_TENSE", "WRONG_PERSON", "WRONG_FORM"),
         "es.future.regular" to setOf("WRONG_TENSE", "WRONG_PERSON", "WRONG_FORM"),
+        "es.subjunctive.imperfect" to setOf("WRONG_TENSE", "WRONG_PERSON", "WRONG_FORM"),
+        "es.reported_speech.reporting_verbs" to setOf("WRONG_TENSE", "WRONG_PERSON", "WRONG_FORM"),
+        "es.reported_speech.command" to setOf("WRONG_TENSE", "WRONG_PERSON", "WRONG_FORM"),
+        "es.reading.b1" to emptySet(),
         "es.preterito.regular" to setOf("WRONG_TENSE", "WRONG_PERSON"),
         "es.tener_present" to setOf("WRONG_PERSON"),
         // Irregular and stem-changing preterites: right tense, wrong person or
@@ -157,7 +161,7 @@ class CurriculumGrammarTest {
     fun `grammar-tagged challenges explain why at least one distractor is wrong`() {
         val optionsByChallenge = allPayloads.flatMap { it.options }.groupBy { it.challengeId }
         allPayloads.flatMap { it.challenges }
-            .filter { it.grammaticalFocus != null }
+            .filter { it.grammaticalFocus != null && it.grammaticalFocus != "es.reading.b1" }
             .forEach { challenge ->
                 val focus = challenge.grammaticalFocus
                 val tags = optionsByChallenge[challenge.id].orEmpty()

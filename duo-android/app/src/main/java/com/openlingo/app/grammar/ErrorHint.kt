@@ -83,6 +83,22 @@ object ErrorHint {
             "the Spanish future",
             "The future adds -é, -ás, -á, -emos, -éis, -án to the whole infinitive.",
         ),
+        "es.subjunctive.imperfect" to FocusProfile(
+            "the Spanish imperfect subjunctive",
+            "The imperfect subjunctive ends in -ra or -se: hablara, comiera, viviera.",
+        ),
+        "es.reported_speech.reporting_verbs" to FocusProfile(
+            "Spanish reporting verbs",
+            "decir, contar, explicar, asegurar, afirmar and anunciar report speech and agree with their subject.",
+        ),
+        "es.reported_speech.command" to FocusProfile(
+            "Spanish reported commands",
+            "A reported command uses que plus the imperfect subjunctive: me dijo que viniera.",
+        ),
+        "es.reading.b1" to FocusProfile(
+            "B1 reading comprehension",
+            "Read the passage carefully and choose the option that matches what the text says.",
+        ),
         "es.tener_present" to FocusProfile(
             "the present of tener",
             "tener inflects by person exactly like any other Spanish verb.",

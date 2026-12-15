@@ -1,6 +1,7 @@
 package com.openlingo.app
 
 import com.openlingo.app.data.local.curriculum.SpanishA1A2VocabData
+import com.openlingo.app.data.local.curriculum.SpanishB1VocabData
 import com.openlingo.app.data.local.entities.ChallengeEntity
 import com.openlingo.app.data.local.models.ChallengeType
 import java.io.File
@@ -127,18 +128,22 @@ class CurriculumCensusTest {
     }
 
     @Test
-    fun `spanish A1 and A2 word scope lists are cumulative and well formed`() {
+    fun `spanish A1 A2 and B1 word scope lists are cumulative and well formed`() {
         val targets = readTsv("targets.tsv").associateBy { it.getValue("course") to it.getValue("level") }
         val a1 = readWordScope("es-a1.tsv")
         val a2 = readWordScope("es-a2.tsv")
+        val b1 = readWordScope("es-b1.tsv")
         val allowedPos = setOf("noun", "verb", "adj", "adv", "pron", "prep", "conj", "det", "interj", "num", "phrase")
 
         assertTrue("A1 scope below target", a1.size >= targets.getValue("Spanish" to "A1").getValue("target_lemmas").toInt())
         assertTrue("A2 cumulative scope below target", a2.size >= targets.getValue("Spanish" to "A2").getValue("target_lemmas").toInt())
+        assertTrue("B1 cumulative scope below target", b1.size >= targets.getValue("Spanish" to "B1").getValue("target_lemmas").toInt())
         assertEquals("duplicate A1 lemmas", a1.size, a1.map { it.first }.toSet().size)
         assertEquals("duplicate A2 lemmas", a2.size, a2.map { it.first }.toSet().size)
+        assertEquals("duplicate B1 lemmas", b1.size, b1.map { it.first }.toSet().size)
         assertTrue("A2 scope must be cumulative and include every A1 entry", a2.containsAll(a1))
-        (a1 + a2).forEach { (lemma, gloss, pos) ->
+        assertTrue("B1 scope must be cumulative and include every A2 entry", b1.containsAll(a2))
+        (a1 + a2 + b1).forEach { (lemma, gloss, pos) ->
             assertTrue("blank or uppercase lemma: '$lemma'", lemma.isNotBlank() && lemma == lemma.lowercase(Locale.ROOT))
             assertTrue("blank gloss for $lemma", gloss.isNotBlank())
             assertTrue("unknown part of speech '$pos' for $lemma", pos in allowedPos)
@@ -168,6 +173,7 @@ class CurriculumCensusTest {
         val n4Scope = readKanjiList("ja-n4-kanji.txt").toSet()
         val esA1Scope = readWordScope("es-a1.tsv").map { it.first.trim().lowercase(Locale.ROOT) }.toSet()
         val esA2Scope = readWordScope("es-a2.tsv").map { it.first.trim().lowercase(Locale.ROOT) }.toSet()
+        val esB1Scope = readWordScope("es-b1.tsv").map { it.first.trim().lowercase(Locale.ROOT) }.toSet()
         fun introTargetsOf(courseId: Int, levels: Set<String>): Set<String> =
             payloads.filter { levelOf(it.unit.courseId, it.unit.id) in levels && it.unit.courseId == courseId }
                 .flatMap { payload ->
@@ -224,6 +230,7 @@ class CurriculumCensusTest {
                         taughtLemmas = when {
                             courseId == 1 && level == "A1" -> introTargetsOf(1, setOf("A1")).intersect(esA1Scope)
                             courseId == 1 && level == "A2" -> introTargetsOf(1, setOf("A1", "A2")).intersect(esA2Scope)
+                            courseId == 1 && level == "B1" -> introTargetsOf(1, setOf("A1", "A2", "B1")).intersect(esB1Scope)
                             else -> emptySet()
                         },
                         grammarFocusSet = grammarFocusSet,
@@ -320,16 +327,40 @@ class CurriculumCensusTest {
         assertTrue("Spanish A2 grammar gaps still open: $missingFocuses", missingFocuses.isEmpty())
 
         // Generated vocabulary is scope-exact: every new INTRO card teaches a scope lemma.
-        val newCorrectByChallenge = SpanishA1A2VocabData.payloads
+        val newCorrectByChallenge = (SpanishA1A2VocabData.payloads + SpanishB1VocabData.payloads)
             .flatMap { it.options }
             .filter { it.correct }
             .associateBy { it.challengeId }
-        SpanishA1A2VocabData.payloads.forEach { payload ->
-            val scope = if (payload.unitId <= 17) esA1Scope else esA2Scope
+        (SpanishA1A2VocabData.payloads + SpanishB1VocabData.payloads).forEach { payload ->
+            val scope = when {
+                payload.unitId <= 17 -> esA1Scope
+                payload.unitId <= 19 -> esA2Scope
+                else -> esB1Scope
+            }
             payload.challenges.filter { it.type == ChallengeType.INTRO }.forEach { intro ->
                 val term = newCorrectByChallenge.getValue(intro.id).text.trim().lowercase(Locale.ROOT)
                 assertTrue("new vocabulary INTRO ${intro.id} teaches out-of-scope '$term'", term in scope)
             }
         }
+
+        // Phase 3 gate: Spanish B1 meets its vocabulary, passage, grammar and held-out-passage targets.
+        val b1 = measured.getValue("Spanish" to "B1")
+        assertTrue("Spanish B1 lemma target missed: ${b1.taughtLemmas.size}/2500", b1.taughtLemmas.size >= 2500)
+        assertTrue("Spanish B1 passage target missed: ${b1.readingPassages}/30", b1.readingPassages >= 30)
+        val requiredB1Focuses = setOf(
+            "es.subjunctive.imperfect",
+            "es.reported_speech.reporting_verbs",
+            "es.reported_speech.command",
+        )
+        val missingB1 = requiredB1Focuses - b1.grammarFocusSet
+        assertTrue("Spanish B1 grammar gaps still open: $missingB1", missingB1.isEmpty())
+        val b1HeldOutPassageQuestions = payloads
+            .filter { it.unit.courseId == 1 && levelOf(it.unit.courseId, it.unit.id) == "B1" }
+            .flatMap { it.challenges }
+            .count { it.heldOut && it.passageId != null }
+        assertTrue(
+            "B1 checkpoint has no held-out reading questions: $b1HeldOutPassageQuestions",
+            b1HeldOutPassageQuestions >= 8,
+        )
     }
 }
