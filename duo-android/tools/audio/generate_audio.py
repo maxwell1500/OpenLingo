@@ -33,7 +33,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import g2p_fixes  # noqa: E402
 
-LANG_CODES = {"es": "e", "ja": "j"}
+LANG_CODES = {"es": "e", "es_mx": "e", "ja": "j"}
+DIALECTS = {"es_mx": "mx"}
 FILE_RE = re.compile(r"^[a-z0-9_]+\.ogg$")
 MANIFEST_HEADER = "lang\tvoice\ttext\tfile\tsha256\n"
 
@@ -198,9 +199,11 @@ def main() -> int:
             )
 
         lang_code = LANG_CODES[lang]
-        if lang_code not in pipelines:
-            pipelines[lang_code] = g2p_fixes.make_pipeline(lang_code, device=device)
-        pipe = pipelines[lang_code]
+        dialect = DIALECTS.get(lang)
+        pipe_key = (lang_code, dialect)
+        if pipe_key not in pipelines:
+            pipelines[pipe_key] = g2p_fixes.make_pipeline(lang_code, device=device, dialect=dialect)
+        pipe = pipelines[pipe_key]
 
         audio = synthesise(pipe, text, voice)
         out_path.parent.mkdir(parents=True, exist_ok=True)

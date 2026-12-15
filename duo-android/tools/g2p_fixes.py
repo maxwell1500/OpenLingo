@@ -381,6 +381,25 @@ def _z_to_s_before_aou(text):
     )
 
 
+# --- Spanish: Mexican seseo + yeísmo -----------------------------------
+# The default `es` path keeps espeak-ng's Castilian /θ/ for ce/ci/z and /ʎ/
+# for ll (deliberate for ef_dora). Mexico uses seseo and yeísmo, so for the
+# es-MX course rewrite orthography before espeak: z -> s everywhere, c before
+# e/i -> s, and ll -> y. This is a pre-processing step, applied only when the
+# pipeline is explicitly built with dialect="mx".
+_MX_LL_RE = re.compile(r"[lL][lL]")
+_MX_CE_CI_RE = re.compile(r"([cC])([eéiíEÉIÍ])")
+_MX_Z_RE = re.compile(r"([zZ])")
+
+
+def _mx_preprocess(text):
+    text = _MX_LL_RE.sub(lambda m: "Y" if m.group(0)[0].isupper() else "y", text)
+    text = _MX_CE_CI_RE.sub(
+        lambda m: ("S" if m.group(1).isupper() else "s") + m.group(2), text
+    )
+    return _MX_Z_RE.sub(lambda m: "S" if m.group(1).isupper() else "s", text)
+
+
 _WORD_RE = re.compile(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+")
 
 
@@ -445,6 +464,16 @@ class PatchedEsG2P:
         return joined, rest
 
 
+_MX_ES_SINGLETON = None
+
+
+class PatchedMxEsG2P(PatchedEsG2P):
+    """Mexican Spanish: same fixes, with seseo and yeísmo orthography."""
+
+    def __call__(self, text, *args, **kwargs):
+        return super().__call__(_mx_preprocess(text), *args, **kwargs)
+
+
 def make_es_g2p():
     """Return an EspeakG2P('es') wrapped with the doubled-palatal repair."""
     global _ES_SINGLETON
@@ -453,16 +482,29 @@ def make_es_g2p():
     return _ES_SINGLETON
 
 
+def make_mx_es_g2p():
+    """Return the Mexican Spanish (seseo + yeísmo) G2P wrapper."""
+    global _MX_ES_SINGLETON
+    if _MX_ES_SINGLETON is None:
+        _MX_ES_SINGLETON = PatchedMxEsG2P()
+    return _MX_ES_SINGLETON
+
+
 def spa_g2p(text):
-    """Phonemise Spanish with the project's fixed G2P. Returns a str."""
+    """Phonemise Castilian Spanish with the project's fixed G2P. Returns a str."""
     return make_es_g2p()(text)[0]
+
+
+def mx_g2p(text):
+    """Phonemise Mexican Spanish (seseo + yeísmo). Returns a str."""
+    return make_mx_es_g2p()(text)[0]
 
 
 # ---------------------------------------------------------------------------
 # the real KPipeline path, patched
 # ---------------------------------------------------------------------------
 
-def make_pipeline(lang_code, model=True, repo_id=KOKORO_REPO_ID, **kw):
+def make_pipeline(lang_code, model=True, repo_id=KOKORO_REPO_ID, dialect=None, **kw):
     """A KPipeline whose .g2p is this project's patched G2P.
 
     Use this for BOTH generation and verification.  Verification through
@@ -490,7 +532,12 @@ def make_pipeline(lang_code, model=True, repo_id=KOKORO_REPO_ID, **kw):
     if lang_code == "j":
         pipe.g2p = make_ja_g2p()
     elif lang_code == "e":
-        pipe.g2p = make_es_g2p()
+        if dialect == "mx":
+            pipe.g2p = make_mx_es_g2p()
+        else:
+            pipe.g2p = make_es_g2p()
+    elif dialect is not None:
+        raise ValueError("dialect only applies to Spanish (lang_code='e')")
     return pipe
 
 

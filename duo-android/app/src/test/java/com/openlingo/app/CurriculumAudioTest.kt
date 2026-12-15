@@ -174,7 +174,7 @@ class CurriculumAudioTest {
     fun `every manifest clip exists matches its hash and declares the corpus text`() {
         val rows = readAudioManifest()
         assertTrue("audio manifest has no entries", rows.isNotEmpty())
-        assertTrue("manifest should cover deleted full vocabulary batch: ${rows.size}", rows.size >= 2500)
+        assertTrue("manifest should cover vocabulary, passages and Mexican audio: ${rows.size}", rows.size >= 5166)
         assertEquals(
             "duplicate manifest entries",
             rows.size,
@@ -194,7 +194,7 @@ class CurriculumAudioTest {
             }
         }
         rows.forEach { row ->
-            assertTrue("unsupported manifest lang ${row.lang}", row.lang in setOf("es", "ja"))
+            assertTrue("unsupported manifest lang ${row.lang}", row.lang in setOf("es", "es_mx", "ja"))
             assertTrue("manifest voice is empty for ${row.file}", row.voice.isNotBlank())
             val clip = File("src/main/assets/audio/${row.lang}/${row.file}")
             assertTrue("manifest clip missing from assets: ${row.lang}/${row.file}", clip.isFile)

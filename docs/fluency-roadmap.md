@@ -1,6 +1,6 @@
 # Fluency roadmap — what OpenLingo still needs
 
-Status snapshot: **v1.7.5 (versionCode 14)**, 286 tests / 28 classes passing, `:app:lintDebug` 0 errors.
+Status snapshot: **v1.7.5 (versionCode 14)**, 287 tests / 28 classes passing, `:app:lintDebug` 0 errors.
 
 This document is the working backlog for turning OpenLingo from a solid recognition and
 grammar trainer into an app that can actually help someone reach conversational fluency.
@@ -49,9 +49,9 @@ lemmas and are larger than the 2,500 minimum taught.
 
 | Metric | Current value |
 |---|---:|
-| Bundled audio clips | 2,979 (2,780 `es`, 199 `ja`) |
-| Audio bundle size | 25,184,795 bytes (`~24.0 MiB`) |
-| Audio manifest | 2,584 clips (2,500 vocabulary words + 84 reading passages, 32 kbps Opus) |
+| Bundled audio clips | 5,561 (2,780 `es`, 2,582 `es_mx`, 199 `ja`) |
+| Audio bundle size | 46,193,286 bytes (`~44.1 MiB`) |
+| Audio manifest | 5,166 clips (Spanish/Mexican words + passages, 32 kbps Opus) |
 | `audioSrc` declarations in curriculum source | 2,500 vocabulary word options plus existing challenge clips |
 | `LISTEN` challenge definitions in curriculum source | 102 |
 | Seeded challenges | 12,069 |
@@ -62,19 +62,20 @@ The 618/102 counts are source-level declarations before the derived Mexican cour
 applied; the mirror keeps clips only where text is unchanged and clears clips where text
 changed, falling back to device `es-MX` TTS.
 
-**Spanish vocabulary + reading passage audio shipped:** all **2,500 taught scope lemmas** (generated
-A1/A2 units 10–19 and B1 units 30–37) have bundled word clips generated on CUDA through
-`tools/g2p_fixes.make_pipeline()` and 32 kbps Opus by `duo-android/tools/audio/generate_audio.py`
-(plan `spanish_vocab.tsv`, files `vocab_<slug>.ogg`, manifest `audio_manifest.tsv`): 8,539,040 bytes,
-average 3,415 bytes, durations 0.35–1.85 s. All **84 Castilian graded reading passages** (25 A1, 25
-A2, 30 B1 visible, 4 B1 held-out) also have read-along clips (`spanish_passages.tsv`, files
-`passage_<id>.ogg`): 11,950,170 bytes, 49.7 audio minutes, and the STORY passage card now has a
-playback button with TTS fallback. `CurriculumAudioTest` validates manifest existence, SHA-256,
-declared text, generated vocabulary coverage and passage coverage. Still pending: example sentences
-(sentences not yet authored), Japanese N5/N4 audio/content, manual/legacy vocabulary outside the
-2,500 generated scope lemmas, and separate `es-MX` clips for changed Mexican Spanish words/passages
-(unchanged mirror content currently reuses the Castilian clips; changed mirror content falls back to
-device TTS).
+**Spanish + Mexican vocabulary and passage audio shipped:** all **2,500 taught scope lemmas** have
+bundled word clips in Castilian Spanish and a separate Mexican Spanish set; all **84 graded reading
+passages** have read-along clips in both courses (including the 18 changed words and 24 changed
+passages generated separately for Mexico). All new audio was generated on CUDA through
+`tools/g2p_fixes.make_pipeline()` and 32 kbps Opus by `duo-android/tools/audio/generate_audio.py`.
+Castilian plans: `spanish_vocab.tsv`, `spanish_passages.tsv`; Mexican plans: `spanish_mx.tsv`,
+`spanish_mx_changed.tsv`. Mexican audio uses `em_alex` with a new seseo + yeísmo G2P path
+(`mx_g2p`, covered by `tools/test_g2p_fixes.py`). Total bundle: 5,561 clips / 44.1 MiB;
+manifest `audio_manifest.tsv` has 5,166 rows. `CurriculumAudioTest` validates manifest existence,
+SHA-256, declared text, generated vocabulary and passage coverage; `LatinAmericanSpanishMirrorTest`
+asserts mirrored vocabulary/passages use `es_mx`. Still pending: example sentences (sentences not
+yet authored), Japanese N5/N4 audio/content, manual/legacy vocabulary outside the 2,500 generated
+scope lemmas, and native-speaker quality review of the Mexican voice (voice provenance and accent
+naturalness remain unverified).
 
 ### 1.5 What "fluency" requires beyond the current claims
 
@@ -142,7 +143,7 @@ exercise; a census/QA check verifies sentence coverage; no legacy out-of-scope I
 
 ### Gap 3 — Audio coverage is tiny and sentence-poor
 
-**Current:** 2,979 clips / 24.0 MiB across 12,069 challenges (all 2,500 taught Spanish vocabulary words and all 84 Castilian reading passages are covered); 618 challenge-level `audioSrc` declarations
+**Current:** 5,561 clips / 44.1 MiB across 12,069 challenges (all 2,500 taught Spanish words and 84 reading passages covered in Castilian and Mexican courses); 618 challenge-level `audioSrc` declarations
 and 102 `LISTEN` definitions in the source curriculum. Most audio depends on device TTS.
 The Mexican course uses device `es-MX` TTS wherever text changed. Reading passages have no
 audio. There is no speaking/listening audio bed beyond individual challenges.

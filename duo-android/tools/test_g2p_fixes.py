@@ -146,6 +146,28 @@ def main():
             check_no_theta(stem + " (full text)", full)
 
     print()
+    print("=== Mexican Spanish: seseo (no θ) and yeísmo (no ʎ) ===")
+    for t in ["gracias", "cocina", "ciudad", "diez", "vez", "cinco"]:
+        got = g2p_fixes.mx_g2p(t)
+        ok = "θ" not in got
+        _record(ok, "mx " + t, "θ present in %r" % got)
+        print("  [%s] mx %-31s -> %r" % ("PASS" if ok else "FAIL", t, got))
+    for t in ["llave", "ella", "calle", "llegar"]:
+        got = g2p_fixes.mx_g2p(t)
+        ok = "ʎ" not in got
+        _record(ok, "mx " + t, "ʎ present in %r" % got)
+        print("  [%s] mx %-31s -> %r" % ("PASS" if ok else "FAIL", t, got))
+
+    print()
+    print("=== Mexican Spanish pipeline uses the mx G2P ===")
+    mx_pipe = g2p_fixes.make_pipeline(lang_code="e", model=False, dialect="mx")
+    for t in ["gracias", "llave"]:
+        got = mx_pipe.g2p(t)[0]
+        ok = "θ" not in got and "ʎ" not in got
+        _record(ok, "mx pipeline " + t, "Castilian marker survived in %r" % got)
+        print("  [%s] mx pipe %-28s -> %r" % ("PASS" if ok else "FAIL", t, got))
+
+    print()
     print("=== Japanese: byte-identical before/after ===")
     for t, want in JA_EXPECTED.items():
         check_eq(t, g2p_fixes.jpn_g2p(t), want)

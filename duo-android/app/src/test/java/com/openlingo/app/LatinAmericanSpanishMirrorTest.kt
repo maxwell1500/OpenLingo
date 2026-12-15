@@ -91,6 +91,36 @@ class LatinAmericanSpanishMirrorTest {
     }
 
     @Test
+    fun `mirror vocabulary and reading passages use bundled mexican audio`() {
+        val vocabUnits = latin.filter {
+            it.unit.id in 1010..1019 || it.unit.id in 1030..1037
+        }
+        assertTrue("mirrored vocabulary units missing", vocabUnits.isNotEmpty())
+        val vocabOptions = vocabUnits.flatMap { payload ->
+            val ids = payload.lessons.filter { it.title.startsWith("Vocabulary:") }.map { it.id }.toSet()
+            val challenges = payload.challenges.filter { it.lessonId in ids }.map { it.id }.toSet()
+            payload.options.filter { it.challengeId in challenges }
+        }
+        assertTrue("mirrored vocabulary options missing", vocabOptions.isNotEmpty())
+        vocabOptions.forEach { option ->
+            val src = option.audioSrc
+            assertTrue(
+                "mirrored vocabulary option ${option.id} (${option.text}) lacks es_mx audio: $src",
+                src != null && src.startsWith("asset:///audio/es_mx/") && src.endsWith(".ogg"),
+            )
+        }
+        val passages = latin.flatMap { it.passages }
+        assertEquals("mirrored graded passage count", 84, passages.size)
+        passages.forEach { passage ->
+            val src = passage.audioSrc
+            assertTrue(
+                "mirrored passage ${passage.id} lacks es_mx audio: $src",
+                src != null && src.startsWith("asset:///audio/es_mx/") && src.endsWith(".ogg"),
+            )
+        }
+    }
+
+    @Test
     fun `mirror challenges never repeat an option text`() {
         val duplicates = mutableListOf<String>()
         latin.forEach { payload ->

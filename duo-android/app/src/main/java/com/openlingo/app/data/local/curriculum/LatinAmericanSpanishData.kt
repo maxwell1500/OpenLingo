@@ -26,6 +26,19 @@ object LatinAmericanSpanishData {
     const val PASSAGE_OFFSET = 20_000_000
     private const val UNIT_OFFSET = 1000
 
+    /**
+     * Word and passage clips exist for the Mexican course under audio/es_mx
+     * (seseo + yeísmo G2P); legacy challenge clips remain under audio/es.
+     */
+    private fun mxAudioSrc(src: String?): String? = src?.let {
+        val name = it.substringAfterLast("/")
+        if (name.startsWith("vocab_") || name.startsWith("passage_")) {
+            it.replaceFirst("asset:///audio/es/", "asset:///audio/es_mx/")
+        } else {
+            it
+        }
+    }
+
     val course: CourseEntity = CourseEntity(
         id = COURSE_ID,
         title = "Latin American Spanish",
@@ -85,7 +98,11 @@ object LatinAmericanSpanishData {
                 lessonId = passage.lessonId?.plus(LESSON_OFFSET),
                 title = newTitle,
                 body = newBody,
-                audioSrc = if (changed) null else passage.audioSrc,
+                audioSrc = if (changed) {
+                    "asset:///audio/es_mx/passage_${passage.id + PASSAGE_OFFSET}.ogg"
+                } else {
+                    mxAudioSrc(passage.audioSrc)
+                },
             )
         }
         val optionsByChallenge = source.options.groupBy { it.challengeId }
@@ -148,7 +165,12 @@ object LatinAmericanSpanishData {
                     text = text,
                     correct = correct,
                     romaji = if (changed) null else option.romaji,
-                    audioSrc = if (changed) null else option.audioSrc,
+                    audioSrc = when {
+                        !changed -> mxAudioSrc(option.audioSrc)
+                        option.audioSrc?.contains("/vocab_") == true ->
+                            vocabularyAudioSrc(text).replace("asset:///audio/es/", "asset:///audio/es_mx/")
+                        else -> null
+                    },
                     errorTag = tag,
                 )
             }
@@ -158,7 +180,7 @@ object LatinAmericanSpanishData {
                 newOptions.filter { it.correct }.map { it.text }
             val acceptedChanged = newAccepted != challenge.acceptedAnswers
             val questionChanged = newQuestion != challenge.question
-            val newAudio = if (questionChanged || correctChanged || acceptedChanged) null else challenge.audioSrc
+            val newAudio = if (questionChanged || correctChanged || acceptedChanged) null else mxAudioSrc(challenge.audioSrc)
             val newRomaji = if (questionChanged || correctChanged) null else challenge.romaji
             challenges += challenge.copy(
                 id = challenge.id + CHALLENGE_OFFSET,
