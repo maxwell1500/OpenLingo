@@ -198,7 +198,7 @@ object BaseCurriculumData {
                 option(id = 7400013, text = "fue", correct = false, errorTag = "WRONG_TENSE")
             }
         },
-    )
+    ).withLegacyIntroAudio()
 
     val japaneseBaseUnits: List<UnitPayload> = listOf(
         unit(id = 20, courseId = 2, title = "Unit 1: Hiragana & Greetings", description = "Learn essential Japanese sounds, daily greetings, and numbers", orderIndex = 0) {
@@ -474,5 +474,5 @@ object BaseCurriculumData {
                 option(id = 7401013, text = "読む", correct = false, errorTag = "WRONG_FORM")
             }
         },
-    )
+    ).withLegacyIntroAudio()
 }

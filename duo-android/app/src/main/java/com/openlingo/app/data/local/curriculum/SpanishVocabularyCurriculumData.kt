@@ -1194,5 +1194,5 @@ object SpanishVocabularyCurriculumData {
                 option(id = 1011903, text = "viví", correct = false, errorTag = "WRONG_TENSE")
             }
         },
-    )
+    ).withLegacyIntroAudio()
 }

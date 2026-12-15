@@ -282,7 +282,7 @@ object ExpandedCurriculumData {
                 option(id = 8000059, text = "estás", correct = false, errorTag = "WRONG_COPULA")
             }
         },
-    )
+    ).withLegacyIntroAudio()
     val japaneseExpandedUnits: List<UnitPayload> = listOf(
         unit(id = 22, courseId = 2, title = "Unit 3: Loanwords & Katakana", description = "Learn Katakana vocabulary: コーヒー, パン, テレビ, ホテル", orderIndex = 2) {
             lesson(id = 204, title = "Lesson 5: Café Katakana", orderIndex = 0)
@@ -449,5 +449,5 @@ object ExpandedCurriculumData {
                 option(id = 8100066, text = "見ました", correct = false, errorTag = "WRONG_TENSE")
             }
         },
-    )
+    ).withLegacyIntroAudio()
 }

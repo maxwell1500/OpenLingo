@@ -49,9 +49,9 @@ lemmas and are larger than the 2,500 minimum taught.
 
 | Metric | Current value |
 |---|---:|
-| Bundled audio clips | 5,561 (2,780 `es`, 2,582 `es_mx`, 199 `ja`) |
-| Audio bundle size | 46,193,286 bytes (`~44.1 MiB`) |
-| Audio manifest | 5,166 clips (Spanish/Mexican words + passages, 32 kbps Opus) |
+| Bundled audio clips | 5,585 (2,804 `es`, 2,582 `es_mx`, 199 `ja`) |
+| Audio bundle size | 46,277,130 bytes (`~44.1 MiB`) |
+| Audio manifest | 5,190 clips (Spanish/Mexican words + passages + 24 legacy INTRO clips, 32 kbps Opus) |
 | `audioSrc` declarations in curriculum source | 2,500 vocabulary word options plus existing challenge clips |
 | `LISTEN` challenge definitions in curriculum source | 102 |
 | Seeded challenges | 12,069 |
@@ -72,10 +72,11 @@ Castilian plans: `spanish_vocab.tsv`, `spanish_passages.tsv`; Mexican plans: `sp
 (`mx_g2p`, covered by `tools/test_g2p_fixes.py`). Total bundle: 5,561 clips / 44.1 MiB;
 manifest `audio_manifest.tsv` has 5,166 rows. `CurriculumAudioTest` validates manifest existence,
 SHA-256, declared text, generated vocabulary and passage coverage; `LatinAmericanSpanishMirrorTest`
-asserts mirrored vocabulary/passages use `es_mx`. Still pending: example sentences (sentences not
-yet authored), Japanese N5/N4 audio/content, manual/legacy vocabulary outside the 2,500 generated
-scope lemmas, and native-speaker quality review of the Mexican voice (voice provenance and accent
-naturalness remain unverified).
+asserts mirrored vocabulary/passages use `es_mx`. The 24 legacy/manual INTRO cards missing audio were
+also covered (`spanish_legacy_intro.tsv`, `legacy_<id>_<slug>.ogg`, attached via `LegacyIntroAudio.kt`).
+Still pending: example sentences (sentences not yet authored), Japanese N5/N4 audio/content, the rest of
+manual/legacy non-INTRO vocabulary, and native-speaker quality review of the Mexican voice (voice
+provenance and accent naturalness remain unverified).
 
 ### 1.5 What "fluency" requires beyond the current claims
 
@@ -143,7 +144,7 @@ exercise; a census/QA check verifies sentence coverage; no legacy out-of-scope I
 
 ### Gap 3 — Audio coverage is tiny and sentence-poor
 
-**Current:** 5,561 clips / 44.1 MiB across 12,069 challenges (all 2,500 taught Spanish words and 84 reading passages covered in Castilian and Mexican courses); 618 challenge-level `audioSrc` declarations
+**Current:** 5,585 clips / 44.1 MiB across 12,069 challenges (all 2,500 taught Spanish words, 84 reading passages and 24 legacy INTRO cards covered in Castilian/Mexican audio); 618 challenge-level `audioSrc` declarations
 and 102 `LISTEN` definitions in the source curriculum. Most audio depends on device TTS.
 The Mexican course uses device `es-MX` TTS wherever text changed. Reading passages have no
 audio. There is no speaking/listening audio bed beyond individual challenges.
