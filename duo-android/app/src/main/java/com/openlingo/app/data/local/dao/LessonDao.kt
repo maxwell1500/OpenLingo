@@ -56,6 +56,9 @@ interface LessonDao {
     @Query("SELECT * FROM challenge_options WHERE challengeId = :challengeId")
     suspend fun getOptionsForChallenge(challengeId: Int): List<ChallengeOptionEntity>
 
+    @Query("SELECT * FROM challenge_options WHERE challengeId IN (:challengeIds)")
+    suspend fun getOptionsForChallenges(challengeIds: List<Int>): List<ChallengeOptionEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertChallenges(challenges: List<ChallengeEntity>)
 

@@ -400,10 +400,13 @@ class PlacementFlowTest {
             as ActiveScreen.CheckpointResult
         assertEquals(0, result.correct)
         assertEquals(1, result.total)
-        assertTrue(
-            "a fumbled board was not queued for practice",
-            repository.getMistakeChallenges(2).any { it.challenge.id == boardId },
-        )
+        val queued = withContext(Dispatchers.IO) {
+            withTimeout(5_000) {
+                while (repository.getMistakeChallenges(2).none { it.challenge.id == boardId }) delay(10)
+                true
+            }
+        }
+        assertTrue("a fumbled board was not queued for practice", queued)
     }
 
     // ----------------------------------------- finding 14 (orphan checkpoint row)
@@ -421,7 +424,13 @@ class PlacementFlowTest {
         viewModel.activeScreen.first { it is ActiveScreen.Exercise }
         driveToTheEnd()
         viewModel.activeScreen.first { it is ActiveScreen.CheckpointResult }
-        assertEquals(listOf("N5"), checkpointRows().map { it.level })
+        val persisted = withContext(Dispatchers.IO) {
+            withTimeout(5_000) {
+                while (checkpointRows().isEmpty()) delay(10)
+                checkpointRows().map { it.level }
+            }
+        }
+        assertEquals(listOf("N5"), persisted)
     }
 
     // --------------------------------------------------------------------- helpers

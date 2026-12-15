@@ -245,11 +245,6 @@ internal fun ExerciseScreen(
             )
         },
     ) { padding ->
-        // shortcut: the out-of-hearts interstitial died with the hearts mechanic;
-        // the guard shell stays so this file's indentation needs no reflow.
-        if (false) {
-            // (retired interstitial)
-        } else {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -563,7 +558,6 @@ internal fun ExerciseScreen(
                 }
             }
             }
-        }
         }
     }
 }

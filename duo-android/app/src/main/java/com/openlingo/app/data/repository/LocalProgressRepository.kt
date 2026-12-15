@@ -212,13 +212,12 @@ class LocalProgressRepository(
     suspend fun getChallengesForLesson(lessonId: Int): List<ChallengeWithOptions> =
         withContext(Dispatchers.IO) {
             val challenges = lessonDao.getChallengesForLesson(lessonId)
+            val optionsByChallenge = loadOptionsByChallenge(challenges)
             challenges.map { challenge ->
-                val options = lessonDao.getOptionsForChallenge(challenge.id)
-                val isCompleted = challengeProgressDao.isChallengeCompleted(GUEST_USER_ID, challenge.id)
                 ChallengeWithOptions(
                     challenge = challenge,
-                    options = options,
-                    isCompleted = isCompleted,
+                    options = optionsByChallenge[challenge.id].orEmpty(),
+                    isCompleted = challengeProgressDao.isChallengeCompleted(GUEST_USER_ID, challenge.id),
                 )
             }
         }
@@ -241,13 +240,12 @@ class LocalProgressRepository(
             val sortedChallenges = challenges.sortedBy { challenge ->
                 statsMap[challenge.type.rawValue]?.accuracyPercent ?: 100
             }
+            val optionsByChallenge = loadOptionsByChallenge(sortedChallenges)
             sortedChallenges.map { challenge ->
-                val options = lessonDao.getOptionsForChallenge(challenge.id)
-                val isCompleted = challengeProgressDao.isChallengeCompleted(GUEST_USER_ID, challenge.id)
                 ChallengeWithOptions(
                     challenge = challenge,
-                    options = options,
-                    isCompleted = isCompleted,
+                    options = optionsByChallenge[challenge.id].orEmpty(),
+                    isCompleted = challengeProgressDao.isChallengeCompleted(GUEST_USER_ID, challenge.id),
                 )
             }
         }
@@ -359,25 +357,14 @@ class LocalProgressRepository(
                     )
                 }
             } else {
-                if (!isPractice) {
-                    // Record the miss for review — LISTEN mis-hears included.
-                    val challenge = lessonDao.getChallengeById(challengeId)
+                // Record the miss for review — LISTEN mis-hears and practice misses included.
+                if (challenge != null || !isPractice) {
                     mistakeDao.upsertMistake(
-                        com.openlingo.app.data.local.entities.MistakeEntity(
+                        MistakeEntity(
                             challengeId = challengeId,
                             lessonId = challenge?.lessonId ?: 0,
                         )
                     )
-                } else {
-                    // Practice mode: still record the miss so it stays in the queue.
-                    lessonDao.getChallengeById(challengeId)?.let { challenge ->
-                        mistakeDao.upsertMistake(
-                            com.openlingo.app.data.local.entities.MistakeEntity(
-                                challengeId = challengeId,
-                                lessonId = challenge.lessonId,
-                            )
-                        )
-                    }
                 }
                 AnswerResult.Incorrect
             }
@@ -672,10 +659,11 @@ class LocalProgressRepository(
     suspend fun getChallengesForUnits(unitIds: List<Int>): List<ChallengeWithOptions> =
         withContext(Dispatchers.IO) {
             val challenges = lessonDao.getChallengesForUnits(unitIds)
+            val optionsByChallenge = loadOptionsByChallenge(challenges)
             challenges.map { challenge ->
                 ChallengeWithOptions(
                     challenge = challenge,
-                    options = lessonDao.getOptionsForChallenge(challenge.id),
+                    options = optionsByChallenge[challenge.id].orEmpty(),
                     isCompleted = false,
                 )
             }
@@ -689,10 +677,12 @@ class LocalProgressRepository(
     suspend fun getChallengesWithOptionsByIds(ids: Collection<Int>): List<ChallengeWithOptions> =
         withContext(Dispatchers.IO) {
             if (ids.isEmpty()) return@withContext emptyList()
-            lessonDao.getChallengesByIds(ids.toList()).map { challenge ->
+            val challenges = lessonDao.getChallengesByIds(ids.toList())
+            val optionsByChallenge = loadOptionsByChallenge(challenges)
+            challenges.map { challenge ->
                 ChallengeWithOptions(
                     challenge = challenge,
-                    options = lessonDao.getOptionsForChallenge(challenge.id),
+                    options = optionsByChallenge[challenge.id].orEmpty(),
                     isCompleted = false,
                 )
             }
@@ -708,14 +698,25 @@ class LocalProgressRepository(
      */
     suspend fun getHeldOutChallengesForUnits(unitIds: List<Int>): List<ChallengeWithOptions> =
         withContext(Dispatchers.IO) {
-            lessonDao.getHeldOutChallengesForUnits(unitIds).map { challenge ->
+            val challenges = lessonDao.getHeldOutChallengesForUnits(unitIds)
+            val optionsByChallenge = loadOptionsByChallenge(challenges)
+            challenges.map { challenge ->
                 ChallengeWithOptions(
                     challenge = challenge,
-                    options = lessonDao.getOptionsForChallenge(challenge.id),
+                    options = optionsByChallenge[challenge.id].orEmpty(),
                     isCompleted = false,
                 )
             }
         }
+
+    /** One query for the options of [challenges], replacing one query per challenge. */
+    private suspend fun loadOptionsByChallenge(
+        challenges: List<ChallengeEntity>,
+    ): Map<Int, List<ChallengeOptionEntity>> {
+        if (challenges.isEmpty()) return emptyMap()
+        return lessonDao.getOptionsForChallenges(challenges.map { it.id })
+            .groupBy { it.challengeId }
+    }
 
     /**
      * Saves a checkpoint assessment score.
