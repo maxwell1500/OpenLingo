@@ -81,9 +81,11 @@ encodes mono 24 kHz Ogg Opus with ffmpeg, and updates `audio/audio_manifest.tsv`
 ```bash
 cd duo-android
 python tools/audio/generate_audio.py --input tools/audio/spanish_vocab.tsv --bitrate 32k
+python tools/audio/generate_audio.py --input tools/audio/spanish_passages.tsv --bitrate 32k
 ```
 
 `--limit N` is for a smoke test, `--force` overwrites an existing clip whose manifest text/voice no
 longer matches, and existing manifest rows for other batches are preserved. The current manifest covers
-all 2,500 taught Spanish scope lemmas (`spanish_vocab.tsv`, prefix `vocab_`); `CurriculumAudioTest`
-verifies the manifest hashes, declared text and coverage of every generated vocabulary option.
+all 2,500 taught Spanish scope lemmas (`spanish_vocab.tsv`, prefix `vocab_`) plus 84 Castilian
+reading passages (`spanish_passages.tsv`, prefix `passage_`). `CurriculumAudioTest` verifies the
+manifest hashes, declared text, and coverage of generated vocabulary options and reading passages.

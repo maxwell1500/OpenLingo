@@ -187,6 +187,12 @@ class CurriculumAudioTest {
                 optionTextsByPath.getOrPut(src.removePrefix("asset:///audio/")) { mutableListOf() } += option.text
             }
         }
+        allPayloads.flatMap { it.passages }.forEach { passage ->
+            val src = passage.audioSrc ?: return@forEach
+            if (src.startsWith("asset:///audio/")) {
+                optionTextsByPath.getOrPut(src.removePrefix("asset:///audio/")) { mutableListOf() } += passage.body
+            }
+        }
         rows.forEach { row ->
             assertTrue("unsupported manifest lang ${row.lang}", row.lang in setOf("es", "ja"))
             assertTrue("manifest voice is empty for ${row.file}", row.voice.isNotBlank())
@@ -248,6 +254,28 @@ class CurriculumAudioTest {
             }
         }
         assertTrue("all 2,500 taught scope lemmas should have INTRO cards, found $totalIntros", totalIntros >= 2500)
+    }
+
+    @Test
+    fun `every castilian reading passage carries a bundled clip`() {
+        val manifestByRef = readAudioManifest().associateBy { "${it.lang}/${it.file}" }
+        val passages = allPayloads.filter { it.unit.courseId == 1 }.flatMap { it.passages }
+        assertEquals("Castilian graded passage count", 84, passages.size)
+        val failures = passages.mapNotNull { passage ->
+            val src = passage.audioSrc
+            if (src == null || !src.startsWith("asset:///audio/") || !src.endsWith(".ogg")) {
+                "passage ${passage.id} has no bundled clip"
+            } else {
+                val ref = src.removePrefix("asset:///audio/")
+                val row = manifestByRef[ref]
+                when {
+                    row == null -> "passage ${passage.id} clip $ref is missing from the manifest"
+                    row.text != passage.body -> "passage ${passage.id} manifest text does not match its body"
+                    else -> null
+                }
+            }
+        }
+        assertEquals("Castilian reading passages missing or mismatched audio", emptyList<String>(), failures)
     }
 
 }

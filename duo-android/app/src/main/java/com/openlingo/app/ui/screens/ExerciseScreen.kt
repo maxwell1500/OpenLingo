@@ -332,6 +332,9 @@ internal fun ExerciseScreen(
                     }
                 }
             } else if (challenge.type == ChallengeType.STORY) {
+                val passage = exercise.currentChallenge.passage
+                val storyAudioSrc = passage?.audioSrc ?: challenge.audioSrc
+                val storyFallback = passage?.body ?: challenge.question
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(16.dp),
@@ -345,14 +348,13 @@ internal fun ExerciseScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(text = "STORY MODE", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color(0xFF8C6B1F))
-                            if (challenge.audioSrc != null) {
+                            if (storyAudioSrc != null || passage != null) {
                                 AudioSpeakerButton(
                                     size = 36.dp,
-                                    onClick = { challenge.audioSrc.let(playAtChosenSpeed) },
+                                    onClick = { onPlayVoice(storyAudioSrc ?: "", audioSpeed, storyFallback) },
                                 )
                             }
                         }
-                        val passage = exercise.currentChallenge.passage
                         if (passage != null) {
                             if (passage.title.isNotBlank()) {
                                 Text(

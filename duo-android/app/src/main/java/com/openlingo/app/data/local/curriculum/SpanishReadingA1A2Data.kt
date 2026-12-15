@@ -216,6 +216,7 @@ object SpanishReadingA1A2Data {
                 lessonId = lessonId,
                 title = spec.title,
                 body = spec.body,
+                audioSrc = readingPassageAudioSrc(spec.passageId),
                 orderIndex = readingIndex,
             )
             spec.questions.forEach { q ->

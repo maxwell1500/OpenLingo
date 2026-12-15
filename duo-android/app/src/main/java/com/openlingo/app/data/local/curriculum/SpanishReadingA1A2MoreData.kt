@@ -379,6 +379,7 @@ object SpanishReadingA1A2MoreData {
                         lessonId = lessonId,
                         title = spec.title,
                         body = spec.body,
+                        audioSrc = readingPassageAudioSrc(spec.passageId),
                         orderIndex = passageOrder++,
                     )
                     spec.questions.forEach { question ->

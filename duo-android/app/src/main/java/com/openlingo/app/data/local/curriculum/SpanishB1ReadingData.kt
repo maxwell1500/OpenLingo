@@ -372,6 +372,7 @@ object SpanishB1ReadingData {
                     lessonId = lessonId,
                     title = spec.title,
                     body = spec.body,
+                    audioSrc = readingPassageAudioSrc(spec.passageId),
                     orderIndex = passageOrder++,
                 )
                 spec.questions.forEach { question ->
@@ -415,6 +416,7 @@ object SpanishB1ReadingData {
                 lessonId = hostLessonId,
                 title = spec.title,
                 body = spec.body,
+                audioSrc = readingPassageAudioSrc(spec.passageId),
                 orderIndex = passageOrder++,
             )
             spec.questions.forEach { question ->
