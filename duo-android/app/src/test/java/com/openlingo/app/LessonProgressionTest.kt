@@ -226,7 +226,6 @@ class LessonProgressionTest {
         )
 
         startLesson()
-        val heartsBefore = repository.getUserProgressDirect()!!.hearts
 
         // 95010/95011 and 95012/95013 are the authored pairs; this is a wrong pair.
         repeat(3) {
@@ -237,9 +236,8 @@ class LessonProgressionTest {
             assertNull("a wrong pair must not end the board", screen.feedback)
         }
 
-        // Fumbling a board any number of times must not move the learner's
-        // profile at all — the old heart economy is gone for good.
-        assertEquals(heartsBefore, repository.getUserProgressDirect()!!.hearts)
+        // Fumbling a board any number of times must not end the session early.
+        assertTrue(viewModel.activeScreen.value is ActiveScreen.Exercise)
     }
 
     // --------------------------------------------------------------------- helpers

@@ -9,7 +9,6 @@ data class UserProgressEntity(
     val userName: String = "Guest",
     val userImageSrc: String = "/mascot.svg",
     val activeCourseId: Int = 1, // 1 = Spanish, 2 = Japanese
-    val hearts: Int = 5, // dormant since hearts removal; kept for backup/schema compatibility
     val points: Int = 0,
     val streak: Int = 1,
     val lastActiveDate: String = java.time.LocalDate.now().toString(),

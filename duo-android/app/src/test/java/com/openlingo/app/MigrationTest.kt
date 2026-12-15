@@ -21,8 +21,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * WI-08/WI-13: the 12 -> 13 -> 14 -> 15 upgrade, exercised against a real
- * on-disk database.
+ * WI-08/WI-13: the 12 -> 13 -> 14 -> 15 -> 16 -> 17 upgrade, exercised against a
+ * real on-disk database.
  *
  * The repository tests all use `Room.inMemoryDatabaseBuilder`, which creates the
  * current schema directly and therefore never runs a migration. A broken
@@ -36,8 +36,9 @@ import org.robolectric.annotation.Config
  *
  * Two fixtures, because the chain alone does not prove the last step: one
  * starts at v12 and walks the whole chain, and one starts at v14 - a database
- * that has already been through 12_13 and 13_14 - so MIGRATION_14_15 is executed
- * on its own against the exact schema a v14 install has.
+ * that has already been through 12_13 and 13_14 - so MIGRATION_14_15 onward is
+ * executed against the exact schema a v14 install has. The isolated fixtures
+ * below pin individual steps (12_13, 15_16, 16_17) without successors.
  *
  * Why not `MigrationTestHelper`: `@Database(exportSchema = false)` means there
  * are no exported schema JSONs for it to read a historical schema from, and
@@ -66,11 +67,12 @@ class MigrationTest {
     }
 
     /**
-     * The v12 schema: identical to the generated v15 `createAllTables` minus
+     * The v12 schema: identical to the generated `createAllTables` minus
      * `challenges.grammaticalFocus` / `ruleText` / `acceptedAnswers`,
      * `challenge_options.errorTag` (all added by MIGRATION_12_13),
      * `challenges.heldOut` (added by MIGRATION_13_14) and
-     * `user_progress.dailyQuestGoal` (added by MIGRATION_14_15).
+     * `user_progress.dailyQuestGoal` (added by MIGRATION_14_15). It still has
+     * `user_progress.hearts`, which only MIGRATION_16_17 drops.
      */
     private fun createV12Database() {
         val db = SQLiteDatabase.openOrCreateDatabase(dbFile, null)
@@ -104,7 +106,7 @@ class MigrationTest {
      * (`challenges.grammaticalFocus` / `ruleText` / `acceptedAnswers`,
      * `challenge_options.errorTag`) and MIGRATION_13_14 (`challenges.heldOut`)
      * add, and without `user_progress.dailyQuestGoal`. This is what a learner
-     * who installed the app at v14 is carrying when they take the v15 upgrade.
+     * who installed the app at v14 is carrying when they upgrade.
      *
      * The row values are illustrative, not corpus data: ids, names and dates are
      * invented to make the upgrade observable. They are kept honest about the
@@ -154,6 +156,69 @@ class MigrationTest {
             it.execSQL("INSERT INTO `challenge_progress` (`userId`,`challengeId`,`completed`,`synced`,`lastSynced`) VALUES ('guest_local', 1001, 1, 0, 112)")
             it.execSQL("INSERT INTO `challenge_progress` (`userId`,`challengeId`,`completed`,`synced`,`lastSynced`) VALUES ('guest_local', 1002, 1, 0, 113)")
             it.version = 15
+        }
+    }
+
+    /**
+     * Minimal v16 fixture for MIGRATION_16_17 in isolation: only `user_progress`
+     * exists, because the migration is run directly (no Room open, no schema
+     * validation of other tables). It carries the hearts column and one row.
+     */
+    private fun createV16Database() {
+        val db = SQLiteDatabase.openOrCreateDatabase(dbFile, null)
+        db.use {
+            it.execSQL("CREATE TABLE IF NOT EXISTS `user_progress` (`userId` TEXT NOT NULL, `userName` TEXT NOT NULL, `userImageSrc` TEXT NOT NULL, `activeCourseId` INTEGER NOT NULL, `hearts` INTEGER NOT NULL, `points` INTEGER NOT NULL, `streak` INTEGER NOT NULL, `lastActiveDate` TEXT NOT NULL, `showRomaji` INTEGER NOT NULL, `soundEnabled` INTEGER NOT NULL, `hapticsEnabled` INTEGER NOT NULL, `onboardingSeen` INTEGER NOT NULL, `brokenStreak` INTEGER NOT NULL, `themeAccent` TEXT NOT NULL, `themeMode` TEXT NOT NULL, `dailyQuestGoal` INTEGER NOT NULL, `lastSynced` INTEGER NOT NULL, PRIMARY KEY(`userId`))")
+            it.execSQL("INSERT INTO `user_progress` (`userId`,`userName`,`userImageSrc`,`activeCourseId`,`hearts`,`points`,`streak`,`lastActiveDate`,`showRomaji`,`soundEnabled`,`hapticsEnabled`,`onboardingSeen`,`brokenStreak`,`themeAccent`,`themeMode`,`dailyQuestGoal`,`lastSynced`) VALUES ('guest_local','Learner','',2,3,910,12,'2026-09-20',1,1,1,1,0,'PURPLE','DARK',100,222)")
+            it.version = 16
+        }
+    }
+
+    @Test
+    fun `MIGRATION_16_17 alone drops hearts and keeps the progress row`() {
+        createV16Database()
+        val helper = FrameworkSQLiteOpenHelperFactory().create(
+            SupportSQLiteOpenHelper.Configuration
+                .builder(ApplicationProvider.getApplicationContext())
+                .name(dbName)
+                .callback(
+                    object : SupportSQLiteOpenHelper.Callback(16) {
+                        override fun onCreate(db: SupportSQLiteDatabase) = Unit
+                        override fun onUpgrade(db: SupportSQLiteDatabase, oldVersion: Int, newVersion: Int) = Unit
+                    },
+                )
+                .build(),
+        )
+        val migrated = helper.writableDatabase
+        try {
+            OpenLingoDatabase.MIGRATION_16_17.migrate(migrated)
+
+            val columns = migrated.columnInfo("user_progress")
+            assertNull("hearts survived MIGRATION_16_17", columns["hearts"])
+            assertTrue("dailyQuestGoal was lost in MIGRATION_16_17", columns.containsKey("dailyQuestGoal"))
+
+            migrated.query("SELECT `userName`, `activeCourseId`, `points`, `streak`, `lastActiveDate`, `themeAccent`, `themeMode`, `dailyQuestGoal`, `lastSynced` FROM `user_progress` WHERE `userId` = 'guest_local'")
+                .use { cursor ->
+                    assertTrue("progress row was lost", cursor.moveToFirst())
+                    assertEquals("Learner", cursor.getString(0))
+                    assertEquals(2, cursor.getInt(1))
+                    assertEquals(910, cursor.getInt(2))
+                    assertEquals(12, cursor.getInt(3))
+                    assertEquals("2026-09-20", cursor.getString(4))
+                    assertEquals("PURPLE", cursor.getString(5))
+                    assertEquals("DARK", cursor.getString(6))
+                    assertEquals(100, cursor.getInt(7))
+                    assertEquals(222L, cursor.getLong(8))
+                }
+
+            // The recreated table is writable through the new schema.
+            migrated.execSQL("UPDATE `user_progress` SET `points` = 950 WHERE `userId` = 'guest_local'")
+            migrated.query("SELECT `points` FROM `user_progress` WHERE `userId` = 'guest_local'")
+                .use { cursor ->
+                    assertTrue(cursor.moveToFirst())
+                    assertEquals(950, cursor.getInt(0))
+                }
+        } finally {
+            helper.close()
         }
     }
 
@@ -210,7 +275,7 @@ class MigrationTest {
      * it were dropped from `addMigrations`, or if its column name drifted.
      */
     @Test
-    fun `a real v14 database upgrades to v16 and keeps the learner's data`() = runTest {
+    fun `a real v14 database upgrades to v17 and keeps the learner's data`() = runTest {
         createV14Database()
 
         val db = Room.databaseBuilder(
@@ -218,12 +283,20 @@ class MigrationTest {
             OpenLingoDatabase::class.java,
             dbName,
         )
-            .addMigrations(OpenLingoDatabase.MIGRATION_14_15, OpenLingoDatabase.MIGRATION_15_16)
+            .addMigrations(
+                OpenLingoDatabase.MIGRATION_14_15,
+                OpenLingoDatabase.MIGRATION_15_16,
+                OpenLingoDatabase.MIGRATION_16_17,
+            )
             .allowMainThreadQueries()
             .build()
 
         try {
-            assertEquals(16, db.openHelper.readableDatabase.version)
+            assertEquals(17, db.openHelper.readableDatabase.version)
+            assertNull(
+                "hearts column survived the upgrade",
+                db.openHelper.readableDatabase.columnInfo("user_progress")["hearts"],
+            )
 
             val progress = db.userProgressDao().getUserProgressDirect("guest_local")
             assertTrue("learner progress row was lost", progress != null)
@@ -391,7 +464,7 @@ class MigrationTest {
     }
 
     @Test
-    fun `a real v12 database upgrades to v16 and keeps the learner's data`() = runTest {
+    fun `a real v12 database upgrades to v17 and keeps the learner's data`() = runTest {
         createV12Database()
 
         // Opening runs MIGRATION_12_13, MIGRATION_13_14 then MIGRATION_14_15,
@@ -407,12 +480,13 @@ class MigrationTest {
                 OpenLingoDatabase.MIGRATION_13_14,
                 OpenLingoDatabase.MIGRATION_14_15,
                 OpenLingoDatabase.MIGRATION_15_16,
+                OpenLingoDatabase.MIGRATION_16_17,
             )
             .allowMainThreadQueries()
             .build()
 
         try {
-            assertEquals(16, db.openHelper.readableDatabase.version)
+            assertEquals(17, db.openHelper.readableDatabase.version)
 
             // Pre-upgrade rows survived the ALTER TABLE chain untouched.
             val challenge = db.lessonDao().getChallengeById(1001)

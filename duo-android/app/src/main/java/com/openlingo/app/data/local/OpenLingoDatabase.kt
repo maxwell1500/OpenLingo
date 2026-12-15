@@ -46,7 +46,7 @@ import com.openlingo.app.data.local.models.ChallengeType
         VocabScheduleEntity::class,
         ExerciseTypeStatsEntity::class,
     ],
-    version = 16,
+    version = 17,
     exportSchema = true,
 )
 abstract class OpenLingoDatabase : RoomDatabase() {
@@ -200,6 +200,43 @@ abstract class OpenLingoDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * Drops the retired hearts column. SQLite on minSdk 26 predates
+         * ALTER TABLE ... DROP COLUMN, so the table is recreated and the
+         * existing row copied across without it.
+         */
+        val MIGRATION_16_17 = object : Migration(16, 17) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `user_progress_new` (" +
+                        "`userId` TEXT NOT NULL, `userName` TEXT NOT NULL, " +
+                        "`userImageSrc` TEXT NOT NULL, `activeCourseId` INTEGER NOT NULL, " +
+                        "`points` INTEGER NOT NULL, `streak` INTEGER NOT NULL, " +
+                        "`lastActiveDate` TEXT NOT NULL, `showRomaji` INTEGER NOT NULL, " +
+                        "`soundEnabled` INTEGER NOT NULL, `hapticsEnabled` INTEGER NOT NULL, " +
+                        "`onboardingSeen` INTEGER NOT NULL, `brokenStreak` INTEGER NOT NULL, " +
+                        "`themeAccent` TEXT NOT NULL, `themeMode` TEXT NOT NULL, " +
+                        "`dailyQuestGoal` INTEGER NOT NULL, `lastSynced` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`userId`))"
+                )
+                db.execSQL(
+                    "INSERT INTO `user_progress_new` (" +
+                        "`userId`, `userName`, `userImageSrc`, `activeCourseId`, " +
+                        "`points`, `streak`, `lastActiveDate`, `showRomaji`, " +
+                        "`soundEnabled`, `hapticsEnabled`, `onboardingSeen`, " +
+                        "`brokenStreak`, `themeAccent`, `themeMode`, " +
+                        "`dailyQuestGoal`, `lastSynced`) " +
+                        "SELECT `userId`, `userName`, `userImageSrc`, `activeCourseId`, " +
+                        "`points`, `streak`, `lastActiveDate`, `showRomaji`, " +
+                        "`soundEnabled`, `hapticsEnabled`, `onboardingSeen`, " +
+                        "`brokenStreak`, `themeAccent`, `themeMode`, " +
+                        "`dailyQuestGoal`, `lastSynced` FROM `user_progress`"
+                )
+                db.execSQL("DROP TABLE `user_progress`")
+                db.execSQL("ALTER TABLE `user_progress_new` RENAME TO `user_progress`")
+            }
+        }
+
         @TypeConverter
         @JvmStatic
         fun fromChallengeType(type: ChallengeType): String = type.rawValue
@@ -215,7 +252,7 @@ abstract class OpenLingoDatabase : RoomDatabase() {
                     OpenLingoDatabase::class.java,
                     "openlingo_local.db",
                 )
-                    .addMigrations(MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16)
+                    .addMigrations(MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16, MIGRATION_16_17)
                     .build()
                     .also { INSTANCE = it }
             }

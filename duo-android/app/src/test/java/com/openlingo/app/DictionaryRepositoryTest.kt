@@ -216,7 +216,7 @@ class DictionaryRepositoryTest {
     /**
      * A definition sheet is a study surface. Loading the index must not queue a
      * mistake, mark a challenge done, or move an exercise-type statistic —
-     * otherwise looking a word up would cost the learner a heart.
+     * otherwise looking a word up would count as a wrong answer.
      */
     @Test
     fun `building the dictionary writes nothing to the lesson tables`() = runTest {

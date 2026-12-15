@@ -315,7 +315,6 @@ class LocalProgressRepositoryTest {
 
         val user = db.userProgressDao().getUserProgressDirect("guest_local")
         assertEquals(0, user?.points)
-        assertEquals(5, user?.hearts)
         assertEquals(1, user?.streak)
         assertTrue(
             db.challengeProgressDao().getCompletedChallengeIdsDirect("guest_local").isEmpty(),
@@ -449,7 +448,6 @@ class LocalProgressRepositoryTest {
         val result = repository.importBackupJson(json)
         assertTrue(result.isSuccess)
         assertEquals(10, db.userProgressDao().getUserProgressDirect("guest_local")?.points)
-        assertEquals(5, db.userProgressDao().getUserProgressDirect("guest_local")?.hearts)
         // ...and the import has to put their chosen goal back, or restoring a
         // backup silently rewrites the quest they set.
         assertEquals(50, repository.getDailyQuestGoalDirect())
@@ -541,14 +539,12 @@ class LocalProgressRepositoryTest {
     }
 
     @Test
-    fun `wrong answer records an SRS mistake without touching hearts`() = runTest {
+    fun `wrong answer records an SRS mistake`() = runTest {
         repository.initializeIfNeeded()
 
-        val heartsBefore = db.userProgressDao().getUserProgressDirect("guest_local")!!.hearts
         val result = repository.submitAnswer(challengeId = 2001, isCorrect = false)
 
         assertTrue(result is AnswerResult.Incorrect)
-        assertEquals(heartsBefore, db.userProgressDao().getUserProgressDirect("guest_local")?.hearts)
         repository.getMistakes(2).test {
             val mistakes = awaitItem()
             assertTrue(mistakes.any { it.challengeId == 2001 })
@@ -617,18 +613,15 @@ class LocalProgressRepositoryTest {
     }
 
     @Test
-    fun `missed day resets streak to one but leaves hearts alone`() = runTest {
+    fun `missed day resets streak to one`() = runTest {
         repository.initializeIfNeeded()
         val userDao = db.userProgressDao()
         userDao.updateStreak("guest_local", 9, LocalDate.now().minusDays(2).toString())
-        userDao.upsertUserProgress(userDao.getUserProgressDirect("guest_local")!!.copy(hearts = 2))
 
         repository.refreshDailyState()
 
         val user = userDao.getUserProgressDirect("guest_local")
         assertEquals(1, user?.streak)
-        // The daily reset used to top hearts back up; it no longer touches them.
-        assertEquals(2, user?.hearts)
     }
 
     @Test
@@ -645,7 +638,7 @@ class LocalProgressRepositoryTest {
     }
 
     @Test
-    fun `submitting incorrect answer to LISTEN challenge does not deduct hearts`() = runTest {
+    fun `submitting incorrect answer to LISTEN challenge still records a mistake`() = runTest {
         repository.initializeIfNeeded()
 
         // Insert a LISTEN challenge into a Spanish lesson
@@ -662,11 +655,9 @@ class LocalProgressRepositoryTest {
             )
         )
 
-        val heartsBefore = db.userProgressDao().getUserProgressDirect("guest_local")!!.hearts
         val result = repository.submitAnswer(challengeId = challengeId, isCorrect = false)
 
         assertTrue(result is AnswerResult.Incorrect)
-        assertEquals(heartsBefore, db.userProgressDao().getUserProgressDirect("guest_local")!!.hearts)
         // The mistake is still recorded for review
         repository.getMistakes(1).test {
             val mistakes = awaitItem()
@@ -722,8 +713,8 @@ class LocalProgressRepositoryTest {
         val completedBefore = db.challengeProgressDao()
             .getCompletedChallengeIdsDirect("guest_local").toSet()
 
-        val bad = """{"version":2,"userProgress":{"points":999,"hearts":-1,"streak":9,"lastActiveDate":"2026-09-01"},"completedChallengeIds":[9999]}"""
-        assertTrue("invalid hearts must be rejected", repository.importBackupJson(bad).isFailure)
+        val bad = """{"version":2,"userProgress":{"points":999,"streak":0,"lastActiveDate":"2026-09-01"},"completedChallengeIds":[9999]}"""
+        assertTrue("invalid streak must be rejected", repository.importBackupJson(bad).isFailure)
 
         assertEquals(pointsBefore, repository.getUserProgressDirect()!!.points)
         assertEquals(

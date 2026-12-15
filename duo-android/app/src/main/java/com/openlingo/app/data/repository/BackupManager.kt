@@ -47,7 +47,6 @@ internal class BackupManager(
         val userBackup = user?.let {
             UserProgressBackup(
                 points = it.points,
-                hearts = it.hearts,
                 streak = it.streak,
                 lastActiveDate = it.lastActiveDate,
                 showRomaji = it.showRomaji,
@@ -117,9 +116,6 @@ internal class BackupManager(
             require(jsonString.length <= 5_000_000) { "backup too large" }
             val backup = BackupJson.format.decodeFromString(OpenLingoBackup.serializer(), jsonString)
             val progress = backup.userProgress
-            require(progress == null || progress.hearts in 0..LocalProgressRepository.MAX_HEARTS) {
-                "backup hearts must be between 0 and ${LocalProgressRepository.MAX_HEARTS}"
-            }
             require((progress?.points ?: 0) >= 0) { "backup points cannot be negative" }
             require((progress?.streak ?: 1) > 0) { "backup streak must be positive" }
             require(progress == null || progress.dailyQuestGoal in LocalProgressRepository.DAILY_QUEST_XP_OPTIONS) {
@@ -146,7 +142,6 @@ internal class BackupManager(
                         userId = GUEST_USER_ID,
                         userName = u.userName ?: current?.userName ?: "Guest Learner",
                         activeCourseId = u.activeCourseId,
-                        hearts = u.hearts,
                         points = u.points,
                         streak = u.streak,
                         lastActiveDate = u.lastActiveDate,

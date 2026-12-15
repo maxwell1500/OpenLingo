@@ -82,8 +82,6 @@ class LocalProgressRepository(
 
     companion object {
         const val GUEST_USER_ID = "guest_local"
-        /** Legacy backup-format bound only; the hearts mechanic is gone. */
-        const val MAX_HEARTS = 5
         const val POINTS_PER_CHALLENGE = 10
         /**
          * The daily XP target a learner gets before choosing one: the value the

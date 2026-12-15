@@ -14,7 +14,7 @@ State flows in one direction:
 │  MainViewModel ──── reads ──── LocalProgressRepository     │
 │                                  │  (suspend / Flow ops)    │
 │                                  ▼                          │
-│                      OpenLingoDatabase (Room v16)          │
+│                      OpenLingoDatabase (Room v17)          │
 │     courses · units · lessons · challenges ·               │
 │     challenge_options · user_progress ·                    │
 │     challenge_progress · character_mastery ·               │
@@ -25,7 +25,7 @@ State flows in one direction:
 
 `OpenLingoApplication.onCreate` initializes the repository (seed + day rollover), arms the `AlarmManager` midnight reset and the 7 PM reminder, and refreshes the widget on resume.
 
-## 2. Persistence (Room v16)
+## 2. Persistence (Room v17)
 
 `OpenLingoDatabase` (`openlingo_local.db`) exposes thirteen tables:
 
@@ -36,7 +36,7 @@ State flows in one direction:
 | `lessons` | `LessonEntity` | 98 lessons, ordered within a unit |
 | `challenges` | `ChallengeEntity` | 901 challenges (`SELECT`, `ASSIST`, `WORD_BANK`, `LISTEN`, `MATCH_PAIRS`, `STORY`, `CONJUGATE`, `FILL_BLANK`, `INTRO`), each with an optional `audioSrc` plus optional grammar columns (`grammaticalFocus`, `ruleText`, `acceptedAnswers`) and a `heldOut` flag that keeps an item off the lesson path so only a checkpoint can reach it |
 | `challenge_options` | `ChallengeOptionEntity` | Choices/word-bank fragments with `correct` flags, optional romaji and audio |
-| `user_progress` | `UserProgressEntity` | Single local guest profile (`guest_local`): points, dormant `hearts`, streak, `brokenStreak`, `activeCourseId`, sound/haptics/romaji settings, `themeAccent`, `themeMode`, `dailyQuestGoal` |
+| `user_progress` | `UserProgressEntity` | Single local guest profile (`guest_local`): points, streak, `brokenStreak`, `activeCourseId`, sound/haptics/romaji settings, `themeAccent`, `themeMode`, `dailyQuestGoal` |
 | `challenge_progress` | `ChallengeProgressEntity` | Per-challenge completion for the guest user |
 | `character_mastery` | `CharacterMasteryEntity` | Kana tracing progress: attempts + `masteredAt` per character and script |
 | `mistakes` | `MistakeEntity` | Wrong answers awaiting review, one row per challenge |
@@ -97,7 +97,7 @@ References to `CurriculumIntegrityTest` in the file notes above are historical; 
 ## 5. Progress model
 
 - **Points**: 10 XP per correct challenge (`POINTS_PER_CHALLENGE`), +5 perfect-lesson bonus (`PERFECT_BONUS`).
-- **Hearts removed**: a wrong answer only queues the challenge in the mistake review list. The `user_progress.hearts` column and `UserProgressBackup.hearts` field remain dormant solely so existing saves and old backups still round-trip; `BackupManager` validates the field and nothing else reads or writes it.
+- **Hearts removed**: a wrong answer only queues the challenge in the mistake review list. `MIGRATION_16_17` recreated `user_progress` without the `hearts` column (table copy, since SQLite on minSdk 26 predates `DROP COLUMN`), and the backup model no longer carries the field — old backups with a `hearts` key still import because `BackupJson` ignores unknown keys.
 - **Streaks**: maintained per calendar day from `lastActiveDate`. Missing a full day stashes the old streak in `brokenStreak` and resets to 1; completing a lesson while `brokenStreak > 0` repairs it (streak repair).
 - **Daily activity**: XP is recorded per day in `daily_activity`; the daily quest is a per-learner goal read straight from that table. The target is `user_progress.dailyQuestGoal` (default 30) and is set in Settings from `DAILY_QUEST_XP_OPTIONS` — 10 / 20 / 30 / 50 / 100 XP; `DAILY_QUEST_XP` survives only as the default for a row that has never set one.
 
@@ -108,7 +108,7 @@ There is no account system and no sync service. Progress moves between devices v
 - `OpenLingoBackup` (`data/local/models/OpenLingoBackup.kt`, KotlinX Serialization) with exactly these fields:
   - `version: Int` (currently 2)
   - `exportedAt: Long`
-  - `userProgress: UserProgressBackup?` — `points`, `hearts`, `streak`, `lastActiveDate`, `showRomaji`, `soundEnabled`, `hapticsEnabled`, `themeAccent`, `themeMode`, `dailyQuestGoal`
+  - `userProgress: UserProgressBackup?` — `points`, `streak`, `lastActiveDate`, `showRomaji`, `soundEnabled`, `hapticsEnabled`, `themeAccent`, `themeMode`, `dailyQuestGoal`
   - `completedChallengeIds: List<Int>`
   - `characterMastery: List<CharacterMasteryBackup>` — `character`, `script`, `attempts`, `masteredAt`
   - `mistakes: List<MistakeBackup>` — `challengeId`, `lessonId`, `timestamp`
@@ -136,12 +136,12 @@ All alarms are local `AlarmManager` `RTC_WAKEUP` intents — no FCM, no network:
 
 ## 10. Tests
 
-The test suite is pure JVM — Robolectric, so no emulator — across 24 classes and 262 tests (0 failures). Android Lint (`:app:lintDebug`, 0 errors) runs in CI alongside the tests. Most classes use `Room.inMemoryDatabaseBuilder`, which builds the current schema directly and never runs a migration; `MigrationTest` instead writes real on-disk v12 and v14 database files and opens them through Room, so the migrations are exercised against a real upgrade:
+The test suite is pure JVM — Robolectric, so no emulator — across 24 classes and 263 tests (0 failures). Android Lint (`:app:lintDebug`, 0 errors) runs in CI alongside the tests. Most classes use `Room.inMemoryDatabaseBuilder`, which builds the current schema directly and never runs a migration; `MigrationTest` instead writes real on-disk v12 and v14 database files and opens them through Room, so the migrations are exercised against a real upgrade:
 
 - `CurriculumStructureTest`, `CurriculumIntroTest`, `CurriculumGrammarTest`, `CurriculumAudioTest`, `CurriculumHeldOutTest` — the split successors of the old kitchen-sink integrity test: global ID uniqueness, foreign keys, contiguous order indexes, answerability, INTRO-before-grading, grammar tags, audio existence, and per-level held-out pools.
-- `LocalProgressRepositoryTest` — seeding, day rollover, streaks/repair, dormant hearts column, backup export/import, transactional restore, FSRS card creation/dedupe/live due state.
+- `LocalProgressRepositoryTest` — seeding, day rollover, streaks/repair, backup export/import, transactional restore, FSRS card creation/dedupe/live due state.
 - `AchievementsTest` — achievement unlock logic.
-- `MigrationTest` — real on-disk upgrades: v12 → v16 through the whole chain, `MIGRATION_14_15` alone from v14, `MIGRATION_15_16` alone from v15 (duplicate collapse + unique index), and `MIGRATION_12_13` alone from v12.
+- `MigrationTest` — real on-disk upgrades: v12 → v17 through the whole chain, `MIGRATION_12_13` alone from v12, `MIGRATION_15_16` alone from v15 (duplicate collapse + unique index), `MIGRATION_16_17` alone from v16 (hearts column dropped, row preserved), and the v14 → v17 chain.
 - `DictionaryIndexTest`, `DictionaryRepositoryTest` — the offline dictionary's index and its database-backed lookups.
 - `UnitVocabularyIndexTest` — the per-unit vocabulary list joined to `vocab_schedule`.
 - `FsrsSchedulerTest`, `LessonProgressionTest`, `PlacementFlowTest` — scheduling weights, lesson/retry flow, and placement/checkpoint isolation.

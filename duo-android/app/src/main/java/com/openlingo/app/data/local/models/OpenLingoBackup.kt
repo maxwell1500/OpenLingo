@@ -20,7 +20,6 @@ data class OpenLingoBackup(
 @Serializable
 data class UserProgressBackup(
     val points: Int = 0,
-    val hearts: Int = 5,
     val streak: Int = 1,
     val lastActiveDate: String,
     val showRomaji: Boolean = true,
