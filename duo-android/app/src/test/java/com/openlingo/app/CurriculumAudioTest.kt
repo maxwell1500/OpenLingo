@@ -174,6 +174,7 @@ class CurriculumAudioTest {
     fun `every manifest clip exists matches its hash and declares the corpus text`() {
         val rows = readAudioManifest()
         assertTrue("audio manifest has no entries", rows.isNotEmpty())
+        assertTrue("manifest should cover deleted full vocabulary batch: ${rows.size}", rows.size >= 2500)
         assertEquals(
             "duplicate manifest entries",
             rows.size,
@@ -206,40 +207,47 @@ class CurriculumAudioTest {
     }
 
     @Test
-    fun `pilot unit 13 vocabulary carries bundled clips for every word`() {
-        val unit = allPayloads.single { it.unit.courseId == 1 && it.unit.id == 13 }
-        val vocabLessonIds = unit.lessons
-            .filter { it.title.startsWith("Vocabulary:") }
-            .map { it.id }
-            .toSet()
-        val vocabChallenges = unit.challenges.filter { it.lessonId in vocabLessonIds }
-        val intros = vocabChallenges.filter { it.type == ChallengeType.INTRO }
-        val selects = vocabChallenges.filter { it.type == ChallengeType.SELECT }
-        assertEquals("pilot vocab INTRO count", 93, intros.size)
-        assertTrue("pilot vocab SELECT challenges missing", selects.isNotEmpty())
-        val optionsByChallenge = unit.options.groupBy { it.challengeId }
+    fun `generated vocabulary units carry bundled clips for every word`() {
         val manifestRefs = readAudioManifest().map { "${it.lang}/${it.file}" }.toSet()
+        var totalIntros = 0
+        val vocabUnits = allPayloads.filter {
+            it.unit.courseId == 1 && (it.unit.id in 10..19 || it.unit.id in 30..37)
+        }
+        assertTrue("no Spanish vocabulary units found", vocabUnits.isNotEmpty())
+        vocabUnits.forEach { unit ->
+            val vocabLessonIds = unit.lessons
+                .filter { it.title.startsWith("Vocabulary:") }
+                .map { it.id }
+                .toSet()
+            val vocabChallenges = unit.challenges.filter { it.lessonId in vocabLessonIds }
+            val intros = vocabChallenges.filter { it.type == ChallengeType.INTRO }
+            val selects = vocabChallenges.filter { it.type == ChallengeType.SELECT }
+            totalIntros += intros.size
+            assertTrue("unit ${unit.unit.id} has vocabulary lessons but no SELECT challenges", selects.isNotEmpty())
+            val optionsByChallenge = unit.options.groupBy { it.challengeId }
 
-        fun assertBundled(challengeId: Int, option: com.openlingo.app.data.local.entities.ChallengeOptionEntity) {
-            val src = option.audioSrc
-            assertTrue(
-                "vocabulary option ${option.id} (${option.text}) in challenge $challengeId has no bundled clip",
-                src != null && src.startsWith("asset:///audio/") && src.endsWith(".ogg"),
-            )
-            val ref = src!!.removePrefix("asset:///audio/")
-            assertTrue("$ref is not declared in the audio manifest", ref in manifestRefs)
-        }
+            fun assertBundled(challengeId: Int, option: com.openlingo.app.data.local.entities.ChallengeOptionEntity) {
+                val src = option.audioSrc
+                assertTrue(
+                    "vocabulary option ${option.id} (${option.text}) in unit ${unit.unit.id} challenge $challengeId has no bundled clip",
+                    src != null && src.startsWith("asset:///audio/") && src.endsWith(".ogg"),
+                )
+                val ref = src!!.removePrefix("asset:///audio/")
+                assertTrue("$ref is not declared in the audio manifest", ref in manifestRefs)
+            }
 
-        intros.forEach { challenge ->
-            val options = optionsByChallenge[challenge.id].orEmpty()
-            assertEquals("INTRO ${challenge.id} should have one option", 1, options.size)
-            assertBundled(challenge.id, options.first())
+            intros.forEach { challenge ->
+                val options = optionsByChallenge[challenge.id].orEmpty()
+                assertEquals("INTRO ${challenge.id} should have one option", 1, options.size)
+                assertBundled(challenge.id, options.first())
+            }
+            selects.forEach { challenge ->
+                val options = optionsByChallenge[challenge.id].orEmpty()
+                assertTrue("SELECT ${challenge.id} has no options", options.isNotEmpty())
+                options.forEach { assertBundled(challenge.id, it) }
+            }
         }
-        selects.forEach { challenge ->
-            val options = optionsByChallenge[challenge.id].orEmpty()
-            assertTrue("SELECT ${challenge.id} has no options", options.isNotEmpty())
-            options.forEach { assertBundled(challenge.id, it) }
-        }
+        assertTrue("all 2,500 taught scope lemmas should have INTRO cards, found $totalIntros", totalIntros >= 2500)
     }
 
 }

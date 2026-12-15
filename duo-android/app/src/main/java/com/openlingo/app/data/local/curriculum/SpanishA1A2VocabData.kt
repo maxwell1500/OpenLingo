@@ -4,7 +4,6 @@ import com.openlingo.app.data.local.entities.ChallengeEntity
 import com.openlingo.app.data.local.entities.ChallengeOptionEntity
 import com.openlingo.app.data.local.entities.LessonEntity
 import com.openlingo.app.data.local.models.ChallengeType
-import java.text.Normalizer
 import java.util.Locale
 
 /**
@@ -1282,7 +1281,7 @@ zumo|juice|noun
                         challengeId = introChallenge,
                         text = word.lemma,
                         correct = true,
-                        audioSrc = pilotAudioSrc(unitId, word.lemma),
+                        audioSrc = vocabularyAudioSrc(word.lemma),
                     )
                 }
                 chunk.forEachIndexed { index, word ->
@@ -1311,7 +1310,7 @@ zumo|juice|noun
                             challengeId = challenge,
                             text = choice.lemma,
                             correct = correct,
-                            audioSrc = pilotAudioSrc(unitId, choice.lemma),
+                            audioSrc = vocabularyAudioSrc(choice.lemma),
                         )
                     }
                 }
@@ -1319,25 +1318,6 @@ zumo|juice|noun
             result += ReadingUnitPayload(unitId, lessons, emptyList(), challenges, options)
         }
         result
-    }
-
-    /**
-     * Pilot batch: unit 13 vocabulary reads bundled clips. Every other unit
-     * still falls back to platform TTS until its audio batch lands.
-     */
-    private const val PILOT_AUDIO_UNIT = 13
-
-    private fun pilotAudioSrc(unitId: Int, lemma: String): String? =
-        if (unitId == PILOT_AUDIO_UNIT) "asset:///audio/es/${audioSlug(lemma)}.ogg" else null
-
-    private fun audioSlug(lemma: String): String {
-        val decomposed = Normalizer.normalize(lemma.lowercase(Locale.ROOT), Normalizer.Form.NFD)
-        val stripped = buildString {
-            decomposed.forEach { c ->
-                if (Character.getType(c) != Character.NON_SPACING_MARK.toInt()) append(c)
-            }
-        }
-        return stripped.replace(Regex("[^a-z0-9]+"), "_").trim('_')
     }
 
     private fun chunkLessons(words: List<ScopeWord>): List<List<ScopeWord>> {

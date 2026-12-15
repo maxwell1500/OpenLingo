@@ -1369,6 +1369,7 @@ salario|salary|noun
                         challengeId = intro,
                         text = word.lemma,
                         correct = true,
+                        audioSrc = vocabularyAudioSrc(word.lemma),
                     )
                 }
                 chunk.forEachIndexed { index, word ->
@@ -1397,6 +1398,7 @@ salario|salary|noun
                             challengeId = challenge,
                             text = choice.lemma,
                             correct = correct,
+                            audioSrc = vocabularyAudioSrc(choice.lemma),
                         )
                     }
                 }
