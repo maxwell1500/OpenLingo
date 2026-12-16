@@ -33,6 +33,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 @Composable
 internal fun ExerciseBottomBar(
     feedback: FeedbackState?,
+    correctAnswerFallback: String? = null,
     hasSelection: Boolean,
     isIntro: Boolean = false,
     onCheck: () -> Unit,
@@ -115,6 +116,9 @@ internal fun ExerciseBottomBar(
                     }
                 }
                 is FeedbackState.Incorrect -> {
+                    val visibleAnswer = feedback.correctAnswer.takeIf { it.isNotBlank() }
+                        ?: correctAnswerFallback?.takeIf { it.isNotBlank() }
+                        ?: "Answer unavailable — please report this question."
                     androidx.compose.animation.AnimatedVisibility(
                         visible = true,
                         enter = scaleIn(animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy)) + fadeIn(),
@@ -128,17 +132,24 @@ internal fun ExerciseBottomBar(
                         // column has to wrap rather than push the ✕ off-screen.
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Correct answer:",
+                                text = "Correct answer",
                                 fontWeight = FontWeight.Bold,
                                 color = Color(0xFFC0392B),
                                 fontSize = 16.sp,
                             )
-                            Text(
-                                text = feedback.correctAnswer,
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
+                            Surface(
+                                shape = RoundedCornerShape(10.dp),
+                                color = Color(0xFFDDF4DD),
+                                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF2E9E6B)),
+                            ) {
+                                Text(
+                                    text = visibleAnswer,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                    fontSize = 17.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color(0xFF1B5E20),
+                                )
+                            }
                             // WI-09: the error-specific sentence first — the
                             // rule the *picked* answer broke, derived from that
                             // option's errorTag and the challenge's focus. It

@@ -1,6 +1,6 @@
 # Fluency roadmap — what OpenLingo still needs
 
-Status snapshot: **v1.8.3 (versionCode 18)**, 315 tests / 37 classes passing, `:app:lintDebug` 0 errors.
+Status snapshot: **v1.8.4 (versionCode 19)**, 319 tests / 38 classes passing, `:app:lintDebug` 0 errors.
 
 This document is the working backlog for turning OpenLingo from a solid recognition and
 grammar trainer into an app that can actually help someone reach conversational fluency.
@@ -41,7 +41,7 @@ lemmas and are larger than the 2,500 minimum taught.
 - No audio for reading passages, vocabulary example sentences or dialogues.
 - No skill-based checkpoints (listening, speaking, writing).
 - No Japanese automated QA (LanguageTool has no Japanese) and no Japanese reading content.
-- No native-speaker review for Spanish, Mexican Spanish or Japanese.
+- No native-speaker audit by design; validation comes from automated gates plus user-reported corrections.
 - No content beyond B1 Spanish / N4 Japanese, so no path from "independent user" to
   comfortable everyday fluency.
 
@@ -252,7 +252,7 @@ grading tests cover accents, alternatives and common mistakes.
 **Done when:** a level checkpoint samples all four skills and a learner's pass/fail is based
 on those skills, not only held-out grammar.
 
-### Gap 8 — No native-speaker review
+### Gap 8 — No native-speaker audit (automated validation + user reviews)
 
 **Current:** automated gates (LanguageTool, spaCy coverage, embeddings triage, mirror tests)
 are in place, but no native speaker has reviewed Spanish, Mexican Spanish or Japanese, and
@@ -391,8 +391,7 @@ A release can claim a level/skill only when:
 4. Audio manifest coverage for the agreed tier is 100% and hashes match.
 5. The APK stays within an explicit size budget and works offline with no TTS voice
    installed (fallback paths tested).
-6. Store/README claims match tested content and explicitly state whether native review has
-   been done.
+6. Store/README claims match tested content and state that validation is automated plus user reviews, not a native audit.
 
 Metrics to track over time: taught lemmas vs target, passage count/size, percentage of
 taught lemmas with example sentences, audio manifest coverage, APK size, listening/speaking/
@@ -409,8 +408,7 @@ writing exercise count, skill-checkpoint coverage, and native-review status per 
   Spanish; otherwise budget for another voice or recordings.
 - **Device TTS inconsistency.** Not a substitute for core audio; test devices with no
   offline TTS voices.
-- **No native review yet.** Automated QA cannot judge naturalness or dialect authenticity;
-  label claims honestly until review is done.
+- **No native-speaker audit by design.** We will not require a native-speaker audit; automated gates (census, structure, grammar, audio manifest, Spanish/Japanese QA, G2P tests) validate release content, and reported issues are corrected through normal user-review cadence. Label claims accordingly. See `docs/language-quality-plan.md`.
 - **Rule-based mirroring.** The Mexican course is derived from Castilian text; even with
   tests and overrides, some phrases may sound stiff. Native review is needed.
 - **Privacy promise.** Adding microphone/speech recognition requires careful permission

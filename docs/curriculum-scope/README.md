@@ -62,7 +62,7 @@ strings including inflected forms and phrases) — it is not a lemma count.
 
 - Standards: **Castilian Spanish (Spain)** (`vosotros`, `coche`, `ordenador`, `billete`, `móvil`, `zumo`) with the bundled `es-ES` audio, and a mirrored **Latin American Spanish (Mexico)** course (`carro`, `computadora`, `celular`, `boleto`, `jugo`, `papas`, `ustedes`, `es-MX` TTS fallback for changed clips). The Castilian lists are the source of truth; the Mexico course is derived 1:1 with offset IDs and is checked by `LatinAmericanSpanishMirrorTest` plus the dialect lint (no `vosotros` family or Peninsular-only markers).
 - Japanese standard: Tokyo Japanese.
-- **No native-speaker review has been performed.** The QA script and tests are automated safety nets; a native review is still recommended before release-level claims.
+- **No native-speaker audit by design.** The QA scripts/tests are the validation gate and user-reported issues are fixed in updates; see `docs/language-quality-plan.md`.
 
 ## Current status — Phase 3 complete for Spanish A1-B1
 
@@ -77,5 +77,5 @@ strings including inflected forms and phrases) — it is not a lemma count.
   - LanguageTool: 0 errors on passage bodies (5 flags reviewed as false positives/style), 0 errors on correct-form-filled B1 grammar sentences.
   - Content-word scope coverage: **98.5% overall**, 0/84 passages below 95%.
   - QA grounding: 20/98 B1 questions flagged for manual triage; all reviewed manually and confirmed correct (cross-lingual embedding heuristic is noisy; treat as a review queue, not an error gate).
-- Known debt: 21 legacy A1 / 20 legacy A2 INTRO surface forms outside the lemma scope lists; native-speaker review still recommended; the ≥95% scope-vocabulary readability check is implemented in the QA script, not yet a Gradle test.
+- Known debt: 21 legacy A1 / 20 legacy A2 INTRO surface forms outside the lemma scope lists; the ≥95% scope-vocabulary readability check is implemented in the QA script, not yet a Gradle test.
 - Spanish example sentences: `spanish-examples.tsv` (2,500 rows; 2,494 Tatoeba CC BY 2.0 FR with IDs/contributors + 6 original; see `NOTICE`). Japanese N5 and N4 content shipped (826 N5 + 1,146 N4 new = 1,972 cumulative lemmas, 20 + 25 passages, audio); out-of-scope kanji converted to kana and `tools/curriculum/check_japanese_content.py` passes; next is review cleanup and the broader skills roadmap. The broader fluency backlog (audio coverage, speaking/listening/writing, assessment) is in `docs/fluency-roadmap.md`.

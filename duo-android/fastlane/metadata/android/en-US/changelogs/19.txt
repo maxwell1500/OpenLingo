@@ -1,0 +1,3 @@
+- Wrong-answer feedback now shows the actual correct answer in a clearly readable highlighted box; it also highlights the correct choice green and the chosen wrong choice red
+- Store copy refreshed: accurate course/dictionary/exercise claims and explicit automated-validation note (no native-speaker audit)
+- Added language-quality and release plan at docs/language-quality-plan.md

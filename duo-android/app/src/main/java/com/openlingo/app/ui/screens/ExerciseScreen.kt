@@ -238,6 +238,13 @@ internal fun ExerciseScreen(
         bottomBar = {
             ExerciseBottomBar(
                 feedback = exercise.feedback,
+                correctAnswerFallback = (exercise.feedback as? FeedbackState.Incorrect)?.let {
+                    com.openlingo.app.ui.correctAnswerForDisplay(
+                        it.correctAnswer,
+                        challenge,
+                        options,
+                    )
+                },
                 hasSelection = hasSelection,
                 isIntro = isIntro,
                 onCheck = onCheckAnswer,
@@ -576,6 +583,7 @@ internal fun ExerciseScreen(
                             showRomaji = showOptionRomaji,
                             isSelected = isSelected,
                             isChecked = isChecked,
+                            isCorrectAnswer = exercise.feedback is FeedbackState.Incorrect && option.correct,
                             hasAudio = option.audioSrc != null,
                             dictionary = dictionary,
                             onLookup = onLookup,
@@ -1105,6 +1113,7 @@ private fun OptionCard(
     showRomaji: Boolean = true,
     isSelected: Boolean,
     isChecked: Boolean,
+    isCorrectAnswer: Boolean = false,
     hasAudio: Boolean,
     dictionary: com.openlingo.app.dictionary.Dictionary,
     onLookup: (com.openlingo.app.dictionary.DictionaryEntry) -> Unit,
@@ -1127,10 +1136,19 @@ private fun OptionCard(
                 onClick = { if (!isChecked) onClick() },
                 onLongClick = { dictionary.lookup(text)?.let(onLookup) },
             )
-            .semantics { contentDescription = "Answer option $text; long press for a definition" },
+            .semantics {
+                val answerState = when {
+                    isCorrectAnswer -> "; correct answer"
+                    isSelected && isChecked -> "; your incorrect answer"
+                    else -> ""
+                }
+                contentDescription = "Answer option $text$answerState; long press for a definition"
+            },
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = when {
+                isCorrectAnswer -> Color(0xFFDDF4DD)
+                isSelected && isChecked -> Color(0xFFFBE0E0)
                 isSelected -> Color(0xFFDDF4FF)
                 else -> MaterialTheme.colorScheme.surface
             },
@@ -1138,6 +1156,8 @@ private fun OptionCard(
         border = androidx.compose.foundation.BorderStroke(
             width = if (isSelected) 2.dp else 1.5.dp,
             color = when {
+                isCorrectAnswer -> Color(0xFF2E9E6B)
+                isSelected && isChecked -> Color(0xFFC0392B)
                 isSelected -> Color(0xFF3D7EA6)
                 else -> Color(0xFFE5E5E5)
             },
@@ -1164,14 +1184,24 @@ private fun OptionCard(
                         text = text,
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                        color = if (isSelected) Color(0xFF1899D6) else MaterialTheme.colorScheme.onSurface,
+                        color = when {
+                            isCorrectAnswer -> Color(0xFF2E7D32)
+                            isSelected && isChecked -> Color(0xFFC0392B)
+                            isSelected -> Color(0xFF1899D6)
+                            else -> MaterialTheme.colorScheme.onSurface
+                        },
                     )
                     if (showRomaji && !romaji.isNullOrBlank()) {
                         Text(
                             text = romaji,
                             style = MaterialTheme.typography.bodySmall,
                             fontSize = 13.sp,
-                            color = if (isSelected) Color(0xFF3D7EA6) else MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = when {
+                            isCorrectAnswer -> Color(0xFF2E7D32)
+                            isSelected && isChecked -> Color(0xFFC0392B)
+                            isSelected -> Color(0xFF3D7EA6)
+                            else -> MaterialTheme.colorScheme.onSurfaceVariant
+                        },
                         )
                     }
                 }
