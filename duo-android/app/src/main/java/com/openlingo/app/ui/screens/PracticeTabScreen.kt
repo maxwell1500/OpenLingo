@@ -58,6 +58,7 @@ fun PracticeTabScreen(
     onStartWritingPractice: () -> Unit = {},
     onStartListeningPractice: () -> Unit = {},
     onStartDialoguePractice: () -> Unit = {},
+    onStartSkillCheck: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     var showFlashcards by remember { mutableStateOf(false) }
@@ -318,6 +319,46 @@ fun PracticeTabScreen(
                         )
                         Text(
                             text = "Listen to short conversations and answer comprehension questions.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+        }
+
+        item(key = "skill_check") {
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onStartSkillCheck() },
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                border = androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFF6C5CE7)),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(18.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(54.dp)
+                            .background(Color(0xFF6C5CE7), CircleShape),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(text = "📊", fontSize = 26.sp)
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Skills check",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Text(
+                            text = "A short mixed check of writing and listening.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

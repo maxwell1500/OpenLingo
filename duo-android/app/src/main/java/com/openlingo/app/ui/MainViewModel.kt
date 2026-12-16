@@ -78,6 +78,7 @@ sealed interface ActiveScreen {
     data object WritingPractice : ActiveScreen
     data object ListeningPractice : ActiveScreen
     data object DialoguePractice : ActiveScreen
+    data object SkillCheck : ActiveScreen
     data class CheckpointResult(
         val level: String,
         val correct: Int,
@@ -454,6 +455,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun closeDialoguePractice() {
+        _activeScreen.value = ActiveScreen.LessonMap
+    }
+
+    fun openSkillCheck() {
+        _activeScreen.value = ActiveScreen.SkillCheck
+    }
+
+    fun closeSkillCheck() {
         _activeScreen.value = ActiveScreen.LessonMap
     }
 

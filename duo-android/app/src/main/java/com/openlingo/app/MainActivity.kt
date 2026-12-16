@@ -42,6 +42,7 @@ import com.openlingo.app.ui.screens.SpeakingPracticeScreen
 import com.openlingo.app.ui.screens.WritingPracticeScreen
 import com.openlingo.app.ui.screens.ListeningPracticeScreen
 import com.openlingo.app.ui.screens.DialoguePracticeScreen
+import com.openlingo.app.ui.screens.SkillCheckScreen
 import com.openlingo.app.ui.screens.OnboardingPager
 import com.openlingo.app.ui.screens.OpenLingoBottomNavigationBar
 import com.openlingo.app.ui.screens.OpenLingoTopAppBar
@@ -148,6 +149,7 @@ class MainActivity : ComponentActivity() {
                         is ActiveScreen.WritingPractice -> viewModel.closeWritingPractice()
                         is ActiveScreen.ListeningPractice -> viewModel.closeListeningPractice()
                         is ActiveScreen.DialoguePractice -> viewModel.closeDialoguePractice()
+                        is ActiveScreen.SkillCheck -> viewModel.closeSkillCheck()
                         else -> Unit
                     }
                 }
@@ -235,6 +237,7 @@ class MainActivity : ComponentActivity() {
                                             onStartWritingPractice = viewModel::openWritingPractice,
                                             onStartListeningPractice = viewModel::openListeningPractice,
                                             onStartDialoguePractice = viewModel::openDialoguePractice,
+                                            onStartSkillCheck = viewModel::openSkillCheck,
                                         )
                                     }
                                     is MainTab.Profile -> {
@@ -351,6 +354,18 @@ class MainActivity : ComponentActivity() {
                                         viewModel.playVoice(src, fallbackText = fallback)
                                     },
                                     onBack = viewModel::closeSpeakingPractice,
+                                )
+                            }
+                            is ActiveScreen.SkillCheck -> {
+                                SkillCheckScreen(
+                                    questions = com.openlingo.app.ui.SkillCheck.build(
+                                        unlockedWords,
+                                        dictionary,
+                                    ),
+                                    onPlayVoice = { src, fallback ->
+                                        viewModel.playVoice(src, fallbackText = fallback)
+                                    },
+                                    onBack = viewModel::closeSkillCheck,
                                 )
                             }
                             is ActiveScreen.DialoguePractice -> {
