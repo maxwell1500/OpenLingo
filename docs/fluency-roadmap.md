@@ -94,10 +94,13 @@ in manual units 36–37 (`spanish_manual_vocab.tsv`, `ManualVocabularyAudio.kt`)
 
 **Speaking practice (SPEAK-1 core) shipped:** Practice tab → Speaking practice plays the word/sentence
 model audio, records the learner with `RECORD_AUDIO` (runtime prompt, cache-only, never uploaded), and
-plays the recording back for shadowing. Optional on-device pronunciation scoring is still open.
-Now remaining: listening comprehension/dialogues, free writing, skill checkpoints/mock tests, native
-review of all content (Tatoeba sentence curation, Mexican voice provenance/accents, Japanese readings),
-and the broader B2/N3 roadmap.
+plays the recording back for shadowing. **Writing practice (WRITE-1 core) shipped:** Practice tab →
+Writing practice prompts the English gloss and grades typed target-language answers locally with
+tolerance for case, punctuation, accents, leading Spanish articles and Japanese readings. Optional
+on-device pronunciation scoring and longer free-writing tasks are still open.
+Now remaining: listening comprehension/dialogues, skill checkpoints/mock tests, native review of all
+content (Tatoeba sentence curation, Mexican voice provenance/accents, Japanese readings), contextual
+FSRS production review, and the broader B2/N3 roadmap.
 
 ### 1.5 What "fluency" requires beyond the current claims
 

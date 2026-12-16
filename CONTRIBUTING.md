@@ -10,7 +10,7 @@ This project follows the [OpenLingo Code of Conduct](CODE_OF_CONDUCT.md). By par
 
 - JDK 17, Android SDK 36, and nothing else: the Gradle wrapper is committed and pinned to **Gradle 9.6.0**, so always invoke `./gradlew` from `duo-android/` rather than a system `gradle`.
 - Build: `./gradlew :app:assembleDebug`
-- Tests: `./gradlew :app:testDebugUnitTest --rerun-tasks` (pure JVM — Robolectric + in-memory Room, no device needed; current suite is 292 tests across 30 classes)
+- Tests: `./gradlew :app:testDebugUnitTest --rerun-tasks` (pure JVM — Robolectric + in-memory Room, no device needed; current suite is 295 tests across 31 classes)
 
 `--rerun-tasks` is not optional: a warm build cache makes Gradle report the test task `UP-TO-DATE`, run **zero** tests and still print `BUILD SUCCESSFUL`, which is indistinguishable from a real green run. Read the actual totals from the JUnit XML in `app/build/test-results/testDebugUnitTest/` rather than the console summary. Note that this directory retains a result file for any test class that existed at the last run, so a class deleted or merged since then lingers in it — cross-check the class count against `app/src/test/` rather than trusting the number of XML files.
 
