@@ -1,0 +1,1 @@
+- Fix lesson-map unlocking: completing the preceding core lesson now unlocks all attached reading and vocabulary lessons; supplemental material no longer blocks the next core lesson or stays locked behind another supplemental lesson

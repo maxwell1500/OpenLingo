@@ -75,10 +75,11 @@ internal fun isSupplementalLesson(title: String): Boolean =
     title.startsWith("Vocabulary:") || title.startsWith("Reading:")
 
 /**
- * Unlock rule: a core lesson unlocks when the previous *core* lesson is complete,
- * even though supplemental reading/vocabulary lessons sit between core lessons in
- * the flattened course order. Supplemental lessons keep the flattened chain, so
- * each one unlocks when the lesson immediately before it is complete.
+ * Unlock rule: a core lesson unlocks when the previous *core* lesson is complete.
+ * A supplemental reading/vocabulary lesson unlocks when the most recent core
+ * lesson before it is complete, so all supplemental material attached to that
+ * core lesson opens together instead of forming a long sequential chain that
+ * can stay locked while later core lessons are already active.
  */
 internal fun lessonStateFor(
     lesson: LessonEntity,
@@ -96,8 +97,8 @@ internal fun lessonStateFor(
             LessonState.LOCKED
         }
     } else {
-        val previous = allLessons.getOrNull(index - 1)
-        if (previous == null || completedLessonIds.contains(previous.id)) {
+        val gatesOnCore = allLessons.subList(0, index).lastOrNull { !isSupplementalLesson(it.title) }
+        if (gatesOnCore == null || completedLessonIds.contains(gatesOnCore.id)) {
             LessonState.ACTIVE
         } else {
             LessonState.LOCKED
