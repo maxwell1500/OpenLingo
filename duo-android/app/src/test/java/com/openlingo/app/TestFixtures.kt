@@ -9,6 +9,7 @@ import com.openlingo.app.data.local.curriculum.JapaneseN4ReadingData
 import com.openlingo.app.data.local.curriculum.JapaneseN4VocabData
 import com.openlingo.app.data.local.curriculum.JapaneseN5ReadingData
 import com.openlingo.app.data.local.curriculum.JapaneseExampleSentences
+import com.openlingo.app.data.local.curriculum.JapaneseN3ExtensionVocabData
 import com.openlingo.app.data.local.curriculum.JapaneseN3VocabData
 import com.openlingo.app.data.local.curriculum.JapaneseN5VocabData
 import com.openlingo.app.data.local.curriculum.LatinAmericanSpanishData
@@ -17,6 +18,7 @@ import com.openlingo.app.data.local.curriculum.SpanishA2GrammarData
 import com.openlingo.app.data.local.curriculum.SpanishB1GrammarData
 import com.openlingo.app.data.local.curriculum.SpanishB1ReadingData
 import com.openlingo.app.data.local.curriculum.SpanishB1VocabData
+import com.openlingo.app.data.local.curriculum.SpanishB2ExtensionVocabData
 import com.openlingo.app.data.local.curriculum.SpanishB2VocabData
 import com.openlingo.app.data.local.curriculum.SpanishReadingA1A2Data
 import com.openlingo.app.data.local.curriculum.SpanishReadingA1A2MoreData
@@ -58,7 +60,9 @@ object Corpus {
             B1CurriculumData.japaneseN4Units +
             JapaneseN4CurriculumData.japaneseN4ExtensionUnits +
             SpanishB2VocabData.spanishB2Units +
-            JapaneseN3VocabData.japaneseN3Units.map { JapaneseExampleSentences.attach(it, japaneseExamples) }
+            SpanishB2ExtensionVocabData.spanishB2ExtensionUnits +
+            JapaneseN3VocabData.japaneseN3Units.map { JapaneseExampleSentences.attach(it, japaneseExamples) } +
+            JapaneseN3ExtensionVocabData.japaneseN3ExtensionUnits.map { JapaneseExampleSentences.attach(it, japaneseExamples) }
 
     /** The live corpus tests validate: the base payloads plus supplemental reading content. */
     val allPayloads: List<UnitPayload> by lazy {
@@ -88,20 +92,21 @@ object Corpus {
  * audio-referencing surface had to re-add the check by hand. Walked once, lazily.
  */
 object AudioAssets {
+    private val root = File("src/main/assets/audio")
     val available: Set<String> by lazy {
-        File("src/main/assets/audio")
-            .walkTopDown()
+        root.walkTopDown()
             .filter { it.isFile }
-            .map { it.name }
+            .map { it.relativeTo(root).invariantSeparatorsPath }
             .toSet()
     }
 
-    /** Fails on any referenced clip whose file name is not in the bundle. */
+    /** Fails on any referenced clip whose full language/file path is not in the bundle. */
     fun assertAllExist(referenced: List<String>) {
         assertTrue("no audio referenced at all", referenced.isNotEmpty())
         referenced.forEach { src ->
-            val file = src.substringAfterLast("/")
-            assertTrue("missing audio asset for $src", file in available)
+            assertTrue("audio source does not point into bundled assets: $src", src.startsWith("asset:///audio/"))
+            val relative = src.removePrefix("asset:///audio/")
+            assertTrue("missing audio asset for $src", relative in available)
         }
     }
 }

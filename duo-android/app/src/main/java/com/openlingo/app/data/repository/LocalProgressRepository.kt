@@ -660,7 +660,9 @@ class LocalProgressRepository(
     }
 
     private suspend fun seedSpanishB2() {
-        for (payload in com.openlingo.app.data.local.curriculum.SpanishB2VocabData.spanishB2Units) {
+        val payloads = com.openlingo.app.data.local.curriculum.SpanishB2VocabData.spanishB2Units +
+            com.openlingo.app.data.local.curriculum.SpanishB2ExtensionVocabData.spanishB2ExtensionUnits
+        for (payload in payloads) {
             courseDao.insertUnits(listOf(payload.unit))
             courseDao.insertLessons(payload.lessons)
             lessonDao.insertReadingPassages(payload.passages)
@@ -670,7 +672,9 @@ class LocalProgressRepository(
     }
 
     private suspend fun seedJapaneseN3() {
-        for (payload in com.openlingo.app.data.local.curriculum.JapaneseN3VocabData.japaneseN3Units) {
+        val payloads = com.openlingo.app.data.local.curriculum.JapaneseN3VocabData.japaneseN3Units +
+            com.openlingo.app.data.local.curriculum.JapaneseN3ExtensionVocabData.japaneseN3ExtensionUnits
+        for (payload in payloads) {
             val withExamples = JapaneseExampleSentences.attach(payload, japaneseExamples)
             courseDao.insertUnits(listOf(withExamples.unit))
             courseDao.insertLessons(withExamples.lessons)

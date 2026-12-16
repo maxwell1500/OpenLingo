@@ -278,5 +278,145 @@
         0
       ]
     ]
+  },
+  {
+    "id": 33000001,
+    "unitId": 52,
+    "title": "ボランティア活動",
+    "body": "最近、地域のボランティア活動に参加する人が増えています。活動の内容はさまざまで、お年寄りの話し相手になったり、公園の掃除をしたり、子どもに勉強を教えたりします。ボランティアはお金をもらう仕事ではありませんが、地域の人と知り合う機会になり、生活にやりがいを感じることができます。ただ、専門家は、ボランティアだけに頼るのではなく、行政のサービスと協力して活動を続けることが大切だと言っています。一人が月に一度でも参加すれば、地域はもっと住みやすくなるでしょう。",
+    "questions": [
+      [
+        "What do volunteers do?",
+        [
+          "Help elderly people, clean parks, and teach children",
+          "Sell food at markets",
+          "Build new roads"
+        ],
+        0
+      ],
+      [
+        "What do experts say is important?",
+        [
+          "Cooperating with public services",
+          "Replacing all government services",
+          "Only volunteering once a year"
+        ],
+        0
+      ],
+      [
+        "What benefit does volunteering give?",
+        [
+          "Chances to meet local people and feel useful",
+          "A high salary",
+          "Free bus tickets"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": 33000002,
+    "unitId": 52,
+    "title": "科学と情報",
+    "body": "インターネットで情報を調べることは便利ですが、すべてが正しいとは限りません。科学者は、観察や実験をして、結果が本当に正しいかどうかを確かめます。また、間違いが見つかったときは、それを認めてやり直すことも大切にしています。私たちも、驚くようなニュースを読んだときは、誰が書いたのか、ほかに証拠があるかを考える必要があります。学校で議論の方法を学ぶと、自分の意見を冷静に説明し、相手の考えも尊重できるようになります。情報をうのみにしない習慣が、よりよい社会を作る第一歩になるでしょう。",
+    "questions": [
+      [
+        "What do scientists do to check results?",
+        [
+          "Observe and experiment",
+          "Share rumours",
+          "Avoid looking at data"
+        ],
+        0
+      ],
+      [
+        "What should we think about surprising news?",
+        [
+          "Who wrote it and whether there is evidence",
+          "Whether our friends like it",
+          "Whether it is easy to share"
+        ],
+        0
+      ],
+      [
+        "What does learning to discuss at school help people do?",
+        [
+          "Explain opinions calmly and respect others",
+          "Win every argument",
+          "Avoid asking questions"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": 33000003,
+    "unitId": 53,
+    "title": "交渉と協力",
+    "body": "仕事でも家庭でも、相手と意見が違うときには話し合いが必要です。よい交渉の第一歩は、自分の要求だけを押しつけるのではなく、相手が何を必要としているかを聞くことです。そして、感情をぶつける代わりに、具体的な事実をもとに解決策を考えます。あらかじめ別の案を用意しておくと、話し合いが行き詰まったときにも役立ちます。交渉が成功したかどうかは、勝ち負けだけでは決まりません。お互いが納得し、今後も協力できる関係を築けるかどうかが大切です。話し合いを重ねることで、日常生活の人間関係も穏やかになっていくでしょう。",
+    "questions": [
+      [
+        "What is the first step of good negotiation?",
+        [
+          "Listening to what the other person needs",
+          "Shouting the loudest",
+          "Hiding your goals"
+        ],
+        0
+      ],
+      [
+        "What helps when talks reach a dead end?",
+        [
+          "Having another proposal prepared",
+          "Ending the friendship",
+          "Ignoring the facts"
+        ],
+        0
+      ],
+      [
+        "How is a successful negotiation judged?",
+        [
+          "Whether both sides accept it and can cooperate again",
+          "Only by who earns more money",
+          "By who speaks the longest"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": 33000004,
+    "unitId": 53,
+    "title": "記憶と勉強",
+    "body": "長い時間続けて勉強しても、覚えられるとは限りません。記憶の研究によると、少しずつ間を空けて復習し、教科書を見ないで思い出す練習をすると、知識は長く残りやすくなります。また、間違えた問題を直すことは失敗ではなく、理解を深める大切な機会です。寝る前に今日覚えたことを短く確認し、十分に睡眠をとることも効果的です。勉強の計画を立てるときは、短い時間に分けて、別の科目を交互に学ぶとよいそうです。大切なのは、やみくもに努力するのではなく、自分に合った方法を見つけて続けることです。",
+    "questions": [
+      [
+        "What makes knowledge stay longer?",
+        [
+          "Reviewing little by little and recalling without the book",
+          "Studying all night without sleep",
+          "Reading the same page silently"
+        ],
+        0
+      ],
+      [
+        "What does correcting a mistaken answer mean?",
+        [
+          "A valuable chance to understand more deeply",
+          "A sign that you should give up",
+          "A waste of time"
+        ],
+        0
+      ],
+      [
+        "What is a good way to plan study?",
+        [
+          "Split it into short sessions and alternate subjects",
+          "Study only one subject for days",
+          "Avoid making any plan"
+        ],
+        0
+      ]
+    ]
   }
 ]

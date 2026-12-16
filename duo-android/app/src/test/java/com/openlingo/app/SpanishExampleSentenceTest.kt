@@ -2,6 +2,8 @@ package com.openlingo.app
 
 import com.openlingo.app.data.local.curriculum.SpanishA1A2VocabData
 import com.openlingo.app.data.local.curriculum.SpanishB1VocabData
+import com.openlingo.app.data.local.curriculum.SpanishB2ExtensionVocabData
+import com.openlingo.app.data.local.curriculum.SpanishB2VocabData
 import com.openlingo.app.data.local.curriculum.SpanishExampleSentences
 import com.openlingo.app.data.local.models.ChallengeType
 import org.junit.Assert.assertEquals
@@ -12,17 +14,24 @@ import org.junit.Test
 /** Every generated Spanish vocabulary word carries a real example sentence and clip. */
 class SpanishExampleSentenceTest {
 
-    private val payloads = SpanishA1A2VocabData.payloads + SpanishB1VocabData.payloads
+    private val allOptions = SpanishA1A2VocabData.payloads.flatMap { it.options } +
+        SpanishB1VocabData.payloads.flatMap { it.options } +
+        SpanishB2VocabData.spanishB2Units.flatMap { it.options } +
+        SpanishB2ExtensionVocabData.spanishB2ExtensionUnits.flatMap { it.options }
+    private val allChallenges = SpanishA1A2VocabData.payloads.flatMap { it.challenges } +
+        SpanishB1VocabData.payloads.flatMap { it.challenges } +
+        SpanishB2VocabData.spanishB2Units.flatMap { it.challenges } +
+        SpanishB2ExtensionVocabData.spanishB2ExtensionUnits.flatMap { it.challenges }
 
     @Test
     fun `every taught spanish word has an example sentence and bundled audio`() {
-        val options = payloads.flatMap { it.options }.associateBy { it.challengeId }
-        val intros = payloads.flatMap { it.challenges }.filter { it.type == ChallengeType.INTRO }
+        val options = allOptions.associateBy { it.challengeId }
+        val intros = allChallenges.filter { it.type == ChallengeType.INTRO }
         val words = intros.map { options.getValue(it.id).text }
         val dupes = words.groupingBy { it }.eachCount().filter { it.value > 1 }
         val missing = words.filter { SpanishExampleSentences.forLemma(it) == null }
-        assertEquals("intros=${intros.size} dupes=$dupes missing=$missing", 2500, intros.size)
-        assertEquals(2953, SpanishExampleSentences.size)
+        assertEquals("intros=${intros.size} dupes=$dupes missing=$missing", 3353, intros.size)
+        assertEquals(3353, SpanishExampleSentences.size)
         intros.forEach { challenge ->
             val word = options.getValue(challenge.id).text
             val sentence = challenge.exampleSentence

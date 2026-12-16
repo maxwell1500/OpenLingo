@@ -89,7 +89,7 @@ class CurriculumIntroTest {
                     blanks += "INTRO challenge ${challenge.id} has neither a question nor a term to show"
                 }
                 val src = challenge.audioSrc
-                if (!src.isNullOrBlank() && src.substringAfterLast("/") !in available) {
+                if (!src.isNullOrBlank() && src.removePrefix("asset:///audio/") !in available) {
                     brokenAudio += "INTRO challenge ${challenge.id} points at $src, which is not in assets"
                 }
             }

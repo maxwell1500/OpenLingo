@@ -76,7 +76,7 @@ class CurriculumAudioTest {
                 when {
                     src.isNullOrBlank() ->
                         "LISTEN challenge ${challenge.id} has no audioSrc, so the learner is told to tap what they hear and hears nothing"
-                    src.substringAfterLast("/") !in available ->
+                    src.removePrefix("asset:///audio/") !in available ->
                         "LISTEN challenge ${challenge.id} points at $src, which is not in assets"
                     else -> null
                 }
@@ -178,10 +178,10 @@ class CurriculumAudioTest {
     fun `every manifest clip exists matches its hash and declares the corpus text`() {
         val rows = readAudioManifest()
         assertTrue("audio manifest has no entries", rows.isNotEmpty())
-        assertTrue("manifest should cover vocabulary, passages, Mexican, example, Japanese example and dialogue audio: ${rows.size}", rows.size >= 14223)
+        assertTrue("manifest should cover vocabulary, passages, Mexican, example, Japanese example and dialogue audio: ${rows.size}", rows.size >= 15991)
         assertTrue(
             "every attributed Japanese example must have a bundled clip",
-            rows.count { it.lang == "ja" && it.file.startsWith("ja_example_") } >= 2022,
+            rows.count { it.lang == "ja" && it.file.startsWith("ja_example_") } >= 2520,
         )
         assertEquals(
             "duplicate manifest entries",
@@ -280,7 +280,7 @@ class CurriculumAudioTest {
     fun `every castilian reading passage carries a bundled clip`() {
         val manifestByRef = readAudioManifest().associateBy { "${it.lang}/${it.file}" }
         val passages = allPayloads.filter { it.unit.courseId == 1 }.flatMap { it.passages }
-        assertEquals("Castilian graded passage count", 90, passages.size)
+        assertEquals("Castilian graded passage count", 94, passages.size)
         val failures = passages.mapNotNull { passage ->
             val src = passage.audioSrc
             if (src == null || !src.startsWith("asset:///audio/") || !src.endsWith(".ogg")) {

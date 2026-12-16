@@ -74,7 +74,7 @@ def read_scope() -> list[tuple[str, str]]:
 
 def read_authored_readings() -> dict[str, str]:
     readings: dict[str, str] = {}
-    for filename in ("JapaneseN5VocabData.kt", "JapaneseN4VocabData.kt"):
+    for filename in ("JapaneseN5VocabData.kt", "JapaneseN4VocabData.kt", "JapaneseN3ExtensionVocabData.kt"):
         text = (CURRICULUM / filename).read_text(encoding="utf-8")
         match = re.search(r'private val WORDS: List<ScopeWord> = """\n(.*?)\n\s*"""', text, re.S)
         if not match:

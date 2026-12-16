@@ -17,7 +17,7 @@ class LatinAmericanSpanishMirrorTest {
 
     @Test
     fun `mirror covers every castilian unit lesson challenge passage and option`() {
-        assertEquals("Spanish course unit count changed unexpectedly", 20, spanish.size)
+        assertEquals("Spanish course unit count changed unexpectedly", 22, spanish.size)
         assertEquals("Latin American course must mirror every Spanish unit", spanish.size, latin.size)
         val latinByUnit = latin.associateBy { it.unit.id }
         spanish.forEach { source ->
@@ -93,7 +93,7 @@ class LatinAmericanSpanishMirrorTest {
     @Test
     fun `mirror vocabulary and reading passages use bundled mexican audio`() {
         val vocabUnits = latin.filter {
-            it.unit.id in 1010..1019 || it.unit.id in 1030..1037 || it.unit.id in 1050..1051
+            it.unit.id in 1010..1019 || it.unit.id in 1030..1037 || it.unit.id in 1050..1051 || it.unit.id in 1054..1055
         }
         assertTrue("mirrored vocabulary units missing", vocabUnits.isNotEmpty())
         val vocabOptions = vocabUnits.flatMap { payload ->
@@ -110,7 +110,7 @@ class LatinAmericanSpanishMirrorTest {
             )
         }
         val passages = latin.flatMap { it.passages }
-        assertEquals("mirrored graded passage count", 90, passages.size)
+        assertEquals("mirrored graded passage count", 94, passages.size)
         passages.forEach { passage ->
             val src = passage.audioSrc
             assertTrue(

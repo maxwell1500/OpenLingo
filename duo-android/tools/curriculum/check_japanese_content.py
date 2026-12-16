@@ -68,7 +68,7 @@ def check_scope() -> list[str]:
     for name, rows, target, kanji, kanji_name in [
         ("ja-n5.tsv", read_scope("ja-n5.tsv"), 800, n5_kanji, "N5"),
         ("ja-n4.tsv", read_scope("ja-n4.tsv"), 1600, n4_kanji, "N4"),
-        ("ja-n3.tsv", read_scope("ja-n3.tsv"), 2300, n3_kanji, "N3"),
+        ("ja-n3.tsv", read_scope("ja-n3.tsv"), 2800, n3_kanji, "N3"),
     ]:
         lemmas = [r[0] for r in rows]
         if len(rows) < target:
@@ -191,7 +191,7 @@ def main() -> int:
         "ja_n4_passages.json", 25, 120, 300,
         {28, 29, 40, 41, 42, 43, 44, 45, 46, 47},
     )
-    failures += check_passages("ja_n3_passages.json", 8, 150, 250, {48, 49})
+    failures += check_passages("ja_n3_passages.json", 12, 150, 250, {48, 49, 52, 53})
     if failures:
         print(f"FAILED: {len(failures)} issue(s)")
         for f in failures:

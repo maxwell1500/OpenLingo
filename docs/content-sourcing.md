@@ -11,8 +11,9 @@
 > **That pipeline was not broadly adopted.** The Spanish and Japanese curriculum
 > bundled in the application is **hand-authored original Kotlin content**, written
 > for this project, **except** for the Spanish and Japanese vocabulary example
-> sentences sourced from Tatoeba (CC BY 2.0 FR; 2,945 Spanish and 2,022 Japanese
-> sentences) and Japanese N3 glosses derived from JMdict (EDRDG). Both example
+> sentences sourced from Tatoeba (CC BY 2.0 FR; 3,345 Spanish and 2,520 Japanese
+> sentences) and Japanese N3 glosses derived from JMdict (EDRDG), with the N3
+> extension selected from the open-anki-jlpt-decks N3 list (CC BY-SA 4.0). Both example
 > files record sentence IDs and contributors in
 > `docs/curriculum-scope/spanish-examples.tsv` and
 > `docs/curriculum-scope/japanese-examples.tsv`; see `NOTICE`. The Japanese

@@ -2961,14 +2961,15 @@ empinado|El camino a través del cañón parece empinado.
         line.substring(0, i) to line.substring(i + 1)
     }
 
-    fun forLemma(lemma: String): String? = BY_LEMMA[lemma]
+    fun forLemma(lemma: String): String? =
+        BY_LEMMA[lemma] ?: SpanishB2ExtensionExampleSentences.forLemma(lemma)
 
     fun audioSrcFor(lemma: String): String? =
-        if (BY_LEMMA.containsKey(lemma)) {
+        if (forLemma(lemma) != null) {
             "asset:///audio/es/example_${vocabularyAudioSlug(lemma).removePrefix("vocab_")}.ogg"
         } else {
             null
         }
 
-    val size: Int get() = BY_LEMMA.size
+    val size: Int get() = BY_LEMMA.size + SpanishB2ExtensionExampleSentences.size
 }

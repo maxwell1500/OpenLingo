@@ -50,13 +50,13 @@ class CurriculumCensusTest {
             in 10..17 -> "A1"
             in 18..19 -> "A2"
             in 30..37 -> "B1"
-            in 50..51 -> "B2"
+            in 50..51, in 54..55 -> "B2"
             else -> null
         }
         2 -> when (unitId) {
             in 20..27 -> "N5"
             in 28..29, in 40..47 -> "N4"
-            in 48..49 -> "N3"
+            in 48..49, in 52..53 -> "N3"
             else -> null
         }
         3 -> levelOf(1, unitId - 1000)
@@ -169,7 +169,7 @@ class CurriculumCensusTest {
         assertEquals("duplicate N4 lemmas", n4.size, n4.map { it.first }.toSet().size)
         assertTrue("N4 scope must include every N5 entry", n4.map { it.first }.toSet().containsAll(n5.map { it.first }))
         assertTrue("N3 scope must include every N4 entry", n3.map { it.first }.toSet().containsAll(n4.map { it.first }))
-        assertTrue("N3 cumulative scope below target 2300, has ${n3.size}", n3.size >= 2300)
+        assertTrue("N3 cumulative scope below target 2800, has ${n3.size}", n3.size >= 2800)
         (n5 + n4 + n3).forEach { (lemma, gloss, pos) ->
             assertTrue("blank Japanese lemma", lemma.isNotBlank())
             assertTrue("blank gloss for $lemma", gloss.isNotBlank())
@@ -418,11 +418,11 @@ class CurriculumCensusTest {
         assertTrue("Japanese N4 passage target missed: ${n4.readingPassages}/25", n4.readingPassages >= 25)
         assertTrue("Japanese N4 kanji target missed: ${n4.taughtKanji.size}/300", n4.taughtKanji.size >= 300)
         val b2 = measured.getValue("Spanish" to "B2")
-        assertTrue("Spanish B2 lemma target missed: ${b2.taughtLemmas.size}/2950", b2.taughtLemmas.size >= 2950)
-        assertTrue("Spanish B2 passage target missed: ${b2.readingPassages}/6", b2.readingPassages >= 6)
+        assertTrue("Spanish B2 lemma target missed: ${b2.taughtLemmas.size}/3350", b2.taughtLemmas.size >= 3350)
+        assertTrue("Spanish B2 passage target missed: ${b2.readingPassages}/10", b2.readingPassages >= 10)
         val n3 = measured.getValue("Japanese" to "N3")
-        assertTrue("Japanese N3 lemma target missed: ${n3.taughtLemmas.size}/2300", n3.taughtLemmas.size >= 2300)
-        assertTrue("Japanese N3 passage target missed: ${n3.readingPassages}/8", n3.readingPassages >= 8)
+        assertTrue("Japanese N3 lemma target missed: ${n3.taughtLemmas.size}/2800", n3.taughtLemmas.size >= 2800)
+        assertTrue("Japanese N3 passage target missed: ${n3.readingPassages}/12", n3.readingPassages >= 12)
         assertTrue("Japanese N3 kanji target missed: ${n3.taughtKanji.size}/250", n3.taughtKanji.size >= 250)
         val b1HeldOutPassageQuestions = payloads
             .filter { it.unit.courseId == 1 && levelOf(it.unit.courseId, it.unit.id) == "B1" }

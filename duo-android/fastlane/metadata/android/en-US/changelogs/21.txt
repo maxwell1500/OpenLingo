@@ -1,0 +1,6 @@
+- Expanded Spanish B2 by 400 lemmas and 4 graded passages (now 3,373 taught B2-contract lemmas and 10 B2 passages; 94 passages per Spanish course including Latin American mirror)
+- Expanded Japanese N3 by 500 lemmas and 4 graded passages (now 2,812 cumulative lemmas and 12 passages; N3 kanji scope 723) with bundled word, passage and example audio
+- Added 498 more attributed Japanese example sentences with audio (2,520 total, N5 748 / N4 934 / N3 838)
+- Fixed Latin American mirror example audio to reuse bundled Castilian clips for unchanged text; removed unreferenced Mexican example clips
+- Audio tests now verify full relative asset paths instead of basenames, closing a cross-folder false-positive gap
+- Corpus: 66 units / 1,487 lessons / 21,332 challenges / 245 passages; audio 16,386 clips (125.9 MiB), 15,991 manifest rows; 327 tests / 41 classes, lint 0 errors

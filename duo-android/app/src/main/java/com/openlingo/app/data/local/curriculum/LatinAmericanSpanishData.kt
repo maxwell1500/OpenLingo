@@ -51,7 +51,8 @@ object LatinAmericanSpanishData {
             AdvancedCurriculumData.spanishAdvancedUnits +
             B1CurriculumData.spanishA2Units +
             B1CurriculumData.spanishB1Units +
-            SpanishB2VocabData.spanishB2Units
+            SpanishB2VocabData.spanishB2Units +
+            SpanishB2ExtensionVocabData.spanishB2ExtensionUnits
         val supplementalByUnit = (
             SpanishReadingA1A2Data.payloads +
                 SpanishA1A2VocabData.payloads +
@@ -184,8 +185,11 @@ object LatinAmericanSpanishData {
             val newAudio = if (questionChanged || correctChanged || acceptedChanged) null else mxAudioSrc(challenge.audioSrc)
             val newRomaji = if (questionChanged || correctChanged) null else challenge.romaji
             val newExampleSentence = challenge.exampleSentence?.let { mx(it, ctx) }
+            // Unchanged example text reuses the bundled Castilian example clip;
+            // changed examples fall back to device es-MX TTS rather than borrowing
+            // a clip whose text contradicts what is shown.
             val newExampleAudioSrc = if (newExampleSentence != null && newExampleSentence == challenge.exampleSentence) {
-                challenge.exampleAudioSrc?.replaceFirst("asset:///audio/es/", "asset:///audio/es_mx/")
+                challenge.exampleAudioSrc
             } else {
                 null
             }
