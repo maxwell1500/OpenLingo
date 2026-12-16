@@ -64,10 +64,45 @@ import com.openlingo.app.data.repository.DailyQuest
 // Screen 1: Lesson Map (Units, Lesson Nodes, Offline Info Banner)
 // -------------------------------------------------------------------------
 
-private enum class LessonState {
+internal enum class LessonState {
     COMPLETED,
     ACTIVE,
     LOCKED,
+}
+
+/** Supplemental generated lessons sit between core lessons in the flattened path. */
+internal fun isSupplementalLesson(title: String): Boolean =
+    title.startsWith("Vocabulary:") || title.startsWith("Reading:")
+
+/**
+ * Unlock rule: a core lesson unlocks when the previous *core* lesson is complete,
+ * even though supplemental reading/vocabulary lessons sit between core lessons in
+ * the flattened course order. Supplemental lessons keep the flattened chain, so
+ * each one unlocks when the lesson immediately before it is complete.
+ */
+internal fun lessonStateFor(
+    lesson: LessonEntity,
+    allLessons: List<LessonEntity>,
+    completedLessonIds: Set<Int>,
+): LessonState {
+    if (completedLessonIds.contains(lesson.id)) return LessonState.COMPLETED
+    val index = allLessons.indexOfFirst { it.id == lesson.id }
+    if (index <= 0) return LessonState.ACTIVE
+    return if (!isSupplementalLesson(lesson.title)) {
+        val previousCore = allLessons.subList(0, index).lastOrNull { !isSupplementalLesson(it.title) }
+        if (previousCore == null || completedLessonIds.contains(previousCore.id)) {
+            LessonState.ACTIVE
+        } else {
+            LessonState.LOCKED
+        }
+    } else {
+        val previous = allLessons.getOrNull(index - 1)
+        if (previous == null || completedLessonIds.contains(previous.id)) {
+            LessonState.ACTIVE
+        } else {
+            LessonState.LOCKED
+        }
+    }
 }
 
 @Composable
@@ -477,12 +512,7 @@ private fun UnitSection(
             lessons.forEach { lesson ->
                 val lessonIndex = allLessons.indexOfFirst { it.id == lesson.id }.coerceAtLeast(0)
                 val horizontalOffset = xOffsets[lessonIndex % xOffsets.size]
-                val state = when {
-                    completedLessonIds.contains(lesson.id) -> LessonState.COMPLETED
-                    lessonIndex <= 0 -> LessonState.ACTIVE
-                    allLessons.getOrNull(lessonIndex - 1)?.let { completedLessonIds.contains(it.id) } == true -> LessonState.ACTIVE
-                    else -> LessonState.LOCKED
-                }
+                val state = lessonStateFor(lesson, allLessons, completedLessonIds)
                 LessonNode(
                     lesson = lesson,
                     state = state,

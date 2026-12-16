@@ -1,0 +1,1 @@
+- Fix lesson unlocking: completing Lesson 2 now correctly unlocks Lesson 3. Core lessons unlock from the previous core lesson; supplemental reading/vocabulary lessons keep their own sequence and no longer block the core path
