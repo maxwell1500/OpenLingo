@@ -105,9 +105,11 @@ A1–B1, 2 Japanese N5–N4) with 25 per-line audio clips, English translations 
 **Skills check (study surface) shipped:** Practice tab → Skills check builds a short mixed writing +
 listening-dictation quiz from unlocked words, grades locally and shows a score summary without writing
 checkpoint scores. Formal persisted skill checkpoints and full JLPT/CEFR mock tests are still open.
-Now remaining: more/longer dialogue and listening-comprehension units, persisted skill checkpoints/mock
-tests, native review of all content (Tatoeba sentence curation, Mexican voice provenance/accents,
-Japanese readings), contextual FSRS production review, and the broader B2/N3 roadmap.
+**Contextual FSRS production review shipped:** flashcards show the English meaning first for recall,
+then reveal the target word, reading, example sentence and bundled audio on the back. Remaining: more/
+longer dialogue and listening-comprehension units, persisted skill checkpoints/mock tests, native review
+of all content (Tatoeba sentence curation, Mexican voice provenance/accents, Japanese readings), and the
+broader B2/N3 roadmap.
 
 ### 1.5 What "fluency" requires beyond the current claims
 

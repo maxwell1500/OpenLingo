@@ -508,6 +508,7 @@ fun PracticeTabScreen(
     if (showFlashcards) {
         VocabFlashcardsDialog(
             vocabList = vocabList,
+            unlockedWords = unlockedWords,
             onPlayVoice = onPlayVoice,
             onReviewVocab = onReviewVocab,
             onDismiss = { showFlashcards = false },
@@ -567,6 +568,7 @@ internal fun dueBadgeLabel(dueCount: Int): String = "$dueCount DUE"
 @Composable
 private fun VocabFlashcardsDialog(
     vocabList: List<com.openlingo.app.data.local.entities.VocabScheduleEntity>,
+    unlockedWords: List<com.openlingo.app.ui.UnitWord>,
     onPlayVoice: (String) -> Unit,
     onReviewVocab: (com.openlingo.app.data.local.entities.VocabScheduleEntity, Int) -> Unit,
     onDismiss: () -> Unit,
@@ -618,6 +620,9 @@ private fun VocabFlashcardsDialog(
 
                 if (currentIndex < cards.size) {
                     val currentWord = cards[currentIndex]
+                    val reviewContext = remember(currentWord, unlockedWords) {
+                        com.openlingo.app.ui.VocabReviewContexts.contextFor(currentWord, unlockedWords)
+                    }
 
                     // 3D Flip Card
                     Card(
@@ -643,29 +648,17 @@ private fun VocabFlashcardsDialog(
                             contentAlignment = Alignment.Center,
                         ) {
                             if (rotation <= 90f) {
-                                // Front of card
+                                // Production prompt: English meaning first; recall the target word.
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                     Text(
-                                        text = currentWord.foreign,
+                                        text = currentWord.translation,
                                         style = MaterialTheme.typography.headlineMedium,
                                         fontWeight = FontWeight.Bold,
                                         color = Color(0xFF1E293B),
                                     )
                                     Spacer(modifier = Modifier.height(8.dp))
-                                    if (currentWord.audioSrc != null) {
-                                        Button(
-                                            onClick = { onPlayVoice(currentWord.audioSrc) },
-                                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF3D7EA6)),
-                                            shape = CircleShape,
-                                            contentPadding = androidx.compose.foundation.layout.PaddingValues(8.dp),
-                                            modifier = Modifier.size(40.dp),
-                                        ) {
-                                            Text(text = "🔊", fontSize = 16.sp)
-                                        }
-                                        Spacer(modifier = Modifier.height(4.dp))
-                                    }
                                     Text(
-                                        text = "Tap to flip 🔄",
+                                        text = "Recall the word, then tap to flip 🔄",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = Color(0xFF94A3B8),
                                     )
@@ -674,16 +667,16 @@ private fun VocabFlashcardsDialog(
                                 // Back of card (mirrored for natural readability)
                                 Column(
                                     horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(4.dp),
                                     modifier = Modifier.graphicsLayer { rotationY = 180f },
                                 ) {
                                     Text(
-                                        text = currentWord.translation,
+                                        text = currentWord.foreign,
                                         style = MaterialTheme.typography.headlineSmall,
                                         fontWeight = FontWeight.Bold,
                                         color = Color(0xFFB45309),
                                     )
                                     if (!currentWord.romaji.isNullOrBlank()) {
-                                        Spacer(modifier = Modifier.height(6.dp))
                                         Text(
                                             text = currentWord.romaji,
                                             style = MaterialTheme.typography.bodyMedium,
@@ -691,7 +684,25 @@ private fun VocabFlashcardsDialog(
                                             fontWeight = FontWeight.SemiBold,
                                         )
                                     }
-                                    Spacer(modifier = Modifier.height(8.dp))
+                                    if (!reviewContext.exampleSentence.isNullOrBlank()) {
+                                        Text(
+                                            text = reviewContext.exampleSentence,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = Color(0xFF78350F),
+                                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                        )
+                                    }
+                                    if (reviewContext.audioSrc != null) {
+                                        Button(
+                                            onClick = { onPlayVoice(reviewContext.audioSrc) },
+                                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF3D7EA6)),
+                                            shape = CircleShape,
+                                            contentPadding = androidx.compose.foundation.layout.PaddingValues(6.dp),
+                                            modifier = Modifier.size(34.dp),
+                                        ) {
+                                            Text(text = "🔊", fontSize = 14.sp)
+                                        }
+                                    }
                                     Text(
                                         text = "Category: ${currentWord.category}",
                                         style = MaterialTheme.typography.labelSmall,
