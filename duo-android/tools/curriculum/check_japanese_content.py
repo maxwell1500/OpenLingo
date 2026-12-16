@@ -62,9 +62,11 @@ def check_scope() -> list[str]:
 
     n5_kanji = read_kanji("ja-n5-kanji.txt")
     n4_kanji = read_kanji("ja-n4-kanji.txt")
+    n3_kanji = read_kanji("ja-n3-kanji.txt")
     for name, rows, target, kanji, kanji_name in [
         ("ja-n5.tsv", read_scope("ja-n5.tsv"), 800, n5_kanji, "N5"),
         ("ja-n4.tsv", read_scope("ja-n4.tsv"), 1600, n4_kanji, "N4"),
+        ("ja-n3.tsv", read_scope("ja-n3.tsv"), 2300, n3_kanji, "N3"),
     ]:
         lemmas = [r[0] for r in rows]
         if len(rows) < target:
@@ -91,8 +93,11 @@ def check_scope() -> list[str]:
                 failures.append(f"{name}: no kana reading for {lemma!r} (got {got!r})")
     n5 = {r[0] for r in read_scope("ja-n5.tsv")}
     n4 = {r[0] for r in read_scope("ja-n4.tsv")}
+    n3 = {r[0] for r in read_scope("ja-n3.tsv")}
     if not n5 <= n4:
         failures.append("ja-n4.tsv is not cumulative over ja-n5.tsv")
+    if not n4 <= n3:
+        failures.append("ja-n3.tsv is not cumulative over ja-n4.tsv")
     return failures
 
 
@@ -119,8 +124,11 @@ def check_passages(name: str, expected: int, min_len: int, max_len: int, units: 
         if len(qs) != 3:
             failures.append(f"{name}: passage {sid} has {len(qs)} questions, expected 3")
         for qi, q in enumerate(qs):
-            if len(q) != 4 or any(not str(x).strip() for x in q):
-                failures.append(f"{name}: passage {sid} q{qi + 1} has bad shape")
+            if len(q) == 4 and all(isinstance(x, str) and x.strip() for x in q):
+                continue
+            if len(q) == 3 and isinstance(q[1], list) and len(q[1]) >= 2 and all(str(x).strip() for x in q[1]) and q[2] in range(len(q[1])):
+                continue
+            failures.append(f"{name}: passage {sid} q{qi + 1} has bad shape")
     return failures
 
 
@@ -133,12 +141,13 @@ def main() -> int:
         "ja_n4_passages.json", 25, 120, 300,
         {28, 29, 40, 41, 42, 43, 44, 45, 46, 47},
     )
+    failures += check_passages("ja_n3_passages.json", 8, 150, 250, {48, 49})
     if failures:
         print(f"FAILED: {len(failures)} issue(s)")
         for f in failures:
             print(" -", f)
         return 1
-    print("Japanese QA passed: N5/N4 scope, readings, kanji scope and passages clean.")
+    print("Japanese QA passed: N5/N4/N3 scope, readings, kanji scope and passages clean.")
     return 0
 
 

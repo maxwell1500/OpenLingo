@@ -2503,6 +2503,459 @@ ruta|Todavía están removiendo la nieve de la ruta.
 sábana|La sábana está sobre la cama.
 saco|John sacó una llave de su bolsillo.
 salario|Él siempre está quejándose de su bajo salario.
+costar|El coste de la vida ha aumentado drásticamente.
+recoger|Su madre vino para recogerlo en coche.
+chocolate|¡Ni siquiera pienses en comerte mi chocolate!
+dibujo|Él es el hombre que hizo este dibujo.
+estudio|Él estudió muy duro, pero suspendió el examen.
+inglés|Mi mamá no habla muy bien inglés.
+lado|Estás a mi lado, ahora todo está bien.
+lugar|¿Por qué no vas en mi lugar?
+momento|No cuelgue y espere un momento, por favor.
+pasta|Él exprimió la pasta de dientes del tubo.
+patio|Encontramos un pobre gatito en el patio.
+salchicha|Sí, una salchicha frita con choucroute, por favor.
+salida|No entres ahí, es un callejón sin salida.
+salto|Al escuchar la noticia, saltó de su silla.
+saludo|La Sra. Parker le saludó con una sonrisa.
+salvavidas|El salvavidas siempre está listo para ayudar a los otros.
+sangre|Hizo que la sangre me hirviera al oír eso.
+sartén|¡No toques la sartén!, está muy caliente.
+sastre|Ese sastre usa siempre muy buenos géneros.
+secador|Ella me explicó cómo usar el secador de pelo.
+secretario|Su secretario negó haber dejado escapar la información.
+sector|Las manzanas son producidas en este sector.
+seda|He tejido este vestido con hilo de seda.
+selva|El león es el rey de la selva.
+semilla|La semilla de la revolución es la represión.
+sensación|-¿Qué clase de sensación? -le preguntó la dependienta.
+sentido|Una vida sin amor no tiene ningún sentido.
+sentimiento|Un sentimiento desagradable nunca puede ser bueno.
+señal|Espere la señal verde antes de empezar a atravesar.
+sepultura|Busca el saber de la cuna a la sepultura.
+serie|Una serie de explosiones dejó el laboratorio en ruinas.
+serpiente|Ella dio media vuelta cuando vio la serpiente.
+servicio|¿Están incluidos la propina y el servicio?
+servidor|¿Cuál es tu servidor de email favorito?
+sesión|A Tatoeba le falta el botón de cerrar sesión.
+seta|La seta crece cerca del árbol mojado.
+siglo|A cien años se le llama siglo.
+significado|No comprendo el significado exacto de esa frase.
+signo|La actitud de ella es un signo de orgullo.
+sillón|"¿Dónde está la abuela?" "Durmiendo en el sillón."
+símbolo|Ese símbolo indica que la respuesta es exacta.
+simpatía|Siento una profunda simpatía por ti.
+síntoma|Llegar a tiempo es síntoma de una vida aburrida.
+sirena|Según la leyenda fue una sirena.
+sistema|Esa empresa ha adquirido un nuevo sistema informático.
+situación|No sé cómo está la situación de eso.
+sociedad|El odio es un cáncer en la sociedad.
+socorro|¡Socorro! ¡Mi teléfono es más listo que yo!
+soldado|La deserción de un soldado puede costarle la vida.
+solución|Si no hay solución, entonces no hay problema.
+sombra|Se sentaron a la sombra de un árbol.
+sospecha|La policía sospecha que él robó el banco.
+sótano|El arpa vieja estaba guardada en el sótano.
+suavidad|En esa peluquería peinan con el cepillo con mucha suavidad.
+sueldo|El sueldo de este mes fue alto.
+suerte|Tuve la suerte de encontrar un buen trabajo.
+sujeto|Esta oración tiene un predicado pero ningún sujeto.
+suma|Tu plan requiere una gran suma de dinero.
+superficie|La superficie del objeto es bastante áspera.
+suplemento|Hay un suplemento de veinticinco euros para el AVE.
+susto|¡Qué susto me llevé cuando abrí la puerta!
+tabaco|El médico me dijo que dejara el tabaco.
+tabla|Él memorizó la tabla periódica sólo por diversión.
+tablero|Jugamos ajedrez con un tablero de damas.
+talento|Él tiene un tremendo talento como artista.
+talla|¿Tiene esto en una talla más grande?
+taller|¡Necesito estos zapatos en la talla diez, por favor!
+tapa|No tenemos tapa para una caja tan grande.
+tarifa|Antes de bajar del taxi, se paga la tarifa.
+tecla|No puedo poner la tecla "K" en mi teclado.
+teclado|¿Oh? Puedes escribir sin mirar el teclado. ¡Qué guay!
+tecnología|¿Cuál es la ventaja de esta tecnología?
+tejado|Aquella casa del tejado rojo es la de Tom.
+tejido|El tejido muscular consta de innumerables células.
+tela|Estos pantalones están hechos de tela duradera.
+tema|Discutir sobre ese tema no sirve de nada.
+temor|En su cara aparecieron el temor y la preocupación.
+temperatura|La materia cambia de forma según la temperatura.
+templo|Solía haber un árbol alto junto al templo.
+temporada|La temporada de calor es muy corta aquí.
+teoría|Creo que tengo una teoría sobre eso.
+terapia|No necesito ir a terapia.
+terraza|¿Podemos tener una mesa en la terraza?
+terremoto|No hay nada tan terrible como un terremoto.
+terreno|Ese terreno se heredó del padre al hijo.
+tesoro|Este balón es el tesoro de ese niño.
+testigo|El tribunal probó que el testigo cometió perjurio.
+tijera|Él agarra la tijera de una manera extraña.
+tinta|No creo que salgan estas manchas de tinta.
+tipo|¿Quién compra este tipo de arte?
+tira|Mi madre se tira todo el día limpiando.
+título|Él tiene el título de médico.
+tobillo|Yo me resbalé y me torcí el tobillo.
+tocino|No arrojes tocino a las ostras.
+tomillo|El olor del tomillo invadía la habitación.
+tono|–Necesito algo de dinero –dijo Dima con tono avergonzado.
+tormenta|Él no pudo salir debido a una terrible tormenta.
+tornado|La casa de Tom fue destruida por un tornado.
+torneo|Ese atleta ganó el torneo tres veces seguidas.
+torre|En la cima de esa montaña había una torre.
+torta|El hombre tiene menos torta que su hijo.
+trabajador|Sin ser trabajador, no se puede tener éxito.
+tradición|Es una tradición estadounidense pedir un deseo por tu cumpleaños.
+traducción|Compare una vez más la traducción y el original.
+tráfico|A esta hora hay un tráfico increíble.
+tramo|El último tramo de nuestro viaje será el más difícil.
+tranquilidad|Me gusta escribir en un sitio donde tenga tranquilidad.
+tranvía|El tranvía se descarriló y mató cuatro personas.
+trapo|Mayuko le pasó el trapo a la mesa.
+trato|Él es un amigo y lo trato como tal.
+trayecto|Lo escuché por la radio en el trayecto.
+tribu|Estos hombres son las personas más sabias de la tribu.
+trigo|Los fideos suelen estar hechos de trigo.
+tristeza|"¡Pero mamá!" dijo la esposa derramando lágrimas de tristeza.
+triunfo|Ella triunfó como cantante y se hizo famosa.
+trozo|Ella quería un trozo de tarta pero ya no quedaba más.
+tubería|La vieja tubería de acero estaba llena de óxido.
+tubo|Exprimió la pasta de dientes del tubo dentífrico.
+tuerca|Antes de atornillar la tuerca, mete una arandela.
+tumba|He visitado la tumba de mi padre.
+túnel|El tren fue a través del túnel.
+turno|Era mi turno para limpiar la habitación.
+vacaciones|Pasé días sin hacer nada en las vacaciones.
+vacuna|La experiencia es la mejor vacuna contra el prejuicio.
+valle|Se esconde un bello valle tras esa colina.
+valor|Él no tiene valor para contar la verdad.
+vapor|Los trenes de vapor fueron sustituidos por trenes eléctricos.
+variedad|Esa tienda vende una gran variedad de productos.
+vegetal|La célula vegetal contiene un mayor porcentaje de carbohidratos que la célula animal.
+vehículo|El vehículo se descompuso camino al aeropuerto.
+vela|Cuando sopló el viento, la vela se apagó.
+velocidad|El hombre condujo su automóvil a una velocidad uniforme.
+vena|La sangre fluyó de la vena cortada.
+venta|Estos artículos no están en venta.
+ventaja|Tras seis juegos, Sampras llevaba ventaja a su rival.
+verdad|"A decir verdad, tengo vértigo." "¡Eres un cobarde!"
+verja|Ya me encargo yo de cerrar la verja.
+vestuario|En el vestuario, lo único que decíamos era: ¡genial!
+veterinario|Tengo que llevar al gato al veterinario hoy.
+vía|Él fue a Londres vía París.
+viajero|Un viajero me paró para preguntarme el camino.
+videojuego|Este nuevo videojuego me costó un riñón.
+violín|A Einstein le gustaba tocar el violín.
+virtud|La virtud sólo puede florecer entre iguales.
+visado|No necesitamos un visado para ir a Francia.
+vista|Él se enamoró de ella a primera vista.
+vitamina|La palta es rica en vitamina E.
+vivienda|Mucha gente perdió su vivienda a consecuencia del terremoto.
+vuelo|Es un vuelo directo de Tokio a Londres.
+vuelta|Debes estar de vuelta el domingo a más tardar.
+zanahoria|La liebre se robó una zanahoria del jardín.
+zapatilla|Es la zapatilla más cara que haya visto.
+zorro|Un zorro atrapado es más peligroso que un chacal.
+agradable|Es muy agradable cruzar el océano en buque.
+amargo|El té sabe muy amargo y no está bueno.
+amplio|El supermercado tiene un amplio surtido de frutas.
+apasionado|¿Acaso siempre eres tan apasionado como un volcán?
+atrevido|Nunca me he atrevido a hablar con ella.
+avaro|El jefe de Frank es extremadamente avaro.
+bello|La Tierra es un bello planeta.
+blando|Se está volviendo blando ahora que es mayor.
+brillante|El Sol es la estrella más brillante.
+caluroso|El año pasado fue abril el mes más caluroso.
+cariñoso|Siempre ha sido muy cariñoso con sus cuñados.
+casual|Por favor, ven con un vestido casual.
+celoso|No deberías estar celoso del éxito de otros.
+cierto|Eso no es cierto, lo diga quien lo diga.
+complicado|El mecanismo de esta máquina es complicado.
+comprensivo|Es probable que Tom sea comprensivo.
+conocido|Su nombre es conocido en todo el país.
+consciente|Él no fue consciente de su propio error.
+cuidadoso|Él es un tanto más cuidadoso que yo.
+curioso|Hoy he leído un texto muy curioso.
+delicioso|Dígale al chef que estaba delicioso, por favor.
+desconfiado|Tal vez yo no debería ser tan desconfiado.
+descuidado|Fue descuidado por su parte dejar la puerta abierta.
+digno|El comportamiento de ella es digno de admiración.
+educado|Él fue educado por su tío.
+especial|No dejan entrar a nadie sin permiso especial.
+estricto|El maestro es estricto con sus alumnos.
+excelente|Su supervisor le dio una excelente recomendación.
+extraño|Es extraño que él perdiera el partido.
+famoso|Picasso es un artista famoso que todos conocen.
+fantástico|Vimos a Mac realizar un fantástico disparo.
+favorito|Lo animé con su plato favorito.
+fiel|Siempre le fue fiel a su mujer.
+flexible|Mi cuerpo no es tan flexible como antes.
+formidable|Él es un hombre de una individualidad formidable.
+frecuente|El iridio es un metal frecuente en algunos meteoritos.
+generoso|Él se muestra siempre generoso con los pobres.
+genial|Al final se me ocurrió una idea genial.
+gratis|Los jueves por la noche es gratis la cerveza.
+grave|La situación es cada vez más grave.
+grueso|Ese libro es grueso, pero no muy caro.
+habitual|Como es habitual, él no apareció a su hora.
+hermoso|¿Dónde está el lugar más hermoso del mundo?
+honesto|Me siento orgulloso de que él sea honesto.
+húmedo|El tiempo es caluroso. Y bastante húmedo.
+importante|No es importante que él venga o no.
+imposible|Es imposible que él llegue a ser médico.
+increíble|¡Qué increíble que tu madre hable seis idiomas!
+independiente|No deberías mimarla tanto. Necesita aprender a ser independiente.
+inútil|Él intentó dejar el tabaco, pero fue inútil.
+justo|Justo al colgar el teléfono, volvió a sonar.
+lamentable|Es lamentable que no fuera elegido capitán del equipo.
+ligero|Vas a resfriarte con ese vestido tan ligero.
+maravilloso|Mi madre me hizo un vestido maravilloso.
+molesto|Mis padres siguen discutiendo por estupideces. ¡Es tan molesto!
+negativo|La helada tuvo un efecto negativo sobre los cultivos.
+nervioso|Me pongo nervioso cuando hablo ante una gran audiencia.
+normal|¡Deja de mirarme como una persona "normal"!
+paciente|El paciente está recuperándose de su enfermedad.
+perezoso|Él no es un estudiante tan perezoso como piensas.
+poderoso|Efectivamente el coche es pequeño, pero poderoso.
+positivo|Mira el lado positivo de las cosas.
+preferido|El fútbol es mi deporte preferido.
+preocupado|Estoy preocupado por dónde estará él ahora.
+preparado|Deberías estar preparado para lo peor.
+profundo|Ese estanque es muy poco profundo para nadar.
+propio|El éxito sólo depende de tu propio esfuerzo.
+público|La primera edición se publicó hace diez años.
+querido|¿Si él hubiera estado allí, habrías querido venir?
+raro|A veces él puede ser un chico raro.
+razonable|Él siempre ha sido más razonable que yo.
+real|"¿Su historia es real?" "Me temo que no."
+recio|Necesitaremos calzado recio y resistente para un terreno así.
+romántico|Pensaba que mi primer beso sería más romántico.
+sabio|Comparado con su hermano, no es tan sabio.
+sabroso|Este chocolate es muy dulce y sabroso.
+secreto|Es secreto, pero ella está enferma.
+sencillo|Ser siempre honesto no es algo sencillo.
+sincero|Ponemos énfasis en la importancia de ser sincero.
+solitario|Es solitario en la silla desde que el caballo murió.
+sutil|Hay una sutil diferencia entre las dos palabras.
+tacaño|Es cierto que es rico, pero es un tacaño.
+tenso|Siempre estoy tenso antes de subir a un avión.
+terrible|Él sufre un terrible dolor de cabeza.
+tímido|Bob era tímido cuando era estudiante de preparatoria.
+tonto|Fue tonto de mi parte creer aquello.
+valiente|Sabemos que él es un hombre valiente.
+vigoroso|El vigoroso hombre está embargado en diversas actividades.
+visible|Todavía no había ninguna señal visible de la primavera.
+vivo|Por alguna razón, me siento más vivo por la noche.
+además|Ese día hizo frío, además comenzó a llover.
+adrede|¿Rompiste la ventana adrede o por accidente?
+apenas|Apenas hay gente que tenga dos coches.
+así que|Tengo muchos deberes, así que no puedo salir.
+aunque|Aunque él se disculpó, aún estoy enojada.
+casi siempre|Los vuelos directos son casi siempre más caros.
+claro que sí|"¿Puedo usar tu diccionario?" "Por favor, claro que sí."
+de repente|Su cara se puso pálida de repente.
+de vez en cuando|Me siento triste de vez en cuando.
+definitivamente|Si me engañas otra vez, definitivamente no te perdonaré.
+dentro|Parece ser que habrá elecciones dentro de poco.
+desde luego|Desde luego, entre estos dos extremos hay muchas variaciones.
+después de todo|Intenté muchas cosas pero después de todo fallé.
+en realidad|En realidad él no era un completo desconocido.
+especialmente|Me gusta la música, especialmente la música clásica.
+exactamente|Sin querer, le dijo exactamente lo que quería saber.
+excepto|Él trabaja todos los días excepto los domingos.
+fuera|¿Cuidarás a mi perro mientras estoy fuera de casa?
+generalmente|Los japoneses son generalmente considerados ser muy esforzados.
+gracias a|Él ganó gracias a su fuerza de voluntad.
+incluso|Incluso los estudiantes más inteligentes pueden cometer errores estúpidos.
+mientras|El comunismo nunca será alcanzado mientras yo viva.
+mientras tanto|Mientras tanto pedí tres platos para nosotros.
+muy poco|Queda muy poco papel, así que ordena un poco más.
+nada más|No hay nada más importante que los amigos.
+nunca más|No voy a permitir tus errores nunca más.
+para siempre|Ella amará a su esposo para siempre.
+por cierto|Por cierto, ¿tienes noticias de ellas desde entonces?
+por ejemplo|Por ejemplo, Osaka es una ciudad hermana de San Francisco.
+por eso|Se está haciendo la dormida, por eso no ronca.
+por fin|Por fin se dio cuenta de su error.
+por lo menos|Él podría por lo menos disculparse.
+por supuesto|Di por supuesto que te unirías a nosotros.
+prácticamente|Ella compró ese libro por prácticamente nada.
+probablemente|Eso fue probablemente lo que influenció su decisión.
+quizá|¿Qué puedes perder pidiéndole salir? ¿Un poco de orgullo quizá?
+rara vez|Ella rara vez llega tarde a las citas.
+seguramente|Seguramente él me llamará por teléfono esta noche.
+sin duda|Eso es algo inusual, sin duda alguna.
+sobre todo|A mí me gusta Nara, sobre todo en otoño.
+solamente|Ella no habla solamente inglés, también habla francés.
+tan|No puedo decírselo ahora. Ya no es tan simple.
+tanto|Tengo tanto trabajo que me quedo una hora más.
+todavía no|El bebé todavía no puede usar una cuchara.
+todo el mundo|Todo el mundo se merece una segunda oportunidad.
+tres veces|En Japón se come tres veces al día.
+últimamente|Él ha estado aumentando de peso últimamente.
+una vez|Deberíamos corroborar sus intenciones una vez más.
+ya que|¡No sé cómo demostrarlo, ya que es tan evidente!
+junto a|Él se sentó junto a ella.
+debajo de|En matemáticas estoy por debajo de él.
+encima de|Mira el libro de encima de la mesa.
+al lado de|El mercado está al lado de la farmacia.
+cerca de|¿Puedo escoger el escritorio cerca de la ventana?
+detrás de|Él siempre va detrás de unas faldas.
+delante de|Ellos van y vienen delante de la estación.
+alrededor de|Es mejor no andar alrededor de este sitio.
+más|Siempre me gustaron más los personajes misteriosos.
+menos|Por fin está más o menos explicado.
+durante|Muchos jóvenes murieron por la democracia durante esa guerra.
+cosa|Es la cosa más estúpida que he dicho nunca.
+fin|Por fin el autobús hizo una parada.
+ordenado|Quiero mantener mi cuarto tan ordenado como posible.
+fresco|No hay nada mejor que el aire fresco.
+vendedor|El vendedor demostró cómo usar el picador.
+maestra|La maestra y los alumnos están en el museo.
+profesora|Nuestra profesora es muy dura de cabeza, ¿o no?
+giro|¿Giro a la izquierda en el primer semáforo?
+regar|Ayudé a mi padre a regar las flores.
+vez|Es peligroso telefonear y conducir a la vez.
+veces|Algunas veces no puedo evitar mostrar mis sentimientos.
+dejar|Debes dejar de actuar de forma tan tonta.
+rato|Ven a pasar un rato el próximo domingo.
+cambio|Quiero hacer una llamada, pero no ando con cambio.
+seguro|No estoy seguro si este objeto es de valor.
+siguiente|Ellos bajaron en la siguiente parada de autobús.
+próximo|El próximo domingo iremos a visitar a nuestra tía.
+anterior|Había árboles tumbados por el tifón del día anterior.
+buen|A este equipo lo dirige un buen entrenador.
+español|Él está enseñando español a los niños.
+aire|El aire de las grandes ciudades está contaminado.
+libre|Pasamos el día libre en la costa.
+idea|¿Cómo has llegado a esta idea loca?
+calma|Mejor con calma que apurado y equivocándose.
+experiencia|Estábamos todos entusiasmados por el resultado de la experiencia.
+proyecto|Mi jefe rechazó el presupuesto para el nuevo proyecto.
+presentación|Ella se preocupa mucho de su presentación personal.
+propuesta|El asunto de su propuesta está en consideración.
+sentar|¡Para ya! ¡La estás haciendo sentir incómoda!
+levantar|No puedo levantar mi brazo derecho.
+abrazar|Ella se abrazó a él presa del terror.
+aceptar|Johnny le propuso matrimonio a Alice, y ella aceptó.
+acostar|Los hombres estamos acostumbrados a esperar a las mujeres.
+alegrar|Me alegro de que me haya topado contigo aquí.
+animar|Mi hermana mayor anima a un luchador de sumo joven.
+mostrar|Mostré mi billete al portero y entré al teatro.
+mudar|Voy a mudar de casa el próximo mes.
+dentista|En el médico y en el dentista.
+doctora|Ella obtuvo el título de doctora.
+muela|Me duela la muela del juicio.
+medicamento|Toma el medicamento tres veces al día.
+farmacéutico|El farmacéutico se hizo pasar por médico.
+pizarra|El maestro escribió su nombre en la pizarra.
+uniforme|¿Elimina un uniforme las diferencias de clase?
+época|Los idiomas se transforman según la época.
+guiso|Tom puso demasiada sal en el guiso.
+ingrediente|La sal es un ingrediente indispensable para cocinar.
+postal|Mi dirección postal es novecientos veinte Broadway.
+capítulo|El maestro me encargó el capítulo más largo.
+entrenador|Con un buen entrenador, el nadador lleva las de ganar.
+gol|La multitud chilló cuando él marcó un gol.
+ruidoso|Este sitio es de lo más ruidoso.
+satisfecho|El maestro estaba lejos de estar satisfecho con el resultado.
+jefa|La jefa de la compañía parece ser sinvergüenza.
+empleado|Mi padre es empleado de una empresa.
+empleada|Ella es una empleada en el supermercado.
+anfitrión|El anfitrión mostró al huésped sus sellos exclusivos.
+álbum|Damon me mostró su álbum de sellos.
+ceremonia|Los novios se besaron cuando terminó la ceremonia.
+esfuerzo|La empresa ahora está creciendo con esfuerzo.
+frase|Me pregunto qué significa esta frase.
+cariño|"Cielo" y "corazón" son palabras de cariño en español.
+agradecimiento|Este es un presente como muestra de nuestro agradecimiento.
+actividad|Su hermano dedicó su vida a esta actividad.
+cultural|Un patrimonio cultural es transmitido a la posteridad.
+local|El diario local está apoyando al candidato conservador.
+turismo|¿Dónde puedo encontrar la oficina de turismo?
+típico|Ella tomó un ejemplo típico de la música moderna.
+inolvidable|Besarla fue un momento mágico e inolvidable.
+artesanía|Le gustan la artesanía y las manualidades.
+ayuntamiento|La oficina del alcalde está en el ayuntamiento.
+alcalde|No conozco al alcalde, pero me gustaría conocerlo.
+arquitecto|El hotel fue diseñado por un arquitecto japonés.
+arquitecta|Una arquitecta diseña y crea casas y edificios.
+casero|Cuando el casero no está, los inquilinos juegan.
+mermelada|Hoy cociné por primera vez mermelada de banana.
+tarro|¿Me puedes alcanzar el tarro de esa balda?
+refresco|Quiero un refresco con una rodaja de limón.
+senderismo|Los días de buen tiempo solía hacer senderismo.
+mirador|El mirador tiene unas vistas espectaculares.
+hucha|Mi hucha no suena porque solo contiene billetes.
+lotería|En muchos lugares los ciegos venden billetes de lotería.
+deuda|Preocuparse es como pagar una deuda que no tienes.
+currículum|No me preocupo tanto por mi currículum.
+candidato|Él fue nominado como candidato a la presidencia.
+sala|No hables en la sala de lectura.
+recurso|El agua es un recurso natural de vital importancia.
+archivo|No puedes encontrar este archivo en ningún sitio.
+acaso|¡¿Acaso te quieres burlar de mí?!
+finalmente|Ted finalmente logró comunicar sus pensamientos en japonés.
+normalmente|La forma de las cajas es normalmente cuadrada.
+simplemente|Tú simplemente huyes de los problemas de la vida.
+urgente|Él ha ido a Osaka por un asunto urgente.
+sustituir|Este fluido pegajoso sirvió como sustituto de adhesivo.
+recreo|El segundo recreo es más largo que el primero.
+preocupar|Estamos preocupados por el abuelito y la abuelita.
+embargo|Eso, sin embargo, es sólo para hombres guapos.
+hecho|¿Por qué lamentas algo que no has hecho?
+partir|Parte de Osaka hacia Tokio a las diez.
+tal|Con tal de que corra, cualquier coche sirve.
+varios|Ellas cuidaban de varios tipos de mascotas.
+menudo|A él lo confunden con un estudiante a menudo.
+pintor|Ese pintor fue a París a estudiar.
+directora|La directora presentó a la nueva profesora.
+búsqueda|La función de búsqueda tiene muy pocas opciones.
+curiosidad|Miguel no tenía miedo de él, y tenía mucha curiosidad.
+historiador|Tom es crítico de arte e historiador.
+visitante|El visitante dejó un mensaje con su hermana.
+voluntario|¿Alguna vez has hecho un trabajo de voluntario?
+impresión|Tengo la impresión de que ella vendrá hoy.
+recepcionista|Tom trabaja como recepcionista en un hotel.
+internet|Me comunico con mis amigos por Internet.
+artesano|Uno reconoce al artesano por su obra.
+aparcamiento|Le robaron el coche en ese aparcamiento.
+carpa|Él salió con carpa para no pagar la cuenta.
+comarca|El cancionero de la comarca es rico y variado.
+dinamizar|El nuevo centro quiere dinamizar el barrio.
+gastronomía|Soy un enamorado de la gastronomía libanesa.
+iluminación|El velador proporcionó una iluminación suave en el ambiente.
+organizador|La fiesta terminó con un discurso del organizador.
+transporte|El transporte en esta ciudad es muy conveniente.
+atraer|Jane es una chica terriblemente atractiva.
+dedicado|¿Sabes a qué deidad está dedicado este templo?
+musical|Los venezolanos hablan con una cadencia muy musical.
+enferma|No pude ir porque mi madre estaba enferma.
+escucha|En la Rusia soviética, ¡la radio escucha al oyente!
+escrito|No puede ser que lo haya escrito ella misma.
+ejemplar|Los ejemplos de este diccionario son fáciles de entender.
+personaje|Este personaje representa el deseo de aprender.
+subrayar|El profesor subrayó la importancia de la educación.
+dudar|No puedo evitar dudar de su honestidad.
+profundamente|Los acontecimientos recientes le han afectado profundamente.
+quejar|Lo que es yo, no tengo ninguna queja.
+felicitación|Perdí la carta con la felicitación de cumpleaños.
+trimestre|El crecimiento económico del país cayó el último trimestre.
+responsable|El responsable de eso eres tú.
+internacional|El inglés se ha convertido en un idioma internacional.
+completo|Esa casa se quemó por completo en un incendio.
+aliviado|Me sentía aliviado cuando mi avión aterrizó seguramente.
+arrugado|El chándal está todo arrugado.
+cruasán|Un café y un cruasán, por favor.
+despertador|Ajusta la hora para que suene el despertador.
+mojado|Su largo cabello estaba completamente mojado.
+rápidamente|Corrió tan rápidamente que se encontró sin aliento.
+alarma|Me quedé dormido porque mi alarma no sonó.
+caldo|El caldo de pescado se gelatiniza cuando se enfría.
+gas|Un vaso de agua con gas, por favor.
+repente|El capitán abandonó el barco de repente.
+tostar|Para desayunar me gusta el café con tostadas.
+empinado|El camino a través del cañón parece empinado.
     """.trimIndent().lines().associate { line ->
         val i = line.indexOf('|')
         line.substring(0, i) to line.substring(i + 1)

@@ -50,7 +50,8 @@ object LatinAmericanSpanishData {
             ExpandedCurriculumData.spanishExpandedUnits +
             AdvancedCurriculumData.spanishAdvancedUnits +
             B1CurriculumData.spanishA2Units +
-            B1CurriculumData.spanishB1Units
+            B1CurriculumData.spanishB1Units +
+            SpanishB2VocabData.spanishB2Units
         val supplementalByUnit = (
             SpanishReadingA1A2Data.payloads +
                 SpanishA1A2VocabData.payloads +
@@ -182,6 +183,12 @@ object LatinAmericanSpanishData {
             val questionChanged = newQuestion != challenge.question
             val newAudio = if (questionChanged || correctChanged || acceptedChanged) null else mxAudioSrc(challenge.audioSrc)
             val newRomaji = if (questionChanged || correctChanged) null else challenge.romaji
+            val newExampleSentence = challenge.exampleSentence?.let { mx(it, ctx) }
+            val newExampleAudioSrc = if (newExampleSentence != null && newExampleSentence == challenge.exampleSentence) {
+                challenge.exampleAudioSrc?.replaceFirst("asset:///audio/es/", "asset:///audio/es_mx/")
+            } else {
+                null
+            }
             challenges += challenge.copy(
                 id = challenge.id + CHALLENGE_OFFSET,
                 lessonId = challenge.lessonId + LESSON_OFFSET,
@@ -191,8 +198,8 @@ object LatinAmericanSpanishData {
                 audioSrc = newAudio,
                 romaji = newRomaji,
                 passageId = challenge.passageId?.plus(PASSAGE_OFFSET),
-                exampleSentence = challenge.exampleSentence?.let { mx(it, ctx) },
-                exampleAudioSrc = null,
+                exampleSentence = newExampleSentence,
+                exampleAudioSrc = newExampleAudioSrc,
             )
         }
         return UnitPayload(

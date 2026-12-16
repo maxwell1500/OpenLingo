@@ -22,7 +22,7 @@ class SpanishExampleSentenceTest {
         val dupes = words.groupingBy { it }.eachCount().filter { it.value > 1 }
         val missing = words.filter { SpanishExampleSentences.forLemma(it) == null }
         assertEquals("intros=${intros.size} dupes=$dupes missing=$missing", 2500, intros.size)
-        assertEquals(2500, SpanishExampleSentences.size)
+        assertEquals(2953, SpanishExampleSentences.size)
         intros.forEach { challenge ->
             val word = options.getValue(challenge.id).text
             val sentence = challenge.exampleSentence

@@ -126,17 +126,25 @@ grapheme-to-phoneme front-ends and the verification passes are recorded in
 
 The Spanish and Japanese curriculum shipped in the application is original
 content written for this project, except for the Spanish vocabulary example
-sentences described below. No Kaikki/Wiktionary, EDRDG or Common Voice material
-is bundled in the application. [`docs/content-sourcing.md`](docs/content-sourcing.md)
-describes the wider research/design pipeline; only the Tatoeba example-sentence
-slice described below was adopted.
+sentences and Japanese N3 glosses described below. No Kaikki/Wiktionary or
+Common Voice material is bundled in the application.
+[`docs/content-sourcing.md`](docs/content-sourcing.md) describes the wider
+research/design pipeline; only the Tatoeba example-sentence and JMdict-gloss
+slices described below were adopted.
 
 Example sentences (Tatoeba)
 --------------------------
 
 The Spanish vocabulary example sentences in `docs/curriculum-scope/spanish-examples.tsv`
-include 2,494 sentences from Tatoeba (https://tatoeba.org), licensed under
+include 2,945 sentences from Tatoeba (https://tatoeba.org), licensed under
 Creative Commons Attribution 2.0 France (CC BY 2.0 FR). Each row records the
-Tatoeba sentence id and contributor username; the six remaining sentences are
+Tatoeba sentence id and contributor username; the eight remaining sentences are
 original to OpenLingo. Tatoeba attribution and licence:
 https://tatoeba.org/eng/terms_of_use
+
+Japanese N3 vocabulary glosses in `docs/curriculum-scope/ja-n3.tsv` (and the
+derived `JapaneseN3VocabData`) are derived from JMdict, copyright Electronic
+Dictionary Research and Development Group (EDRDG), licensed under the EDRDG
+dictionary licence (CC BY-SA compatible):
+https://www.edrdg.org/  
+https://www.edrdg.org/licence.html
