@@ -17,7 +17,7 @@ risks.
 |---|---|---:|---:|---|
 | Castilian Spanish (Spain) | A1–B1 | 2,500 cumulative by B1 | 84 (25 A1, 25 A2, 30 B1 visible + 4 B1 held-out) | Meets the scope contract in `docs/curriculum-scope/targets.tsv`. Grammar gaps closed through imperfect subjunctive, reporting verbs and reported commands. |
 | Latin American Spanish (Mexico) | A1–B1 | Mirrors course 1 (2,500 cumulative) | 84 mirrored | Derived 1:1 from Castilian with offset IDs, regional lexicon and `ustedes` grammar tweaks. Separate progress/checkpoints. |
-| Japanese | N5–N4 | N5: 838 taught scope lemmas; N4: 0 | N5: 20; N4: 0 | Kanji scope lists exist (125 N5 / 360 cumulative N4, targets 100 / 300). Word scope lists, N5 passages and the full N5/N4 content build are still missing. |
+| Japanese | N5–N4 | N5: 838; N4: 2,003 cumulative | N5: 20; N4: 25 | Kanji scope lists exist (125 N5 / 360 cumulative N4, targets 100 / 300). Word scope lists, N5 passages and the full N5/N4 content build are still missing. |
 
 Corpus totals: **54 units / 851 lessons / 12,069 seeded challenges** (11,969 on lesson paths,
 100 held-out). Spanish scope lists hold A1 782 / A2 2,333 cumulative / B1 2,954 cumulative
@@ -49,9 +49,9 @@ lemmas and are larger than the 2,500 minimum taught.
 
 | Metric | Current value |
 |---|---:|
-| Bundled audio clips | 6,443 (2,804 `es`, 2,582 `es_mx`, 1,057 `ja`) |
-| Audio bundle size | 50,058,124 bytes (`~47.7 MiB`) |
-| Audio manifest | 6,048 clips (Spanish/Mexican/Japanese words + passages + legacy INTRO clips, 32 kbps Opus) |
+| Bundled audio clips | 7,633 (2,804 `es`, 2,582 `es_mx`, 2,247 `ja`) |
+| Audio bundle size | 56,894,621 bytes (`~54.3 MiB`) |
+| Audio manifest | 7,238 clips (Spanish/Mexican/Japanese words + passages + legacy INTRO clips, 32 kbps Opus) |
 | `audioSrc` declarations in curriculum source | 2,500 vocabulary word options plus existing challenge clips |
 | `LISTEN` challenge definitions in curriculum source | 102 |
 | Seeded challenges | 12,069 |
@@ -79,9 +79,14 @@ INTRO/SELECT cards with 838 bundled `ja` clips, plus 20 graded N5 passages (50�
 comprehension questions each) with 20 read-along clips (`japanese_n5_vocab.tsv`,
 `japanese_n5_passages.tsv`). `CurriculumCensusTest` now gates N5 lemmas ≥800, passages ≥20 and
 kanji ≥100; the N5 kanji count is 519 with 394 outside the N5 list, so scope tightening is pending.
-Still pending: Japanese N4 content/audio (0/1600 lemmas, 0/25 passages), example sentences
-(sentences not yet authored), the rest of manual/legacy non-INTRO vocabulary, and native-speaker
-quality review of all content (Mexican voice provenance/accent and N5 kanji scope remain unverified).
+**Japanese N4 vocabulary + reading shipped:** 1,165 additional N4 lemmas (cumulative 2,003;
+`ja-n4.tsv`) with 1,165 bundled `ja` clips across units 28–29 and 40–47, plus 25 graded N4 passages
+(120–151 chars) with 25 read-along clips. `CurriculumCensusTest` gates N4 lemmas ≥1,600, passages
+≥25 and kanji ≥300; both N5 and N4 overshoot kanji scope (N5: 519 taught/394 outside, N4: 873
+taught/544 outside), so scope tightening and a Japanese QA script are still pending. Still pending:
+example sentences (sentences not yet authored), the rest of manual/legacy non-INTRO vocabulary, and
+native-speaker quality review of all content (Mexican voice provenance/accent and Japanese kanji
+scope remain unverified).
 
 ### 1.5 What "fluency" requires beyond the current claims
 

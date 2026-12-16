@@ -152,13 +152,17 @@ class CurriculumCensusTest {
     }
 
     @Test
-    fun `japanese N5 word scope is well formed`() {
+    fun `japanese N5 and N4 word scope lists are well formed and cumulative`() {
         val allowedPos = setOf("noun", "verb", "adj", "adv", "pron", "prep", "conj", "det", "interj", "num", "phrase")
         val n5 = readWordScope("ja-n5.tsv")
+        val n4 = readWordScope("ja-n4.tsv")
         assertTrue("N5 scope below target 800, has ${n5.size}", n5.size >= 800)
+        assertTrue("N4 cumulative scope below target 1600, has ${n4.size}", n4.size >= 1600)
         assertEquals("duplicate N5 lemmas", n5.size, n5.map { it.first }.toSet().size)
-        n5.forEach { (lemma, gloss, pos) ->
-            assertTrue("blank N5 lemma", lemma.isNotBlank())
+        assertEquals("duplicate N4 lemmas", n4.size, n4.map { it.first }.toSet().size)
+        assertTrue("N4 scope must include every N5 entry", n4.map { it.first }.toSet().containsAll(n5.map { it.first }))
+        (n5 + n4).forEach { (lemma, gloss, pos) ->
+            assertTrue("blank Japanese lemma", lemma.isNotBlank())
             assertTrue("blank gloss for $lemma", gloss.isNotBlank())
             assertTrue("unknown part of speech '$pos' for $lemma", pos in allowedPos)
         }
@@ -186,6 +190,7 @@ class CurriculumCensusTest {
         val n5Scope = readKanjiList("ja-n5-kanji.txt").toSet()
         val n4Scope = readKanjiList("ja-n4-kanji.txt").toSet()
         val jaN5Scope = readWordScope("ja-n5.tsv").map { it.first.trim().lowercase(Locale.ROOT) }.toSet()
+        val jaN4Scope = readWordScope("ja-n4.tsv").map { it.first.trim().lowercase(Locale.ROOT) }.toSet()
         val esA1Scope = readWordScope("es-a1.tsv").map { it.first.trim().lowercase(Locale.ROOT) }.toSet()
         val esA2Scope = readWordScope("es-a2.tsv").map { it.first.trim().lowercase(Locale.ROOT) }.toSet()
         val esB1Scope = readWordScope("es-b1.tsv").map { it.first.trim().lowercase(Locale.ROOT) }.toSet()
@@ -247,6 +252,7 @@ class CurriculumCensusTest {
                             courseId == 1 && level == "A2" -> introTargetsOf(1, setOf("A1", "A2")).intersect(esA2Scope)
                             courseId == 1 && level == "B1" -> introTargetsOf(1, setOf("A1", "A2", "B1")).intersect(esB1Scope)
                             courseId == 2 && level == "N5" -> introTargetsOf(2, setOf("N5")).intersect(jaN5Scope)
+                            courseId == 2 && level == "N4" -> introTargetsOf(2, setOf("N5", "N4")).intersect(jaN4Scope)
                             else -> emptySet()
                         },
                         grammarFocusSet = grammarFocusSet,
@@ -385,6 +391,10 @@ class CurriculumCensusTest {
         assertTrue("Japanese N5 lemma target missed: ${n5.taughtLemmas.size}/800", n5.taughtLemmas.size >= 800)
         assertTrue("Japanese N5 passage target missed: ${n5.readingPassages}/20", n5.readingPassages >= 20)
         assertTrue("Japanese N5 kanji target missed: ${n5.taughtKanji.size}/100", n5.taughtKanji.size >= 100)
+        val n4 = measured.getValue("Japanese" to "N4")
+        assertTrue("Japanese N4 lemma target missed: ${n4.taughtLemmas.size}/1600", n4.taughtLemmas.size >= 1600)
+        assertTrue("Japanese N4 passage target missed: ${n4.readingPassages}/25", n4.readingPassages >= 25)
+        assertTrue("Japanese N4 kanji target missed: ${n4.taughtKanji.size}/300", n4.taughtKanji.size >= 300)
         val b1HeldOutPassageQuestions = payloads
             .filter { it.unit.courseId == 1 && levelOf(it.unit.courseId, it.unit.id) == "B1" }
             .flatMap { it.challenges }

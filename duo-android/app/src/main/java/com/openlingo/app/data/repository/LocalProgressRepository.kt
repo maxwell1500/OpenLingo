@@ -650,7 +650,9 @@ class LocalProgressRepository(
 
     private suspend fun seedJapaneseN5() {
         val payloads = com.openlingo.app.data.local.curriculum.JapaneseN5VocabData.payloads +
-            com.openlingo.app.data.local.curriculum.JapaneseN5ReadingData.payloads
+            com.openlingo.app.data.local.curriculum.JapaneseN5ReadingData.payloads +
+            com.openlingo.app.data.local.curriculum.JapaneseN4VocabData.payloads +
+            com.openlingo.app.data.local.curriculum.JapaneseN4ReadingData.payloads
         for (payload in payloads) {
             courseDao.insertLessons(payload.lessons)
             lessonDao.insertReadingPassages(payload.passages)
