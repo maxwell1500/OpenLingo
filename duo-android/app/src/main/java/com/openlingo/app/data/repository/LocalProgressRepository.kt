@@ -104,6 +104,8 @@ class LocalProgressRepository(
         val DAILY_QUEST_XP_OPTIONS = listOf(10, 20, 30, 50, 100)
         const val PERFECT_BONUS = 5
         const val KEY_SEED_VERSION = "curriculum_seed_version_code"
+        /** `checkpoint_scores.level` key used only for persisted skills-check snapshots. */
+        const val SKILL_CHECK_LEVEL = "SKILLS"
     }
 
     private val courseDao = database.courseDao()
@@ -792,6 +794,17 @@ class LocalProgressRepository(
             )
         )
     }
+
+    /** Persists a local skills-check snapshot (level key "SKILLS") alongside checkpoint scores. */
+    suspend fun saveSkillCheckScore(
+        userId: String,
+        courseId: Int,
+        correct: Int,
+        total: Int,
+    ) = saveCheckpointScore(userId, courseId, SKILL_CHECK_LEVEL, correct, total)
+
+    fun observeSkillCheckScore(userId: String, courseId: Int) =
+        checkpointScoreDao.getLatestScore(userId, courseId, SKILL_CHECK_LEVEL)
 
     /** Best-ever stars per band for [courseId], derived from every stored attempt. */
     fun observeLevelScores(userId: String, courseId: Int): Flow<Map<String, Int>> =

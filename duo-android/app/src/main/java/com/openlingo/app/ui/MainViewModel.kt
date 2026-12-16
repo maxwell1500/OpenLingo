@@ -653,6 +653,25 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         .flatMapLatest { p -> repository.observeLevelScores(p?.userId ?: "guest_local", p?.activeCourseId ?: 1) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
 
+    /** Latest persisted local skills-check snapshot for the active course. */
+    val skillCheckScore: StateFlow<com.openlingo.app.data.local.entities.CheckpointScoreEntity?> = userProgress
+        .flatMapLatest { p ->
+            repository.observeSkillCheckScore(p?.userId ?: "guest_local", p?.activeCourseId ?: 1)
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+
+    fun saveSkillCheckResult(correct: Int, total: Int) {
+        val p = userProgress.value
+        viewModelScope.launch {
+            repository.saveSkillCheckScore(
+                p?.userId ?: "guest_local",
+                p?.activeCourseId ?: 1,
+                correct,
+                total,
+            )
+        }
+    }
+
     /** True when [band] is the first band, or the band before it holds at least one star. */
     fun isBandUnlocked(band: String, courseId: Int = userProgress.value?.activeCourseId ?: 1): Boolean =
         LevelStars.isBandUnlocked(band, LevelStars.levelsForCourse(courseId), checkpointStars.value)

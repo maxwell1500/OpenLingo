@@ -101,6 +101,7 @@ class MainActivity : ComponentActivity() {
             val dictionary by viewModel.dictionary.collectAsStateWithLifecycle()
             val placementError by viewModel.placementError.collectAsStateWithLifecycle()
             val checkpointStars by viewModel.checkpointStars.collectAsStateWithLifecycle()
+            val skillCheckScore by viewModel.skillCheckScore.collectAsStateWithLifecycle()
             LaunchedEffect(openPracticeFromWidget) {
                 if (openPracticeFromWidget) viewModel.selectTab(MainTab.Practice)
             }
@@ -238,6 +239,7 @@ class MainActivity : ComponentActivity() {
                                             onStartListeningPractice = viewModel::openListeningPractice,
                                             onStartDialoguePractice = viewModel::openDialoguePractice,
                                             onStartSkillCheck = viewModel::openSkillCheck,
+                                            skillCheckScore = skillCheckScore,
                                         )
                                     }
                                     is MainTab.Profile -> {
@@ -366,6 +368,8 @@ class MainActivity : ComponentActivity() {
                                         viewModel.playVoice(src, fallbackText = fallback)
                                     },
                                     onBack = viewModel::closeSkillCheck,
+                                    lastScore = skillCheckScore,
+                                    onFinish = viewModel::saveSkillCheckResult,
                                 )
                             }
                             is ActiveScreen.DialoguePractice -> {

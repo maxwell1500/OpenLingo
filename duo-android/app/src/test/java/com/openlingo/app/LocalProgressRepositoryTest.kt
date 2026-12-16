@@ -925,4 +925,21 @@ class LocalProgressRepositoryTest {
         repository.submitAnswer(challengeId = 990003, isCorrect = true)
         assertEquals(seeded, db.vocabScheduleDao().getTotalCount())
     }
+
+    @Test
+    fun `skill check score is persisted locally under the SKILLS key and read back`() = runTest {
+        repository.saveSkillCheckScore("guest_local", 1, 7, 10)
+        val saved = repository.observeSkillCheckScore("guest_local", 1).first()
+        assertNotNull("saved skill check score missing", saved)
+        assertEquals("SKILLS", saved!!.level)
+        assertEquals(1, saved.courseId)
+        assertEquals(7, saved.correct)
+        assertEquals(10, saved.total)
+        repository.saveSkillCheckScore("guest_local", 1, 9, 10)
+        assertTrue(
+            "latest skill check score should update",
+            repository.observeSkillCheckScore("guest_local", 1).first()!!.correct == 9,
+        )
+        assertNull("other course must not see this skill score", repository.observeSkillCheckScore("guest_local", 2).first())
+    }
 }

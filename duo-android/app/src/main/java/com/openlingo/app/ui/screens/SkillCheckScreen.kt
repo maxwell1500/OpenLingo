@@ -45,6 +45,8 @@ fun SkillCheckScreen(
     questions: List<SkillCheckQuestion>,
     onPlayVoice: (String, String?) -> Unit,
     onBack: () -> Unit,
+    lastScore: com.openlingo.app.data.local.entities.CheckpointScoreEntity? = null,
+    onFinish: (Int, Int) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier,
 ) {
     var index by remember { mutableIntStateOf(0) }
@@ -101,6 +103,14 @@ fun SkillCheckScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    lastScore?.let { saved ->
+                        Text(
+                            text = "Saved locally: ${saved.correct}/${saved.total}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color(0xFF3D7EA6),
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
                     Button(
                         onClick = { onBack() },
                         shape = RoundedCornerShape(14.dp),
@@ -229,6 +239,7 @@ fun SkillCheckScreen(
                                 grade = null
                                 answered = false
                             } else {
+                                onFinish(correctCount, questions.size)
                                 finished = true
                             }
                         },

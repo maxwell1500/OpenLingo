@@ -59,6 +59,7 @@ fun PracticeTabScreen(
     onStartListeningPractice: () -> Unit = {},
     onStartDialoguePractice: () -> Unit = {},
     onStartSkillCheck: () -> Unit = {},
+    skillCheckScore: com.openlingo.app.data.local.entities.CheckpointScoreEntity? = null,
     modifier: Modifier = Modifier,
 ) {
     var showFlashcards by remember { mutableStateOf(false) }
@@ -358,7 +359,9 @@ fun PracticeTabScreen(
                             fontWeight = FontWeight.Bold,
                         )
                         Text(
-                            text = "A short mixed check of writing and listening.",
+                            text = skillCheckScore?.let {
+                                "Latest saved: ${it.correct}/${it.total} • mixed writing + listening"
+                            } ?: "A short mixed check of writing and listening.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
