@@ -806,6 +806,28 @@ class LocalProgressRepository(
     fun observeSkillCheckScore(userId: String, courseId: Int) =
         checkpointScoreDao.getLatestScore(userId, courseId, SKILL_CHECK_LEVEL)
 
+    /** Persists one formal skills-check section score, e.g. level "B1:READING". */
+    suspend fun saveSkillSectionScore(
+        userId: String,
+        courseId: Int,
+        band: String,
+        section: String,
+        correct: Int,
+        total: Int,
+    ) = saveCheckpointScore(userId, courseId, "$band:$section", correct, total)
+
+    /** Latest formal skills/mock score for one level key such as "B1:MOCK". */
+    fun observeSkillBandScore(userId: String, courseId: Int, levelKey: String) =
+        checkpointScoreDao.getLatestScore(userId, courseId, levelKey)
+
+    /** Latest score per formal-skill level key (e.g. "A1:READING") for one course. */
+    fun observeSkillBandScores(userId: String, courseId: Int): Flow<Map<String, CheckpointScoreEntity>> =
+        checkpointScoreDao.getAllScores(userId, courseId).map { rows ->
+            rows.filter { ':' in it.level }
+                .groupBy { it.level }
+                .mapValues { (_, attempts) -> attempts.maxWithOrNull(compareBy({ it.timestamp }, { it.id }))!! }
+        }
+
     /** Best-ever stars per band for [courseId], derived from every stored attempt. */
     fun observeLevelScores(userId: String, courseId: Int): Flow<Map<String, Int>> =
         checkpointScoreDao.getAllScores(userId, courseId)

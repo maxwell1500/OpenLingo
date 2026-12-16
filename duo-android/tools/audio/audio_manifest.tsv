@@ -1,4 +1,9 @@
 lang	voice	text	file	sha256
+es	ef_dora	El piso tiene dos habitaciones, una cocina amplia y un balcón con mucha luz.	dialogue_10_0.ogg	afbc6306e9a5a4e8403428f68b6f9ab6289760afb58415f82472cdbe676c0d97
+es	ef_dora	Me gusta, pero el alquiler es más alto de lo que esperaba.	dialogue_10_1.ogg	cddca3ced6dd7fa9f3049b9107635c89cbf9ae1382e18a0e8fcae038b53a0684
+es	ef_dora	El precio incluye la comunidad y el seguro. Además, está cerca del metro.	dialogue_10_2.ogg	f4d410d73bba0012423e70a601823126d587339730d745604152e52349c29df1
+es	ef_dora	¿Desde cuándo podría mudarme?	dialogue_10_3.ogg	809fa51047108f558673f8ac2f2d16854c124727cebe5884cae80ece657b05e1
+es	ef_dora	A partir del próximo mes, si firma el contrato esta semana.	dialogue_10_4.ogg	363f3261b8adf85b351dd6b39ebc4aba7c4b2e17acf530d42822d508b7a8b7f2
 es	ef_dora	Buenos días, ¿qué desea tomar?	dialogue_1_0.ogg	8aabea83fec67b3cb41d17dcbf591e20e8886d642696e757be1fb1b868b316f5
 es	ef_dora	Un café con leche y una tostada, por favor.	dialogue_1_1.ogg	50c09cf52d1a431df8210084d5822424c5f1ac7ecca6bfcb2ea897a4049aeb3e
 es	ef_dora	¿Algo más?	dialogue_1_2.ogg	8353f2a39dabf2c806447cc13822b269daba6092d3f0dc3efdb6388c234d0f90
@@ -14,6 +19,26 @@ es	ef_dora	Quiero comprar un billete de ida y vuelta a Sevilla para mañana.	dia
 es	ef_dora	El tren sale a las nueve y media de la mañana.	dialogue_3_2.ogg	c75dd3b6a4c7199eb8736c675324590c75d0ba9190752a557db1bd5486fd41f1
 es	ef_dora	¿Cuánto tarda el viaje?	dialogue_3_3.ogg	84ed48bcb1c2ba4019acf48fbc26255ce383b4d8ef8dcab4ac5e4a1ed56e9f8b
 es	ef_dora	Dos horas y media. Debe hacer trasbordo en Córdoba.	dialogue_3_4.ogg	f976d8b2069e8b62c359648b792589d8b4295e72757cb41f37888750814cf53e
+es	ef_dora	Buenas noches, tengo una reserva a nombre de Lucía.	dialogue_6_0.ogg	182ee6b1dd52a629ceebc9a05033cc739ddb81103880c9e0d0179b2f17e5a8b8
+es	ef_dora	Buenas noches, sí. Una habitación doble por dos noches.	dialogue_6_1.ogg	50b97a6b948d3c23b31a4c7e5ac630dbaa8c0d3e78c6c5c1c334206dfaa79b55
+es	ef_dora	¿A qué hora es el desayuno?	dialogue_6_2.ogg	5b2b72c80852b1b8cc96bd4a4174d0d711a172d3ae07185841a1307ddcf66079
+es	ef_dora	De ocho a diez, en la planta baja.	dialogue_6_3.ogg	356df1828399d4f3f1bb81f2de50160e07bdc324a472e091ba11b552d84ce744
+es	ef_dora	Perfecto. ¿Dónde está el ascensor?	dialogue_6_4.ogg	10af24facf1013e9f8488852663d66debaccd06b5eb9ed7fc0e10c3939f62297
+es	ef_dora	Hola, ¿cuánto cuestan estas manzanas?	dialogue_7_0.ogg	37590514ae6cd90511b0ac0c231f0602740c7b9c11e8727a1fad55f09f822397
+es	ef_dora	Dos euros el kilo. Están muy dulces hoy.	dialogue_7_1.ogg	ea6e9f78d6788c1bc0dd81a2659e8ba03c56aa08bb6da45b7164335885429547
+es	ef_dora	Póngame un kilo, por favor. Y también tomates.	dialogue_7_2.ogg	c3e5ce7f3197d133c4f718f9b7d844fb0f4691da6f77144be36ef12cd30d4781
+es	ef_dora	¿Cuántos tomates quiere?	dialogue_7_3.ogg	5fe1add6abfc37fed23e4a7f582eafed47cbcf411423c8939fe84691c3a3f0e0
+es	ef_dora	Cuatro, gracias. ¿Aceptan tarjeta?	dialogue_7_4.ogg	f4b2b2e941d1bc6af44b0bbd9d1ae23102fcd7017261437bf7ae0a5c228d7662
+es	ef_dora	Este fin de semana podríamos ir a la montaña si hace buen tiempo.	dialogue_8_0.ogg	1b879cb69f2f4abea8dfcb9e9611acd9ceefe6f11dbdb5d19ab04bfa8b627dda
+es	ef_dora	Me gustaría, pero ayer me torcí el tobillo y todavía me duele un poco.	dialogue_8_1.ogg	53239ede8808aa9335240cb64ab5f2db4182bf7392f9bc7f57d9cf7e26e5f3c0
+es	ef_dora	Entonces vamos a caminar despacio cerca del río. Es un paseo tranquilo.	dialogue_8_2.ogg	0e3621f815dc9940c37a673928fdf7c52c4d7968901a479b52365db99a6d2be0
+es	ef_dora	Buena idea. Llevaremos agua y algo de comer.	dialogue_8_3.ogg	10a6811616dc871024d63df03a05c5800c1dd01c721a7a06820033b300d0eedd
+es	ef_dora	Yo preparo los bocadillos esta noche.	dialogue_8_4.ogg	87bfbd39bc42ad1cdf769ea65fcacb81ba80c9e22f252e5e6d7ddedcb1c38416
+es	ef_dora	Últimamente trabajo desde casa tres días por semana y me concentro mejor.	dialogue_9_0.ogg	eaac1928d96e7634696ce2e405e92d7489b96225cd5b2e48a67f2cf78d24e67c
+es	ef_dora	A mí me pasa lo contrario; en la oficina resuelvo los problemas más rápido.	dialogue_9_1.ogg	1bcd32dcedff51265f7dfbd5af66c93b7e6c9835a5282c6fc2bcd91fec814c49
+es	ef_dora	Creo que la clave está en organizar el tiempo y tener reuniones breves.	dialogue_9_2.ogg	97461bcb25265c1915d01f4de74174270dbd4b60d3b7c80c0444a108049bad58
+es	ef_dora	Puede ser. Si acordamos objetivos claros, el lugar de trabajo importa menos.	dialogue_9_3.ogg	0a78b189ca8da83b4c48931528132d93e286fdac0c80d01d4a2656f215c1323d
+es	ef_dora	De acuerdo. Propondré un horario flexible en la próxima reunión.	dialogue_9_4.ogg	72a619b226388dd2d169fe3fc8be432efdbb30f803e79ea7219ebc65d3dd1026
 es	ef_dora	Supongo que es diferente cuando lo consideras a largo plazo.	example_a.ogg	13801dd353b8a936a79add6827b3ab8ddbd1b6382b2c10c4f888e50397b8cb1e
 es	ef_dora	El mono está trepando a un árbol alto.	example_aarbol.ogg	991054d5c6a993f12b2c457686e388e7d940d7b526b03884a0119fe17437fba9
 es	ef_dora	El área residencial es agradable para vivir en ella.	example_aarea.ogg	96021d2bc20917595a326ea932f6ec6bad1073b3cdd856d4e0e55ffa55fbea9c
@@ -7960,6 +7985,33 @@ es_mx	em_alex	ya	vocab_ya.ogg	b40096e7d46fc72aa73ca8b5643c4c0fb198fd85ace7a5c50b
 es_mx	em_alex	yo	vocab_yo.ogg	186333726d22af2e65685c9ac994a8f531ea20d7364db538470dd9ab83a0a203
 es_mx	em_alex	zapato	vocab_zapato.ogg	43b540cd65aa74a2730a5407921a809e2870218d75ca7d2df14c8be9cdaed3c0
 es_mx	em_alex	zona	vocab_zona.ogg	fcb92f674c20d965c1d7a4b4c4916aa09b4289f9be603db957bb4c11fa580be8
+ja	jf_alpha	あなたは 何時に 起きますか。	dialogue_11_0.ogg	34f8b3f6a7d9e5f6e963791bbe5b1b27c5810c6eab2b07c645ba8ee235ce7783
+ja	jf_alpha	私は 毎朝 六時に 起きます。	dialogue_11_1.ogg	9da2ef2e09229a81731af552c524e047f473e7b12bcea336a0720ee596040c89
+ja	jf_alpha	朝ごはんは 何を 食べますか。	dialogue_11_2.ogg	992e67908017f7f968c2e667b3b4f606e85c18f1f804c8495a065c6f91c13c65
+ja	jf_alpha	ご飯と 卵と みそ汁を 食べます。	dialogue_11_3.ogg	318f9be70bc3ef5c256459e2871a4430f5fe687f52393c2864274e128a749da4
+ja	jf_alpha	夜は 何時に 寝ますか。	dialogue_11_4.ogg	fc39d752e5fbbfa1a325b92cf4d2d58da8a6c31b8b11c0c2da30e955a0c193a2
+ja	jf_alpha	十時ごろに 寝ます。	dialogue_11_5.ogg	4c3d4e1dc1cc60f9ca4fd80380d253a1a34b254879e5f1331e40b21ad726030c
+ja	jf_alpha	週末は 忙しいですか。	dialogue_12_0.ogg	ceed55c365afd4d115f86d4e5adfff86eeb50074d338664979f3b59d663d7d96
+ja	jf_alpha	土曜日は 妹の 学校の 文化祭が あります。	dialogue_12_1.ogg	db76440e55af944c335b8201def90b7ba82388d4397f4a73bf63f3dbe3fae7fc
+ja	jf_alpha	日曜日は どうですか。	dialogue_12_2.ogg	27d0c3244a4bfd509f24c665a634e3455b1d6af773002d0ffe6fdf49e291bb8e
+ja	jf_alpha	日曜日は 家族と 海へ 行くつもりです。	dialogue_12_3.ogg	85e00e1a079269c193c22097e238decccda025a3857c20eb91fa121975b31b3a
+ja	jf_alpha	いいですね。お土産を 買ってきてください。	dialogue_12_4.ogg	61ca64e7301a870984e34d9c2d791d227e5eb30ee4d25863216555b0ab701bca
+ja	jf_alpha	今回の調査結果を 簡単に 説明していただけますか。	dialogue_13_0.ogg	5fe3f65f16b8ce6ddd3eb510cd6d91a80ca51fe1ecb0c376dbf154d027325c0c
+ja	jf_alpha	はい。参加者の 約八割が 週三回以上 運動すると 答えました。	dialogue_13_1.ogg	9f4f5b6a32ab58228e4f7a8df5d7ae2d7617d25d3ffd3c7b56e0002dc3347806
+ja	jf_alpha	年代別に 差は ありましたか。	dialogue_13_2.ogg	8ff48397948457779369cd870d2896512cd9e31f1ffda87d7fe98d366090a7e3
+ja	jf_alpha	若い世代ほど 通勤で 歩く時間が 長い 傾向が 見られました。	dialogue_13_3.ogg	84b13391d6cca6c0bc9e8b6d318bf94e33595095d40a89f5ccd3bebb2caa906e
+ja	jf_alpha	ありがとうございます。来週の 会議で 詳しく 共有してください。	dialogue_13_4.ogg	9848936d5ec59a4d8f8e358e922acb84d99b5d6721b16581fb3f801efe817984
+ja	jf_alpha	来月から 新しい マンションに 引っ越すことに しました。	dialogue_14_0.ogg	db334c1721dcd24700a83dcc726f4241c93295cfec2714001dd1121082826cfa
+ja	jf_alpha	理由は 何ですか。駅が 近いのですか。	dialogue_14_1.ogg	0a484ee7515cb882b8e623e512bec5863a322cdaed21d4edaa3778725318df1a
+ja	jf_alpha	駅も 近いですが、一番の 理由は 家賃が 今より 安いことです。	dialogue_14_2.ogg	75505f54884aa23b872ea1123d3154dfa72c38b19e513ef98fcfe6fef33de1cf
+ja	jf_alpha	部屋の 広さは どうですか。	dialogue_14_3.ogg	b9b3344587e8ac7923039be05dc1fac0646c311ea807177398694444fca341b5
+ja	jf_alpha	今の 部屋より 広くて、キッチンも 明るいです。	dialogue_14_4.ogg	853f10745e8bb5d01ff319c2c295ab0b6367d881b57837eebcce10d16a75d0b4
+ja	jf_alpha	よかったですね。手伝いが 必要なら 言ってください。	dialogue_14_5.ogg	f6ea69333d5c4c9eb70d78ef914b8463e9f889fbd3c897ae163e366ef918dccb
+ja	jf_alpha	おはようございます。予約の 時間より 十五分 早く 来られましたね。	dialogue_15_0.ogg	6a3bd202218f3d9572b4b0f4d1846111cdc5f8a97481623de36f0737f32f96b8
+ja	jf_alpha	すみません。電車が 思ったより 早かったものですから。	dialogue_15_1.ogg	d881ee6fec8453797d06d2b36669a09e15c72237fc856101723cc326e1d56d58
+ja	jf_alpha	では、こちらに 座って お待ちください。名前を 呼ばれたら 窓口へ お越しください。	dialogue_15_2.ogg	5dfbbb900f22ed17a61e53dbe7a77746ff65ffe73c58306ecf75215a6d26ff21
+ja	jf_alpha	保険証は そのまま 出せば いいですか。	dialogue_15_3.ogg	264c75ada41684f76d268316e0c2ff93421ed2466a50a1f100f218bfe21b1c2a
+ja	jf_alpha	はい。保険証と 診察券の 両方が 必要です。	dialogue_15_4.ogg	5e16ec39e512b1cd32150c81e1c7f8adf3b5af0b0f70b7b11df4e899613cf76d
 ja	jf_alpha	おはようございます。田中さんは いますか。	dialogue_4_0.ogg	bc2af5cdbb15d6b5c84d70447977fa02cee01adf2fdc3a8e485eee3c962792bc
 ja	jf_alpha	いいえ、いません。図書館へ 行きました。	dialogue_4_1.ogg	072c97e6bae75edaf21e91ef100abefcafdceede914ba8e4efa3d41f3bec9466
 ja	jf_alpha	そうですか。何を しに 行きましたか。	dialogue_4_2.ogg	c9d25f7480148ed42965db27cdc074f270b2179a2fb41783e03e91b47f624cf6

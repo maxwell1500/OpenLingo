@@ -49,9 +49,9 @@ lemmas and are larger than the 2,500 minimum taught.
 
 | Metric | Current value |
 |---|---:|
-| Bundled audio clips | 10,383 (5,575 `es`, 2,582 `es_mx`, 2,226 `ja`) |
-| Audio bundle size | 79,806,558 bytes (`~76.1 MiB`) |
-| Audio manifest | 9,988 clips (Spanish/Mexican/Japanese words + passages + legacy INTRO + 2,500 Spanish example sentences + 25 dialogue lines) |
+| Bundled audio clips | 10,435 (5,605 `es`, 2,582 `es_mx`, 2,248 `ja`) |
+| Audio bundle size | 80,506,921 bytes (`~76.8 MiB`) |
+| Audio manifest | 10,040 clips (Spanish/Mexican/Japanese words + passages + legacy INTRO + 2,500 Spanish example sentences + 77 dialogue lines) |
 | `audioSrc` declarations in curriculum source | 2,500 vocabulary word options plus existing challenge clips |
 | `LISTEN` challenge definitions in curriculum source | 102 |
 | Seeded challenges | 16,144 |
@@ -69,8 +69,8 @@ passages generated separately for Mexico). All new audio was generated on CUDA t
 `tools/g2p_fixes.make_pipeline()` and 32 kbps Opus by `duo-android/tools/audio/generate_audio.py`.
 Castilian plans: `spanish_vocab.tsv`, `spanish_passages.tsv`; Mexican plans: `spanish_mx.tsv`,
 `spanish_mx_changed.tsv`. Mexican audio uses `em_alex` with a new seseo + yeísmo G2P path
-(`mx_g2p`, covered by `tools/test_g2p_fixes.py`). Current bundle: 10,383 clips / 76.1 MiB;
-manifest `audio_manifest.tsv` has 9,988 rows. `CurriculumAudioTest` validates manifest existence,
+(`mx_g2p`, covered by `tools/test_g2p_fixes.py`). Current bundle: 10,435 clips / 76.8 MiB;
+manifest `audio_manifest.tsv` has 10,040 rows. `CurriculumAudioTest` validates manifest existence,
 SHA-256, declared text, generated vocabulary and passage coverage; `LatinAmericanSpanishMirrorTest`
 asserts mirrored vocabulary/passages use `es_mx`. The 24 legacy/manual INTRO cards missing audio were
 also covered (`spanish_legacy_intro.tsv`, `legacy_<id>_<slug>.ogg`, attached via `LegacyIntroAudio.kt`).
@@ -100,13 +100,13 @@ tolerance for case, punctuation, accents, leading Spanish articles and Japanese 
 on-device pronunciation scoring and longer free-writing tasks are still open.
 **Listening dictation (LISTEN-1 core) shipped:** Practice tab → Listening practice plays a sentence clip
 (or TTS fallback) and grades typed dictation locally with accent/punctuation tolerance.
-**Dialogue practice pilot shipped:** Practice tab → Dialogue practice offers 5 short dialogues (3 Spanish
-A1–B1, 2 Japanese N5–N4) with 25 per-line audio clips, English translations and comprehension questions.
+**Dialogue practice shipped:** Practice tab → Dialogue practice offers 15 short dialogues (8 Spanish
+A1–B2, 7 Japanese N5–N3) with 77 per-line audio clips, English translations and comprehension questions.
 **Skills check (study surface) shipped:** Practice tab → Skills check builds a short mixed writing +
 listening-dictation quiz from unlocked words, grades locally and shows a score summary. The latest
 score is persisted in `checkpoint_scores` under level `"SKILLS"` (course-scoped, included in backups,
-shown on the Practice tab) without affecting checkpoint star standing. Formal level skill checkpoints
-(listening/speaking/writing bands) and full JLPT/CEFR mock tests are still open.
+shown on the Practice tab) without affecting checkpoint star standing. Formal per-band section checkpoints and a timed mixed mock are shipped (see below); full JLPT/CEFR
+exam simulations with official timing/paper sections remain open.
 **Contextual FSRS production review shipped:** flashcards show the English meaning first for recall,
 then reveal the target word, reading, example sentence and bundled audio on the back. Remaining: more/
 longer dialogue and listening-comprehension units, persisted skill checkpoints/mock tests, native review

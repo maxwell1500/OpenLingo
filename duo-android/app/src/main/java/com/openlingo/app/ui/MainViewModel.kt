@@ -79,6 +79,7 @@ sealed interface ActiveScreen {
     data object ListeningPractice : ActiveScreen
     data object DialoguePractice : ActiveScreen
     data object SkillCheck : ActiveScreen
+    data object LevelSkillCheck : ActiveScreen
     data class CheckpointResult(
         val level: String,
         val correct: Int,
@@ -464,6 +465,33 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun closeSkillCheck() {
         _activeScreen.value = ActiveScreen.LessonMap
+    }
+
+    fun openLevelSkillCheck() {
+        _activeScreen.value = ActiveScreen.LevelSkillCheck
+    }
+
+    fun closeLevelSkillCheck() {
+        _activeScreen.value = ActiveScreen.LessonMap
+    }
+
+    /** Latest formal skills/mock scores for the active course, keyed like "B1:READING". */
+    val skillBandScores: StateFlow<Map<String, com.openlingo.app.data.local.entities.CheckpointScoreEntity>> = userProgress
+        .flatMapLatest { p -> repository.observeSkillBandScores(p?.userId ?: "guest_local", p?.activeCourseId ?: 1) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
+
+    fun saveSkillSection(band: String, section: String, correct: Int, total: Int) {
+        val p = userProgress.value
+        viewModelScope.launch {
+            repository.saveSkillSectionScore(p?.userId ?: "guest_local", p?.activeCourseId ?: 1, band, section, correct, total)
+        }
+    }
+
+    fun saveMockScore(band: String, correct: Int, total: Int) {
+        val p = userProgress.value
+        viewModelScope.launch {
+            repository.saveSkillSectionScore(p?.userId ?: "guest_local", p?.activeCourseId ?: 1, band, "MOCK", correct, total)
+        }
     }
 
     fun reviewVocab(item: com.openlingo.app.data.local.entities.VocabScheduleEntity, rating: Int) {

@@ -942,4 +942,19 @@ class LocalProgressRepositoryTest {
         )
         assertNull("other course must not see this skill score", repository.observeSkillCheckScore("guest_local", 2).first())
     }
+
+    @Test
+    fun `formal skill section scores persist per band and section without affecting stars`() = runTest {
+        repository.saveSkillSectionScore("guest_local", 1, "B1", "READING", 5, 6)
+        repository.saveSkillSectionScore("guest_local", 1, "B1", "MOCK", 11, 12)
+        val scores = repository.observeSkillBandScores("guest_local", 1).first()
+        assertEquals(5, scores["B1:READING"]!!.correct)
+        assertEquals(6, scores["B1:READING"]!!.total)
+        assertEquals(11, scores["B1:MOCK"]!!.correct)
+        assertEquals(12, scores["B1:MOCK"]!!.total)
+        assertTrue(
+            "skill rows must not create a B1 star band row",
+            repository.observeSkillCheckScore("guest_local", 1).first() == null,
+        )
+    }
 }

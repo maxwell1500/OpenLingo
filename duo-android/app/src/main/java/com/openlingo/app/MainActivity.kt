@@ -43,6 +43,7 @@ import com.openlingo.app.ui.screens.WritingPracticeScreen
 import com.openlingo.app.ui.screens.ListeningPracticeScreen
 import com.openlingo.app.ui.screens.DialoguePracticeScreen
 import com.openlingo.app.ui.screens.SkillCheckScreen
+import com.openlingo.app.ui.screens.LevelSkillCheckScreen
 import com.openlingo.app.ui.screens.OnboardingPager
 import com.openlingo.app.ui.screens.OpenLingoBottomNavigationBar
 import com.openlingo.app.ui.screens.OpenLingoTopAppBar
@@ -102,6 +103,7 @@ class MainActivity : ComponentActivity() {
             val placementError by viewModel.placementError.collectAsStateWithLifecycle()
             val checkpointStars by viewModel.checkpointStars.collectAsStateWithLifecycle()
             val skillCheckScore by viewModel.skillCheckScore.collectAsStateWithLifecycle()
+            val skillBandScores by viewModel.skillBandScores.collectAsStateWithLifecycle()
             LaunchedEffect(openPracticeFromWidget) {
                 if (openPracticeFromWidget) viewModel.selectTab(MainTab.Practice)
             }
@@ -151,6 +153,7 @@ class MainActivity : ComponentActivity() {
                         is ActiveScreen.ListeningPractice -> viewModel.closeListeningPractice()
                         is ActiveScreen.DialoguePractice -> viewModel.closeDialoguePractice()
                         is ActiveScreen.SkillCheck -> viewModel.closeSkillCheck()
+                        is ActiveScreen.LevelSkillCheck -> viewModel.closeLevelSkillCheck()
                         else -> Unit
                     }
                 }
@@ -240,6 +243,10 @@ class MainActivity : ComponentActivity() {
                                             onStartDialoguePractice = viewModel::openDialoguePractice,
                                             onStartSkillCheck = viewModel::openSkillCheck,
                                             skillCheckScore = skillCheckScore,
+                                            checkpointStars = checkpointStars,
+                                            skillBandScores = skillBandScores,
+                                            courseId = userProgress?.activeCourseId ?: 1,
+                                            onStartLevelSkillCheck = viewModel::openLevelSkillCheck,
                                         )
                                     }
                                     is MainTab.Profile -> {
@@ -356,6 +363,23 @@ class MainActivity : ComponentActivity() {
                                         viewModel.playVoice(src, fallbackText = fallback)
                                     },
                                     onBack = viewModel::closeSpeakingPractice,
+                                )
+                            }
+                            is ActiveScreen.LevelSkillCheck -> {
+                                val activeCourseId = userProgress?.activeCourseId ?: 1
+                                LevelSkillCheckScreen(
+                                    check = com.openlingo.app.ui.LevelSkillCheck.build(
+                                        unlockedWords,
+                                        dictionary,
+                                        activeCourseId,
+                                        com.openlingo.app.ui.LevelSkillCheck.currentBand(activeCourseId, checkpointStars),
+                                    ),
+                                    onPlayVoice = { src, fallback ->
+                                        viewModel.playVoice(src, fallbackText = fallback)
+                                    },
+                                    onBack = viewModel::closeLevelSkillCheck,
+                                    onSaveSection = viewModel::saveSkillSection,
+                                    onSaveMock = viewModel::saveMockScore,
                                 )
                             }
                             is ActiveScreen.SkillCheck -> {

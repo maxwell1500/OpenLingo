@@ -60,6 +60,10 @@ fun PracticeTabScreen(
     onStartDialoguePractice: () -> Unit = {},
     onStartSkillCheck: () -> Unit = {},
     skillCheckScore: com.openlingo.app.data.local.entities.CheckpointScoreEntity? = null,
+    checkpointStars: Map<String, Int> = emptyMap(),
+    skillBandScores: Map<String, com.openlingo.app.data.local.entities.CheckpointScoreEntity> = emptyMap(),
+    courseId: Int = 1,
+    onStartLevelSkillCheck: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     var showFlashcards by remember { mutableStateOf(false) }
@@ -362,6 +366,50 @@ fun PracticeTabScreen(
                             text = skillCheckScore?.let {
                                 "Latest saved: ${it.correct}/${it.total} • mixed writing + listening"
                             } ?: "A short mixed check of writing and listening.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+        }
+
+        item(key = "level_skill_check") {
+            val band = com.openlingo.app.ui.LevelSkillCheck.currentBand(courseId, checkpointStars)
+            val latest = listOf("READING", "LISTENING", "WRITING", "SPEAKING", "MOCK")
+                .mapNotNull { section -> skillBandScores["$band:$section"]?.let { "$section ${it.correct}/${it.total}" } }
+                .joinToString(" • ")
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onStartLevelSkillCheck() },
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                border = androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFF6C5CE7)),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(18.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(54.dp)
+                            .background(Color(0xFF6C5CE7), CircleShape),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(text = "🏆", fontSize = 26.sp)
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Level $band skills check",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Text(
+                            text = latest.ifBlank { "Reading • listening • writing • speaking + timed mock" },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
