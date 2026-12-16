@@ -191,6 +191,8 @@ object LatinAmericanSpanishData {
                 audioSrc = newAudio,
                 romaji = newRomaji,
                 passageId = challenge.passageId?.plus(PASSAGE_OFFSET),
+                exampleSentence = challenge.exampleSentence?.let { mx(it, ctx) },
+                exampleAudioSrc = null,
             )
         }
         return UnitPayload(

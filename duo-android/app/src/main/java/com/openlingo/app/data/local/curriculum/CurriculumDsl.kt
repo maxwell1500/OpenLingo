@@ -97,6 +97,8 @@ class UnitScope(private val unitId: Int) {
         acceptedAnswers: String? = null,
         heldOut: Boolean = false,
         passageId: Int? = null,
+        exampleSentence: String? = null,
+        exampleAudioSrc: String? = null,
         block: ChallengeScope.() -> Unit = {},
     ) {
         val scope = ChallengeScope(id)
@@ -114,6 +116,8 @@ class UnitScope(private val unitId: Int) {
             acceptedAnswers = acceptedAnswers,
             heldOut = heldOut,
             passageId = passageId,
+            exampleSentence = exampleSentence,
+            exampleAudioSrc = exampleAudioSrc,
         )
         options += scope.options
     }

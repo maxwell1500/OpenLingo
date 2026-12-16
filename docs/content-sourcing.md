@@ -8,12 +8,12 @@
 > It is kept for the record because the survey and the licensing analysis are
 > useful, and because it explains what was considered.
 >
-> **That pipeline was not adopted, and none of it shipped.** The Spanish and
-> Japanese curriculum actually bundled in the application is **hand-authored
-> original Kotlin content**, written for this project. The application
-> **contains zero third-party corpus text** — no Tatoeba sentences, no
-> Kaikki/Wiktionary entries, no EDRDG or Common Voice material, in any exercise,
-> lesson, option, or audio reference.
+> **That pipeline was not broadly adopted.** The Spanish and Japanese curriculum
+> bundled in the application is **hand-authored original Kotlin content**, written
+> for this project, **except** for 2,494 Spanish vocabulary example sentences
+> sourced from Tatoeba (CC BY 2.0 FR), added later and recorded with sentence IDs
+> and contributors in `docs/curriculum-scope/spanish-examples.tsv`; see `NOTICE`.
+> No Kaikki/Wiktionary entries, EDRDG or Common Voice material are shipped.
 >
 > Read this document as a design exploration, not as a statement of where the
 > shipped content came from. Nothing below describes the current state of the

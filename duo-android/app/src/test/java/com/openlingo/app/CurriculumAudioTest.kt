@@ -58,7 +58,9 @@ class CurriculumAudioTest {
     @Test
     fun `every referenced audio file exists in assets`() {
         val referenced = allPayloads.flatMap { it.challenges }.mapNotNull { it.audioSrc } +
-            allPayloads.flatMap { it.options }.mapNotNull { it.audioSrc }
+            allPayloads.flatMap { it.challenges }.mapNotNull { it.exampleAudioSrc } +
+            allPayloads.flatMap { it.options }.mapNotNull { it.audioSrc } +
+            allPayloads.flatMap { it.passages }.mapNotNull { it.audioSrc }
         AudioAssets.assertAllExist(referenced)
     }
 
@@ -174,7 +176,7 @@ class CurriculumAudioTest {
     fun `every manifest clip exists matches its hash and declares the corpus text`() {
         val rows = readAudioManifest()
         assertTrue("audio manifest has no entries", rows.isNotEmpty())
-        assertTrue("manifest should cover vocabulary, passages and Mexican audio: ${rows.size}", rows.size >= 5166)
+        assertTrue("manifest should cover vocabulary, passages, Mexican and example audio: ${rows.size}", rows.size >= 9738)
         assertEquals(
             "duplicate manifest entries",
             rows.size,
@@ -191,6 +193,12 @@ class CurriculumAudioTest {
             val src = passage.audioSrc ?: return@forEach
             if (src.startsWith("asset:///audio/")) {
                 optionTextsByPath.getOrPut(src.removePrefix("asset:///audio/")) { mutableListOf() } += passage.body
+            }
+        }
+        allPayloads.flatMap { it.challenges }.forEach { challenge ->
+            val src = challenge.exampleAudioSrc ?: return@forEach
+            if (src.startsWith("asset:///audio/")) {
+                optionTextsByPath.getOrPut(src.removePrefix("asset:///audio/")) { mutableListOf() } += challenge.exampleSentence.orEmpty()
             }
         }
         rows.forEach { row ->

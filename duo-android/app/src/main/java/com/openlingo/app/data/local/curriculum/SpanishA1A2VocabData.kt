@@ -1275,6 +1275,8 @@ zumo|juice|noun
                         type = ChallengeType.INTRO,
                         question = word.gloss,
                         orderIndex = localOrder++,
+                        exampleSentence = SpanishExampleSentences.forLemma(word.lemma),
+                        exampleAudioSrc = SpanishExampleSentences.audioSrcFor(word.lemma),
                     )
                     options += ChallengeOptionEntity(
                         id = optionId++,
@@ -1366,7 +1368,7 @@ zumo|juice|noun
                         if (di == k) null else d.gloss.trim().lowercase(Locale.ROOT)
                     }.toSet()
                     if (tinyKey in donorKeysAfter) continue
-                    donor[k] = tiny
+                    donor.removeAt(k)
                     chunk.add(candidate)
                     repaired = true
                     break

@@ -343,12 +343,13 @@ class MigrationTest {
                 OpenLingoDatabase.MIGRATION_15_16,
                 OpenLingoDatabase.MIGRATION_16_17,
                 OpenLingoDatabase.MIGRATION_17_18,
+                OpenLingoDatabase.MIGRATION_18_19,
             )
             .allowMainThreadQueries()
             .build()
 
         try {
-            assertEquals(18, db.openHelper.readableDatabase.version)
+            assertEquals(19, db.openHelper.readableDatabase.version)
             assertNull(
                 "fresh challenges must have no reading passage link",
                 db.lessonDao().getChallengeById(2001)!!.passageId,
@@ -542,12 +543,13 @@ class MigrationTest {
                 OpenLingoDatabase.MIGRATION_15_16,
                 OpenLingoDatabase.MIGRATION_16_17,
                 OpenLingoDatabase.MIGRATION_17_18,
+                OpenLingoDatabase.MIGRATION_18_19,
             )
             .allowMainThreadQueries()
             .build()
 
         try {
-            assertEquals(18, db.openHelper.readableDatabase.version)
+            assertEquals(19, db.openHelper.readableDatabase.version)
 
             // Pre-upgrade rows survived the ALTER TABLE chain untouched.
             val challenge = db.lessonDao().getChallengeById(1001)

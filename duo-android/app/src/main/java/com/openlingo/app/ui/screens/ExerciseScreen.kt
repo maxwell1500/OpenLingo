@@ -266,8 +266,14 @@ internal fun ExerciseScreen(
                     glyph = introGlyph,
                     reading = introOption?.romaji,
                     meaning = introMeaning,
+                    exampleSentence = challenge.exampleSentence,
                     ruleText = ruleText,
                     onPlayAudio = { onPlayVoice(introAudioSrc ?: "", audioSpeed, introGlyph) },
+                    onPlayExample = {
+                        challenge.exampleSentence?.let {
+                            onPlayVoice(challenge.exampleAudioSrc ?: "", audioSpeed, it)
+                        }
+                    },
                     modifier = Modifier.fillMaxWidth(),
                 )
             } else {
@@ -599,8 +605,10 @@ private fun IntroChallengeCard(
     glyph: String,
     reading: String?,
     meaning: String?,
+    exampleSentence: String?,
     ruleText: String?,
     onPlayAudio: () -> Unit,
+    onPlayExample: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     // A kana card is short and is announced as a sound; anything longer is a
@@ -693,6 +701,40 @@ private fun IntroChallengeCard(
             size = 56.dp,
             onClick = onPlayAudio,
         )
+
+        if (!exampleSentence.isNullOrBlank()) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(14.dp),
+                color = Color(0xFFF7FBF7),
+                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFCDE7D4)),
+            ) {
+                Row(
+                    modifier = Modifier.padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(
+                            text = "EXAMPLE",
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF2E7D4F),
+                        )
+                        Text(
+                            text = exampleSentence,
+                            fontSize = 15.sp,
+                            color = Color(0xFF24422F),
+                            lineHeight = 21.sp,
+                        )
+                    }
+                    AudioSpeakerButton(
+                        size = 36.dp,
+                        onClick = onPlayExample,
+                    )
+                }
+            }
+        }
 
         if (!ruleText.isNullOrBlank()) {
             // The tip is what the card exists to deliver, so it is part of the

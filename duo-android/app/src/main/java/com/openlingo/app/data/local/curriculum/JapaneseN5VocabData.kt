@@ -984,7 +984,7 @@ Tシャツ|てぃーしゃつ|T-shirt|noun|ja_vocab_443.ogg
                         if (di == k) null else d.gloss.trim().lowercase(Locale.ROOT)
                     }.toSet()
                     if (tinyKey in donorKeysAfter) continue
-                    donor[k] = tiny
+                    donor.removeAt(k)
                     chunk.add(candidate)
                     repaired = true
                     break

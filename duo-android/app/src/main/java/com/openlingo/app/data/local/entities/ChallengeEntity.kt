@@ -29,4 +29,8 @@ data class ChallengeEntity(
     val heldOut: Boolean = false,
     /** When set, a STORY challenge shows this passage above [question]. */
     val passageId: Int? = null,
+    /** Example sentence shown on vocabulary INTRO cards. */
+    val exampleSentence: String? = null,
+    /** Bundled read-aloud clip for [exampleSentence], when present. */
+    val exampleAudioSrc: String? = null,
 )

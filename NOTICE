@@ -131,3 +131,13 @@ bundled in the application, so no corpus attribution obligation arises for the
 shipped curriculum. [`docs/content-sourcing.md`](docs/content-sourcing.md)
 describes a research/design pipeline that was considered and not adopted; it is
 a historical design record, **not** a provenance record for shipped content.
+
+Example sentences (Tatoeba)
+--------------------------
+
+The Spanish vocabulary example sentences in `docs/curriculum-scope/spanish-examples.tsv`
+include 2,494 sentences from Tatoeba (https://tatoeba.org), licensed under
+Creative Commons Attribution 2.0 France (CC BY 2.0 FR). Each row records the
+Tatoeba sentence id and contributor username; the six remaining sentences are
+original to OpenLingo. Tatoeba attribution and licence:
+https://tatoeba.org/eng/terms_of_use
