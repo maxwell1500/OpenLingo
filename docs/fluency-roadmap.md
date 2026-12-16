@@ -136,9 +136,7 @@ Fluency needs four skills trained together:
 
 ### Gap 1 — Japanese N5/N4 is unfinished
 
-**Current:** N5/N4 remains below the target contract: missing word scope lists, taught
-vocabulary, kanji lessons, graded reading passages and Japanese automated QA. Kanji scope
-lists alone exist. There are 0 Japanese passages and no Japanese QA script.
+**Current:** N5/N4 scope lists, taught vocabulary, kanji surfaces (out-of-scope converted to kana), graded passages and the Japanese QA script all ship and pass (`check_japanese_content.py`).
 
 **Why it matters:** It is the single biggest mismatch between the app's claims and its
 content. A learner choosing Japanese currently gets a much thinner course than Spanish.
@@ -156,10 +154,7 @@ and sizes, grammar focuses, held-out reading) and Japanese QA runs in CI with 0 
 
 ### Gap 2 — Vocabulary is recognition-only
 
-**Current:** A new word is shown on an `INTRO` card, then tested with `SELECT` multiple
-choice. There are no example sentences, no contextual audio, no typed recall and no
-sentence-level production. 41 legacy A1/A2 surface forms sit outside the lemma lists.
-FSRS starts from a 14-card seed and grows per distinct taught form.
+**Current:** every generated Spanish word has an example sentence + audio and typed production paths exist (Writing practice, skills check, contextual FSRS). 41 legacy A1/A2 INTRO surface forms still sit outside the lemma scope lists.
 
 **Why it matters:** Recognising *la manzana* among four options does not let a learner
 produce *Quiero una manzana* in conversation. Word count alone does not fix this.
@@ -200,7 +195,7 @@ Gradle test enforces coverage and stale-clip invalidation, and the APK-size budg
 
 ### Gap 4 — No speaking or pronunciation practice
 
-**Current:** no microphone permission, no recorder, no speech recognition, no shadowing.
+**Current:** offline shadowing practice ships (record + playback); on-device speech recognition scoring is not implemented.
 
 **Why it matters:** You cannot learn to speak by only tapping options. Learners need to
 repeat, compare their output and get feedback.
@@ -219,8 +214,7 @@ emulator/device.
 
 ### Gap 5 — Listening and reading comprehension are narrow
 
-**Current:** reading passages exist only for Spanish; no listening passages, no dialogues,
-no dictation, no read-along; Japanese has no passages at all.
+**Current:** Spanish and Japanese graded passages ship with read-along audio; dictation and 15 dialogues with comprehension questions ship. Longer dialogue/listening units remain a scale gap.
 
 **What to build:**
 - Graded dialogues (transactional and social) with audio and comprehension questions.
@@ -234,8 +228,7 @@ exercises; Japanese reaches its passage targets.
 
 ### Gap 6 — Writing / free production is scaffolded only
 
-**Current:** `WORD_BANK` and `FILL_BLANK` are production, but both are tightly scaffolded.
-There is no free typing or translation from English into the target language.
+**Current:** typed production ships (Writing practice, skills check, FILL_BLANK grading); longer free-writing tasks with model answers/rubrics remain open.
 
 **What to build:**
 - Typed translation/production prompts with tolerant grading (accent tolerance, punctuation
@@ -248,7 +241,7 @@ grading tests cover accents, alternatives and common mistakes.
 
 ### Gap 7 — Checkpoints test grammar, not all four skills
 
-**Current:** held-out grammar and B1 reading questions feed checkpoints.
+**Current:** held-out grammar/reading checkpoints plus persisted per-band skill sections (reading/listening/writing/speaking) and a timed mock ship; full official-style exam papers remain open.
 
 **What to build:**
 - Skill checkpoints: listening, reading, writing and speaking, in addition to grammar.
@@ -276,7 +269,7 @@ listed honestly.
 
 ### Gap 9 — Beyond B1/N4
 
-**Current:** no content above B1 Spanish or N4 Japanese. B1/N4 is not fluency.
+**Current:** B2 Spanish and N3 Japanese foundation bands ship (453 + 340 lemmas, 6 + 8 passages, dialogues); full B2 (~4,000–5,000 lemmas) / N3-N2 corpora remain to be built.
 
 **What to build (after the above):**
 - B2 Spanish (~4,000–5,000 lemmas) and N3/N2 Japanese scope targets, new passages, complex
