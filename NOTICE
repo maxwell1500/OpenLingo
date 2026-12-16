@@ -124,13 +124,12 @@ grapheme-to-phoneme front-ends and the verification passes are recorded in
 
 ### Curriculum content
 
-The Spanish and Japanese curriculum shipped in the application is **hand-
-authored original content** written for this project. No third-party corpus
-text — Tatoeba, Kaikki/Wiktionary, EDRDG, Common Voice or any other source — is
-bundled in the application, so no corpus attribution obligation arises for the
-shipped curriculum. [`docs/content-sourcing.md`](docs/content-sourcing.md)
-describes a research/design pipeline that was considered and not adopted; it is
-a historical design record, **not** a provenance record for shipped content.
+The Spanish and Japanese curriculum shipped in the application is original
+content written for this project, except for the Spanish vocabulary example
+sentences described below. No Kaikki/Wiktionary, EDRDG or Common Voice material
+is bundled in the application. [`docs/content-sourcing.md`](docs/content-sourcing.md)
+describes the wider research/design pipeline; only the Tatoeba example-sentence
+slice described below was adopted.
 
 Example sentences (Tatoeba)
 --------------------------
