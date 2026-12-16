@@ -44,7 +44,7 @@ directory are ours and are reviewed like all other content.
   be taught by the end of the level.
 - Castilian Spanish word scope lists are in place (782 A1; 2,333 cumulative A2;
   2,954 cumulative B1). Latin American Spanish inherits them via the mirror.
-  Japanese N5 word scope list is in place (838 entries) and the cumulative N4 list is in place (2,003 entries).
+  Japanese N5 word scope list is in place (826 entries after converting out-of-scope kanji surfaces to kana) and the cumulative N4 list is in place (1,972 entries).
 
 ## Running the census
 
@@ -78,4 +78,4 @@ strings including inflected forms and phrases) — it is not a lemma count.
   - Content-word scope coverage: **98.5% overall**, 0/84 passages below 95%.
   - QA grounding: 20/98 B1 questions flagged for manual triage; all reviewed manually and confirmed correct (cross-lingual embedding heuristic is noisy; treat as a review queue, not an error gate).
 - Known debt: 21 legacy A1 / 20 legacy A2 INTRO surface forms outside the lemma scope lists; native-speaker review still recommended; the ≥95% scope-vocabulary readability check is implemented in the QA script, not yet a Gradle test.
-- Spanish example sentences: `spanish-examples.tsv` (2,500 rows; 2,494 Tatoeba CC BY 2.0 FR with IDs/contributors + 6 original; see `NOTICE`). Japanese N5 and N4 content shipped (838 N5 + 1,165 N4 cumulative lemmas, 20 + 25 passages, audio); next is Japanese scope tightening/QA and review cleanup. The broader fluency backlog (audio coverage, speaking/listening/writing, assessment) is in `docs/fluency-roadmap.md`.
+- Spanish example sentences: `spanish-examples.tsv` (2,500 rows; 2,494 Tatoeba CC BY 2.0 FR with IDs/contributors + 6 original; see `NOTICE`). Japanese N5 and N4 content shipped (826 N5 + 1,146 N4 new = 1,972 cumulative lemmas, 20 + 25 passages, audio); out-of-scope kanji converted to kana and `tools/curriculum/check_japanese_content.py` passes; next is review cleanup and the broader skills roadmap. The broader fluency backlog (audio coverage, speaking/listening/writing, assessment) is in `docs/fluency-roadmap.md`.

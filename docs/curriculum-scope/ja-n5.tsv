@@ -1,49 +1,49 @@
 lemma	gloss	part_of_speech
 私	I	pron
 あなた	you	pron
-彼	he	pron
-彼女	she	pron
+かれ	he	pron
+かのじょ	she	pron
 私たち	we	pron
 人	person	noun
 男	man	noun
 女	woman	noun
 男の人	man	noun
 女の人	woman	noun
-子供	child	noun
+こども	child	noun
 大人	adult	noun
-友達	friend	noun
-家族	family	noun
+ともだち	friend	noun
+かぞく	family	noun
 父	father	noun
 母	mother	noun
-両親	parents	noun
-兄	older brother	noun
-姉	older sister	noun
-弟	younger brother	noun
-妹	younger sister	noun
+りょーしん	parents	noun
+あに	older brother	noun
+あね	older sister	noun
+おとーと	younger brother	noun
+いもーと	younger sister	noun
 お父さん	father	noun
 お母さん	mother	noun
-お兄さん	older brother	noun
-お姉さん	older sister	noun
-弟さん	younger brother	noun
-妹さん	younger sister	noun
+おあにさん	older brother	noun
+おねーさん	older sister	noun
+おとーとさん	younger brother	noun
+いもーとさん	younger sister	noun
 おじいさん	grandfather	noun
 おばあさん	grandmother	noun
 おじさん	uncle	noun
 おばさん	aunt	noun
-主人	husband	noun
-奥さん	wife	noun
+しゅじん	husband	noun
+おくさん	wife	noun
 赤ちゃん	baby	noun
 先生	teacher	noun
 学生	student	noun
-留学生	international student	noun
-医者	doctor	noun
-看護師	nurse	noun
-会社員	company employee	noun
-銀行員	bank employee	noun
-警察	police officer	noun
-店員	shop assistant	noun
-運転手	driver	noun
-料理人	cook	noun
+りゅーがくせー	international student	noun
+いしゃ	doctor	noun
+かんごし	nurse	noun
+かいしゃいん	company employee	noun
+ぎんこーいん	bank employee	noun
+けーさつ	police officer	noun
+てんいん	shop assistant	noun
+うんてんしゅ	driver	noun
+りょーりにん	cook	noun
 この	this	det
 その	that	det
 あの	that over there	det
@@ -56,11 +56,11 @@ lemma	gloss	part_of_speech
 そちら	that way	phrase
 あちら	that way over there	phrase
 どちら	which way	phrase
-これ	this one	pron
+これ	this (near me)	pron
 それ	that one	pron
 あれ	that one over there	pron
 どれ	which one	pron
-誰	who	pron
+だれ	who	pron
 何	what	pron
 いつ	when	adv
 どこで	where	phrase
@@ -70,14 +70,14 @@ lemma	gloss	part_of_speech
 いくら	how much	phrase
 いくつ	how many	phrase
 どれくらい	how long	phrase
-はい	yes	interj
+はい	はい — Yes	interj
 いいえ	no	interj
 そうです	that is right	phrase
-違います	that is wrong	phrase
+ちがいます	that is wrong	phrase
 お願いします	please	phrase
 ありがとうございます	thank you	phrase
-ありがとう	thanks	phrase
-すみません	excuse me	phrase
+ありがとう	ありがとう — Thank you	phrase
+すみません	Excuse me / Sorry	phrase
 ごめんなさい	I am sorry	phrase
 はじめまして	nice to meet you	phrase
 どうぞ	please go ahead	phrase
@@ -89,30 +89,30 @@ lemma	gloss	part_of_speech
 ただいま	I am home	phrase
 おかえりなさい	welcome back	phrase
 名前	name	noun
-姓	surname	noun
+せー	surname	noun
 年	year	noun
-歳	years old	noun
+とし	years old	noun
 月	month	noun
 日	day	noun
 曜日	day of the week	noun
 今日	today	noun
-明日	tomorrow	noun
+あす	tomorrow	noun
 昨日	yesterday	noun
 一昨日	the day before yesterday	noun
-明後日	the day after tomorrow	noun
-毎日	every day	noun
-毎朝	every morning	noun
-毎晩	every night	noun
-毎週	every week	noun
-毎月	every month	noun
-毎年	every year	noun
+みょーごにち	the day after tomorrow	noun
+まいにち	every day	noun
+まいあさ	every morning	noun
+まいばん	every night	noun
+まいしゅー	every week	noun
+まいつき	every month	noun
+まいとし	every year	noun
 今	now	noun
 朝	morning	noun
 昼	noon	noun
 夜	night	noun
 晩	evening	noun
-午前	AM	noun
-午後	PM	noun
+ごぜん	AM	noun
+ごご	PM	noun
 時間	time	noun
 時	o'clock	noun
 分	minute	noun
@@ -121,28 +121,28 @@ lemma	gloss	part_of_speech
 今晩	this evening	noun
 来週	next week	noun
 先週	last week	noun
-再来週	week after next	noun
+さらいしゅー	week after next	noun
 来月	next month	noun
 先月	last month	noun
 来年	next year	noun
-去年	last year	noun
+きょねん	last year	noun
 一昨年	year before last	noun
 月曜日	Monday	noun
 火曜日	Tuesday	noun
 水曜日	Wednesday	noun
 木曜日	Thursday	noun
-金曜日	Friday	noun
-土曜日	Saturday	noun
+きんよーひ	Friday	noun
+どよーひ	Saturday	noun
 日曜日	Sunday	noun
-週末	weekend	noun
-誕生日	birthday	noun
+しゅーまつ	weekend	noun
+たんじょーひ	birthday	noun
 休み	holiday	noun
-夏休み	summer holiday	noun
-春休み	spring holiday	noun
-冬休み	winter holiday	noun
-一	one	num
-二	two	num
-三	three	num
+なつやすみ	summer holiday	noun
+はるやすみ	spring holiday	noun
+ふゆやすみ	winter holiday	noun
+一	One (1)	num
+二	Two (2)	num
+三	Three (3)	num
 四	four	num
 五	five	num
 六	six	num
@@ -156,9 +156,9 @@ lemma	gloss	part_of_speech
 百	hundred	num
 千	thousand	num
 万	ten thousand	num
-零	zero	num
-一番	number one	num
-二番	number two	num
+れー	zero	num
+いちばん	number one	num
+にばん	number two	num
 一つ	one thing	num
 二つ	two things	num
 三つ	three things	num
@@ -168,30 +168,30 @@ lemma	gloss	part_of_speech
 七つ	seven things	num
 八つ	eight things	num
 九つ	nine things	num
-一人	one person	num
-二人	two people	num
-三人	three people	num
+一人	One person	num
+二人	Two people	num
+三人	Three people	num
 四人	four people	num
 五人	five people	num
 何人	how many people	phrase
 一本	one long object	num
 二本	two long objects	num
-一枚	one flat object	num
-二枚	two flat objects	num
-一冊	one book	num
+いちまい	one flat object	num
+にまい	two flat objects	num
+一冊	One book (books classifier)	num
 二冊	two books	num
-一台	one machine	num
-二台	two machines	num
-一個	one small object	num
-二個	two small objects	num
-一杯	one cup	num
-二杯	two cups	num
-匹	small animal counter	phrase
-一匹	one small animal	num
-二匹	two small animals	num
-回	times	noun
-一回	one time	num
-二回	two times	num
+いちだい	one machine	num
+にだい	two machines	num
+いちこ	one small object	num
+にこ	two small objects	num
+いっぱい	one cup	num
+にはい	two cups	num
+ぴき	small animal counter	phrase
+いちぴき	one small animal	num
+にぴき	two small animals	num
+かい	times	noun
+いちかい	one time	num
+にかい	two times	num
 時々	sometimes	adv
 朝ごはん	breakfast	noun
 昼ごはん	lunch	noun
@@ -200,14 +200,14 @@ lemma	gloss	part_of_speech
 何日	what day	phrase
 何時	what time	phrase
 何分	what minute	phrase
-何歳	how old	phrase
+なんさい	how old	phrase
 何月	what month	phrase
 何曜日	what day of the week	phrase
 前	before	noun
 後	after	noun
 先	previous	noun
-次	next	noun
-最近	recently	adv
+じ	next	noun
+さいきん	recently	adv
 すぐ	soon	adv
 もう	already	adv
 まだ	not yet	adv
@@ -216,33 +216,32 @@ lemma	gloss	part_of_speech
 いつも	always	adv
 たいてい	usually	adv
 たまに	occasionally	adv
-決して	never	adv
-必ず	certainly	adv
+けっして	never	adv
+かならず	certainly	adv
 きっと	surely	adv
 ごはん	rice	noun
-米	rice	noun
+こめ	rice	noun
 パン	bread	noun
-肉	meat	noun
-牛肉	beef	noun
-豚肉	pork	noun
-鶏肉	chicken	noun
-魚	fish	noun
-卵	egg	noun
-野菜	vegetable	noun
-果物	fruit	noun
+にく	meat	noun
+ぎゅーにく	beef	noun
+ぶたにく	pork	noun
+けーにく	chicken	noun
+さかな	fish	noun
+たまご	egg	noun
+やさい	vegetables	noun
+くだもの	fruit	noun
 りんご	apple	noun
 みかん	mandarin orange	noun
 ぶどう	grape	noun
 バナナ	banana	noun
-桃	peach	noun
+もも	peach	noun
 いちご	strawberry	noun
-野菜サラダ	vegetable salad	noun
+やさいさらだ	vegetable salad	noun
 サラダ	salad	noun
 スープ	soup	noun
-みそ汁	miso soup	noun
-ご飯	cooked rice	noun
+みそしる	miso soup	noun
 おかず	side dish	noun
-寿司	sushi	noun
+寿司	Sushi	noun
 天ぷら	tempura	noun
 ラーメン	ramen	noun
 うどん	udon	noun
@@ -254,137 +253,134 @@ lemma	gloss	part_of_speech
 ケーキ	cake	noun
 チョコレート	chocolate	noun
 アイスクリーム	ice cream	noun
-砂糖	sugar	noun
-塩	salt	noun
+さとー	sugar	noun
+しお	salt	noun
 しょうゆ	soy sauce	noun
 こしょう	pepper	noun
 バター	butter	noun
-牛乳	milk	noun
+ぎゅーにゅー	milk	noun
 ミルク	milk	noun
-お茶	green tea	noun
-紅茶	black tea	noun
-コーヒー	coffee	noun
+お茶	Green Tea	noun
+こーちゃ	black tea	noun
+コーヒー	Coffee	noun
 コーラ	cola	noun
 ジュース	juice	noun
 ビール	beer	noun
-お酒	alcohol	noun
+おさけ	alcohol	noun
 水	water	noun
-お湯	hot water	noun
-湯	hot water	noun
-氷	ice	noun
-お皿	plate	noun
-皿	plate	noun
-茶碗	rice bowl	noun
+おゆ	hot water	noun
+ゆ	hot water	noun
+こーり	ice	noun
+おさら	plate	noun
+さら	plate	noun
+ちゃわん	rice bowl	noun
 コップ	glass	noun
 グラス	glass	noun
-箸	chopsticks	noun
+はし	chopsticks	noun
 スプーン	spoon	noun
 フォーク	fork	noun
 ナイフ	knife	noun
-はし	chopsticks	noun
-食器	tableware	noun
-鍋	pot	noun
+しょっき	tableware	noun
+なべ	pot	noun
 フライパン	frying pan	noun
 やかん	kettle	noun
-冷蔵庫	refrigerator	noun
+れーぞーこ	refrigerator	noun
 電子レンジ	microwave	noun
-台所	kitchen	noun
+だいどころ	kitchen	noun
 キッチン	kitchen	noun
-食堂	dining hall	noun
-レストラン	restaurant	noun
-喫茶店	coffee shop	noun
+しょくどー	dining hall	noun
+レストラン	Restaurant	noun
+きっさてん	coffee shop	noun
 カフェ	cafe	noun
 店	shop	noun
 お店	shop	noun
-本屋	bookstore	noun
-花屋	flower shop	noun
-魚屋	fish shop	noun
-肉屋	butcher	noun
-八百屋	vegetable shop	noun
-パン屋	bakery	noun
-薬屋	pharmacy	noun
-薬局	pharmacy	noun
+ほんや	bookstore	noun
+はなや	flower shop	noun
+さかなや	a fish shop	noun
+にくや	butcher	noun
+やおや	vegetable shop	noun
+ぱんや	bakery	noun
+くすりや	pharmacy	noun
+やっきょく	pharmacy	noun
 スーパー	supermarket	noun
-コンビニ	convenience store	noun
+コンビニ	a convenience store	noun
 デパート	department store	noun
-銀行	bank	noun
-郵便局	post office	noun
-病院	hospital	noun
-歯医者	dentist	noun
+ぎんこー	bank	noun
+ゆーびんきょく	post office	noun
+びょーいん	hospital	noun
+はいしゃ	dentist	noun
 学校	school	noun
 小学校	elementary school	noun
 中学校	junior high school	noun
 高校	high school	noun
 大学	university	noun
-教室	classroom	noun
-図書館	library	noun
-公園	park	noun
-動物園	zoo	noun
-遊園地	amusement park	noun
-博物館	museum	noun
-美術館	art museum	noun
-映画館	cinema	noun
-劇場	theatre	noun
-会場	venue	noun
-ホテル	hotel	noun
-旅館	Japanese inn	noun
-家	house	noun
+きょーしつ	classroom	noun
+としょかん	library	noun
+こーえん	park	noun
+どーぶつえん	zoo	noun
+ゆーえんち	amusement park	noun
+はくぶつかん	museum	noun
+びじゅつかん	art museum	noun
+えーがかん	cinema	noun
+げきじょー	theatre	noun
+かいじょー	venue	noun
+ホテル	Hotel	noun
+りょかん	Japanese inn	noun
+いえ	house	noun
 うち	home	noun
-部屋	room	noun
-お風呂	bath	noun
-風呂	bath	noun
+へや	room	noun
+おふろ	bath	noun
+ふろ	bath	noun
 トイレ	toilet	noun
-お手洗い	toilet	noun
-洗面所	washroom	noun
-玄関	entrance	noun
-窓	window	noun
+おてあらい	toilet	noun
+せんめんしょ	washroom	noun
+げんかん	entrance	noun
+まど	window	noun
 ドア	door	noun
-戸	door	noun
-壁	wall	noun
-床	floor	noun
-天井	ceiling	noun
-屋根	roof	noun
-庭	garden	noun
-駐車場	parking lot	noun
-階段	stairs	noun
+ど	door	noun
+かべ	wall	noun
+ゆか	floor	noun
+てんじょー	ceiling	noun
+やね	roof	noun
+にわ	garden	noun
+ちゅーしゃじょー	parking lot	noun
+かいだん	stairs	noun
 エレベーター	elevator	noun
 エスカレーター	escalator	noun
 アパート	apartment	noun
 マンション	apartment building	noun
 ビル	building	noun
-建物	building	noun
-駅	station	noun
+たてもの	A building	noun
+駅	Station	noun
 空港	airport	noun
 港	port	noun
-市場	market	noun
+しじょー	market	noun
 道	road	noun
-通り	street	noun
-交差点	intersection	noun
-角	corner	noun
-橋	bridge	noun
-信号	traffic light	noun
+とーり	street	noun
+こーさてん	Crossroads	noun
+かど	A corner	noun
+しんごー	A signal	noun
 車	car	noun
-自動車	car	noun
+じどーしゃ	car	noun
 電車	train	noun
-地下鉄	subway	noun
-新幹線	bullet train	noun
+ちかてつ	subway	noun
+しんかんせん	bullet train	noun
 バス	bus	noun
-タクシー	taxi	noun
-自転車	bicycle	noun
+タクシー	Taxi	noun
+じてんしゃ	bicycle	noun
 バイク	motorcycle	noun
-船	ship	noun
-飛行機	airplane	noun
-乗り物	vehicle	noun
-切符	ticket	noun
-定期券	commuter pass	noun
-地図	map	noun
-荷物	baggage	noun
+ふね	ship	noun
+ひこーき	airplane	noun
+のりもの	vehicle	noun
+きっぷ	ticket	noun
+てーきけん	a season ticket	noun
+ちず	map	noun
+にもつ	baggage	noun
 かばん	bag	noun
-鞄	bag	noun
 スーツケース	suitcase	noun
-旅行	trip	noun
-観光	sightseeing	noun
-道順	route	noun
+りょこー	trip	noun
+かんこー	sightseeing	noun
+みちじゅん	route	noun
 右	right	noun
 左	left	noun
 後ろ	back	noun
@@ -392,9 +388,9 @@ lemma	gloss	part_of_speech
 下	below	noun
 中	inside	noun
 外	outside	noun
-隣	next to	noun
-近く	nearby	noun
-向こう	beyond	noun
+となり	next to	noun
+ちかく	nearby	noun
+むこー	beyond	noun
 東	east	noun
 西	west	noun
 南	south	noun
@@ -402,134 +398,131 @@ lemma	gloss	part_of_speech
 山	mountain	noun
 川	river	noun
 海	sea	noun
-湖	lake	noun
-池	pond	noun
-森	forest	noun
-林	woods	noun
+こ	lake	noun
+いけ	pond	noun
+もり	forest	noun
+はやし	woods	noun
 木	tree	noun
 花	flower	noun
-草	grass	noun
+くさ	grass	noun
 空	sky	noun
 天気	weather	noun
 雨	rain	noun
 雪	snow	noun
 風	wind	noun
-雲	cloud	noun
+くも	cloud	noun
 晴れ	clear weather	noun
-曇り	cloudy weather	noun
-台風	typhoon	noun
-春	spring	noun
-夏	summer	noun
-秋	autumn	noun
-冬	winter	noun
-季節	season	noun
-太陽	sun	noun
-星	star	noun
-犬	dog	noun
-猫	cat	noun
-鳥	bird	noun
-馬	horse	noun
-牛	cow	noun
-豚	pig	noun
-羊	sheep	noun
-象	elephant	noun
-熊	bear	noun
-兎	rabbit	noun
-虫	insect	noun
-動物	animal	noun
+くもり	cloudy weather	noun
+たいふー	typhoon	noun
+はる	spring	noun
+なつ	summer	noun
+あき	autumn	noun
+ふゆ	winter	noun
+きせつ	season	noun
+たいよー	sun	noun
+ほし	star	noun
+いぬ	dog	noun
+ねこ	cat	noun
+とり	bird	noun
+うま	horse	noun
+うし	cow	noun
+ぶた	pig	noun
+ひつじ	sheep	noun
+ぞー	elephant	noun
+くま	bear	noun
+うさぎ	rabbit	noun
+むし	insect	noun
+どーぶつ	animal	noun
 ペット	pet	noun
-服	clothes	noun
-着物	kimono	noun
-洋服	Western clothes	noun
+ふく	clothes	noun
+きもの	kimono	noun
+よーふく	Western clothes	noun
 シャツ	shirt	noun
 Tシャツ	T-shirt	noun
 ワイシャツ	white shirt	noun
-上着	jacket	noun
+うわぎ	jacket	noun
 コート	coat	noun
 セーター	sweater	noun
 ズボン	trousers	noun
 スカート	skirt	noun
 ワンピース	one-piece dress	noun
-帽子	hat	noun
-靴	shoes	noun
+ぼーし	hat	noun
 くつ	shoes	noun
-靴下	socks	noun
+くつした	socks	noun
 ネクタイ	necktie	noun
-手袋	gloves	noun
-眼鏡	glasses	noun
-財布	wallet	noun
-時計	watch	noun
-傘	umbrella	noun
-鍵	key	noun
+てぶくろ	gloves	noun
+めがね	glasses	noun
+さいふ	wallet	noun
+とけー	watch	noun
+かさ	umbrella	noun
 かぎ	key	noun
-箱	box	noun
-紙	paper	noun
+はこ	box	noun
+かみ	paper	noun
 ノート	notebook	noun
-手帳	notebook	noun
-鉛筆	pencil	noun
+てちょー	notebook	noun
 えんぴつ	pencil	noun
 ペン	pen	noun
 ボールペン	ballpoint pen	noun
-万年筆	fountain pen	noun
-消しゴム	eraser	noun
-定規	ruler	noun
+まんねんひつ	fountain pen	noun
+けしごむ	eraser	noun
+じょーぎ	ruler	noun
 本	book	noun
-辞書	dictionary	noun
-雑誌	magazine	noun
+じしょ	dictionary	noun
+ざっし	magazine	noun
 新聞	newspaper	noun
-手紙	letter	noun
+てがみ	letter	noun
 はがき	postcard	noun
-封筒	envelope	noun
-切手	stamp	noun
-写真	photograph	noun
-絵	picture	noun
-絵本	picture book	noun
+ふーとー	envelope	noun
+きって	stamp	noun
+しゃしん	photograph	noun
+え	picture	noun
+えほん	picture book	noun
 シーディー	CD	noun
 テープ	tape	noun
 ビデオ	video	noun
 ラジオ	radio	noun
-テレビ	television	noun
-カメラ	camera	noun
+テレビ	Television	noun
+カメラ	Camera	noun
 電話	telephone	noun
-携帯電話	mobile phone	noun
+けーたいでんわ	mobile phone	noun
 パソコン	personal computer	noun
 コンピューター	computer	noun
-電灯	electric light	noun
+でんとー	electric light	noun
 電気	electricity	noun
-明かり	light	noun
+あかり	light	noun
 ストーブ	heater	noun
 エアコン	air conditioner	noun
-扇風機	electric fan	noun
-洗濯機	washing machine	noun
-掃除機	vacuum cleaner	noun
+せんぷーき	electric fan	noun
+せんたくき	a washing machine	noun
+そーじき	vacuum cleaner	noun
 プール	pool	noun
 シャワー	shower	noun
-石鹸	soap	noun
+せっけん	soap	noun
 タオル	towel	noun
 ハンカチ	handkerchief	noun
 ティッシュ	tissue	noun
-歯ブラシ	toothbrush	noun
-鏡	mirror	noun
-櫛	comb	noun
-道具	tool	noun
+はぶらし	toothbrush	noun
+かがみ	mirror	noun
+くし	comb	noun
+どーぐ	tool	noun
 ゴミ	trash	noun
 ごみ	trash	noun
-物	thing	noun
-品物	goods	noun
-お金	money	noun
-金	money	noun
-円	yen	noun
-お札	banknote	noun
-硬貨	coin	noun
-値段	price	noun
+もの	thing	noun
+しなもの	goods	noun
+おかね	money	noun
+かね	money	noun
+円	Yen (currency)	noun
+おふだ	banknote	noun
+こーか	coin	noun
+ねだん	price	noun
 安い円	cheap yen	phrase
 エーティーエム	ATM	noun
 行く	to go	verb
 来る	to come	verb
-帰る	to return home	verb
-行きます	to go (polite)	verb
+かえる	to return home	verb
+行きます	go	verb
 来ます	to come (polite)	verb
-帰ります	to return home (polite)	verb
+かえります	to return home (polite)	verb
 食べる	to eat	verb
 飲む	to drink	verb
 見る	to see	verb
@@ -539,288 +532,283 @@ Tシャツ	T-shirt	noun
 話す	to speak	verb
 言う	to say	verb
 買う	to buy	verb
-売る	to sell	verb
-作る	to make	verb
-使う	to use	verb
+うる	to sell	verb
+つくる	to make	verb
+つかう	to use	verb
 待つ	to wait	verb
 入る	to enter	verb
 出る	to exit	verb
-開ける	to open	verb
-閉める	to close	verb
-開く	to open	verb
-閉まる	to close	verb
-起きる	to get up	verb
-寝る	to sleep	verb
-着る	to wear	verb
-脱ぐ	to take off	verb
-履く	to put on footwear	verb
+あける	to open	verb
+しめる	to close	verb
+ひらく	to open	verb
+しまる	to close	verb
+おきる	to get up	verb
+ねる	to sleep	verb
+きる	to wear	verb
+ぬぐ	to take off	verb
+はく	to put on footwear	verb
 かぶる	to put on headwear	verb
 かける	to put on glasses	verb
-洗う	to wash	verb
-掃除する	to clean	verb
-料理する	to cook	verb
-勉強する	to study	verb
-働く	to work	verb
+あらう	to wash	verb
+そーじする	to clean	verb
+りょーりする	to cook	verb
+べんきょーする	to study	verb
+はたらく	to work	verb
 休む	to rest	verb
-遊ぶ	to play	verb
-運動する	to exercise	verb
-散歩する	to take a walk	verb
-買い物する	to shop	verb
-旅行する	to travel	verb
+あそぶ	to play	verb
+うんどーする	to exercise	verb
+さんぽする	to take a walk	verb
+かいものする	to shop	verb
+りょこーする	to travel	verb
 電話する	to call	verb
-会う	to meet	verb
+あう	to meet	verb
 分かる	to understand	verb
-知る	to know	verb
-教える	to teach	verb
-覚える	to memorize	verb
-忘れる	to forget	verb
-思い出す	to remember	verb
-考える	to think	verb
-思う	to think	verb
+しる	to know	verb
+おしえる	to teach	verb
+おぼえる	to memorize	verb
+わすれる	to forget	verb
+おもいだす	to remember	verb
+かんがえる	to think	verb
+おもう	to think	verb
 見せる	to show	verb
-貸す	to lend	verb
-借りる	to borrow	verb
-返す	to return	verb
-渡す	to hand over	verb
-受け取る	to receive	verb
+かす	to lend	verb
+かりる	to borrow	verb
+かえす	to return	verb
+わたす	to hand over	verb
+うけとる	to receive	verb
 もらう	to receive	verb
 あげる	to give	verb
 くれる	to give me	verb
-送る	to send	verb
-届ける	to deliver	verb
-持つ	to hold	verb
-置く	to place	verb
-取る	to take	verb
-拾う	to pick up	verb
-捨てる	to throw away	verb
-探す	to search	verb
+おくる	to send	verb
+とどける	to deliver	verb
+もつ	to hold	verb
+おく	to place	verb
+とる	to take	verb
+ひろう	to pick up	verb
+すてる	to throw away	verb
+さがす	to search	verb
 見つける	to find	verb
 なくす	to lose	verb
-落とす	to drop	verb
-落ちる	to fall	verb
+おとす	to drop	verb
+おちる	to fall	verb
 立つ	to stand	verb
-座る	to sit	verb
-横になる	to lie down	verb
-歩く	to walk	verb
-走る	to run	verb
-飛ぶ	to fly	verb
-泳ぐ	to swim	verb
-乗る	to ride	verb
-降りる	to get off	verb
-止まる	to stop	verb
-曲がる	to turn	verb
-渡る	to cross	verb
-通る	to pass through	verb
+すわる	to sit	verb
+よこになる	to lie down	verb
+あるく	to walk	verb
+はしる	to run	verb
+とぶ	to fly	verb
+およぐ	to swim	verb
+のる	to ride	verb
+おりる	to get off	verb
+とまる	to stop	verb
+まがる	to turn	verb
+わたる	to cross	verb
+とーる	to pass through	verb
 入れる	to put in	verb
 出す	to take out	verb
 つける	to turn on	verb
-消す	to turn off	verb
-始める	to begin	verb
-始まる	to begin	verb
-終わる	to finish	verb
-終える	to finish	verb
-続ける	to continue	verb
+けす	to turn off	verb
+はじめる	to begin	verb
+はじまる	to begin	verb
+おわる	to finish	verb
+おえる	to finish	verb
+つずける	to continue	verb
 やめる	to stop	verb
-決める	to decide	verb
-変える	to change	verb
-変わる	to change	verb
-増える	to increase	verb
-減る	to decrease	verb
+きめる	to decide	verb
+かわる	to change	verb
+ふえる	to increase	verb
+へる	to decrease	verb
 上がる	to rise	verb
 下がる	to fall	verb
-動く	to move	verb
-動かす	to move something	verb
-止める	to stop something	verb
-急ぐ	to hurry	verb
-間に合う	to be in time	verb
-遅れる	to be late	verb
-予約する	to reserve	verb
-予定する	to plan	verb
-用意する	to prepare	verb
-準備する	to prepare	verb
-片付ける	to tidy up	verb
-思いつく	to think of	verb
-調べる	to investigate	verb
-質問する	to ask a question	verb
-答える	to answer	verb
-説明する	to explain	verb
-練習する	to practice	verb
-復習する	to review	verb
-予習する	to prepare for class	verb
-発表する	to present	verb
-参加する	to participate	verb
-招待する	to invite	verb
-紹介する	to introduce	verb
-案内する	to guide	verb
-運転する	to drive	verb
-利用する	to use	verb
-注意する	to be careful	verb
-心配する	to worry	verb
-安心する	to feel relieved	verb
-喜ぶ	to rejoice	verb
-泣く	to cry	verb
-笑う	to laugh	verb
-怒る	to get angry	verb
-疲れる	to get tired	verb
-寝坊する	to oversleep	verb
-風邪を引く	to catch a cold	verb
-熱がある	to have a fever	phrase
-痛い	to hurt	adj
-怪我する	to get injured	verb
-入院する	to be hospitalized	verb
-退院する	to leave hospital	verb
-死ぬ	to die	verb
+うごく	to move	verb
+うごかす	to move something	verb
+とめる	to stop something	verb
+いそぐ	to hurry	verb
+まにあう	to be in time	verb
+おくれる	to be late	verb
+よやくする	to reserve	verb
+よてーする	to plan	verb
+よーいする	to prepare	verb
+じゅんびする	to prepare	verb
+かたずける	to tidy up	verb
+おもいつく	to think of	verb
+しらべる	to investigate	verb
+しつもんする	to ask a question	verb
+こたえる	to answer	verb
+せつめーする	to explain	verb
+れんしゅーする	to practice	verb
+ふくしゅーする	to review	verb
+よしゅーする	to prepare for class	verb
+はっぴょーする	to present	verb
+さんかする	to participate	verb
+しょーたいする	to invite	verb
+しょーかいする	to introduce	verb
+あんないする	to guide	verb
+うんてんする	to drive	verb
+りよーする	to use	verb
+ちゅーいする	to be careful	verb
+しんぱいする	to worry	verb
+あんしんする	to feel relieved	verb
+よろこぶ	to rejoice	verb
+なく	to cry	verb
+わらう	to laugh	verb
+おこる	to get angry	verb
+つかれる	to get tired	verb
+ねぼーする	to oversleep	verb
+かぜおひく	to catch a cold	verb
+ねつがある	to have a fever	phrase
+いたい	to hurt	adj
+けがする	to get injured	verb
+にゅーいんする	to be hospitalized	verb
+たいいんする	to leave hospital	verb
+しぬ	to die	verb
 生きる	to live	verb
 生まれる	to be born	verb
-育つ	to grow up	verb
-太る	to gain weight	verb
-痩せる	to lose weight	verb
-似合う	to suit	verb
-似ている	to resemble	phrase
-違う	to differ	verb
-間違える	to make a mistake	verb
-直す	to fix	verb
-治る	to recover	verb
-汚れる	to become dirty	verb
-汚す	to dirty	verb
-壊れる	to break	verb
-壊す	to break something	verb
-割れる	to break	verb
-割る	to break something	verb
-切る	to cut	verb
-切れる	to tear	verb
-貼る	to paste	verb
-結ぶ	to tie	verb
-縛る	to bind	verb
-包む	to wrap	verb
-運ぶ	to carry	verb
-押す	to push	verb
-引く	to pull	verb
-引っ張る	to pull	verb
-投げる	to throw	verb
-打つ	to hit	verb
-触る	to touch	verb
-感じる	to feel	verb
-信じる	to believe	verb
-疑う	to doubt	verb
-望む	to wish	verb
-欲しい	to want	adj
+そだつ	to grow up	verb
+ふとる	to gain weight	verb
+やせる	to lose weight	verb
+にあう	to suit	verb
+にている	to resemble	phrase
+ちがう	to differ	verb
+まちがえる	to make a mistake	verb
+なおす	to fix	verb
+なおる	to recover	verb
+よごれる	to become dirty	verb
+よごす	to dirty	verb
+こわれる	to break	verb
+こわす	to break something	verb
+われる	to break	verb
+わる	to break something	verb
+きれる	to tear	verb
+むすぶ	to tie	verb
+しばる	to bind	verb
+つつむ	to wrap	verb
+はこぶ	to carry	verb
+おす	to push	verb
+ひく	to pull	verb
+ひっぱる	to pull	verb
+なげる	to throw	verb
+うつ	to hit	verb
+さわる	to touch	verb
+かんじる	to feel	verb
+しんじる	to believe	verb
+うたがう	to doubt	verb
+のぞむ	to wish	verb
+ほしー	to want	adj
 ほしい	to want	adj
-好き	to like	adj
-嫌い	to dislike	adj
+すき	to like	adj
+きらい	to dislike	adj
 上手	to be good at	adj
 下手	to be bad at	adj
-得意	to be good at	adj
-苦手	to be poor at	adj
+とくい	to be good at	adj
+にがて	to be poor at	adj
 大丈夫	all right	adj
-大変	hard	adj
-元気	healthy	adj
-静か	quiet	adj
-賑やか	lively	adj
-有名	famous	adj
-親切	kind	adj
-便利	convenient	adj
-不便	inconvenient	adj
-安全	safe	adj
-危ない	dangerous	adj
-簡単	easy	adj
-難しい	difficult	adj
-優しい	kind	adj
-厳しい	strict	adj
-面白い	interesting	adj
+たいへん	hard	adj
+げんき	healthy	adj
+しずか	quiet	adj
+にぎやか	lively	adj
+ゆーめー	famous	adj
+しんせつ	kind	adj
+べんり	convenient	adj
+ふべん	inconvenient	adj
+あんぜん	safe	adj
+あぶない	dangerous	adj
+かんたん	easy	adj
+むずかしー	difficult	adj
+やさしー	kind	adj
+きびしー	strict	adj
+おもしろい	interesting	adj
 つまらない	boring	adj
-楽しい	fun	adj
-嬉しい	happy	adj
-悲しい	sad	adj
-寂しい	lonely	adj
-怖い	scary	adj
-可愛い	cute	adj
-美しい	beautiful	adj
+たのしー	fun	adj
+うれしー	happy	adj
+かなしー	sad	adj
+さびしー	lonely	adj
+こわい	scary	adj
+かわいー	cute	adj
+うつくしー	beautiful	adj
 きれい	beautiful	adj
-汚い	dirty	adj
+きたない	dirty	adj
 新しい	new	adj
 古い	old	adj
-若い	young	adj
+わかい	young	adj
 いい	good	adj
-良い	good	adj
-悪い	bad	adj
+よい	good	adj
+わるい	bad	adj
 高い	tall or expensive	adj
 安い	cheap	adj
-低い	low	adj
+ひくい	low	adj
 長い	long	adj
 短い	short	adj
 大きい	big	adj
 小さい	small	adj
-太い	thick	adj
-細い	thin	adj
-重い	heavy	adj
-軽い	light	adj
-広い	wide	adj
-狭い	narrow	adj
+ふとい	thick	adj
+ほそい	thin	adj
+おもい	heavy	adj
+かるい	light	adj
+ひろい	wide	adj
+せまい	narrow	adj
 遠い	far	adj
-近い	near	adj
-暑い	hot	adj
-熱い	hot	adj
-暖かい	warm	adj
-寒い	cold	adj
-冷たい	cold	adj
-涼しい	cool	adj
-速い	fast	adj
+ちかい	near	adj
+あつい	hot	adj
+あたたかい	warm	adj
+さむい	cold	adj
+つめたい	cold	adj
+すずしー	cool	adj
+はやい	fast	adj
 早い	early	adj
-遅い	slow or late	adj
+おそい	slow or late	adj
 多い	many	adj
 少ない	few	adj
-明るい	bright	adj
-暗い	dark	adj
-強い	strong	adj
-弱い	weak	adj
+あかるい	bright	adj
+くらい	dark	adj
+つよい	strong	adj
+よわい	weak	adj
 白い	white	adj
 黒い	black	adj
 赤い	red	adj
 青い	blue	adj
-黄色い	yellow	adj
-茶色い	brown	adj
-緑	green	noun
-色	color	noun
-同じ	same	adj
-特別	special	adj
-大切	important	adj
-必要	necessary	adj
+きいろい	yellow	adj
+ちゃいろい	brown	adj
+みどり	green	noun
+いろ	color	noun
+おなじ	same	adj
+とくべつ	special	adj
+たいせつ	important	adj
+ひつよー	necessary	adj
 十分	enough	adj
-全部	all	noun
+ぜんぶ	all	noun
 半分	half	noun
 少し	a little	adv
 ちょっと	a little	adv
 たくさん	many	adv
-大勢	many people	adv
+おーぜー	many people	adv
 みんな	everyone	pron
 みなさん	everyone	noun
 だいたい	mostly	adv
 とても	very	adv
 すごく	very	adv
 あまり	not very	adv
-全然	not at all	adv
+ぜんぜん	not at all	adv
 もっと	more	adv
-最も	most	adv
+もっとも	most	adv
 早く	early	adv
-遅く	late	adv
+おそく	late	adv
 遠く	far away	adv
 ゆっくり	slowly	adv
 はっきり	clearly	adv
 しっかり	firmly	adv
 きれいに	neatly	adv
-一緒に	together	adv
-別に	separately	adv
+いっしょに	together	adv
+べつに	separately	adv
 一人で	alone	adv
-自分で	by oneself	adv
-もう一度	once more	phrase
-初めて	for the first time	adv
+じぶんで	by oneself	adv
+もーいちど	once more	phrase
 はじめて	for the first time	adv
 もちろん	of course	adv
 たぶん	probably	adv
 やはり	as expected	adv
-突然	suddenly	adv
-急に	suddenly	adv
+とつぜん	suddenly	adv
+きゅーに	suddenly	adv
 だんだん	gradually	adv
 そろそろ	soon	adv
 ちょうど	just	adv

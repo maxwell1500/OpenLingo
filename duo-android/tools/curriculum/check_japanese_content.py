@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Automated content QA for the Japanese N5/N4 vocabulary and reading sets.
+
+Checks:
+  - scope TSV well-formed, unique, cumulative, at/above target counts;
+  - every N5 surface uses only N5-kanji; every N4 surface only N4-kanji;
+  - every lemma has a kana reading via UniDic/fugashi;
+  - passage JSON sets have the target counts, length bands, 3 questions and
+    3 options per question, unique IDs, and units in the right level band.
+
+Run from duo-android:
+    python tools/curriculum/check_japanese_content.py
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+REPO = ROOT.parent
+SCOPE = REPO / "docs/curriculum-scope"
+AUDIO_TOOLS = ROOT / "tools/curriculum"
+
+ALLOWED_POS = {"noun", "verb", "adj", "adv", "pron", "prep", "conj", "det", "interj", "num", "phrase"}
+KANA_RE = re.compile(r"^[\u3040-\u309f\u30fc]+$")
+JP_RE = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
+
+
+def read_scope(name: str) -> list[tuple[str, str, str]]:
+    lines = [l for l in (SCOPE / name).read_text(encoding="utf-8").splitlines() if l.strip()]
+    if lines[0] != "lemma\tgloss\tpart_of_speech":
+        raise SystemExit(f"{name}: bad header")
+    rows = []
+    for line in lines[1:]:
+        parts = line.split("\t")
+        if len(parts) != 3:
+            raise SystemExit(f"{name}: bad row {line!r}")
+        rows.append((parts[0], parts[1], parts[2]))
+    return rows
+
+
+def read_kanji(name: str) -> set[str]:
+    return set("".join((SCOPE / name).read_text(encoding="utf-8").split()))
+
+
+def check_scope() -> list[str]:
+    failures: list[str] = []
+    from fugashi import Tagger
+
+    tagger = Tagger()
+
+    def reading(word: str) -> str:
+        out = []
+        for tok in tagger(word):
+            f = tok.feature
+            p = getattr(f, "pron", None) or getattr(f, "kana", None) or tok.surface
+            out.append("".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in p))
+        return "".join(out)
+
+    n5_kanji = read_kanji("ja-n5-kanji.txt")
+    n4_kanji = read_kanji("ja-n4-kanji.txt")
+    for name, rows, target, kanji, kanji_name in [
+        ("ja-n5.tsv", read_scope("ja-n5.tsv"), 800, n5_kanji, "N5"),
+        ("ja-n4.tsv", read_scope("ja-n4.tsv"), 1600, n4_kanji, "N4"),
+    ]:
+        lemmas = [r[0] for r in rows]
+        if len(rows) < target:
+            failures.append(f"{name}: {len(rows)} entries < target {target}")
+        if len(lemmas) != len(set(lemmas)):
+            failures.append(f"{name}: duplicate surfaces")
+        for lemma, gloss, pos in rows:
+            if not lemma.strip() or not gloss.strip():
+                failures.append(f"{name}: blank lemma/gloss {lemma!r}")
+            if pos not in ALLOWED_POS:
+                failures.append(f"{name}: bad pos {pos!r} for {lemma}")
+            if not JP_RE.search(lemma):
+                failures.append(f"{name}: non-Japanese lemma {lemma!r}")
+            outside = sorted({c for c in lemma if "\u4e00" <= c <= "\u9fff" and c not in kanji})
+            if outside:
+                failures.append(f"{name}: {lemma} uses {kanji_name} out-of-scope kanji {''.join(outside)}")
+            if lemma == "Tシャツ":
+                got = "てぃーしゃつ"
+            elif all(ch in "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽぁぃぅぇぉゃゅょっー" for ch in lemma):
+                got = lemma
+            else:
+                got = reading(lemma)
+            if not got or "*" in got or not re.match(r"^[\u3040-\u309f\u30fc]+$", got):
+                failures.append(f"{name}: no kana reading for {lemma!r} (got {got!r})")
+    n5 = {r[0] for r in read_scope("ja-n5.tsv")}
+    n4 = {r[0] for r in read_scope("ja-n4.tsv")}
+    if not n5 <= n4:
+        failures.append("ja-n4.tsv is not cumulative over ja-n5.tsv")
+    return failures
+
+
+def check_passages(name: str, expected: int, min_len: int, max_len: int, units: set[int]) -> list[str]:
+    failures: list[str] = []
+    specs = json.loads((AUDIO_TOOLS / name).read_text(encoding="utf-8"))
+    if len(specs) != expected:
+        failures.append(f"{name}: {len(specs)} passages, expected {expected}")
+    ids = set()
+    for s in specs:
+        sid = s.get("id")
+        if sid in ids:
+            failures.append(f"{name}: duplicate passage id {sid}")
+        ids.add(sid)
+        if s.get("unitId") not in units:
+            failures.append(f"{name}: passage {sid} has unit {s.get('unitId')}")
+        body = s.get("body", "").strip()
+        n = len(body)
+        if not (min_len <= n <= max_len):
+            failures.append(f"{name}: passage {sid} length {n} outside {min_len}..{max_len}")
+        if not JP_RE.search(body):
+            failures.append(f"{name}: passage {sid} is not Japanese")
+        qs = s.get("questions", [])
+        if len(qs) != 3:
+            failures.append(f"{name}: passage {sid} has {len(qs)} questions, expected 3")
+        for qi, q in enumerate(qs):
+            if len(q) != 4 or any(not str(x).strip() for x in q):
+                failures.append(f"{name}: passage {sid} q{qi + 1} has bad shape")
+    return failures
+
+
+def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    failures = check_scope()
+    failures += check_passages("ja_n5_passages.json", 20, 40, 120, set(range(20, 28)))
+    failures += check_passages(
+        "ja_n4_passages.json", 25, 120, 300,
+        {28, 29, 40, 41, 42, 43, 44, 45, 46, 47},
+    )
+    if failures:
+        print(f"FAILED: {len(failures)} issue(s)")
+        for f in failures:
+            print(" -", f)
+        return 1
+    print("Japanese QA passed: N5/N4 scope, readings, kanji scope and passages clean.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

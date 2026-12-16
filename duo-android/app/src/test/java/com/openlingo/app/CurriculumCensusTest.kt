@@ -332,6 +332,10 @@ class CurriculumCensusTest {
                         println(
                             "CENSUS|$course|$level|kanjiOutOfScope=${outOfScope.size}:${outOfScope.joinToString("")}",
                         )
+                        assertTrue(
+                            "$course $level teaches kanji outside its scope list: ${outOfScope.joinToString("")}",
+                            outOfScope.isEmpty(),
+                        )
                     }
                 }
             }
