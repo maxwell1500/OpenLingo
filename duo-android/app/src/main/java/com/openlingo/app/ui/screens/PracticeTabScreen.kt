@@ -56,6 +56,7 @@ fun PracticeTabScreen(
     dictionary: com.openlingo.app.dictionary.Dictionary = com.openlingo.app.dictionary.Dictionary.EMPTY,
     onStartSpeakingPractice: () -> Unit = {},
     onStartWritingPractice: () -> Unit = {},
+    onStartListeningPractice: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     var showFlashcards by remember { mutableStateOf(false) }
@@ -236,6 +237,46 @@ fun PracticeTabScreen(
                         )
                         Text(
                             text = "Type the target word from its English meaning.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+        }
+
+        item(key = "listening_practice") {
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onStartListeningPractice() },
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                border = androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFF8C6B1F)),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(18.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(54.dp)
+                            .background(Color(0xFF8C6B1F), CircleShape),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(text = "👂", fontSize = 26.sp)
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Listening practice",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Text(
+                            text = "Listen to a clip and type the sentence you hear.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

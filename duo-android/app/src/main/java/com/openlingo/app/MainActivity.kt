@@ -40,6 +40,7 @@ import com.openlingo.app.ui.screens.CheckpointScreen
 import com.openlingo.app.ui.screens.SettingsScreen
 import com.openlingo.app.ui.screens.SpeakingPracticeScreen
 import com.openlingo.app.ui.screens.WritingPracticeScreen
+import com.openlingo.app.ui.screens.ListeningPracticeScreen
 import com.openlingo.app.ui.screens.OnboardingPager
 import com.openlingo.app.ui.screens.OpenLingoBottomNavigationBar
 import com.openlingo.app.ui.screens.OpenLingoTopAppBar
@@ -144,6 +145,7 @@ class MainActivity : ComponentActivity() {
                         is ActiveScreen.Settings -> viewModel.closeSettings()
                         is ActiveScreen.SpeakingPractice -> viewModel.closeSpeakingPractice()
                         is ActiveScreen.WritingPractice -> viewModel.closeWritingPractice()
+                        is ActiveScreen.ListeningPractice -> viewModel.closeListeningPractice()
                         else -> Unit
                     }
                 }
@@ -229,6 +231,7 @@ class MainActivity : ComponentActivity() {
                                             dictionary = dictionary,
                                             onStartSpeakingPractice = viewModel::openSpeakingPractice,
                                             onStartWritingPractice = viewModel::openWritingPractice,
+                                            onStartListeningPractice = viewModel::openListeningPractice,
                                         )
                                     }
                                     is MainTab.Profile -> {
@@ -345,6 +348,18 @@ class MainActivity : ComponentActivity() {
                                         viewModel.playVoice(src, fallbackText = fallback)
                                     },
                                     onBack = viewModel::closeSpeakingPractice,
+                                )
+                            }
+                            is ActiveScreen.ListeningPractice -> {
+                                ListeningPracticeScreen(
+                                    prompts = com.openlingo.app.ui.ListeningPractice.prompts(
+                                        unlockedWords,
+                                        dictionary,
+                                    ),
+                                    onPlayVoice = { src, fallback ->
+                                        viewModel.playVoice(src, fallbackText = fallback)
+                                    },
+                                    onBack = viewModel::closeListeningPractice,
                                 )
                             }
                             is ActiveScreen.WritingPractice -> {

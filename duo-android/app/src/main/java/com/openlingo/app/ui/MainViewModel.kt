@@ -76,6 +76,7 @@ sealed interface ActiveScreen {
     data class GrammarDrills(val unitId: Int) : ActiveScreen
     data object SpeakingPractice : ActiveScreen
     data object WritingPractice : ActiveScreen
+    data object ListeningPractice : ActiveScreen
     data class CheckpointResult(
         val level: String,
         val correct: Int,
@@ -436,6 +437,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun closeWritingPractice() {
+        _activeScreen.value = ActiveScreen.LessonMap
+    }
+
+    fun openListeningPractice() {
+        _activeScreen.value = ActiveScreen.ListeningPractice
+    }
+
+    fun closeListeningPractice() {
         _activeScreen.value = ActiveScreen.LessonMap
     }
 

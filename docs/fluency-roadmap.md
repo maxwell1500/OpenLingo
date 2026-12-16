@@ -98,9 +98,12 @@ plays the recording back for shadowing. **Writing practice (WRITE-1 core) shippe
 Writing practice prompts the English gloss and grades typed target-language answers locally with
 tolerance for case, punctuation, accents, leading Spanish articles and Japanese readings. Optional
 on-device pronunciation scoring and longer free-writing tasks are still open.
-Now remaining: listening comprehension/dialogues, skill checkpoints/mock tests, native review of all
-content (Tatoeba sentence curation, Mexican voice provenance/accents, Japanese readings), contextual
-FSRS production review, and the broader B2/N3 roadmap.
+**Listening dictation (LISTEN-1 core) shipped:** Practice tab → Listening practice plays a sentence clip
+(or TTS fallback) and grades typed dictation locally with accent/punctuation tolerance. Longer dialogue
+units and listening-comprehension passages are still open.
+Now remaining: dialogue/listening-comprehension units, skill checkpoints/mock tests, native review of
+all content (Tatoeba sentence curation, Mexican voice provenance/accents, Japanese readings),
+contextual FSRS production review, and the broader B2/N3 roadmap.
 
 ### 1.5 What "fluency" requires beyond the current claims
 
