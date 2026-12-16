@@ -139,7 +139,11 @@ internal fun LessonMapScreen(
     }
     // Scroll to the unit containing the next uncompleted lesson when entering the map.
     androidx.compose.runtime.LaunchedEffect(courseId, sortedUnits.isNotEmpty()) {
-        val nextLessonId = allLessons.firstOrNull { it.id !in completedLessonIds }?.id
+        // Keep the map focused on the main course path; supplemental reading/
+        // vocabulary stays available in each unit's separate optional section.
+        val nextLessonId = allLessons.firstOrNull {
+            !isSupplementalLesson(it.title) && it.id !in completedLessonIds
+        }?.id ?: allLessons.firstOrNull { it.id !in completedLessonIds }?.id
         if (nextLessonId != null) {
             val unitIdx = sortedUnits.indexOfFirst { uwl -> uwl.lessons.any { it.id == nextLessonId } }
             if (unitIdx > 0) {
@@ -503,15 +507,20 @@ private fun UnitSection(
             }
         }
 
-        // Lessons in this Unit (S-curve winding path)
+        // The core course is the main winding path. Supplemental reading and
+        // generated vocabulary have their own labeled section below the path so
+        // they no longer look like random required lessons between core nodes.
+        val coreCourseLessons = allLessons.filterNot { isSupplementalLesson(it.title) }
+        val coreLessons = lessons.filterNot { isSupplementalLesson(it.title) }
+        val supplementalLessons = lessons.filter { isSupplementalLesson(it.title) }
         Column(
             modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             val xOffsets = listOf(0.dp, (-46).dp, 0.dp, 46.dp)
-            lessons.forEach { lesson ->
-                val lessonIndex = allLessons.indexOfFirst { it.id == lesson.id }.coerceAtLeast(0)
+            coreLessons.forEach { lesson ->
+                val lessonIndex = coreCourseLessons.indexOfFirst { it.id == lesson.id }.coerceAtLeast(0)
                 val horizontalOffset = xOffsets[lessonIndex % xOffsets.size]
                 val state = lessonStateFor(lesson, allLessons, completedLessonIds)
                 LessonNode(
@@ -522,6 +531,82 @@ private fun UnitSection(
                 )
             }
         }
+        if (supplementalLessons.isNotEmpty()) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFD8E5DC)),
+            ) {
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        text = "EXTRA PRACTICE",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFF2E7D4F),
+                    )
+                    Text(
+                        text = "Optional reading and vocabulary lessons. These do not block the main course path.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    supplementalLessons.forEach { lesson ->
+                        SupplementalLessonRow(
+                            lesson = lesson,
+                            state = lessonStateFor(lesson, allLessons, completedLessonIds),
+                            onStart = { onStartLesson(lesson.id) },
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SupplementalLessonRow(
+    lesson: LessonEntity,
+    state: LessonState,
+    onStart: () -> Unit,
+) {
+    val locked = state == LessonState.LOCKED
+    val completed = state == LessonState.COMPLETED
+    val icon = if (lesson.title.startsWith("Vocabulary:")) "📚" else "📖"
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(if (locked) MaterialTheme.colorScheme.surfaceVariant else Color(0xFFF4FAF5))
+            .clickable(enabled = !locked, onClick = onStart)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(icon, fontSize = 18.sp)
+        Text(
+            text = lesson.title.removePrefix("Reading: ").removePrefix("Vocabulary: "),
+            modifier = Modifier.weight(1f),
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = if (locked) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+        )
+        Text(
+            text = when {
+                completed -> "DONE ✓"
+                locked -> "🔒"
+                else -> "START"
+            },
+            fontSize = 10.sp,
+            fontWeight = FontWeight.Bold,
+            color = when {
+                completed -> Color(0xFF2E9E6B)
+                locked -> MaterialTheme.colorScheme.onSurfaceVariant
+                else -> Color(0xFF2E7D4F)
+            },
+        )
     }
 }
 

@@ -1,0 +1,3 @@
+- Fix the lesson map: supplemental reading and vocabulary are grouped in an optional Extra Practice section beneath each unit
+- Core lessons now follow a clear core-only path; completing Lesson 2 unlocks Lesson 3 and the unit’s supplemental work together
+- Supplemental work no longer appears as unexplained lesson nodes between core lessons

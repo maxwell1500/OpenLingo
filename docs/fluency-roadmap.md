@@ -1,6 +1,6 @@
 # Fluency roadmap — what OpenLingo still needs
 
-Status snapshot: **v1.8.2 (versionCode 17)**, 315 tests / 37 classes passing, `:app:lintDebug` 0 errors.
+Status snapshot: **v1.8.3 (versionCode 18)**, 315 tests / 37 classes passing, `:app:lintDebug` 0 errors.
 
 This document is the working backlog for turning OpenLingo from a solid recognition and
 grammar trainer into an app that can actually help someone reach conversational fluency.
