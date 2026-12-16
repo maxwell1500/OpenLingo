@@ -49,9 +49,9 @@ lemmas and are larger than the 2,500 minimum taught.
 
 | Metric | Current value |
 |---|---:|
-| Bundled audio clips | 10,358 (5,560 `es`, 2,582 `es_mx`, 2,216 `ja`) |
-| Audio bundle size | 79,551,194 bytes (`~75.9 MiB`) |
-| Audio manifest | 9,963 clips (Spanish/Mexican/Japanese words + passages + legacy INTRO + 2,500 Spanish example sentences) |
+| Bundled audio clips | 10,383 (5,575 `es`, 2,582 `es_mx`, 2,226 `ja`) |
+| Audio bundle size | 79,806,558 bytes (`~76.1 MiB`) |
+| Audio manifest | 9,988 clips (Spanish/Mexican/Japanese words + passages + legacy INTRO + 2,500 Spanish example sentences + 25 dialogue lines) |
 | `audioSrc` declarations in curriculum source | 2,500 vocabulary word options plus existing challenge clips |
 | `LISTEN` challenge definitions in curriculum source | 102 |
 | Seeded challenges | 16,144 |
@@ -69,8 +69,8 @@ passages generated separately for Mexico). All new audio was generated on CUDA t
 `tools/g2p_fixes.make_pipeline()` and 32 kbps Opus by `duo-android/tools/audio/generate_audio.py`.
 Castilian plans: `spanish_vocab.tsv`, `spanish_passages.tsv`; Mexican plans: `spanish_mx.tsv`,
 `spanish_mx_changed.tsv`. Mexican audio uses `em_alex` with a new seseo + yeísmo G2P path
-(`mx_g2p`, covered by `tools/test_g2p_fixes.py`). Current bundle: 10,358 clips / 75.9 MiB;
-manifest `audio_manifest.tsv` has 9,963 rows. `CurriculumAudioTest` validates manifest existence,
+(`mx_g2p`, covered by `tools/test_g2p_fixes.py`). Current bundle: 10,383 clips / 76.1 MiB;
+manifest `audio_manifest.tsv` has 9,988 rows. `CurriculumAudioTest` validates manifest existence,
 SHA-256, declared text, generated vocabulary and passage coverage; `LatinAmericanSpanishMirrorTest`
 asserts mirrored vocabulary/passages use `es_mx`. The 24 legacy/manual INTRO cards missing audio were
 also covered (`spanish_legacy_intro.tsv`, `legacy_<id>_<slug>.ogg`, attached via `LegacyIntroAudio.kt`).
@@ -99,11 +99,12 @@ Writing practice prompts the English gloss and grades typed target-language answ
 tolerance for case, punctuation, accents, leading Spanish articles and Japanese readings. Optional
 on-device pronunciation scoring and longer free-writing tasks are still open.
 **Listening dictation (LISTEN-1 core) shipped:** Practice tab → Listening practice plays a sentence clip
-(or TTS fallback) and grades typed dictation locally with accent/punctuation tolerance. Longer dialogue
-units and listening-comprehension passages are still open.
-Now remaining: dialogue/listening-comprehension units, skill checkpoints/mock tests, native review of
-all content (Tatoeba sentence curation, Mexican voice provenance/accents, Japanese readings),
-contextual FSRS production review, and the broader B2/N3 roadmap.
+(or TTS fallback) and grades typed dictation locally with accent/punctuation tolerance.
+**Dialogue practice pilot shipped:** Practice tab → Dialogue practice offers 5 short dialogues (3 Spanish
+A1–B1, 2 Japanese N5–N4) with 25 per-line audio clips, English translations and comprehension questions.
+Now remaining: more/longer dialogue and listening-comprehension units, skill checkpoints/mock tests,
+native review of all content (Tatoeba sentence curation, Mexican voice provenance/accents, Japanese
+readings), contextual FSRS production review, and the broader B2/N3 roadmap.
 
 ### 1.5 What "fluency" requires beyond the current claims
 

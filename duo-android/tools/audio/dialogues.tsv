@@ -1,0 +1,26 @@
+lang	voice	text	file
+es	ef_dora	Buenos días, ¿qué desea tomar?	dialogue_1_0.ogg
+es	ef_dora	Un café con leche y una tostada, por favor.	dialogue_1_1.ogg
+es	ef_dora	¿Algo más?	dialogue_1_2.ogg
+es	ef_dora	No, gracias. ¿Cuánto es?	dialogue_1_3.ogg
+es	ef_dora	Son tres euros.	dialogue_1_4.ogg
+es	ef_dora	Buenos días, ¿qué le pasa?	dialogue_2_0.ogg
+es	ef_dora	Me duele la garganta y tengo un poco de fiebre.	dialogue_2_1.ogg
+es	ef_dora	¿Desde cuándo?	dialogue_2_2.ogg
+es	ef_dora	Desde el lunes.	dialogue_2_3.ogg
+es	ef_dora	Tome esta pastilla dos veces al día y descanse.	dialogue_2_4.ogg
+es	ef_dora	Buenas tardes, ¿en qué puedo ayudarle?	dialogue_3_0.ogg
+es	ef_dora	Quiero comprar un billete de ida y vuelta a Sevilla para mañana.	dialogue_3_1.ogg
+es	ef_dora	El tren sale a las nueve y media de la mañana.	dialogue_3_2.ogg
+es	ef_dora	¿Cuánto tarda el viaje?	dialogue_3_3.ogg
+es	ef_dora	Dos horas y media. Debe hacer trasbordo en Córdoba.	dialogue_3_4.ogg
+ja	jf_alpha	おはようございます。田中さんは いますか。	dialogue_4_0.ogg
+ja	jf_alpha	いいえ、いません。図書館へ 行きました。	dialogue_4_1.ogg
+ja	jf_alpha	そうですか。何を しに 行きましたか。	dialogue_4_2.ogg
+ja	jf_alpha	本を 借りに 行きました。	dialogue_4_3.ogg
+ja	jf_alpha	わかりました。ありがとうございます。	dialogue_4_4.ogg
+ja	jf_alpha	来月の旅行は どこへ 行きますか。	dialogue_5_0.ogg
+ja	jf_alpha	京都は どうですか。駅から 近い ホテルを 予約しました。	dialogue_5_1.ogg
+ja	jf_alpha	いいですね。でも、週末は 人が 多いですよ。	dialogue_5_2.ogg
+ja	jf_alpha	では、金曜日に 行きましょう。新幹線の 切符も 買わなければなりません。	dialogue_5_3.ogg
+ja	jf_alpha	私は ネットで 買います。安いですから。	dialogue_5_4.ogg

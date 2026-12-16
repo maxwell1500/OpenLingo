@@ -1,0 +1,330 @@
+[
+  {
+    "id": 1,
+    "courses": [
+      1,
+      3
+    ],
+    "level": "A1",
+    "lang": "es",
+    "title": "En el café",
+    "lines": [
+      [
+        "Ana",
+        "Buenos días, ¿qué desea tomar?",
+        "Good morning, what would you like to drink?"
+      ],
+      [
+        "Luis",
+        "Un café con leche y una tostada, por favor.",
+        "A coffee with milk and a piece of toast, please."
+      ],
+      [
+        "Ana",
+        "¿Algo más?",
+        "Anything else?"
+      ],
+      [
+        "Luis",
+        "No, gracias. ¿Cuánto es?",
+        "No, thanks. How much is it?"
+      ],
+      [
+        "Ana",
+        "Son tres euros.",
+        "It is three euros."
+      ]
+    ],
+    "questions": [
+      [
+        "Where are Ana and Luis?",
+        [
+          "In a café",
+          "At a train station",
+          "In a library"
+        ],
+        0
+      ],
+      [
+        "What does Luis order?",
+        [
+          "Coffee with milk and toast",
+          "Tea and cake",
+          "Water and fruit"
+        ],
+        0
+      ],
+      [
+        "How much does it cost?",
+        [
+          "Three euros",
+          "Two euros",
+          "Five euros"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "courses": [
+      1,
+      3
+    ],
+    "level": "A2",
+    "lang": "es",
+    "title": "Una visita al médico",
+    "lines": [
+      [
+        "Doctora",
+        "Buenos días, ¿qué le pasa?",
+        "Good morning, what is wrong?"
+      ],
+      [
+        "Marta",
+        "Me duele la garganta y tengo un poco de fiebre.",
+        "My throat hurts and I have a slight fever."
+      ],
+      [
+        "Doctora",
+        "¿Desde cuándo?",
+        "Since when?"
+      ],
+      [
+        "Marta",
+        "Desde el lunes.",
+        "Since Monday."
+      ],
+      [
+        "Doctora",
+        "Tome esta pastilla dos veces al día y descanse.",
+        "Take this tablet twice a day and rest."
+      ]
+    ],
+    "questions": [
+      [
+        "What are Marta's symptoms?",
+        [
+          "A sore throat and a slight fever",
+          "A headache and a cough",
+          "A stomach ache and a cold"
+        ],
+        0
+      ],
+      [
+        "When did the symptoms start?",
+        [
+          "On Monday",
+          "On Tuesday",
+          "On Sunday"
+        ],
+        0
+      ],
+      [
+        "What does the doctor tell Marta to do?",
+        [
+          "Take a tablet twice a day and rest",
+          "Go to hospital immediately",
+          "Drink more coffee"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": 3,
+    "courses": [
+      1,
+      3
+    ],
+    "level": "B1",
+    "lang": "es",
+    "title": "En la estación",
+    "lines": [
+      [
+        "Empleado",
+        "Buenas tardes, ¿en qué puedo ayudarle?",
+        "Good afternoon, how can I help you?"
+      ],
+      [
+        "Carlos",
+        "Quiero comprar un billete de ida y vuelta a Sevilla para mañana.",
+        "I want to buy a return ticket to Seville for tomorrow."
+      ],
+      [
+        "Empleado",
+        "El tren sale a las nueve y media de la mañana.",
+        "The train leaves at half past nine in the morning."
+      ],
+      [
+        "Carlos",
+        "¿Cuánto tarda el viaje?",
+        "How long does the journey take?"
+      ],
+      [
+        "Empleado",
+        "Dos horas y media. Debe hacer trasbordo en Córdoba.",
+        "Two and a half hours. You must change in Córdoba."
+      ]
+    ],
+    "questions": [
+      [
+        "Where is Carlos going?",
+        [
+          "To Seville",
+          "To Córdoba",
+          "To Madrid"
+        ],
+        0
+      ],
+      [
+        "When does the train leave?",
+        [
+          "At 9:30 in the morning",
+          "At 9:00 in the morning",
+          "At 10:30 in the morning"
+        ],
+        0
+      ],
+      [
+        "Where must Carlos change trains?",
+        [
+          "In Córdoba",
+          "In Seville",
+          "In Madrid"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": 4,
+    "courses": [
+      2
+    ],
+    "level": "N5",
+    "lang": "ja",
+    "title": "学校で",
+    "lines": [
+      [
+        "A",
+        "おはようございます。田中さんは いますか。",
+        "Good morning. Is Mr. Tanaka here?"
+      ],
+      [
+        "B",
+        "いいえ、いません。図書館へ 行きました。",
+        "No, he is not. He went to the library."
+      ],
+      [
+        "A",
+        "そうですか。何を しに 行きましたか。",
+        "I see. What did he go there to do?"
+      ],
+      [
+        "B",
+        "本を 借りに 行きました。",
+        "He went to borrow a book."
+      ],
+      [
+        "A",
+        "わかりました。ありがとうございます。",
+        "I understand. Thank you."
+      ]
+    ],
+    "questions": [
+      [
+        "Who is the first speaker looking for?",
+        [
+          "Mr. Tanaka",
+          "The librarian",
+          "A teacher"
+        ],
+        0
+      ],
+      [
+        "Where did Mr. Tanaka go?",
+        [
+          "To the library",
+          "To the classroom",
+          "To the station"
+        ],
+        0
+      ],
+      [
+        "Why did he go there?",
+        [
+          "To borrow a book",
+          "To buy a book",
+          "To study"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": 5,
+    "courses": [
+      2
+    ],
+    "level": "N4",
+    "lang": "ja",
+    "title": "旅行の相談",
+    "lines": [
+      [
+        "A",
+        "来月の旅行は どこへ 行きますか。",
+        "Where shall we go on next month's trip?"
+      ],
+      [
+        "B",
+        "京都は どうですか。駅から 近い ホテルを 予約しました。",
+        "How about Kyoto? I booked a hotel near the station."
+      ],
+      [
+        "A",
+        "いいですね。でも、週末は 人が 多いですよ。",
+        "Sounds good. But weekends are crowded."
+      ],
+      [
+        "B",
+        "では、金曜日に 行きましょう。新幹線の 切符も 買わなければなりません。",
+        "Then let's go on Friday. We also have to buy shinkansen tickets."
+      ],
+      [
+        "A",
+        "私は ネットで 買います。安いですから。",
+        "I will buy mine online. Because it is cheaper."
+      ]
+    ],
+    "questions": [
+      [
+        "Where do they decide to go?",
+        [
+          "Kyoto",
+          "Osaka",
+          "Tokyo"
+        ],
+        0
+      ],
+      [
+        "When will they go?",
+        [
+          "On Friday",
+          "On Saturday",
+          "On Sunday"
+        ],
+        0
+      ],
+      [
+        "How will speaker A buy their ticket?",
+        [
+          "Online",
+          "At the station",
+          "By phone"
+        ],
+        0
+      ]
+    ]
+  }
+]

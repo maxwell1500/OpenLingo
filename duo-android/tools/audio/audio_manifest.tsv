@@ -1,4 +1,19 @@
 lang	voice	text	file	sha256
+es	ef_dora	Buenos días, ¿qué desea tomar?	dialogue_1_0.ogg	8aabea83fec67b3cb41d17dcbf591e20e8886d642696e757be1fb1b868b316f5
+es	ef_dora	Un café con leche y una tostada, por favor.	dialogue_1_1.ogg	50c09cf52d1a431df8210084d5822424c5f1ac7ecca6bfcb2ea897a4049aeb3e
+es	ef_dora	¿Algo más?	dialogue_1_2.ogg	8353f2a39dabf2c806447cc13822b269daba6092d3f0dc3efdb6388c234d0f90
+es	ef_dora	No, gracias. ¿Cuánto es?	dialogue_1_3.ogg	bcc217ff4853a1d9c0bd66c6eeebc11a02d91493efaba5bc56345f7c8992cf88
+es	ef_dora	Son tres euros.	dialogue_1_4.ogg	147b3485a1204f93d7355c5371885837d4b381dc84b7592f25bc5c8554f22baa
+es	ef_dora	Buenos días, ¿qué le pasa?	dialogue_2_0.ogg	ab2599c8c527f7488fb1dd70134b7df6ed0505a8a342d2a676f0769afbc72fcd
+es	ef_dora	Me duele la garganta y tengo un poco de fiebre.	dialogue_2_1.ogg	f87cce7d032795cad19c76e1b2faf132818330b74bf653b43ad495a9093ddc05
+es	ef_dora	¿Desde cuándo?	dialogue_2_2.ogg	eef343edf54702d5d823a83fc9e8f05d3d6f97fe0556a2b7420a32237fea8fbc
+es	ef_dora	Desde el lunes.	dialogue_2_3.ogg	46a9adf002ab2d81f669aa7da130682313f3a6686e9caac3997742d971bd9e92
+es	ef_dora	Tome esta pastilla dos veces al día y descanse.	dialogue_2_4.ogg	4449963e3b85d8a1e8acb4e7a2f61a3edaec1ff7a3e9a0b2cc8195c500510fa8
+es	ef_dora	Buenas tardes, ¿en qué puedo ayudarle?	dialogue_3_0.ogg	8c9837231362dc55e72b5e366965231084d070db912b83898224af7901cde86d
+es	ef_dora	Quiero comprar un billete de ida y vuelta a Sevilla para mañana.	dialogue_3_1.ogg	2020dd318713295bcf7218711522b19a54a9af90a5b2499482c848b949ce181b
+es	ef_dora	El tren sale a las nueve y media de la mañana.	dialogue_3_2.ogg	c75dd3b6a4c7199eb8736c675324590c75d0ba9190752a557db1bd5486fd41f1
+es	ef_dora	¿Cuánto tarda el viaje?	dialogue_3_3.ogg	84ed48bcb1c2ba4019acf48fbc26255ce383b4d8ef8dcab4ac5e4a1ed56e9f8b
+es	ef_dora	Dos horas y media. Debe hacer trasbordo en Córdoba.	dialogue_3_4.ogg	f976d8b2069e8b62c359648b792589d8b4295e72757cb41f37888750814cf53e
 es	ef_dora	Supongo que es diferente cuando lo consideras a largo plazo.	example_a.ogg	13801dd353b8a936a79add6827b3ab8ddbd1b6382b2c10c4f888e50397b8cb1e
 es	ef_dora	El mono está trepando a un árbol alto.	example_aarbol.ogg	991054d5c6a993f12b2c457686e388e7d940d7b526b03884a0119fe17437fba9
 es	ef_dora	El área residencial es agradable para vivir en ella.	example_aarea.ogg	96021d2bc20917595a326ea932f6ec6bad1073b3cdd856d4e0e55ffa55fbea9c
@@ -7945,6 +7960,16 @@ es_mx	em_alex	ya	vocab_ya.ogg	b40096e7d46fc72aa73ca8b5643c4c0fb198fd85ace7a5c50b
 es_mx	em_alex	yo	vocab_yo.ogg	186333726d22af2e65685c9ac994a8f531ea20d7364db538470dd9ab83a0a203
 es_mx	em_alex	zapato	vocab_zapato.ogg	43b540cd65aa74a2730a5407921a809e2870218d75ca7d2df14c8be9cdaed3c0
 es_mx	em_alex	zona	vocab_zona.ogg	fcb92f674c20d965c1d7a4b4c4916aa09b4289f9be603db957bb4c11fa580be8
+ja	jf_alpha	おはようございます。田中さんは いますか。	dialogue_4_0.ogg	bc2af5cdbb15d6b5c84d70447977fa02cee01adf2fdc3a8e485eee3c962792bc
+ja	jf_alpha	いいえ、いません。図書館へ 行きました。	dialogue_4_1.ogg	072c97e6bae75edaf21e91ef100abefcafdceede914ba8e4efa3d41f3bec9466
+ja	jf_alpha	そうですか。何を しに 行きましたか。	dialogue_4_2.ogg	c9d25f7480148ed42965db27cdc074f270b2179a2fb41783e03e91b47f624cf6
+ja	jf_alpha	本を 借りに 行きました。	dialogue_4_3.ogg	099c7be23f865f5aecfabc577dbdb5a7883eb4d8e1fa034947d3d6491736d8d5
+ja	jf_alpha	わかりました。ありがとうございます。	dialogue_4_4.ogg	2f8910934ee4fdf9624fcd823e0155d7e08d241d829260d757160d24d308d6f2
+ja	jf_alpha	来月の旅行は どこへ 行きますか。	dialogue_5_0.ogg	b5236533591afc73ce9918ba35ffd234b606d23e9b08a98eb3b68408ca3d4af3
+ja	jf_alpha	京都は どうですか。駅から 近い ホテルを 予約しました。	dialogue_5_1.ogg	446cb56a3dd14b18f0abdbc6148c07109f6bf746ddd30bfb9c1e6e61e68eb6b6
+ja	jf_alpha	いいですね。でも、週末は 人が 多いですよ。	dialogue_5_2.ogg	be0a5c2a406a86241d30e665f4e9d6ddfa228566496f22dea693680ddf0d39fe
+ja	jf_alpha	では、金曜日に 行きましょう。新幹線の 切符も 買わなければなりません。	dialogue_5_3.ogg	c6ca1c6c8c72aec806b7e98429e88a02ad9b34ac4519d51da1c942df679e174f
+ja	jf_alpha	私は ネットで 買います。安いですから。	dialogue_5_4.ogg	97b6bd88b86ea61ed1bd052e4d521660843647c7fef5a7f61bc53666601c95a9
 ja	jf_alpha	先週、友達と京都へ旅行に行きました。朝早く駅に着きましたが、電車が遅れていたので、少し待ちました。京都に着いてから、古いお寺をいくつか見ました。写真をたくさん撮りました。帰りに、駅でおみやげを買いました。今度は家族と一緒に行きたいです。春の京都は特にきれいだと聞きました。	ja_n4_passage_31000001.ogg	8dc854493a1650f64b28239fc719197a49fa2773e0b2105c2602de6b707d8338
 ja	jf_alpha	わたしは 大学の 近くの カフェで アルバイトを しています。毎週 月曜日と 木曜日に 働きます。お客さんが 多いので、少し 大変ですが、とても 楽しいです。店長は 親切な 人です。来月からは週に三日働く予定です。お客さんに喜んでもらえるとうれしいです。	ja_n4_passage_31000002.ogg	381d192818173ee488b47fefa2e7f1caa0cb0231a6ed1ecd1b0927d7fb6552d1
 ja	jf_alpha	六月は 雨の 日が 多いです。毎日 かさを 持って 出かけます。家の中は 少し 暗いですが、雨の 音を 聞きながら 本を 読むのが 好きです。早く 夏が 来れば いいと 思います。梅雨が終わったら、海へ泳ぎに行くつもりです。夏が待ち遠しいです。	ja_n4_passage_31000003.ogg	d7341201927227f5e06652ee42f31bb7cae63c8bccdc8dbedebd067fd9bdfee3

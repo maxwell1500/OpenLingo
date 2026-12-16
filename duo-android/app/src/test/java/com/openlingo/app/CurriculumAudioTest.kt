@@ -5,6 +5,7 @@ import com.openlingo.app.data.local.models.ChallengeType
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import com.openlingo.app.ui.DialogueCatalog
 import java.io.File
 import java.security.MessageDigest
 
@@ -60,7 +61,8 @@ class CurriculumAudioTest {
         val referenced = allPayloads.flatMap { it.challenges }.mapNotNull { it.audioSrc } +
             allPayloads.flatMap { it.challenges }.mapNotNull { it.exampleAudioSrc } +
             allPayloads.flatMap { it.options }.mapNotNull { it.audioSrc } +
-            allPayloads.flatMap { it.passages }.mapNotNull { it.audioSrc }
+            allPayloads.flatMap { it.passages }.mapNotNull { it.audioSrc } +
+            DialogueCatalog.all.flatMap { it.lines }.mapNotNull { it.audioSrc }
         AudioAssets.assertAllExist(referenced)
     }
 
@@ -176,7 +178,7 @@ class CurriculumAudioTest {
     fun `every manifest clip exists matches its hash and declares the corpus text`() {
         val rows = readAudioManifest()
         assertTrue("audio manifest has no entries", rows.isNotEmpty())
-        assertTrue("manifest should cover vocabulary, passages, Mexican and example audio: ${rows.size}", rows.size >= 9738)
+        assertTrue("manifest should cover vocabulary, passages, Mexican, example and dialogue audio: ${rows.size}", rows.size >= 9988)
         assertEquals(
             "duplicate manifest entries",
             rows.size,
@@ -199,6 +201,12 @@ class CurriculumAudioTest {
             val src = challenge.exampleAudioSrc ?: return@forEach
             if (src.startsWith("asset:///audio/")) {
                 optionTextsByPath.getOrPut(src.removePrefix("asset:///audio/")) { mutableListOf() } += challenge.exampleSentence.orEmpty()
+            }
+        }
+        DialogueCatalog.all.flatMap { it.lines }.forEach { line ->
+            val src = line.audioSrc
+            if (src.startsWith("asset:///audio/")) {
+                optionTextsByPath.getOrPut(src.removePrefix("asset:///audio/")) { mutableListOf() } += line.text
             }
         }
         rows.forEach { row ->
