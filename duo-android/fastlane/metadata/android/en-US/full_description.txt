@@ -1,4 +1,4 @@
-OpenLingo is a 100% free, privacy-first, open-source language learning client for Android with offline Castilian Spanish (Spain; CEFR A1–B1), Latin American Spanish (Mexico; CEFR A1–B1) and Japanese (standard Tokyo; JLPT N5–N4) curricula.
+OpenLingo is a 100% free, privacy-first, open-source language learning client for Android with offline Castilian Spanish (Spain; CEFR A1–B2 foundation), Latin American Spanish (Mexico; CEFR A1–B2 foundation) and Japanese (standard Tokyo; JLPT N5–N3 foundation) curricula.
 
 Key Features:
 • 100% Free & Open-Source: zero ads, zero tracking, no subscriptions, no in-app purchases.
@@ -12,8 +12,8 @@ Key Features:
 • Structure Drills: conjugation tables generated from a unit's own lessons; never touches your progress.
 • Seven Exercise Types per lesson: Multiple Choice, Word Bank sentence builder, Verb Conjugation, Fill in the Blank, Match Pairs, Listen, and Story — with 0.5x / 0.75x / 1.0x playback speed. An eighth type, Vocabulary Assist, is wired in; its four questions carry the blank their renderer parses.
 • Winding S-Curve Lesson Map: sequential lesson unlocking with golden crowns.
-• Level Checkpoint Assessments: test your mastery of CEFR A1/A2/B1 and JLPT N5/N4. Every level opens with a held-out pool of unseen forms — A1 8, A2 4, B1 8, N5 8 and N4 10 — so early questions test generalisation before recall.
-• Coverage is partial, and breadth is the honest limit: the grammar arc — Spanish subjunctive perfect, reported speech, por/para; Japanese conditionals, polite volitional, keigo, られる, necessity, permission, experience — is complete at both ends, and 36 units / 93 lessons now teach 722 Spanish and 631 Japanese headwords. A broad B1/N4 course wants roughly 2,000 Spanish and 800 Japanese, so breadth is the shortfall. Keigo is everyday substitutions, not a politeness system, and ようにする / ことにする is untaught.
+• Level Checkpoint Assessments: test your mastery of CEFR A1/A2/B1/B2 and JLPT N5/N4/N3, plus Practice-tab speaking, writing, listening dictation, dialogue comprehension and a persisted skills check with timed mock.
+• The grammar arc — Spanish subjunctive perfect, reported speech, por/para; Japanese conditionals, polite volitional, keigo, られる, necessity, permission, experience — is complete through B1/N4, with B2/N3 foundation bands (vocabulary, readings and dialogues) added on top. 60 units and 1,319 lessons are bundled offline.
 • FSRS-4.5 Spaced Repetition: the Free Spaced Repetition Scheduler algorithm for vocabulary review, with 4-rating intervals, due-card tracking, one card per taught word per language, and a live due count that updates while the app stays open.
 • Adaptive Learning: tracks accuracy per challenge type and prioritises your weakest areas.
 • Story Mode: narrative reading challenges with dialogue, offline speech and comprehension questions.
