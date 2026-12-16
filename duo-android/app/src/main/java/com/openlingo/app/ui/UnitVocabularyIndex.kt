@@ -33,6 +33,8 @@ data class UnitWord(
      * hand-written label for one of fourteen review cards.
      */
     val lessonTitle: String,
+    /** CEFR/JLPT band inferred from the owning unit; null for synthetic test prompts. */
+    val level: String? = null,
 )
 
 /**
@@ -202,6 +204,24 @@ object LearnerReview {
  * word the unlocked count counts are the same word by construction, not by two
  * implementations agreeing.
  */
+private fun courseLevel(courseId: Int, unitId: Int): String? = when (courseId) {
+    1 -> when (unitId) {
+        in 10..17 -> "A1"
+        in 18..19 -> "A2"
+        in 30..37 -> "B1"
+        in 50..51 -> "B2"
+        else -> null
+    }
+    2 -> when (unitId) {
+        in 20..27 -> "N5"
+        in 28..29, in 40..47 -> "N4"
+        in 48..49 -> "N3"
+        else -> null
+    }
+    3 -> courseLevel(1, unitId - 1000)
+    else -> null
+}
+
 private fun bucketByUnit(
     challenges: List<ChallengeWithOptions>,
     units: List<UnitWithLessons>,
@@ -209,6 +229,7 @@ private fun bucketByUnit(
     if (challenges.isEmpty()) return emptyMap()
     val unitIdByLesson = units.flatMap { u -> u.lessons.map { it.id to u.unit.id } }.toMap()
     val lessonTitleById = units.flatMap { u -> u.lessons }.associate { it.id to it.title }
+    val levelByLesson = units.flatMap { u -> u.lessons.map { it.id to courseLevel(u.unit.courseId, u.unit.id) } }.toMap()
     val byUnit = LinkedHashMap<Int, LinkedHashMap<String, UnitWord>>()
     for (withOptions in challenges) {
         val lessonId = withOptions.challenge.lessonId
@@ -228,6 +249,7 @@ private fun bucketByUnit(
                     audioSrc = existing.audioSrc ?: option.audioSrc,
                     exampleSentence = existing.exampleSentence ?: withOptions.challenge.exampleSentence,
                     exampleAudioSrc = existing.exampleAudioSrc ?: withOptions.challenge.exampleAudioSrc,
+                    level = existing.level ?: levelByLesson[lessonId],
                 )
                 continue
             }
@@ -238,6 +260,7 @@ private fun bucketByUnit(
                 exampleSentence = withOptions.challenge.exampleSentence,
                 exampleAudioSrc = withOptions.challenge.exampleAudioSrc,
                 lessonTitle = lessonTitle,
+                level = levelByLesson[lessonId],
             )
         }
     }

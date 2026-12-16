@@ -1,9 +1,9 @@
 # Privacy Policy — OpenLingo
 
-**Last updated: 11 December 2026**
-**Applies to: OpenLingo for Android (`com.openlingo.app`), version 1.7.2 and later**
+**Last updated: 16 December 2026**
+**Applies to: OpenLingo for Android (`com.openlingo.app`), version 1.9.0 and later**
 
-OpenLingo is a free, open-source (MIT) language-learning app for Spanish (CEFR A1 → B1) and Japanese (JLPT N5 → N4). Its mascot is a capybara named OpenLingo, who is chill, offline, and does not phone home.
+OpenLingo is a free, open-source (MIT) language-learning app for Castilian Spanish (Spain; CEFR A1–B2 foundation), Latin American Spanish (Mexico) and Japanese (standard Tokyo; JLPT N5–N3 foundation). Its mascot is a capybara named OpenLingo, who is chill, offline, and does not phone home.
 
 The short version: **OpenLingo collects nothing, sends nothing, and has nowhere to send it to.** There is no account, no server, no analytics, and no tracking. Your learning history never leaves your phone unless you personally export it and hand it to someone.
 
@@ -69,7 +69,7 @@ OpenLingo's merged manifest declares exactly five permissions. All of them are o
 
 What is *not* requested, and why it matters: no `INTERNET` (nothing to send data to), no `ACCESS_FINE_LOCATION` or `ACCESS_COARSE_LOCATION`, no `CAMERA`, no `READ_CONTACTS`, no `READ_PHONE_STATE`, no `QUERY_ALL_PACKAGES`, no `REQUEST_INSTALL_PACKAGES`. `RECORD_AUDIO` is used only by the local Speaking practice screen and never leaves the device.
 
-The single place OpenLingo can leave its own screen is the streak reminder notification. It is a local notification generated on your device, it is posted on a schedule you set, and you can switch it off in Settings at any time. No other app is contacted.
+OpenLingo opens no network connection and does not contact another app on its own. The only deliberate hand-off is when you tap **Report a content issue** (in a wrong-answer panel or in Settings): Android opens your browser on a prefilled public GitHub issue form. The prefilled text consists of the course, challenge ID, prompt, your selected answer, the answer shown to you and the example sentence; whether to submit it is entirely your choice, and the app itself sends nothing. The optional local streak notification is generated on your device on a schedule you set and can be switched off in Settings.
 
 ---
 

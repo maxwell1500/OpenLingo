@@ -44,6 +44,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -51,6 +52,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import com.openlingo.app.data.local.entities.UserProgressEntity
 import com.openlingo.app.data.repository.LocalProgressRepository
+import com.openlingo.app.ui.ContentIssueReporter
+import com.openlingo.app.ui.ContentIssueTarget
 
 // -------------------------------------------------------------------------
 // Screen: Settings (sound, haptics, romaji, reset, about)
@@ -74,6 +77,7 @@ internal fun SettingsScreen(
     var showImportDialog by remember { androidx.compose.runtime.mutableStateOf(false) }
     var importJsonText by remember { androidx.compose.runtime.mutableStateOf("") }
     val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
     val prefs = remember { context.getSharedPreferences("openlingo_settings", android.content.Context.MODE_PRIVATE) }
     var remindersEnabled by remember { androidx.compose.runtime.mutableStateOf(prefs.getBoolean("reminders_enabled", true)) }
     val requestReminderPermission = rememberLauncherForActivityResult(
@@ -333,6 +337,25 @@ internal fun SettingsScreen(
             shape = RoundedCornerShape(14.dp),
         ) {
             Text(text = "🗑 Reset all progress", color = Color(0xFFC0392B), fontWeight = FontWeight.Bold)
+        }
+
+        OutlinedButton(
+            onClick = {
+                runCatching {
+                    uriHandler.openUri(
+                        ContentIssueReporter.buildUrl(
+                            ContentIssueTarget(
+                                courseId = userProgress?.activeCourseId ?: 1,
+                                screen = "Settings",
+                            ),
+                        ),
+                    )
+                }
+            },
+            modifier = Modifier.fillMaxWidth().height(50.dp),
+            shape = RoundedCornerShape(14.dp),
+        ) {
+            Text(text = "✍ Report a content issue", color = Color(0xFF3D7EA6), fontWeight = FontWeight.Bold)
         }
 
         Card(

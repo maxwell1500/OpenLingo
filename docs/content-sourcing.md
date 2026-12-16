@@ -10,10 +10,17 @@
 >
 > **That pipeline was not broadly adopted.** The Spanish and Japanese curriculum
 > bundled in the application is **hand-authored original Kotlin content**, written
-> for this project, **except** for 2,494 Spanish vocabulary example sentences
-> sourced from Tatoeba (CC BY 2.0 FR), added later and recorded with sentence IDs
-> and contributors in `docs/curriculum-scope/spanish-examples.tsv`; see `NOTICE`.
-> No Kaikki/Wiktionary entries, EDRDG or Common Voice material are shipped.
+> for this project, **except** for the Spanish and Japanese vocabulary example
+> sentences sourced from Tatoeba (CC BY 2.0 FR; 2,945 Spanish and 2,022 Japanese
+> sentences) and Japanese N3 glosses derived from JMdict (EDRDG). Both example
+> files record sentence IDs and contributors in
+> `docs/curriculum-scope/spanish-examples.tsv` and
+> `docs/curriculum-scope/japanese-examples.tsv`; see `NOTICE`. The Japanese
+> examples are selected by a checked-in UniDic lexical match
+> (`duo-android/tools/curriculum/gen_japanese_examples.py`), not by a
+> native-speaker audit. No Kaikki/Wiktionary entries or Common Voice recordings
+> are shipped. There is no native-speaker review of any course by design — see
+> `docs/language-quality-plan.md`.
 >
 > Read this document as a design exploration, not as a statement of where the
 > shipped content came from. Nothing below describes the current state of the

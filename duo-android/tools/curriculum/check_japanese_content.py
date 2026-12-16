@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Automated content QA for the Japanese N5/N4 vocabulary and reading sets.
+"""Automated content QA for the Japanese N5/N4/N3 vocabulary and reading sets.
 
 Checks:
   - scope TSV well-formed, unique, cumulative, at/above target counts;
   - every N5 surface uses only N5-kanji; every N4 surface only N4-kanji;
   - every lemma has a kana reading via UniDic/fugashi;
+  - attributed example sentences and their audio plan stay synchronized;
   - passage JSON sets have the target counts, length bands, 3 questions and
     3 options per question, unique IDs, and units in the right level band.
 
@@ -14,6 +15,7 @@ Run from duo-android:
 """
 from __future__ import annotations
 
+import csv
 import json
 import re
 import sys
@@ -132,10 +134,58 @@ def check_passages(name: str, expected: int, min_len: int, max_len: int, units: 
     return failures
 
 
+def check_examples() -> list[str]:
+    failures: list[str] = []
+    source = SCOPE / "japanese-examples.tsv"
+    plan_path = ROOT / "tools/audio/japanese_examples.tsv"
+    asset = ROOT / "app/src/main/assets/curriculum/japanese-examples.tsv"
+    if not source.is_file() or not plan_path.is_file() or not asset.is_file():
+        return ["Japanese examples: scope TSV, audio plan or bundled runtime asset is missing"]
+    if source.read_bytes() != asset.read_bytes():
+        failures.append("Japanese examples: runtime asset differs from the attributed scope TSV")
+    with source.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream, delimiter="\t"))
+    with plan_path.open(encoding="utf-8", newline="") as stream:
+        plan = list(csv.DictReader(stream, delimiter="\t"))
+    if len(rows) != len(plan):
+        failures.append(f"Japanese examples: plan has {len(plan)} clips for {len(rows)} examples")
+    scopes = {"N5": set(r[0] for r in read_scope("ja-n5.tsv")),
+              "N4": set(r[0] for r in read_scope("ja-n4.tsv")),
+              "N3": set(r[0] for r in read_scope("ja-n3.tsv"))}
+    counts = {"N5": 0, "N4": 0, "N3": 0}
+    seen_lemmas: set[str] = set()
+    seen_files: set[str] = set()
+    for i, row in enumerate(rows):
+        level, lemma = row.get("level", ""), row.get("lemma", "")
+        sentence, sid, contributor, filename = (row.get(k, "") for k in ("sentence", "sentence_id", "contributor", "audio_file"))
+        if level not in scopes or lemma not in scopes.get(level, set()):
+            failures.append(f"Japanese example {lemma!r}: not in its {level} scope")
+        counts[level] = counts.get(level, 0) + 1
+        if lemma in seen_lemmas:
+            failures.append(f"Japanese examples: duplicate lemma {lemma}")
+        seen_lemmas.add(lemma)
+        if not sid.isdigit() or not contributor or contributor == r"\N":
+            failures.append(f"Japanese example {lemma}: missing Tatoeba attribution")
+        if not 8 <= len(sentence) <= 48 or not JP_RE.search(sentence) or "\t" in sentence:
+            failures.append(f"Japanese example {lemma}: invalid Japanese sentence shape")
+        if not re.fullmatch(r"ja_example_\d+\.ogg", filename) or filename in seen_files:
+            failures.append(f"Japanese example {lemma}: invalid or duplicate audio file {filename!r}")
+        seen_files.add(filename)
+        if i < len(plan):
+            clip = plan[i]
+            if (clip.get("lang"), clip.get("voice"), clip.get("text"), clip.get("file")) != ("ja", "jf_alpha", sentence, filename):
+                failures.append(f"Japanese example {lemma}: audio plan row does not match the attributed source")
+    for level, floor in (("N5", 700), ("N4", 900), ("N3", 330)):
+        if counts[level] < floor:
+            failures.append(f"Japanese examples: {level} has {counts[level]} examples, below coverage floor {floor}")
+    return failures
+
+
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     failures = check_scope()
+    failures += check_examples()
     failures += check_passages("ja_n5_passages.json", 20, 40, 120, set(range(20, 28)))
     failures += check_passages(
         "ja_n4_passages.json", 25, 120, 300,
@@ -147,7 +197,7 @@ def main() -> int:
         for f in failures:
             print(" -", f)
         return 1
-    print("Japanese QA passed: N5/N4/N3 scope, readings, kanji scope and passages clean.")
+    print("Japanese QA passed: N5/N4/N3 scope, readings, kanji, examples and passages clean.")
     return 0
 
 

@@ -58,29 +58,33 @@ object LevelSkillCheck {
     }
 
     fun build(words: List<UnitWord>, dictionary: Dictionary, courseId: Int, band: String): LevelSkillCheckData {
+        val bands = LevelStars.levelsForCourse(courseId)
+        val bandIndex = bands.indexOf(band).coerceAtLeast(0)
+        val eligibleWords = words.filter { it.level == band } + words.filter {
+            it.level == null || bands.indexOf(it.level) in 0 until bandIndex
+        }
         val reading = DialogueCatalog.forCourseAndLevel(courseId, band)
-            .ifEmpty { DialogueCatalog.forCourse(courseId) }
             .flatMap { dialogue ->
                 dialogue.questions.map { q ->
                     LevelReadingQuestion(dialogue.id, q.prompt, q.options, q.correctIndex)
                 }
             }
-            .take(6)
+            .take(9)
 
-        val listPrompts = ListeningPractice.prompts(words, dictionary)
+        val listPrompts = ListeningPractice.prompts(eligibleWords, dictionary)
             .filter { it.sentence != it.term }
         val usedTerms = mutableSetOf<String>()
         val listening = mutableListOf<LevelListeningQuestion>()
         for (prompt in listPrompts) {
-            if (listening.size >= 4) break
+            if (listening.size >= 6) break
             if (usedTerms.add(prompt.term.trim().lowercase())) {
                 listening += LevelListeningQuestion(prompt.term, prompt.sentence, prompt.audioSrc)
             }
         }
 
         val writing = mutableListOf<LevelWritingQuestion>()
-        for (prompt in WritingPractice.prompts(words, dictionary)) {
-            if (writing.size >= 4) break
+        for (prompt in WritingPractice.prompts(eligibleWords, dictionary)) {
+            if (writing.size >= 6) break
             if (usedTerms.add(prompt.term.trim().lowercase())) {
                 writing += LevelWritingQuestion(prompt.term, prompt.gloss, prompt.audioSrc, prompt.accepted)
             }
@@ -105,6 +109,15 @@ object LevelSkillCheck {
         gradeTyped(setOf(WritingPractice.normalize(question.sentence)), input)
 
     fun percent(correct: Int, total: Int): Int = if (total > 0) (correct * 100) / total else 0
+
+    /** Written-exam style time limit for the mixed mock, in seconds per band. */
+    fun mockTimeLimitSeconds(band: String): Int = when (band) {
+        "A1", "N5" -> 8 * 60
+        "A2", "N4" -> 12 * 60
+        "B1", "N3" -> 18 * 60
+        "B2" -> 25 * 60
+        else -> 12 * 60
+    }
 
     fun canDo(band: String, sectionPercent: Int): String = when (band) {
         "A1" -> if (sectionPercent >= 70) "You can handle everyday greetings and simple questions." else "Keep practising greetings and simple questions."

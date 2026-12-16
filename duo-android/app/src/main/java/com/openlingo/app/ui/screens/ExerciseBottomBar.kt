@@ -5,6 +5,7 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.scaleIn
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -38,6 +39,7 @@ internal fun ExerciseBottomBar(
     isIntro: Boolean = false,
     onCheck: () -> Unit,
     onContinue: () -> Unit,
+    onReportIssue: (() -> Unit)? = null,
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
@@ -177,6 +179,18 @@ internal fun ExerciseBottomBar(
                                     fontSize = 12.sp,
                                     lineHeight = 16.sp,
                                     color = Color(0xFF7A5C5C),
+                                )
+                            }
+                            onReportIssue?.let { report ->
+                                Spacer(modifier = Modifier.height(6.dp))
+                                Text(
+                                    text = "Report a content issue",
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = Color(0xFF3D7EA6),
+                                    modifier = Modifier
+                                        .clickable(onClick = report)
+                                        .padding(vertical = 4.dp),
                                 )
                             }
                         }

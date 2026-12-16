@@ -60,6 +60,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -70,6 +71,8 @@ import com.openlingo.app.grammar.BlankPlaceholder
 import com.openlingo.app.ui.LookupText
 import com.openlingo.app.grammar.GrammarFocus
 import com.openlingo.app.ui.ActiveScreen
+import com.openlingo.app.ui.ContentIssueReporter
+import com.openlingo.app.ui.ContentIssueTarget
 import com.openlingo.app.ui.FeedbackState
 import com.openlingo.app.ui.components.RuleCard
 
@@ -103,9 +106,11 @@ internal fun ExerciseScreen(
     onCheckAnswer: () -> Unit,
     onNextChallenge: () -> Unit,
     onExit: () -> Unit,
+    courseId: Int = 1,
 ) {
     val challenge = exercise.currentChallenge.challenge
     val options = exercise.currentChallenge.options
+    val uriHandler = LocalUriHandler.current
     val progressFraction = (exercise.challengeIndex + 1).toFloat() / exercise.totalChallenges.toFloat()
     val isWordBank = challenge.type == ChallengeType.WORD_BANK
     val isListen = challenge.type == ChallengeType.LISTEN
@@ -168,6 +173,24 @@ internal fun ExerciseScreen(
     // only thing left to pronounce is the correct answer, so the speaker falls
     // back to it through TTS instead of going silent on a blank src.
     val listenAudioSrc = challenge.audioSrc ?: listenAnswer?.audioSrc ?: ""
+    val reportIssueUrl = (exercise.feedback as? FeedbackState.Incorrect)?.let { feedback ->
+        val selectedAnswer = when {
+            isWordBank -> options.filter { it.id in exercise.selectedWordTileIds }.joinToString(" ") { it.text }
+            isFillBlank -> exercise.typedAnswer
+            else -> options.firstOrNull { it.id == exercise.selectedOptionId }?.text.orEmpty()
+        }
+        ContentIssueReporter.buildUrl(
+            ContentIssueTarget(
+                courseId = courseId,
+                screen = "Exercise (${challenge.type.name}) — challenge ${challenge.id}",
+                challengeId = challenge.id,
+                prompt = challenge.question,
+                selectedAnswer = selectedAnswer,
+                correctAnswer = com.openlingo.app.ui.correctAnswerForDisplay(feedback.correctAnswer, challenge, options),
+                exampleSentence = challenge.exampleSentence,
+            ),
+        )
+    }
     val exerciseScrollState = remember(challenge.id) { androidx.compose.foundation.ScrollState(0) }
     val showOptionRomaji = showRomaji && !shouldSuppressOptionRomaji(
         challenge = challenge,
@@ -249,6 +272,7 @@ internal fun ExerciseScreen(
                 isIntro = isIntro,
                 onCheck = onCheckAnswer,
                 onContinue = onNextChallenge,
+                onReportIssue = reportIssueUrl?.let { url -> { runCatching { uriHandler.openUri(url) } } },
             )
         },
     ) { padding ->

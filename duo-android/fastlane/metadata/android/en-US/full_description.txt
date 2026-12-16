@@ -2,7 +2,7 @@ OpenLingo is a 100% free, privacy-first, open-source language learning client fo
 
 Key Features:
 • 100% Free & Open-Source: zero ads, zero tracking, no subscriptions, no in-app purchases.
-• Full Offline Mode: every unit, lesson and word plays from your device — no internet connection, no INTERNET permission. Core speech is pre-rendered Kokoro-82M audio bundled in the app; a device TTS fallback exists for missing clips. Content is validated by automated curriculum, audio and Japanese/Spanish QA checks, not by a native-speaker audit; user-reported language corrections are fixed in updates.
+• Full Offline Mode: every unit, lesson and word plays from your device — no internet connection, no INTERNET permission. Core speech is pre-rendered Kokoro-82M audio bundled in the app (including 2,022 Japanese example sentences); a device TTS fallback exists for missing clips. Content is validated by automated curriculum, audio and Japanese/Spanish QA checks, not by a native-speaker audit; user-reported language corrections are fixed in updates.
 • Grammar Rule Cards: a challenge can carry a short rule, shown alongside it and repeated in wrong-answer feedback.
 • Error-Specific Hints: the app knows which grammar error the option you picked encodes, names it, then gives the rule and the form that fits.
 • Typed Production: Verb Conjugation asks for the right form from a paradigm; Fill in the Blank has you type the missing word. Grading forgives a missing Spanish accent and a full-width Japanese character, not wrong word order.
@@ -10,11 +10,11 @@ Key Features:
 • Mistake Reviews That Teach: mistakes return with the rule attached, before you retry.
 • Per-Unit Vocabulary List: every word a unit teaches as one browsable, listenable list, grouped by the lesson that teaches it — not capped by seeded review cards.
 • Structure Drills: conjugation tables generated from a unit's own lessons; never touches your progress.
-• Seven Exercise Types per lesson: Multiple Choice, Word Bank sentence builder, Verb Conjugation, Fill in the Blank, Match Pairs, Listen, and Story — with 0.5x / 0.75x / 1.0x playback speed. An eighth type, Vocabulary Assist, is wired in; its four questions carry the blank their renderer parses.
+• Eight graded exercise types plus ungraded INTRO cards: Multiple Choice, Vocabulary Assist, Word Bank sentence builder, Verb Conjugation, Fill in the Blank, Match Pairs, Listen and Story — with 0.5x / 0.75x / 1.0x playback speed.
 • Winding Core Lesson Path: sequential core lessons with golden crowns; optional reading and vocabulary appear in a separate Extra Practice section.
-• Level Checkpoint Assessments: test your mastery of CEFR A1/A2/B1/B2 and JLPT N5/N4/N3, plus Practice-tab speaking, writing, listening dictation, dialogue comprehension and a persisted skills check with timed mock.
+• Level Checkpoint Assessments: test your mastery of CEFR A1/A2/B1/B2 and JLPT N5/N4/N3, plus Practice-tab speak-along shadowing, writing, listening dictation, dialogue comprehension, a persisted skills check and a per-band timed mock with countdown limits.
 • The grammar arc — Spanish subjunctive perfect, reported speech, por/para; Japanese conditionals, polite volitional, keigo, られる, necessity, permission, experience — is complete through B1/N4, with B2/N3 foundation bands (vocabulary, readings and dialogues) added on top. 60 units and 1,319 lessons are bundled offline.
-• FSRS-4.5 Spaced Repetition: the Free Spaced Repetition Scheduler algorithm for vocabulary review, with 4-rating intervals, due-card tracking, one card per taught word per language, and a live due count that updates while the app stays open.
+• FSRS-4.5 Spaced Repetition: typed target-word recall with sentence cloze context, example sentence and audio reveal, 4-rating intervals, due-card tracking, one card per taught word per language, and a live due count.
 • Adaptive Learning: tracks accuracy per challenge type and prioritises your weakest areas.
 • Story Mode: narrative reading challenges with dialogue, offline speech and comprehension questions.
 • Placement Test: skip ahead on day one with an assessment across all units.
@@ -22,5 +22,6 @@ Key Features:
 • Your Own Daily Goal: set your daily XP quest to 10, 20, 30, 50 or 100 in Settings.
 • Dark Mode & Custom Accents: System, Light and Dark themes with Onsen Teal, Matcha Green, Sakura Pink and Yuzu Citrus accents.
 • Accountless Data Ownership: export and import your progress as a portable local JSON file.
+• Content Reports: a wrong-answer report button opens a prefilled GitHub issue with the course, challenge ID, prompt and answers; the app sends nothing itself.
 • Private Local Reminders: optional 7 PM offline reminder to keep your streak alive.
 • Android Home Screen Widget: track your daily quest and streak flame from your home screen.

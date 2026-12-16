@@ -2,6 +2,7 @@ package com.openlingo.app.data.repository
 import com.openlingo.app.domain.LevelStars
 
 import com.openlingo.app.data.local.OpenLingoDatabase
+import android.content.Context
 import android.content.SharedPreferences
 import com.openlingo.app.BuildConfig
 import kotlinx.coroutines.sync.Mutex
@@ -35,6 +36,7 @@ import com.openlingo.app.data.local.models.UserProgressBackup
 import com.openlingo.app.data.local.models.CheckpointScoreBackup
 import com.openlingo.app.data.local.models.VocabScheduleBackup
 import com.openlingo.app.data.local.models.ChallengeType
+import com.openlingo.app.data.local.curriculum.JapaneseExampleSentences
 import com.openlingo.app.data.local.curriculum.LatinAmericanSpanishData
 import com.openlingo.app.data.local.curriculum.SpanishA1A2VocabData
 import com.openlingo.app.data.local.curriculum.SpanishA2GrammarData
@@ -89,6 +91,7 @@ class LocalProgressRepository(
      * freshly seeded in-memory database every time.
      */
     private val seedPrefs: SharedPreferences? = null,
+    private val applicationContext: Context? = null,
 ) {
 
     companion object {
@@ -120,6 +123,10 @@ class LocalProgressRepository(
     private val vocabScheduleDao = database.vocabScheduleDao()
     private val backupManager = BackupManager(database, ::markChallengeCompletedOnce)
     private val seedMutex = Mutex()
+    private val japaneseExamples by lazy {
+        applicationContext?.assets?.open("curriculum/japanese-examples.tsv")?.bufferedReader(Charsets.UTF_8)?.use(JapaneseExampleSentences::read)
+            ?: emptyMap()
+    }
 
     private val clockFlow: Flow<Long> = flow {
         while (true) {
@@ -664,11 +671,12 @@ class LocalProgressRepository(
 
     private suspend fun seedJapaneseN3() {
         for (payload in com.openlingo.app.data.local.curriculum.JapaneseN3VocabData.japaneseN3Units) {
-            courseDao.insertUnits(listOf(payload.unit))
-            courseDao.insertLessons(payload.lessons)
-            lessonDao.insertReadingPassages(payload.passages)
-            lessonDao.insertChallenges(payload.challenges)
-            lessonDao.insertOptions(payload.options)
+            val withExamples = JapaneseExampleSentences.attach(payload, japaneseExamples)
+            courseDao.insertUnits(listOf(withExamples.unit))
+            courseDao.insertLessons(withExamples.lessons)
+            lessonDao.insertReadingPassages(withExamples.passages)
+            lessonDao.insertChallenges(withExamples.challenges)
+            lessonDao.insertOptions(withExamples.options)
         }
     }
 
@@ -678,10 +686,11 @@ class LocalProgressRepository(
             com.openlingo.app.data.local.curriculum.JapaneseN4VocabData.payloads +
             com.openlingo.app.data.local.curriculum.JapaneseN4ReadingData.payloads
         for (payload in payloads) {
-            courseDao.insertLessons(payload.lessons)
-            lessonDao.insertReadingPassages(payload.passages)
-            lessonDao.insertChallenges(payload.challenges)
-            lessonDao.insertOptions(payload.options)
+            val withExamples = JapaneseExampleSentences.attach(payload, japaneseExamples)
+            courseDao.insertLessons(withExamples.lessons)
+            lessonDao.insertReadingPassages(withExamples.passages)
+            lessonDao.insertChallenges(withExamples.challenges)
+            lessonDao.insertOptions(withExamples.options)
         }
     }
 

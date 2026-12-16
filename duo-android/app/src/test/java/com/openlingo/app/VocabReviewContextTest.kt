@@ -32,6 +32,7 @@ class VocabReviewContextTest {
         val context = VocabReviewContexts.contextFor(card("Casa!"), words)
         assertEquals("Mi casa es pequeña.", context.exampleSentence)
         assertEquals("asset:///audio/es/example_casa.ogg", context.audioSrc)
+        assertEquals("Mi _____ es pequeña.", context.clozeSentence)
     }
 
     @Test
@@ -50,5 +51,15 @@ class VocabReviewContextTest {
             VocabReviewContexts.contextFor(card("perro", "asset:///card.ogg"), listOf(word)).audioSrc,
         )
         assertNull(VocabReviewContexts.contextFor(card("perro"), listOf(word)).exampleSentence)
+        assertNull(VocabReviewContexts.contextFor(card("perro"), listOf(word)).clozeSentence)
+    }
+
+    @Test
+    fun `cloze masks only an exact word occurrence and tolerates case`() {
+        assertEquals("El _____ duerme.", VocabReviewContexts.cloze("El Gato duerme.", "gato"))
+        assertEquals("Mi _____ es pequeña.", VocabReviewContexts.cloze("Mi casa es pequeña.", "casa"))
+        assertNull(VocabReviewContexts.cloze("El gato duerme.", "perro"))
+        assertNull(VocabReviewContexts.cloze("El gato duerme.", " "))
+        assertNull(VocabReviewContexts.cloze(null, "casa"))
     }
 }

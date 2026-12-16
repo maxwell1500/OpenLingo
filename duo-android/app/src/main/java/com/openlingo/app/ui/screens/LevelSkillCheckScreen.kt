@@ -157,7 +157,7 @@ private fun BandCheck(
     var writeCorrect by remember { mutableIntStateOf(0) }
     var speakIndex by remember { mutableIntStateOf(0) }
     var speakCorrect by remember { mutableIntStateOf(0) }
-    var saved by remember { mutableStateOf(false) }
+    var savedSections by remember { mutableStateOf(setOf<String>()) }
 
     if (check.totalQuestions == 0) {
         Text("No questions are available yet for this band.")
@@ -187,7 +187,8 @@ private fun BandCheck(
     }
 
     fun finishSection(section: String, correct: Int, total: Int) {
-        if (!saved) {
+        if (section !in savedSections) {
+            savedSections = savedSections + section
             onSaveSection(check.band, section, correct, total)
         }
     }
@@ -219,14 +220,14 @@ private fun BandCheck(
             }
             Button(
                 onClick = {
-                    if (readingPick == q.correctIndex) readingCorrect++
+                    val finalCorrect = readingCorrect + if (readingPick == q.correctIndex) 1 else 0
+                    readingCorrect = finalCorrect
                     val next = readingIndex + 1
                     readingPick = null
                     if (next < check.reading.size) {
                         readingIndex = next
                     } else {
-                        finishSection("READING", readingCorrect + if (readingPick == q.correctIndex) 0 else 0, check.reading.size)
-                        // recompute: correctCount already incremented above when correct
+                        finishSection("READING", finalCorrect, check.reading.size)
                         step = 1
                     }
                 },
@@ -303,7 +304,6 @@ private fun BandCheck(
             val q = check.speaking.getOrNull(speakIndex)
             if (q == null) {
                 finishSection("SPEAKING", speakCorrect, check.speaking.size)
-                saved = true
                 step = 4
                 return
             }
@@ -329,7 +329,6 @@ private fun BandCheck(
                             speakIndex = next
                         } else {
                             finishSection("SPEAKING", speakCorrect, check.speaking.size)
-                            saved = true
                             step = 4
                         }
                     },
@@ -404,22 +403,37 @@ private fun MockCheck(
     onSaveMock: (band: String, correct: Int, total: Int) -> Unit,
     onDone: () -> Unit,
 ) {
-    // Mixed mock: reading MCQ first, then dictation, then writing. Timer counts up.
+    // Mixed mock: reading MCQ first, then dictation, then writing, bounded by a band time limit.
+    val limitSeconds = LevelSkillCheck.mockTimeLimitSeconds(check.band)
+    val totalExpected = check.reading.size + check.listening.size + check.writing.size
     var seconds by remember { mutableIntStateOf(0) }
     var finished by remember { mutableStateOf(false) }
-    var total by remember { mutableIntStateOf(0) }
+    var saved by remember { mutableStateOf(false) }
     var correct by remember { mutableIntStateOf(0) }
+    fun finish(correctCount: Int) {
+        if (!saved) {
+            saved = true
+            onSaveMock(check.band, correctCount, totalExpected)
+        }
+        finished = true
+    }
     LaunchedEffect(finished) {
         while (!finished) {
             delay(1000)
             seconds++
+            if (seconds >= limitSeconds && !finished) finish(correct)
         }
     }
     if (finished) {
-        val pct = LevelSkillCheck.percent(correct, total)
+        val pct = LevelSkillCheck.percent(correct, totalExpected)
+        val timedOut = seconds >= limitSeconds
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("⏱ Mock complete in ${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Text("$correct/$total (${pct}%) — ${LevelSkillCheck.canDo(check.band, pct)}", fontWeight = FontWeight.SemiBold)
+            Text(
+                "⏱ ${if (timedOut) "Time up" else "Mock complete"} in ${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+            )
+            Text("$correct/$totalExpected (${pct}%) — ${LevelSkillCheck.canDo(check.band, pct)}", fontWeight = FontWeight.SemiBold)
             Button(
                 onClick = onDone,
                 shape = RoundedCornerShape(14.dp),
@@ -429,22 +443,23 @@ private fun MockCheck(
         }
         return
     }
+    val remaining = (limitSeconds - seconds).coerceAtLeast(0)
     Text(
-        text = "⏱ ${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}",
+        text = "⏱ ${remaining / 60}:${(remaining % 60).toString().padStart(2, '0')} remaining (limit ${limitSeconds / 60} min)",
         fontWeight = FontWeight.Bold,
-        color = Color(0xFF3D7EA6),
+        color = if (remaining <= 60) Color(0xFFC0392B) else Color(0xFF3D7EA6),
     )
     // Stage 0 reading, 1 listening, 2 writing, 3 done — reuse BandCheck counters via local stages.
     var stage by remember { mutableIntStateOf(0) }
     when (stage) {
-        0 -> MockReading(check, onAnswer = { c, t ->
-            correct += c; total += t; stage = 1
+        0 -> MockReading(check, onAnswer = { c, _ ->
+            correct += c; stage = 1
         })
         1 -> MockTyped(
             title = "Dictation",
             items = check.listening.map { it.sentence to it.audioSrc },
             onPlayVoice = onPlayVoice,
-            onDone = { c, t -> correct += c; total += t; stage = 2 },
+            onDone = { c, _ -> correct += c; stage = 2 },
         )
         else -> MockTyped(
             title = "Writing",
@@ -452,10 +467,9 @@ private fun MockCheck(
             prompts = check.writing.map { it.gloss },
             acceptedList = check.writing.map { it.accepted },
             onPlayVoice = onPlayVoice,
-            onDone = { c, t ->
-                correct += c; total += t
-                onSaveMock(check.band, correct, total)
-                finished = true
+            onDone = { c, _ ->
+                correct += c
+                finish(correct)
             },
         )
     }

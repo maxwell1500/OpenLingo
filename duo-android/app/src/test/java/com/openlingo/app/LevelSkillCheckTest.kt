@@ -50,6 +50,16 @@ class LevelSkillCheckTest {
     }
 
     @Test
+    fun `band check does not leak words from a higher band`() {
+        val banded = words.map { word ->
+            word.copy(level = if (word.term == "casa") "B2" else "A1")
+        }
+        val check = LevelSkillCheck.build(banded, dictionary, courseId = 1, band = "A1")
+        val sampledTerms = check.listening.map { it.term } + check.writing.map { it.term } + check.speaking.map { it.term }
+        assertTrue("higher-band word leaked into A1 check: $sampledTerms", "casa" !in sampledTerms)
+    }
+
+    @Test
     fun `grading tolerates accents and punctuation for typed sections`() {
         val check = LevelSkillCheck.build(words, dictionary, courseId = 1, band = "A1")
         val listening = check.listening.first()
@@ -64,6 +74,17 @@ class LevelSkillCheckTest {
         assertEquals("A2", LevelSkillCheck.currentBand(1, mapOf("A1" to 1)))
         assertEquals("B1", LevelSkillCheck.currentBand(1, mapOf("A1" to 3, "A2" to 2)))
         assertEquals("N4", LevelSkillCheck.currentBand(2, mapOf("N5" to 1)))
+    }
+
+    @Test
+    fun `mock time limits are positive and increase by band`() {
+        val a1 = LevelSkillCheck.mockTimeLimitSeconds("A1")
+        val a2 = LevelSkillCheck.mockTimeLimitSeconds("A2")
+        val b1 = LevelSkillCheck.mockTimeLimitSeconds("B1")
+        val b2 = LevelSkillCheck.mockTimeLimitSeconds("B2")
+        assertTrue(a1 > 0 && a1 < a2 && a2 < b1 && b1 < b2)
+        assertTrue(LevelSkillCheck.mockTimeLimitSeconds("N5") > 0)
+        assertTrue(LevelSkillCheck.mockTimeLimitSeconds("unknown") > 0)
     }
 
     @Test

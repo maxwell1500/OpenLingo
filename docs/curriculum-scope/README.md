@@ -21,8 +21,10 @@ matter:
 | Spanish A1 | 500 | — | 25 | 25–60 words |
 | Spanish A2 | 1,200 | — | 25 | 80–150 words |
 | Spanish B1 | 2,500 | — | 30 | 180–350 words |
+| Spanish B2 | 2,950 | — | 6 | 180–350 words |
 | Japanese N5 | 800 | 100 | 20 | 40–120 chars |
 | Japanese N4 | 1,600 | 300 | 25 | 120–300 chars |
+| Japanese N3 | 2,300 | 250 | 8 | 150–250 chars |
 
 These are planning targets based on commonly used CEFR/JLPT study expectations.
 JLPT publishes no official word or kanji list, so the scope lists in this
@@ -42,9 +44,10 @@ directory are ours and are reviewed like all other content.
   duplicate lemmas within a file. A scope list is the allowed vocabulary and may
   be larger than `target_lemmas`, which is the minimum number that must actually
   be taught by the end of the level.
-- Castilian Spanish word scope lists are in place (782 A1; 2,333 cumulative A2;
-  2,954 cumulative B1). Latin American Spanish inherits them via the mirror.
-  Japanese N5 word scope list is in place (826 entries after converting out-of-scope kanji surfaces to kana) and the cumulative N4 list is in place (1,972 entries).
+- Castilian Spanish word scope lists are in place (803 A1; 2,353 cumulative A2;
+  2,974 cumulative B1 and B2). Latin American Spanish inherits them via the mirror.
+  Japanese N5 word scope list is in place (826 entries after converting out-of-scope kanji surfaces to kana), the cumulative N4 list is in place (1,972 entries), and the cumulative N3 list is in place (2,312 entries).
+- Attributed Japanese example sentences live in `japanese-examples.tsv` (2,022 Tatoeba rows; runtime asset copied byte-for-byte into the app and checked by `check_japanese_content.py` and `JapaneseExampleSentenceTest`).
 
 ## Running the census
 
@@ -75,7 +78,7 @@ strings including inflected forms and phrases) — it is not a lemma count.
 - Spanish B1: **2,501/2,500 cumulative lemmas**, **34 passages** (30 visible of 180–350 words + 4 held-out checkpoint passages), imperfect subjunctive, more reporting verbs and reported commands.
 - Automated QA tool: `duo-android/tools/curriculum/check_spanish_content.py` runs LanguageTool (`es`), spaCy (`es_core_news_md`) scope-coverage and multilingual sentence-embedding QA triage over all 84 Spanish passages and the B1 grammar items. Latest run:
   - LanguageTool: 0 errors on passage bodies (5 flags reviewed as false positives/style), 0 errors on correct-form-filled B1 grammar sentences.
-  - Content-word scope coverage: **98.5% overall**, 0/84 passages below 95%.
+  - Content-word scope coverage: **98.5% overall**, 0/84 passages below 95% (last full run before the B2/scope extensions).
   - QA grounding: 20/98 B1 questions flagged for manual triage; all reviewed manually and confirmed correct (cross-lingual embedding heuristic is noisy; treat as a review queue, not an error gate).
-- Known debt: 21 legacy A1 / 20 legacy A2 INTRO surface forms outside the lemma scope lists; the ≥95% scope-vocabulary readability check is implemented in the QA script, not yet a Gradle test.
-- Spanish example sentences: `spanish-examples.tsv` (2,500 rows; 2,494 Tatoeba CC BY 2.0 FR with IDs/contributors + 6 original; see `NOTICE`). Japanese N5 and N4 content shipped (826 N5 + 1,146 N4 new = 1,972 cumulative lemmas, 20 + 25 passages, audio); out-of-scope kanji converted to kana and `tools/curriculum/check_japanese_content.py` passes; next is review cleanup and the broader skills roadmap. The broader fluency backlog (audio coverage, speaking/listening/writing, assessment) is in `docs/fluency-roadmap.md`.
+- Legacy Spanish INTRO debt is closed: the former 21 A1 / 20 A2 out-of-scope surface forms are now in the cumulative scope lists and the census reports `introOutOfScope=0`. The ≥95% scope-vocabulary readability check remains in the Python QA script.
+- Spanish example sentences: `spanish-examples.tsv` (2,953 taught lemmas covered; 2,945 Tatoeba CC BY 2.0 FR with IDs/contributors + 8 original; see `NOTICE`). Japanese example sentences: `japanese-examples.tsv` (2,022 Tatoeba rows; N5 748 / N4 934 / N3 340; attribution and audio plan enforced by `check_japanese_content.py`, `JapaneseExampleSentenceTest` and `CurriculumAudioTest`), with 2,022 bundled `ja_example_*.ogg` clips. Japanese N5/N4/N3 vocabulary and reading content ships with 0 out-of-scope kanji. The broader fluency backlog is in `docs/fluency-roadmap.md` and the current release gate status is in `docs/language-quality-plan.md`.

@@ -8,6 +8,7 @@ import com.openlingo.app.data.local.curriculum.JapaneseN4CurriculumData
 import com.openlingo.app.data.local.curriculum.JapaneseN4ReadingData
 import com.openlingo.app.data.local.curriculum.JapaneseN4VocabData
 import com.openlingo.app.data.local.curriculum.JapaneseN5ReadingData
+import com.openlingo.app.data.local.curriculum.JapaneseExampleSentences
 import com.openlingo.app.data.local.curriculum.JapaneseN3VocabData
 import com.openlingo.app.data.local.curriculum.JapaneseN5VocabData
 import com.openlingo.app.data.local.curriculum.LatinAmericanSpanishData
@@ -41,6 +42,10 @@ import org.junit.Assert.assertTrue
  * failure class the suite exists to hunt. One list, imported everywhere.
  */
 object Corpus {
+    private val japaneseExamples by lazy {
+        File("src/main/assets/curriculum/japanese-examples.tsv").bufferedReader(Charsets.UTF_8).use(JapaneseExampleSentences::read)
+    }
+
     private val basePayloads: List<UnitPayload> =
         BaseCurriculumData.spanishBaseUnits +
             BaseCurriculumData.japaneseBaseUnits +
@@ -53,15 +58,15 @@ object Corpus {
             B1CurriculumData.japaneseN4Units +
             JapaneseN4CurriculumData.japaneseN4ExtensionUnits +
             SpanishB2VocabData.spanishB2Units +
-            JapaneseN3VocabData.japaneseN3Units
+            JapaneseN3VocabData.japaneseN3Units.map { JapaneseExampleSentences.attach(it, japaneseExamples) }
 
     /** The live corpus tests validate: the base payloads plus supplemental reading content. */
     val allPayloads: List<UnitPayload> by lazy {
         val supplementalByUnit = (SpanishReadingA1A2Data.payloads + SpanishA1A2VocabData.payloads +
             SpanishReadingA1A2MoreData.payloads + SpanishA2GrammarData.payloads +
             SpanishB1VocabData.payloads + SpanishB1ReadingData.payloads + SpanishB1GrammarData.payloads +
-            JapaneseN5VocabData.payloads + JapaneseN5ReadingData.payloads +
-            JapaneseN4VocabData.payloads + JapaneseN4ReadingData.payloads)
+            JapaneseN5VocabData.payloads.map { JapaneseExampleSentences.attach(it, japaneseExamples) } + JapaneseN5ReadingData.payloads +
+            JapaneseN4VocabData.payloads.map { JapaneseExampleSentences.attach(it, japaneseExamples) } + JapaneseN4ReadingData.payloads)
             .groupBy { it.unitId }
         val spanish = basePayloads.map { payload ->
             val extra = supplementalByUnit[payload.unit.id] ?: return@map payload

@@ -18,6 +18,7 @@ open class OpenLingoApplication : Application() {
         LocalProgressRepository(
             database,
             seedPrefs = getSharedPreferences("openlingo_seed", android.content.Context.MODE_PRIVATE),
+            applicationContext = this,
         )
     }
     val audioPlayer: AudioPlayer by lazy { AudioPlayer(this) }

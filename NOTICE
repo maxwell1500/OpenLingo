@@ -137,10 +137,13 @@ Example sentences (Tatoeba)
 
 The Spanish vocabulary example sentences in `docs/curriculum-scope/spanish-examples.tsv`
 include 2,945 sentences from Tatoeba (https://tatoeba.org), licensed under
-Creative Commons Attribution 2.0 France (CC BY 2.0 FR). Each row records the
-Tatoeba sentence id and contributor username; the eight remaining sentences are
-original to OpenLingo. Tatoeba attribution and licence:
-https://tatoeba.org/eng/terms_of_use
+Creative Commons Attribution 2.0 France (CC BY 2.0 FR). The Japanese vocabulary
+example sentences in `docs/curriculum-scope/japanese-examples.tsv` (bundled at
+`duo-android/app/src/main/assets/curriculum/japanese-examples.tsv` and read aloud by
+generated Kokoro-82M clips) include 2,022 sentences from Tatoeba under the same
+licence. Each row in both files records the Tatoeba sentence id and contributor
+username; the eight remaining Spanish sentences are original to OpenLingo.
+Tatoeba attribution and licence: https://tatoeba.org/eng/terms_of_use
 
 Japanese N3 vocabulary glosses in `docs/curriculum-scope/ja-n3.tsv` (and the
 derived `JapaneseN3VocabData`) are derived from JMdict, copyright Electronic

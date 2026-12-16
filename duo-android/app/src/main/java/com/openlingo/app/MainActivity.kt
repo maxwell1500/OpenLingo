@@ -311,6 +311,7 @@ class MainActivity : ComponentActivity() {
                                     onCheckAnswer = viewModel::checkAnswer,
                                     onNextChallenge = viewModel::nextChallengeOrFinish,
                                     onExit = viewModel::exitExercise,
+                                    courseId = userProgress?.activeCourseId ?: 1,
                                 )
                             }
                             is ActiveScreen.LessonComplete -> {

@@ -178,7 +178,11 @@ class CurriculumAudioTest {
     fun `every manifest clip exists matches its hash and declares the corpus text`() {
         val rows = readAudioManifest()
         assertTrue("audio manifest has no entries", rows.isNotEmpty())
-        assertTrue("manifest should cover vocabulary, passages, Mexican, example and dialogue audio: ${rows.size}", rows.size >= 12201)
+        assertTrue("manifest should cover vocabulary, passages, Mexican, example, Japanese example and dialogue audio: ${rows.size}", rows.size >= 14223)
+        assertTrue(
+            "every attributed Japanese example must have a bundled clip",
+            rows.count { it.lang == "ja" && it.file.startsWith("ja_example_") } >= 2022,
+        )
         assertEquals(
             "duplicate manifest entries",
             rows.size,

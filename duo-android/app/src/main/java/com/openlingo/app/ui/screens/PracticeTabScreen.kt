@@ -16,12 +16,15 @@ import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.animation.core.animateFloatAsState
@@ -37,6 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.openlingo.app.grammar.GrammarFocus
@@ -671,6 +675,10 @@ private fun VocabFlashcardsDialog(
 
                 if (currentIndex < cards.size) {
                     val currentWord = cards[currentIndex]
+                    var recallInput by remember(currentWord.id) { mutableStateOf("") }
+                    var recallGrade by remember(currentWord.id) { mutableStateOf<com.openlingo.app.ui.WritingGrade?>(null) }
+                    val recallIsGraded = recallGrade == com.openlingo.app.ui.WritingGrade.CORRECT ||
+                        recallGrade == com.openlingo.app.ui.WritingGrade.WRONG
                     val reviewContext = remember(currentWord, unlockedWords) {
                         com.openlingo.app.ui.VocabReviewContexts.contextFor(currentWord, unlockedWords)
                     }
@@ -684,7 +692,7 @@ private fun VocabFlashcardsDialog(
                                 rotationY = rotation
                                 cameraDistance = 12f * density
                             }
-                            .clickable { isFlipped = !isFlipped },
+                            .clickable(enabled = recallIsGraded) { isFlipped = !isFlipped },
                         shape = RoundedCornerShape(20.dp),
                         colors = CardDefaults.cardColors(
                             containerColor = if (rotation <= 90f) Color(0xFFF0F9FF) else Color(0xFFFFFBEB),
@@ -701,15 +709,24 @@ private fun VocabFlashcardsDialog(
                             if (rotation <= 90f) {
                                 // Production prompt: English meaning first; recall the target word.
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    val cloze = reviewContext.clozeSentence
                                     Text(
-                                        text = currentWord.translation,
-                                        style = MaterialTheme.typography.headlineMedium,
+                                        text = cloze ?: currentWord.translation,
+                                        style = if (cloze != null) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineMedium,
                                         fontWeight = FontWeight.Bold,
                                         color = Color(0xFF1E293B),
                                     )
+                                    if (cloze != null) {
+                                        Spacer(modifier = Modifier.height(6.dp))
+                                        Text(
+                                            text = currentWord.translation,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            color = Color(0xFF475569),
+                                        )
+                                    }
                                     Spacer(modifier = Modifier.height(8.dp))
                                     Text(
-                                        text = "Recall the word, then tap to flip 🔄",
+                                        text = "Type the target word, then tap to see context 🔄", 
                                         style = MaterialTheme.typography.bodySmall,
                                         color = Color(0xFF94A3B8),
                                     )
@@ -763,8 +780,41 @@ private fun VocabFlashcardsDialog(
                             }
                         }
                     }
-                    // FSRS 4-button Answer Actions (Again, Hard, Good, Easy)
-                    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (!isFlipped) {
+                        OutlinedTextField(
+                            value = recallInput,
+                            onValueChange = { recallInput = it; recallGrade = null },
+                            label = { Text("Type the target word") },
+                            singleLine = true,
+                            enabled = !recallIsGraded,
+                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                            keyboardActions = KeyboardActions(
+                                onDone = {
+                                    recallGrade = com.openlingo.app.ui.VocabRecallPractice.grade(currentWord, recallInput)
+                                },
+                            ),
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                        if (!recallIsGraded) {
+                            Button(
+                                onClick = {
+                                    recallGrade = com.openlingo.app.ui.VocabRecallPractice.grade(currentWord, recallInput)
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(12.dp),
+                            ) { Text("Check recall") }
+                        }
+                        when (recallGrade) {
+                            com.openlingo.app.ui.WritingGrade.CORRECT -> Text("✓ Correct — tap the card to see its example.", color = Color(0xFF2E9E6B), fontWeight = FontWeight.SemiBold)
+                            com.openlingo.app.ui.WritingGrade.WRONG -> Text("Target: ${currentWord.foreign} — tap the card to see its example.", color = Color(0xFFC0392B), fontWeight = FontWeight.SemiBold)
+                            com.openlingo.app.ui.WritingGrade.EMPTY -> Text("Type the target word first.", color = Color(0xFF8C6B1F))
+                            null -> Unit
+                        }
+                    }
+                    if (recallIsGraded && isFlipped) {
+                        Text("Rate how well you recalled it", fontWeight = FontWeight.SemiBold)
+                        // FSRS 4-button Answer Actions (Again, Hard, Good, Easy)
+                        Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -827,6 +877,7 @@ private fun VocabFlashcardsDialog(
                                 Text(text = "Easy ✨", color = Color(0xFF0284C7), fontWeight = FontWeight.Bold, fontSize = 13.sp)
                             }
                         }
+                    }
                     }
                 } else {
                     // No cards yet. A learner who has met no words gets this, not
