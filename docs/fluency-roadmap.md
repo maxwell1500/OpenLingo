@@ -17,7 +17,7 @@ risks.
 |---|---|---:|---:|---|
 | Castilian Spanish (Spain) | A1–B1 | 2,500 cumulative by B1 | 84 (25 A1, 25 A2, 30 B1 visible + 4 B1 held-out) | Meets the scope contract in `docs/curriculum-scope/targets.tsv`. Grammar gaps closed through imperfect subjunctive, reporting verbs and reported commands. |
 | Latin American Spanish (Mexico) | A1–B1 | Mirrors course 1 (2,500 cumulative) | 84 mirrored | Derived 1:1 from Castilian with offset IDs, regional lexicon and `ustedes` grammar tweaks. Separate progress/checkpoints. |
-| Japanese | N5–N4 | N5: 826; N4: 1,972 cumulative | N5: 20; N4: 25 | Kanji scope lists exist (125 N5 / 360 cumulative N4, targets 100 / 300). Word scope lists, N5 passages and the full N5/N4 content build are still missing. |
+| Japanese | N5–N4 | N5: 826; N4: 1,972 cumulative | N5: 20; N4: 25 | Scope lists and passages in place; out-of-scope kanji converted to kana; Japanese QA passes. |
 
 Corpus totals: **54 units / 851 lessons / 12,069 seeded challenges** (11,969 on lesson paths,
 100 held-out). Spanish scope lists hold A1 782 / A2 2,333 cumulative / B1 2,954 cumulative
