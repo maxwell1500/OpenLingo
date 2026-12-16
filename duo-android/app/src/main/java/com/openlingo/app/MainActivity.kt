@@ -38,6 +38,7 @@ import com.openlingo.app.ui.screens.ExerciseScreen
 import com.openlingo.app.ui.screens.LessonCompleteScreen
 import com.openlingo.app.ui.screens.CheckpointScreen
 import com.openlingo.app.ui.screens.SettingsScreen
+import com.openlingo.app.ui.screens.SpeakingPracticeScreen
 import com.openlingo.app.ui.screens.OnboardingPager
 import com.openlingo.app.ui.screens.OpenLingoBottomNavigationBar
 import com.openlingo.app.ui.screens.OpenLingoTopAppBar
@@ -140,6 +141,7 @@ class MainActivity : ComponentActivity() {
                         is ActiveScreen.UnitVocabulary -> viewModel.closeUnitVocabulary()
                         is ActiveScreen.GrammarDrills -> viewModel.closeGrammarDrills()
                         is ActiveScreen.Settings -> viewModel.closeSettings()
+                        is ActiveScreen.SpeakingPractice -> viewModel.closeSpeakingPractice()
                         else -> Unit
                     }
                 }
@@ -223,6 +225,7 @@ class MainActivity : ComponentActivity() {
                                             onReviewVocab = viewModel::reviewVocab,
                                             unlockedWords = unlockedWords,
                                             dictionary = dictionary,
+                                            onStartSpeakingPractice = viewModel::openSpeakingPractice,
                                         )
                                     }
                                     is MainTab.Profile -> {
@@ -327,6 +330,18 @@ class MainActivity : ComponentActivity() {
                                     },
                                     onBack = viewModel::closeGrammarDrills,
                                     hapticsEnabled = userProgress?.hapticsEnabled != false,
+                                )
+                            }
+                            is ActiveScreen.SpeakingPractice -> {
+                                SpeakingPracticeScreen(
+                                    prompts = com.openlingo.app.ui.SpeakingPractice.prompts(
+                                        unlockedWords,
+                                        dictionary,
+                                    ),
+                                    onPlayVoice = { src, fallback ->
+                                        viewModel.playVoice(src, fallbackText = fallback)
+                                    },
+                                    onBack = viewModel::closeSpeakingPractice,
                                 )
                             }
                             is ActiveScreen.Settings -> {

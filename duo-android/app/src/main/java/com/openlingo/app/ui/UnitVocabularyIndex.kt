@@ -22,6 +22,10 @@ data class UnitWord(
     val romaji: String? = null,
     /** A bundled clip carried by the teaching option, or null. Never a URL. */
     val audioSrc: String? = null,
+    /** Example sentence from the INTRO card that teaches the word, when present. */
+    val exampleSentence: String? = null,
+    /** Bundled clip for [exampleSentence], when present. */
+    val exampleAudioSrc: String? = null,
     /**
      * The lesson that first teaches the word inside this unit. This is the list's
      * grouping key, and it is a fact the corpus states: `Lesson 5: Ordering at a Café`
@@ -222,6 +226,8 @@ private fun bucketByUnit(
                 words[UnitVocabularyIndex.key(term)] = existing.copy(
                     romaji = existing.romaji ?: option.romaji,
                     audioSrc = existing.audioSrc ?: option.audioSrc,
+                    exampleSentence = existing.exampleSentence ?: withOptions.challenge.exampleSentence,
+                    exampleAudioSrc = existing.exampleAudioSrc ?: withOptions.challenge.exampleAudioSrc,
                 )
                 continue
             }
@@ -229,6 +235,8 @@ private fun bucketByUnit(
                 term = term,
                 romaji = option.romaji,
                 audioSrc = option.audioSrc,
+                exampleSentence = withOptions.challenge.exampleSentence,
+                exampleAudioSrc = withOptions.challenge.exampleAudioSrc,
                 lessonTitle = lessonTitle,
             )
         }

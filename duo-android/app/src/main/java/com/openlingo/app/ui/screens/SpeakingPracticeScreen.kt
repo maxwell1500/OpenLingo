@@ -1,0 +1,331 @@
+package com.openlingo.app.ui.screens
+
+import android.Manifest
+import android.content.Context
+import android.content.pm.PackageManager
+import android.media.MediaPlayer
+import android.media.MediaRecorder
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
+import com.openlingo.app.ui.SpeakingPrompt
+import java.io.File
+
+/**
+ * Offline shadowing practice: play the native/model sentence, record yourself
+ * with the microphone, then play the recording back and compare. Recordings stay
+ * in the app cache and are never uploaded (the app has no INTERNET permission).
+ */
+@Composable
+fun SpeakingPracticeScreen(
+    prompts: List<SpeakingPrompt>,
+    onPlayVoice: (String, String?) -> Unit,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    var index by remember { mutableIntStateOf(0) }
+    var isRecording by remember { mutableStateOf(false) }
+    var recorder by remember { mutableStateOf<MediaRecorder?>(null) }
+    var player by remember { mutableStateOf<MediaPlayer?>(null) }
+    var recordedFile by remember { mutableStateOf<File?>(null) }
+    var errorMessage by remember { mutableStateOf<String?>(null) }
+
+    val current = prompts.getOrNull(index.coerceIn(0, (prompts.size - 1).coerceAtLeast(0)))
+    val recordFile = remember { File(context.cacheDir, "speaking_practice.m4a") }
+
+    fun stopPlayer() {
+        runCatching { player?.release() }
+        player = null
+    }
+
+    fun stopRecording() {
+        val active = recorder
+        recorder = null
+        isRecording = false
+        if (active != null) {
+            runCatching { active.stop() }
+            runCatching { active.release() }
+            if (recordFile.exists() && recordFile.length() > 0) {
+                recordedFile = recordFile
+            } else {
+                errorMessage = "Recording was too short."
+            }
+        }
+    }
+
+    fun startRecording() {
+        stopPlayer()
+        stopRecording()
+        errorMessage = null
+        recordedFile = null
+        runCatching {
+            if (recordFile.exists()) recordFile.delete()
+            val created = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                MediaRecorder(context)
+            } else {
+                @Suppress("DEPRECATION")
+                MediaRecorder()
+            }
+            created.setAudioSource(MediaRecorder.AudioSource.MIC)
+            created.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
+            created.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
+            created.setOutputFile(recordFile.absolutePath)
+            created.prepare()
+            created.start()
+            recorder = created
+            isRecording = true
+        }.onFailure {
+            errorMessage = "Could not start recording on this device."
+            runCatching { recorder?.release() }
+            recorder = null
+            isRecording = false
+        }
+    }
+
+    val permissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        if (granted) {
+            startRecording()
+        } else {
+            errorMessage = "Microphone permission is needed to record your voice."
+        }
+    }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            runCatching { recorder?.stop() }
+            runCatching { recorder?.release() }
+            runCatching { player?.release() }
+        }
+    }
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .padding(horizontal = 20.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                text = "← Practice",
+                modifier = Modifier
+                    .clickable { onBack() }
+                    .padding(vertical = 6.dp),
+                color = Color(0xFF3D7EA6),
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 15.sp,
+            )
+            Text(
+                text = "Speaking practice",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+            )
+        }
+
+        if (current == null) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(18.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            ) {
+                Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("No words unlocked yet", fontWeight = FontWeight.Bold)
+                    Text(
+                        "Finish a lesson to unlock words and example sentences for speaking practice.",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        } else {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Text(
+                        text = "SAY THIS",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFF2E7D4F),
+                    )
+                    Text(
+                        text = current.sentence,
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        lineHeight = 30.sp,
+                    )
+                    if (!current.translation.isNullOrBlank() && current.sentence != current.term) {
+                        Text(
+                            text = current.translation,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Text(
+                        text = "Tip: listen once, repeat out loud, record yourself, then compare.",
+                        fontSize = 13.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Button(
+                    onClick = { onPlayVoice(current.audioSrc ?: "", current.sentence) },
+                    modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(14.dp),
+                ) {
+                    Text("🔊 Listen")
+                }
+                Button(
+                    onClick = {
+                        if (isRecording) {
+                            stopRecording()
+                        } else if (ContextCompat.checkSelfPermission(
+                                context,
+                                Manifest.permission.RECORD_AUDIO,
+                            ) == PackageManager.PERMISSION_GRANTED
+                        ) {
+                            startRecording()
+                        } else {
+                            permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                        }
+                    },
+                    modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = if (isRecording) Color(0xFFC0392B) else Color(0xFF2E9E6B),
+                    ),
+                ) {
+                    Text(if (isRecording) "⏹ Stop" else "🎙 Record")
+                }
+            }
+
+            Button(
+                onClick = {
+                    val file = recordedFile
+                    if (file != null && file.exists()) {
+                        runCatching {
+                            stopPlayer()
+                            val mp = MediaPlayer()
+                            mp.setDataSource(file.absolutePath)
+                            mp.prepare()
+                            mp.start()
+                            player = mp
+                        }.onFailure {
+                            errorMessage = "Could not play the recording."
+                        }
+                    }
+                },
+                enabled = recordedFile != null && !isRecording,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(14.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF3D7EA6)),
+            ) {
+                Text("▶ Play my recording")
+            }
+
+            if (!errorMessage.isNullOrBlank()) {
+                Text(
+                    text = errorMessage!!,
+                    color = Color(0xFFC0392B),
+                    fontSize = 13.sp,
+                )
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = "${index + 1} / ${prompts.size}",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 13.sp,
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Surface(
+                        modifier = Modifier.clickable {
+                            if (index > 0) {
+                                index--
+                                recordedFile = null
+                                errorMessage = null
+                                stopPlayer()
+                            }
+                        },
+                        shape = RoundedCornerShape(12.dp),
+                        color = MaterialTheme.colorScheme.surface,
+                    ) {
+                        Text("Previous", modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
+                    }
+                    Surface(
+                        modifier = Modifier.clickable {
+                            if (index < prompts.size - 1) {
+                                index++
+                                recordedFile = null
+                                errorMessage = null
+                                stopPlayer()
+                            }
+                        },
+                        shape = RoundedCornerShape(12.dp),
+                        color = MaterialTheme.colorScheme.surface,
+                    ) {
+                        Text("Next", modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
+                    }
+                }
+            }
+        }
+        Spacer(modifier = Modifier.height(4.dp))
+    }
+}

@@ -90,10 +90,14 @@ sentence and bundled read-aloud clip on their INTRO card (2,494 from Tatoeba CC 
 original; IDs/contributors in `docs/curriculum-scope/spanish-examples.tsv`; audio plan
 `spanish_examples.tsv`; schema v19 adds `exampleSentence`/`exampleAudioSrc`). The INTRO card shows the
 sentence and a speaker button (mirror course transforms the sentence and falls back to TTS). **Manual/legacy vocabulary audio shipped:** 256 clips attached to the correct target-language options
-in manual units 36–37 (`spanish_manual_vocab.tsv`, `ManualVocabularyAudio.kt`). Now remaining:
-native-speaker quality review of all content (Tatoeba sentence curation, Mexican voice provenance and
-accents, Japanese readings), plus the broader feature roadmap (speaking, listening, writing,
-assessment).
+in manual units 36–37 (`spanish_manual_vocab.tsv`, `ManualVocabularyAudio.kt`).
+
+**Speaking practice (SPEAK-1 core) shipped:** Practice tab → Speaking practice plays the word/sentence
+model audio, records the learner with `RECORD_AUDIO` (runtime prompt, cache-only, never uploaded), and
+plays the recording back for shadowing. Optional on-device pronunciation scoring is still open.
+Now remaining: listening comprehension/dialogues, free writing, skill checkpoints/mock tests, native
+review of all content (Tatoeba sentence curation, Mexican voice provenance/accents, Japanese readings),
+and the broader B2/N3 roadmap.
 
 ### 1.5 What "fluency" requires beyond the current claims
 

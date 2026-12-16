@@ -57,7 +57,7 @@ There is no user ID, no email address, no phone number, no device identifier, an
 
 ## 4. Permissions, and why each one is there
 
-OpenLingo's merged manifest declares exactly four permissions. All of them are optional in practice; the app is usable if you decline all of them.
+OpenLingo's merged manifest declares exactly five permissions. All of them are optional in practice; the app is usable if you decline all of them.
 
 | Permission | Why OpenLingo needs it |
 |---|---|
@@ -65,8 +65,9 @@ OpenLingo's merged manifest declares exactly four permissions. All of them are o
 | `SCHEDULE_EXACT_ALARM` | So the midnight reset fires at midnight and the streak reminder fires at 7 PM rather than "sometime later", which would make the heart refill and the daily quest behave inconsistently. |
 | `POST_NOTIFICATIONS` | To show the optional 7 PM streak reminder. Android 13+ requires this permission for any app to post a notification. On Android 13 and later your system prompt is what actually grants it, and on any version the reminder itself is a setting you can switch off in Settings. |
 | `VIBRATE` | For the short haptic ticks and buzzes that acknowledge correct and incorrect answers. It is a normal (non-prompt) permission, it cannot observe anything about you, and it is governed by the haptics toggle in Settings. |
+| `RECORD_AUDIO` | Only requested when you tap Record in the optional Speaking practice screen. The recording is written to the app's private cache so you can play it back and compare it with the model clip; it is never uploaded (the app has no network permission) and is deleted when the app cleans its cache or you uninstall. |
 
-What is *not* requested, and why it matters: no `INTERNET` (nothing to send data to), no `ACCESS_FINE_LOCATION` or `ACCESS_COARSE_LOCATION`, no `CAMERA`, no `RECORD_AUDIO`, no `READ_CONTACTS`, no `READ_PHONE_STATE`, no `QUERY_ALL_PACKAGES`, no `REQUEST_INSTALL_PACKAGES`.
+What is *not* requested, and why it matters: no `INTERNET` (nothing to send data to), no `ACCESS_FINE_LOCATION` or `ACCESS_COARSE_LOCATION`, no `CAMERA`, no `READ_CONTACTS`, no `READ_PHONE_STATE`, no `QUERY_ALL_PACKAGES`, no `REQUEST_INSTALL_PACKAGES`. `RECORD_AUDIO` is used only by the local Speaking practice screen and never leaves the device.
 
 The single place OpenLingo can leave its own screen is the streak reminder notification. It is a local notification generated on your device, it is posted on a schedule you set, and you can switch it off in Settings at any time. No other app is contacted.
 

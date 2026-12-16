@@ -6,6 +6,8 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Optional: local speaking practice records only to the app cache, never uploaded. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- Media3 ExoPlayer declares ACCESS_NETWORK_STATE for streaming; the app
          only plays bundled local assets, so strip the merged permission. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />

@@ -54,6 +54,7 @@ fun PracticeTabScreen(
     onReviewVocab: (com.openlingo.app.data.local.entities.VocabScheduleEntity, Int) -> Unit = { _, _ -> },
     unlockedWords: List<com.openlingo.app.ui.UnitWord> = emptyList(),
     dictionary: com.openlingo.app.dictionary.Dictionary = com.openlingo.app.dictionary.Dictionary.EMPTY,
+    onStartSpeakingPractice: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     var showFlashcards by remember { mutableStateOf(false) }
@@ -157,6 +158,46 @@ fun PracticeTabScreen(
                                 color = Color.White,
                             )
                         }
+                    }
+                }
+            }
+        }
+
+        item(key = "speaking_practice") {
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onStartSpeakingPractice() },
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                border = androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFF2E9E6B)),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(18.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(54.dp)
+                            .background(Color(0xFF2E9E6B), CircleShape),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(text = "🎙", fontSize = 26.sp)
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Speaking practice",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Text(
+                            text = "Listen, shadow a sentence, record yourself and compare.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
                 }
             }
