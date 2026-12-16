@@ -50,8 +50,8 @@ Builds:
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
 
-CurrentVersion: '1.8.1'
-CurrentVersionCode: 16
+CurrentVersion: '1.8.2'
+CurrentVersionCode: 17
 
 MaintainerNotes: |-
   Signing: -PallowDebugSigning is mandatory, not a shortcut.
