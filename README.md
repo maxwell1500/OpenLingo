@@ -4,7 +4,7 @@
 
 OpenLingo is a 100% free, open-source, native Android app for learning Castilian Spanish (Spain; CEFR A1–B2 foundation), Latin American Spanish (Mexico; CEFR A1–B2 foundation) and Japanese (standard Tokyo; JLPT N5–N3 foundation) — an offline-first, privacy-respecting Duolingo alternative with FSRS-4.5 spaced repetition and bundled Kokoro-82M speech audio. There is no account, no ads, no billing, no tracking, and no `INTERNET` permission at all. Your progress lives entirely on your device — and a chill capybara keeps you company along the way.
 
-**Website:** [maxwell1500.github.io/OpenLingo](https://maxwell1500.github.io/OpenLingo/) · **Download APK:** [Latest GitHub Release](https://github.com/maxwell1500/OpenLingo/releases/latest) · **Current release:** `v1.11.0` (`versionName 1.11.0`, `versionCode 23`) — [GitHub release](https://github.com/maxwell1500/OpenLingo/releases/tag/v1.11.0). Latest full suite: **341 tests / 42 classes / 0 failures**, `:app:lintDebug` **0 errors**.
+**Website:** [maxwell1500.github.io/OpenLingo](https://maxwell1500.github.io/OpenLingo/) · **Download APK:** [Latest GitHub Release](https://github.com/maxwell1500/OpenLingo/releases/latest) · **Current release:** `v1.11.1` (`versionName 1.11.1`, `versionCode 24`) — [GitHub release](https://github.com/maxwell1500/OpenLingo/releases/tag/v1.11.1). Latest full suite: **341 tests / 42 classes / 0 failures**, `:app:lintDebug` **0 errors**.
 
 <p align="center">
   <img src="duo-android/fastlane/metadata/android/en-US/images/phoneScreenshots/1_map.png" width="22%" alt="Lesson map" />
@@ -186,8 +186,8 @@ This is the portability mechanism that replaces any server-side sync.
 | `PRIVACY.md` | Permissions, local storage, system-backup disclosure | **Current** |
 | `../ROADMAP.md` (workspace root) | Overhaul and audit ledger; §8 is the handoff state | **Current** |
 | `../AUDIT_FOLLOWUP_PLAN.md` (workspace root) | 12-finding audit plan, results and post-plan fixes | **Current** |
-| `duo-android/fastlane/metadata/android/en-US/` | Store copy, screenshots and changelogs (versionCodes 1, 2, 6–23) | **Current** at v1.11.0 |
-| `duo-android/dist/fdroid/com.openlingo.app.yml` | F-Droid build recipe | **Current** at 1.11.0 / code 23; `fdroid lint` clean; MR !62695 closed on the six-month policy, resubmit after 2027-03-15 |
+| `duo-android/fastlane/metadata/android/en-US/` | Store copy, screenshots and changelogs (versionCodes 1, 2, 6–24) | **Current** at v1.11.1 |
+| `duo-android/dist/fdroid/com.openlingo.app.yml` | F-Droid build recipe | **Current** at 1.11.1 / code 24; `fdroid lint` clean; MR !62695 closed on the six-month policy, resubmit after 2027-03-15 |
 | `duo-android/docs/GRAMMAR_TEACHING_SPEC.md`, `duo-android/docs/AUDIT_*.md`, `duo-android/docs/CURRICULUM_B1_N4_ROADMAP.md` | Historical workstream and audit snapshots | **Historical** — numbers frozen at their dates |
 | `../OverHaul.md`, `../.scratch/audit_*.md` | Pre-overhaul source audits | **Historical** |
 | `docs/content-sourcing.md`, `docs/kokoro-tts.md` | Attribution record and TTS evaluation | **Historical by design** |
@@ -198,7 +198,7 @@ This is the portability mechanism that replaces any server-side sync.
 
 ### Handoff checklist
 
-- Release tag `v1.11.0`, versionCode 23; signed APK asset `OpenLingo-1.11.0.apk`, cert `CN=OpenLingo, O=OpenLingo FOSS`. Documentation may have later doc-only commits.
+- Release tag `v1.11.1`, versionCode 24; signed APK asset `OpenLingo-1.11.1.apk`, cert `CN=OpenLingo, O=OpenLingo FOSS`. Documentation may have later doc-only commits.
 - From `duo-android/`, run `cmd.exe /c gradlew.bat :app:testDebugUnitTest --rerun-tasks`; expect 341 tests, 42 classes, 0 failures/errors/skipped. Read totals from `app/build/test-results/testDebugUnitTest/`, not the console. CI also runs `:app:lintDebug` (0 errors).
 - From `duo-android/`, `cmd.exe /c gradlew.bat :app:assembleRelease` requires the gitignored `keystore.properties`; a debug-signed release is only possible with explicit `-PallowDebugSigning`.
 - Corpus contract: 66 units / 1,487 lessons / 21,332 challenges / 245 passages; Spanish A1–B1 and B2 through 3,350 lemmas / 10 passages, and Japanese N5–N4 plus N3 through 2,800 lemmas / 12 passages, with 341 tests / 42 classes.

@@ -10,12 +10,12 @@ code review and an audit.
 
 | Item | Value at 2026-12-17 |
 |---|---|
-| Latest release | `v1.11.0` (versionCode 23), signed APK 137,587,736 bytes (~131.2 MiB), SHA-256 `1b60b395eef0b2a0e8698cd550edefcfe55933465efc34c028b52d395ab5d089` |
+| Latest release | `v1.11.1` (versionCode 24), signed APK 120,634,568 bytes (~115.0 MiB), SHA-256 `a246b40276607eedff8e3c5534e8ffd64b0f5b2322d931bd68fe6824c29c343b` |
 | Tests / lint | 341 tests / 42 classes / 0 failures; `:app:lintDebug` 0 errors |
 | Corpus | 66 units / 1,487 lessons / 21,332 challenges (21,232 on lesson paths) / 245 passages |
 | Spanish | A1–B1 contract met; B2 3,373 / 3,350 lemmas, 10 / 10 passages; scope lists A1 803 / A2 2,353 / B1 2,974 / B2 3,374; 3,353 example sentences |
 | Japanese | N5–N4 contract met; N3 2,812 / 2,800 cumulative lemmas, 12 / 12 passages, 723 kanji; scope lists N5 826 / N4 1,972 / N3 2,812; 2,520 example sentences (292 words fall back to word clips) |
-| Audio | 16,386 clips, 132,036,283 bytes (~125.9 MiB), manifest 15,991 rows; soft APK cap ~150 MB |
+| Audio | 16,386 clips, 115,083,451 bytes (~109.8 MiB), manifest 15,991 rows; soft APK cap ~150 MB |
 | Permissions | `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`, `POST_NOTIFICATIONS`, `VIBRATE`, `RECORD_AUDIO`; **no `INTERNET`** |
 | F-Droid | Recipe lint-clean; MR [!62695](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/62695) opened 2026-12-17, closed same day on the six-month public-maintenance policy (source public since 2026-09-15). Fork `maxwell1500-group/open-lingo`, branch `com.openlingo.app` kept. Appeal draft at `../fdroiddata/APPEAL.md`; policy lists a "proven to have some users" exception. |
 | User evidence | 17 tagged releases, 187 APK downloads, 5 stars, 0 issues/forks, 172 commits since 2026-09-15 |
@@ -28,7 +28,7 @@ code review and an audit.
   plus user-reported corrections; store copy must never claim native review.
 - **Offline guarantee**: no `INTERNET` permission, no in-app network calls.
   Content-report links remain browser hand-offs.
-- **APK budget**: audio is ~126 MiB of a ~150 MB soft cap. Content expansion
+- **APK budget**: audio is ~110 MiB of a ~150 MB soft cap. Content expansion
   must start with an audio budget pass, not with new clips.
 - **One Gradle process at a time**, run from `duo-android/`;
   `--rerun-tasks` is mandatory for test runs; read totals from
@@ -161,11 +161,11 @@ F1–F16 closed or listed with reasons before Phase 2.
 | M2-AUDIO-REENCODE | Update `tools/audio/generate_audio.py` + plans; regenerate affected clips; update manifest hashes | `CurriculumAudioTest` green; manifest rows consistent; APK size measured |
 | M2-AUDIO-DOC | Update `docs/audio-budget.md` and README numbers | Numbers match a fresh `assembleRelease` APK |
 
-**Phase 2 progress (2026-12-17):** `M2-AUDIO-AUDIT` done — see
-`docs/audio-budget.md`. v1.11.0 APK is 131.2 MiB (below the 140 MiB gate), so
-`M2-AUDIO-REENCODE` is deferred until Phase 3 content needs the headroom; the
-audit projects ~16.8 MiB from 32→24 kbps and up to ~5.9 MiB from deduping 472
-identical-text groups.
+**Phase 2 progress (2026-12-17):** `M2-AUDIO-AUDIT`, `M2-AUDIO-REENCODE` and
+`M2-AUDIO-DOC` done — see `docs/audio-budget.md`. 10,118 non-example clips were
+re-encoded 32→24 kbps (manifest hashes refreshed); assets fell 132,036,283 →
+115,083,451 bytes (−16.2 MiB) and the v1.11.1 APK is 115.0 MiB (120,634,568
+bytes). Duplicate-text dedupe (472 groups, ~5.9 MiB) remains optional.
 
 Gate: APK ≤ 140 MiB (leaves ≥10 MB headroom under the cap) **before** adding any
 new content. If savings are insufficient, stop and re-decide bitrate/tiering

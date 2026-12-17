@@ -1,18 +1,18 @@
 # Bundled audio budget and distribution decision
 
-Status: **v1.11.0 (versionCode 23)**; signed APK `OpenLingo-1.11.0.apk` is 137,587,736 bytes (~131.2 MiB), SHA-256 `1b60b395eef0b2a0e8698cd550edefcfe55933465efc34c028b52d395ab5d089`.
+Status: **v1.11.1 (versionCode 24)**; signed APK `OpenLingo-1.11.1.apk` is 120,634,568 bytes (~115.0 MiB), SHA-256 `a246b40276607eedff8e3c5534e8ffd64b0f5b2322d931bd68fe6824c29c343b`.
 
 ## Current bundle
 
 | Metric | Value |
 |---|---:|
 | Audio clips on disk | 16,386 |
-| Audio asset bytes | 132,036,283 (~125.9 MiB) |
+| Audio asset bytes | 115,083,451 (~109.8 MiB) |
 | Clip directories | `es` 7,316 · `es_mx` 3,445 · `ja` 5,625 |
 | Manifest rows (`tools/audio/audio_manifest.tsv`) | 15,991 |
 | Japanese example clips (`ja_example_*.ogg`) | 2,520 (24 kbps Opus) |
 | Manifest hashes | SHA-256 per clip; checked by `CurriculumAudioTest` |
-| Signed release APK | 137,587,736 bytes (~131.2 MiB) |
+| Signed release APK | 120,634,568 bytes (~115.0 MiB) |
 
 Core speech is pre-rendered Kokoro-82M audio encoded as mono Opus (32 kbps for
 vocabulary/passages, 24 kbps for example sentences). The app has no `INTERNET`
@@ -21,7 +21,7 @@ the privacy contract; device TTS is only a fallback for clips that are absent.
 
 ## Decision
 
-Accept the offline bundle at roughly 126 MiB of audio for v1.11.0. The release
+Accept the offline bundle at roughly 110 MiB of audio for v1.11.1. The release
 APK remains a single signed APK with bundled assets. Do not add a network
 download path. If the APK grows beyond about 150 MB, reduce encode bitrate or
 tier optional/extra content rather than silently dropping required coverage.
@@ -61,12 +61,14 @@ Findings:
   hold 615 extra files worth **6,194,570 bytes (~5.9 MiB)**; most are one example
   sentence reused for two lemmas. Reclaiming it needs reference aliasing in the
   curriculum/audio plans, not just deleting files.
-- **Gate status**: the v1.11.0 APK is 137,587,736 bytes (~131.2 MiB), already
-  below the 140 MiB gate (≈8.8 MiB headroom under the 150 MB cap). Phase 2
-  re-encode is therefore **not executed yet**; run it before Phase 3 adds
-  content likely to exceed ~8 MiB, or when the APK crosses 140 MiB.
+- **Gate status**: the v1.11.1 APK is 120,634,568 bytes (~115.0 MiB), 25 MiB
+  below the 140 MiB gate under the 150 MB cap.
 
-Decision: keep the current 24 kbps examples and 32 kbps vocab/passages for
-v1.11.0. When Phase 3 audio is generated, switch `tools/audio/generate_audio.py`
-to `--bitrate 24k` for new clips and re-encode/regenerate the existing 32 kbps
-clips in one pass (expected result ~17 MiB smaller, ~114 MiB APK).
+Result (v1.11.1): **re-encode executed** — all 10,118 non-example manifest
+clips were transcoded in place to 24 kbps Opus with ffmpeg, manifest SHA-256
+rows were refreshed, and `tools/audio/generate_audio.py` now defaults to
+`--bitrate 24k`. Manifest-covered bytes fell 127,340,698 → 110,387,866
+(−16,952,832 bytes, −16.2 MiB); total assets fell 132,036,283 → 115,083,451.
+`CurriculumAudioTest` passes on the refreshed manifest. Duplicate-text dedupe
+(472 groups, ~5.9 MiB) was **not** executed; it needs reference aliasing in the
+curriculum/audio plans and can be revisited if size becomes tight.

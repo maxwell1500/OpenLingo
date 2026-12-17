@@ -9,7 +9,7 @@ and Spanish G2P fixes are applied, then encoded to mono Ogg Opus.
 Run from `duo-android/`:
     python tools/audio/generate_audio.py \
         --input tools/audio/pilot_unit13.tsv \
-        --bitrate 32k
+        --bitrate 24k
 
 The manifest (`tools/audio/audio_manifest.tsv`) records lang, voice, text,
 file and SHA-256 for every clip produced by this script. Existing rows for
@@ -151,7 +151,7 @@ def main() -> int:
     ap.add_argument("--input", required=True, help="TSV plan: lang, voice, text, file")
     ap.add_argument("--assets-dir", default=str(ROOT / "app/src/main/assets/audio"))
     ap.add_argument("--manifest", default=str(Path(__file__).parent / "audio_manifest.tsv"))
-    ap.add_argument("--bitrate", default="32k", help="Opus bitrate, e.g. 32k or 48k")
+    ap.add_argument("--bitrate", default="24k", help="Opus bitrate; 24k is the project default for speech clips")
     ap.add_argument("--device", default="auto", choices=["auto", "cuda", "cpu"])
     ap.add_argument("--force", action="store_true", help="overwrite existing clips")
     ap.add_argument("--limit", type=int, default=0, help="smoke-test only: stop after N rows")

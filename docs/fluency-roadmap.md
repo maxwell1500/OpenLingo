@@ -1,6 +1,6 @@
 # Fluency roadmap — what OpenLingo still needs
 
-Status snapshot: **v1.11.0 (versionCode 23)**, 341 tests / 42 classes passing, `:app:lintDebug` 0 errors.
+Status snapshot: **v1.11.1 (versionCode 24)**, 341 tests / 42 classes passing, `:app:lintDebug` 0 errors.
 
 This document is the working backlog for turning OpenLingo from a solid recognition and
 grammar trainer into an app that can actually help someone reach conversational fluency.
@@ -47,7 +47,7 @@ N3 2,812 cumulative lemmas and 723 cumulative N3 kanji.
 | Metric | Current value |
 |---|---:|
 | Bundled audio clips | 16,386 (7,316 `es`, 3,445 `es_mx`, 5,625 `ja`) |
-| Audio bundle size | 132,036,283 bytes (`~125.9 MiB`) |
+| Audio bundle size | 115,083,451 bytes (`~109.8 MiB`) |
 | Audio manifest | 15,991 clips (Spanish/Mexican/Japanese words + passages + legacy INTRO + 3,353 Spanish example sentences + 2,520 Japanese example sentences + 77 dialogue lines) |
 | `audioSrc` declarations in curriculum source | 2,500 vocabulary word options plus existing challenge clips |
 | `LISTEN` challenge definitions in curriculum source | 102 |
@@ -66,7 +66,7 @@ passages generated separately for Mexico). All new audio was generated on CUDA t
 `tools/g2p_fixes.make_pipeline()` and 32 kbps Opus by `duo-android/tools/audio/generate_audio.py`.
 Castilian plans: `spanish_vocab.tsv`, `spanish_passages.tsv`; Mexican plans: `spanish_mx.tsv`,
 `spanish_mx_changed.tsv`. Mexican audio uses `em_alex` with a new seseo + yeísmo G2P path
-(`mx_g2p`, covered by `tools/test_g2p_fixes.py`). Current bundle: 16,386 clips / 125.9 MiB;
+(`mx_g2p`, covered by `tools/test_g2p_fixes.py`). Current bundle: 16,386 clips / 109.8 MiB;
 manifest `audio_manifest.tsv` has 15,991 rows. Japanese example sentences add 2,520 attributed Tatoeba rows + `ja_example_*.ogg` clips (N5 748, N4 934, N3 838). `CurriculumAudioTest` validates manifest existence,
 SHA-256, declared text, generated vocabulary and passage coverage; `LatinAmericanSpanishMirrorTest`
 asserts mirrored vocabulary/passages use `es_mx`. The 24 legacy/manual INTRO cards missing audio were
@@ -174,7 +174,7 @@ exercise; a census/QA check verifies sentence coverage; no legacy out-of-scope I
 
 ### Gap 3 — Audio coverage is tiny and sentence-poor
 
-**Current:** 16,386 clips / 125.9 MiB across 21,332 challenges (Spanish/Mexican/Japanese words, passages, legacy/manual vocabulary, 3,353 Spanish example sentences, 2,520 Japanese example sentences, dialogues and B2/N3 extension content all carry audio); 618 challenge-level `audioSrc` declarations
+**Current:** 16,386 clips / 109.8 MiB across 21,332 challenges (Spanish/Mexican/Japanese words, passages, legacy/manual vocabulary, 3,353 Spanish example sentences, 2,520 Japanese example sentences, dialogues and B2/N3 extension content all carry audio); 618 challenge-level `audioSrc` declarations
 and 102 `LISTEN` definitions in the source curriculum. Most audio depends on device TTS.
 The Mexican course uses device `es-MX` TTS wherever text changed. Reading passages have no
 audio. There is no speaking/listening audio bed beyond individual challenges.

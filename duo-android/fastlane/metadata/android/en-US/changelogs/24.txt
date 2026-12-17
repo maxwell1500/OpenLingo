@@ -1,0 +1,3 @@
+- Re-encoded vocabulary, passage and dialogue audio to 24 kbps Opus: the bundled audio shrinks from ~126 MiB to ~110 MiB.
+- No curriculum, permission or app behaviour changes; audio clips and manifest hashes verified by tests.
+- Default bitrate for future audio generation is now 24 kbps.
