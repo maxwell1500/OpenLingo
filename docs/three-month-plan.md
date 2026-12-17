@@ -40,6 +40,10 @@ code review and an audit.
 - **F-Droid metadata**: changelogs under 500 characters; recipe `commit` is the
   full 40-character hash of the tagged release; `fastlane` metadata lives at
   the repo root (symlink to `duo-android/fastlane`).
+- **Update path before F-Droid**: while F-Droid inclusion is blocked by the
+  six-month policy, updates ship through GitHub Releases. Any in-app update
+  check must remain a browser hand-off to GitHub Releases (no `INTERNET`
+  permission) and show the installed version.
 
 ## 2. Workstreams (ranked)
 
@@ -134,15 +138,18 @@ regression test named in `docs/audit-2026-12-17.md`.
 | M1-CI | — | Run `check_spanish_content.py`, `check_japanese_content.py`, `test_g2p_fixes.py` in GitHub Actions | CI job green; failures fail the PR |
 | M1-DOCS | — | Refresh stale sections 2–4 of `docs/fluency-roadmap.md` to match current state | No pre-B2/N3 claims left; links to this plan |
 | M1-FDROID | — | Optionally send the appeal email; keep fork/branch | Appeal sent or explicitly deferred |
+| M1-GH-UPDATES | — | GitHub update path while F-Droid is unavailable: Settings shows the installed version and a "Check for updates on GitHub" button opening `https://github.com/maxwell1500/OpenLingo/releases/latest` in the browser (no `INTERNET` permission, same hand-off as content reports); document it in README/PRIVACY | Link opens releases/latest; version shown; unit test for the URL builder; copy updated |
 
 **Phase 1 progress (2026-12-17):** `M1-A1`–`M1-A15` implemented and verified
 (341 tests / 42 classes / 0 failures; `:app:lintDebug` 0 errors). `M1-DEPS`:
 Media3 1.11.1 and coroutines 1.11.0 merged in 3abd4244a; Compose BOM 2026.09.00
 closed (needs compileSdk 37, not targeted); stale npm PRs closed. `M1-CI`:
 Japanese content QA job added; Spanish QA and G2P test stay local (heavy ML/TTS
-stack). `M1-DOCS`: historical banner on roadmap §2–4. `v1.11.0` (code 23)
-released. Remaining Phase 1: `M1-A16` (deferred nice-to-have), `M1-A11Y`
-device/TalkBack pass, full Spanish QA in CI, F-Droid appeal.
+stack). `M1-DOCS`: historical banner on roadmap §2–4. `v1.11.0` (code 23) and
+`v1.11.1` (code 24, 24 kbps audio re-encode) released. Remaining Phase 1:
+`M1-A16` (deferred nice-to-have), `M1-A11Y` device/TalkBack pass, full Spanish
+QA in CI, F-Droid appeal, `M1-GH-UPDATES` (GitHub update path while F-Droid is
+unavailable).
 
 **Release:** `v1.11.0` at the end of week 1 (must-fix audit tickets);
 `v1.11.1` at the end of week 3 (should-fix + lean + quick wins).

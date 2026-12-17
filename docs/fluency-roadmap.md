@@ -41,6 +41,9 @@ N3 2,812 cumulative lemmas and 723 cumulative N3 kanji.
 - Pronunciation scoring is not available; speaking remains self-shadowed/self-assessed.
 - Native-speaker review is not a release gate by design; automated QA plus user reports are the quality loop.
 - A physical-device and TalkBack pass remain release-quality work.
+- No in-app update path while F-Droid inclusion is blocked: GitHub APK users
+  must re-download releases manually; add a browser hand-off "Check for updates
+  on GitHub" link (no `INTERNET` permission) and show the installed version.
 
 ### 1.4 Vocabulary/audio numbers checked for this roadmap
 
