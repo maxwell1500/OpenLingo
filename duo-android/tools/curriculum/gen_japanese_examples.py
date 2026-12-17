@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 REPO = ROOT.parent
 SCOPE = REPO / "docs/curriculum-scope"
 SCOPE_FILES = (("N5", "ja-n5.tsv"), ("N4", "ja-n4.tsv"), ("N3", "ja-n3.tsv"))
+ALIASES = SCOPE / "ja-kanji-aliases.tsv"
 CURRICULUM = ROOT / "app/src/main/java/com/openlingo/app/data/local/curriculum"
 HEADER = ["level", "lemma", "sentence_id", "contributor", "sentence", "audio_file"]
 PLAN_HEADER = ["lang", "voice", "text", "file"]
@@ -70,6 +71,22 @@ def read_scope() -> list[tuple[str, str]]:
                 if lemma:
                     rows.setdefault(lemma, level)
     return list(rows.items())
+
+
+def read_aliases() -> dict[str, list[str]]:
+    """Original kanji surfaces for kana-converted scope lemmas, when unambiguous."""
+    aliases: dict[str, list[str]] = defaultdict(list)
+    if not ALIASES.is_file():
+        return aliases
+    with ALIASES.open(encoding="utf-8", newline="") as stream:
+        reader = csv.DictReader(stream, delimiter="\t")
+        if reader.fieldnames != ["kana", "kanji"]:
+            raise SystemExit(f"bad alias header: {ALIASES}")
+        for row in reader:
+            kana, kanji = row["kana"].strip(), row["kanji"].strip()
+            if kana and kanji:
+                aliases[kana].append(kanji)
+    return aliases
 
 
 def read_authored_readings() -> dict[str, str]:
@@ -180,6 +197,87 @@ def select_examples(input_path: Path) -> tuple[list[dict[str, str]], list[str]]:
     return selected, missing
 
 
+def fill_missing(input_path: Path, missing: list[str]) -> dict[str, list[tuple[int, int, str, str, str]]]:
+    """Second pass for lemmas the lexical match missed: use the recovered kanji surface."""
+    if not missing:
+        return {}
+    try:
+        from fugashi import Tagger
+    except ImportError as exc:
+        raise SystemExit("Install fugashi and UniDic before generating examples") from exc
+
+    tagger = Tagger()
+    aliases = read_aliases()
+    targets = set(missing)
+    by_alias: dict[str, set[str]] = defaultdict(set)
+    exact_surface: dict[str, set[str]] = defaultdict(set)
+    by_phrase: dict[int, dict[tuple[str, ...], set[str]]] = defaultdict(lambda: defaultdict(set))
+    for lemma in missing:
+        for term in [lemma] + [value for value in aliases.get(lemma, []) if value and value != lemma]:
+            kana_only = all("ぁ" <= c <= "ゖ" or "ァ" <= c <= "ヶ" or c == "ー" for c in term)
+            if kana_only and len(norm(term)) < 2:
+                # Short kana headwords like どう/もう collapse under long-vowel
+                # folding; match their exact written surface instead.
+                if term == lemma and len(term) >= 2:
+                    exact_surface[term].add(lemma)
+                continue
+            by_alias[norm(term)].add(lemma)
+            tokens = list(tagger(term))
+            if len(tokens) == 1:
+                feature = tokens[0].feature
+                for value in (tokens[0].surface, getattr(feature, "lemma", None)):
+                    if value and value != "*":
+                        by_alias[norm(value.split("-")[0])].add(lemma)
+            if 1 < len(tokens) <= 6:
+                for values in (
+                    tuple(norm(token.surface) for token in tokens),
+                    tuple(norm((getattr(token.feature, "lemma", None) or token.surface).split("-")[0]) for token in tokens),
+                ):
+                    by_phrase[len(values)][values].add(lemma)
+
+    best: dict[str, list[tuple[int, int, str, str, str]]] = defaultdict(list)
+    with input_path.open(encoding="utf-8", newline="") as source:
+        for line in source:
+            fields = line.rstrip("\n").split("\t")
+            if len(fields) < 4:
+                continue
+            sentence_id, language, sentence, contributor = fields[:4]
+            sentence = sentence.strip()
+            if language != "jpn" or contributor in ("", r"\N") or not 8 <= len(sentence) <= 48:
+                continue
+            if "\t" in sentence or "|" in sentence or not JP_RE.search(sentence) or "\ufffd" in sentence:
+                continue
+            tokens = list(tagger(sentence))
+            surfaces: list[str] = []
+            lemmas: list[str] = []
+            matched: set[str] = set()
+            for token in tokens:
+                feature = token.feature
+                surfaces.append(norm(token.surface))
+                lemmas.append(norm((getattr(feature, "lemma", None) or token.surface).split("-")[0]))
+                matched.update(exact_surface.get(token.surface, ()))
+                for value in (token.surface, getattr(feature, "lemma", None), getattr(feature, "kana", None), getattr(feature, "pron", None)):
+                    if value and value != "*":
+                        matched.update(by_alias.get(norm(value.split("-")[0]), ()))
+            for size, phrases in by_phrase.items():
+                for start in range(len(tokens) - size + 1):
+                    matched.update(phrases.get(tuple(surfaces[start:start + size]), ()))
+                    matched.update(phrases.get(tuple(lemmas[start:start + size]), ()))
+            matched &= targets
+            if not matched:
+                continue
+            score = abs(len(sentence) - 20) + (5 if re.search(r"[A-Za-z]", sentence) else 0)
+            for lemma in matched:
+                choices = best[lemma]
+                choice = (score, len(sentence), sentence, sentence_id, contributor)
+                if choice in choices:
+                    continue
+                choices.append(choice)
+                choices.sort()
+                del choices[3:]
+    return dict(best)
+
+
 def write_tsv(path: Path, header: list[str], rows: list[list[str]], force: bool) -> None:
     if path.exists() and not force:
         raise SystemExit(f"refusing to overwrite {path}; pass --force")
@@ -199,13 +297,32 @@ def main() -> int:
     parser.add_argument("--plan", type=Path, default=ROOT / "tools/audio/japanese_examples.tsv")
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
+    words = read_scope()
     selected, missing = select_examples(args.input)
+    filled = fill_missing(args.input, missing)
+    if filled:
+        scope_index = {lemma: index for index, (lemma, _) in enumerate(words)}
+        level_by_lemma = dict(words)
+        for lemma, choices in filled.items():
+            _, _, sentence, sentence_id, contributor = choices[0]
+            selected.append({
+                "level": level_by_lemma[lemma],
+                "lemma": lemma,
+                "sentence_id": sentence_id,
+                "contributor": contributor,
+                "sentence": sentence,
+                "audio_file": f"ja_example_{scope_index[lemma]}.ogg",
+            })
+        selected.sort(key=lambda row: scope_index[row["lemma"]])
+        remaining = [lemma for lemma in missing if lemma not in filled]
+    else:
+        remaining = missing
     write_tsv(args.output, HEADER, [[row[key] for key in HEADER] for row in selected], args.force)
     write_tsv(args.plan, PLAN_HEADER, [["ja", "jf_alpha", row["sentence"], row["audio_file"]] for row in selected], args.force)
-    print(f"Selected {len(selected):,}/{len(read_scope()):,} examples ({len(missing):,} unmatched)")
+    print(f"Selected {len(selected):,}/{len(words):,} examples ({len(remaining):,} unmatched; {len(filled):,} filled via kanji alias)")
     print(f"Scope file: {args.output}\nAudio plan: {args.plan}")
-    if missing:
-        print("Unmatched lemmas:", " | ".join(missing))
+    if remaining:
+        print("Unmatched lemmas:", " | ".join(remaining))
     return 0
 
 

@@ -1,18 +1,18 @@
 # Bundled audio budget and distribution decision
 
-Status: **v1.12.1 (versionCode 26)**; signed APK `OpenLingo-1.12.1.apk` is 120,634,568 bytes (~115.0 MiB), SHA-256 `159207e7768ba3363d385562ad455a7fb7fb06180eb0689a22b27449710ab6f4`.
+Status: **v1.13.0 (versionCode 27)**; signed APK `OpenLingo-1.13.0.apk` is 122,945,640 bytes (~117.3 MiB), SHA-256 `14ba99c8f249059f14f32dc32f4075fb61888b1fca070604d65be4859f815514`.
 
 ## Current bundle
 
 | Metric | Value |
 |---|---:|
-| Audio clips on disk | 16,386 |
-| Audio asset bytes | 115,083,451 (~109.8 MiB) |
+| Audio clips on disk | 16,599 |
+| Audio asset bytes | 117,355,290 (~111.9 MiB) |
 | Clip directories | `es` 7,316 · `es_mx` 3,445 · `ja` 5,625 |
-| Manifest rows (`tools/audio/audio_manifest.tsv`) | 15,991 |
-| Japanese example clips (`ja_example_*.ogg`) | 2,520 (24 kbps Opus) |
+| Manifest rows (`tools/audio/audio_manifest.tsv`) | 16,204 |
+| Japanese example clips (`ja_example_*.ogg`) | 2,733 (24 kbps Opus) |
 | Manifest hashes | SHA-256 per clip; checked by `CurriculumAudioTest` |
-| Signed release APK | 120,634,568 bytes (~115.0 MiB) |
+| Signed release APK | 122,945,640 bytes (~117.3 MiB) |
 
 Core speech is pre-rendered Kokoro-82M audio encoded as mono Opus (32 kbps for
 vocabulary/passages, 24 kbps for example sentences). The app has no `INTERNET`
@@ -21,7 +21,7 @@ the privacy contract; device TTS is only a fallback for clips that are absent.
 
 ## Decision
 
-Accept the offline bundle at roughly 110 MiB of audio for v1.12.0. The release
+Accept the offline bundle at roughly 112 MiB of audio for v1.13.0. The release
 APK remains a single signed APK with bundled assets. Do not add a network
 download path. If the APK grows beyond about 150 MB, reduce encode bitrate or
 tier optional/extra content rather than silently dropping required coverage.
@@ -71,4 +71,6 @@ rows were refreshed, and `tools/audio/generate_audio.py` now defaults to
 (−16,952,832 bytes, −16.2 MiB); total assets fell 132,036,283 → 115,083,451.
 `CurriculumAudioTest` passes on the refreshed manifest. Duplicate-text dedupe
 (472 groups, ~5.9 MiB) was **not** executed; it needs reference aliasing in the
-curriculum/audio plans and can be revisited if size becomes tight.
+curriculum/audio plans and can be revisited if size becomes tight. After the
+Phase 3 Japanese example fill (+213 clips): 16,599 clips / 117,355,290 bytes,
+manifest 16,204 rows.

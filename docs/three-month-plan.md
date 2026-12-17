@@ -10,12 +10,12 @@ code review and an audit.
 
 | Item | Value at 2026-12-17 |
 |---|---|
-| Latest release | `v1.12.1` (versionCode 26), signed APK 120,634,568 bytes (~115.0 MiB), SHA-256 `159207e7768ba3363d385562ad455a7fb7fb06180eb0689a22b27449710ab6f4` |
+| Latest release | `v1.13.0` (versionCode 27), signed APK 122,945,640 bytes (~117.3 MiB), SHA-256 `14ba99c8f249059f14f32dc32f4075fb61888b1fca070604d65be4859f815514` |
 | Tests / lint | 343 tests / 43 classes / 0 failures; `:app:lintDebug` 0 errors |
 | Corpus | 66 units / 1,487 lessons / 21,332 challenges (21,232 on lesson paths) / 245 passages |
 | Spanish | A1–B1 contract met; B2 3,373 / 3,350 lemmas, 10 / 10 passages; scope lists A1 803 / A2 2,353 / B1 2,974 / B2 3,374; 3,353 example sentences |
-| Japanese | N5–N4 contract met; N3 2,812 / 2,800 cumulative lemmas, 12 / 12 passages, 723 kanji; scope lists N5 826 / N4 1,972 / N3 2,812; 2,520 example sentences (292 words fall back to word clips) |
-| Audio | 16,386 clips, 115,083,451 bytes (~109.8 MiB), manifest 15,991 rows; soft APK cap ~150 MB |
+| Japanese | N5–N4 contract met; N3 2,812 / 2,800 cumulative lemmas, 12 / 12 passages, 723 kanji; scope lists N5 826 / N4 1,972 / N3 2,812; 2,733 example sentences (79 words fall back to word clips) |
+| Audio | 16,599 clips, 117,355,290 bytes (~111.9 MiB), manifest 16,204 rows; soft APK cap ~150 MB |
 | Permissions | `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`, `POST_NOTIFICATIONS`, `VIBRATE`, `RECORD_AUDIO`; **no `INTERNET`** |
 | F-Droid | Recipe lint-clean; MR [!62695](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/62695) opened 2026-12-17, closed same day on the six-month public-maintenance policy (source public since 2026-09-15). Fork `maxwell1500-group/open-lingo`, branch `com.openlingo.app` kept. Appeal draft at `../fdroiddata/APPEAL.md`; policy lists a "proven to have some users" exception. |
 | User evidence | 17 tagged releases, 187 APK downloads, 5 stars, 0 issues/forks, 172 commits since 2026-09-15 |
@@ -146,8 +146,9 @@ Media3 1.11.1 and coroutines 1.11.0 merged in 3abd4244a; Compose BOM 2026.09.00
 closed (needs compileSdk 37, not targeted); stale npm PRs closed. `M1-CI`:
 Japanese content QA job added; Spanish QA and G2P test stay local (heavy ML/TTS
 stack). `M1-DOCS`: historical banner on roadmap §2–4. `v1.11.0` (code 23), `v1.11.1` (code 24, 24 kbps audio re-encode), `v1.12.0`
-(code 25, GitHub update link + version label) and `v1.12.1` (code 26, top-bar
-settings gear fix) released. Remaining Phase 1:
+(code 25, GitHub update link + version label), `v1.12.1` (code 26, top-bar
+settings gear fix) and `v1.13.0` (code 27, +213 Japanese example sentences)
+released. Remaining Phase 1:
 `M1-A16` (deferred nice-to-have), `M1-A11Y` device/TalkBack pass, full Spanish
 QA in CI, F-Droid appeal. `M1-GH-UPDATES`: implemented — Settings shows the
 installed version and opens the GitHub Releases latest page in the browser (no
@@ -188,6 +189,15 @@ of audio pipeline and storage.
 |---|---|---|
 | M3-ES-B2 | Spanish B2 stretch: scope lists to ~4,500–5,000 cumulative lemmas; new units/passages; `targets.tsv` update | Census gates pass; `check_spanish_content.py` clean; examples + audio generated; docs updated |
 | M3-JA-EX | Fill the 292 Japanese words without example sentences (to 100% coverage) with Tatoeba attribution + audio | `JapaneseExampleSentenceTest` green; audio manifest covers new clips |
+
+**Phase 3 progress (2026-12-17):** `M3-JA-EX` filled 213 of 292 words
+(2,520 → 2,733 / 2,812) via recovered kanji aliases in
+`docs/curriculum-scope/ja-kanji-aliases.tsv` plus exact-surface matching for
+short kana adverbs; 213 new 24 kbps clips generated (manifest 16,204 rows,
+audio 117,355,290 bytes). The remaining 79 have no attributable Tatoeba
+sentence (35 lack an unambiguous kanji alias, 46 alias words appear only in
+contributor-less or absent sentences) and keep the word-clip fallback.
+Remaining Phase 3: Spanish B2 stretch, N3 growth/N2 scope, more dialogues.
 | M3-JA-N3 | Grow N3 toward ~3,200–3,500 lemmas with passages and kanji-scope audit | `check_japanese_content.py` clean; 0 out-of-scope kanji; passages count met |
 | M3-JA-N2 | Scope N2 foundation: new `targets.tsv` row, baseline list, first passages/units | Contract documented and enforced by census (targets may be staged) |
 | M3-DIALOG | More graded dialogues and listening items at B1/B2 and N4/N3 | Playback tests; dialogues covered by existing screens; QA clean |

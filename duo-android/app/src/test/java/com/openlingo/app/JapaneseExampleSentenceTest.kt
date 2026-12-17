@@ -16,7 +16,7 @@ class JapaneseExampleSentenceTest {
         val asset = File("src/main/assets/curriculum/japanese-examples.tsv").readBytes()
         assertArrayEquals("runtime examples must match the attributed source file", source, asset)
         val examples = JapaneseExampleSentences.read(asset.inputStream().reader(Charsets.UTF_8))
-        assertEquals(2520, examples.size)
+        assertEquals(2733, examples.size)
 
         val japanese = Corpus.allPayloads.filter { it.unit.courseId == 2 }
         val optionsByChallenge = japanese.flatMap { it.options }.groupBy { it.challengeId }

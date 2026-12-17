@@ -2,7 +2,7 @@ OpenLingo is a 100% free, privacy-first, open-source language learning client fo
 
 Key Features:
 • 100% Free & Open-Source: zero ads, zero tracking, no subscriptions, no in-app purchases.
-• Full Offline Mode: every unit, lesson and word plays from your device — no internet connection, no INTERNET permission. Core speech is pre-rendered Kokoro-82M audio bundled in the app (including 2,520 Japanese example sentences); a device TTS fallback exists for missing clips. Content is validated by automated curriculum, audio and Japanese/Spanish QA checks, not by a native-speaker audit; user-reported language corrections are fixed in updates.
+• Full Offline Mode: every unit, lesson and word plays from your device — no internet connection, no INTERNET permission. Core speech is pre-rendered Kokoro-82M audio bundled in the app (including 2,733 Japanese example sentences); a device TTS fallback exists for missing clips. Content is validated by automated curriculum, audio and Japanese/Spanish QA checks, not by a native-speaker audit; user-reported language corrections are fixed in updates.
 • Grammar Rule Cards: a challenge can carry a short rule, shown alongside it and repeated in wrong-answer feedback.
 • Error-Specific Hints: the app knows which grammar error the option you picked encodes, names it, then gives the rule and the form that fits.
 • Typed Production: Verb Conjugation asks for the right form from a paradigm; Fill in the Blank has you type the missing word. Grading forgives a missing Spanish accent and a full-width Japanese character, not wrong word order.

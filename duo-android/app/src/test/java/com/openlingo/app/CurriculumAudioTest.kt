@@ -181,7 +181,7 @@ class CurriculumAudioTest {
         assertTrue("manifest should cover vocabulary, passages, Mexican, example, Japanese example and dialogue audio: ${rows.size}", rows.size >= 15991)
         assertTrue(
             "every attributed Japanese example must have a bundled clip",
-            rows.count { it.lang == "ja" && it.file.startsWith("ja_example_") } >= 2520,
+            rows.count { it.lang == "ja" && it.file.startsWith("ja_example_") } >= 2733,
         )
         assertEquals(
             "duplicate manifest entries",
