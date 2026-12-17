@@ -1,0 +1,3 @@
+- Settings now shows the installed version and has a "Check for updates on GitHub" button that opens the public Releases page in your browser.
+- Manual update path while F-Droid inclusion is pending; the app still has no INTERNET permission.
+- No curriculum, audio or permission changes.

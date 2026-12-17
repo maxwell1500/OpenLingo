@@ -10,7 +10,7 @@ code review and an audit.
 
 | Item | Value at 2026-12-17 |
 |---|---|
-| Latest release | `v1.11.1` (versionCode 24), signed APK 120,634,568 bytes (~115.0 MiB), SHA-256 `a246b40276607eedff8e3c5534e8ffd64b0f5b2322d931bd68fe6824c29c343b` |
+| Latest release | `v1.12.0` (versionCode 25), signed APK 120,634,568 bytes (~115.0 MiB), SHA-256 `e09d02040c7a49136d1db8de5814286927b72496438bf6da5b388b8aaca6d7b3` |
 | Tests / lint | 343 tests / 43 classes / 0 failures; `:app:lintDebug` 0 errors |
 | Corpus | 66 units / 1,487 lessons / 21,332 challenges (21,232 on lesson paths) / 245 passages |
 | Spanish | A1–B1 contract met; B2 3,373 / 3,350 lemmas, 10 / 10 passages; scope lists A1 803 / A2 2,353 / B1 2,974 / B2 3,374; 3,353 example sentences |
@@ -145,8 +145,8 @@ regression test named in `docs/audit-2026-12-17.md`.
 Media3 1.11.1 and coroutines 1.11.0 merged in 3abd4244a; Compose BOM 2026.09.00
 closed (needs compileSdk 37, not targeted); stale npm PRs closed. `M1-CI`:
 Japanese content QA job added; Spanish QA and G2P test stay local (heavy ML/TTS
-stack). `M1-DOCS`: historical banner on roadmap §2–4. `v1.11.0` (code 23) and
-`v1.11.1` (code 24, 24 kbps audio re-encode) released. Remaining Phase 1:
+stack). `M1-DOCS`: historical banner on roadmap §2–4. `v1.11.0` (code 23), `v1.11.1` (code 24, 24 kbps audio re-encode) and
+`v1.12.0` (code 25, GitHub update link + version label) released. Remaining Phase 1:
 `M1-A16` (deferred nice-to-have), `M1-A11Y` device/TalkBack pass, full Spanish
 QA in CI, F-Droid appeal. `M1-GH-UPDATES`: implemented — Settings shows the
 installed version and opens the GitHub Releases latest page in the browser (no
