@@ -131,6 +131,10 @@ Fluency needs four skills trained together:
 
 ## 2. Gap analysis (ranked)
 
+> **Historical (2026-12-17):** this section records the gap analysis that drove
+> the 1.7–1.10 work and is kept for context. Current status and remaining gaps
+> are in §1.3, `docs/language-quality-plan.md` and `docs/three-month-plan.md`.
+
 ### Gap 1 — Japanese N5/N4 is unfinished
 
 **Current:** N5/N4 scope lists, taught vocabulary, kanji surfaces (out-of-scope converted to kana), graded passages and the Japanese QA script all ship and pass (`check_japanese_content.py`).

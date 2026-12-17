@@ -82,3 +82,23 @@ jobs:
         with:
           name: openlingo-debug-apk
           path: duo-android/app/build/outputs/apk/debug/app-debug.apk
+
+  content-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Japanese tokenizer
+        run: python3 -m pip install fugashi unidic-lite
+
+      - name: Run Japanese content QA
+        working-directory: duo-android
+        # Scope TSVs, N5/N4/N3 kanji, UniDic readings, examples and passages.
+        # Spanish QA and the Kokoro G2P test need the heavy ML/TTS stack locally.
+        run: python tools/curriculum/check_japanese_content.py
