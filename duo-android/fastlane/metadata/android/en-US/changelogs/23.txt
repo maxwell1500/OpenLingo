@@ -1,0 +1,7 @@
+- Fixed streak not increasing on consecutive days and quest XP at midnight.
+- Fixed crash on older Android after many completed challenges.
+- Japanese answers now distinguish dakuten (が vs か).
+- B2/N3 checkpoints cover all units; placement unlock cannot double-award XP.
+- Daily reminder respects notification permission and the off switch.
+- Backup validation, INTRO/LISTEN double-taps, TTS readiness and performance fixes.
+- Privacy copy and dependency bumps (Media3, coroutines).

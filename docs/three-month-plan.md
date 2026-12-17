@@ -10,7 +10,7 @@ code review and an audit.
 
 | Item | Value at 2026-12-17 |
 |---|---|
-| Latest release | `v1.10.1` (versionCode 22), signed APK 137,522,180 bytes (~131.2 MiB), SHA-256 `b20c012748760870e933fb6942524b71488c09b8ff11f7d1802224abe5b154be` |
+| Latest release | `v1.11.0` (versionCode 23), signed APK 137,587,736 bytes (~131.2 MiB), SHA-256 `1b60b395eef0b2a0e8698cd550edefcfe55933465efc34c028b52d395ab5d089` |
 | Tests / lint | 341 tests / 42 classes / 0 failures; `:app:lintDebug` 0 errors |
 | Corpus | 66 units / 1,487 lessons / 21,332 challenges (21,232 on lesson paths) / 245 passages |
 | Spanish | A1–B1 contract met; B2 3,373 / 3,350 lemmas, 10 / 10 passages; scope lists A1 803 / A2 2,353 / B1 2,974 / B2 3,374; 3,353 example sentences |
@@ -135,12 +135,14 @@ regression test named in `docs/audit-2026-12-17.md`.
 | M1-DOCS | — | Refresh stale sections 2–4 of `docs/fluency-roadmap.md` to match current state | No pre-B2/N3 claims left; links to this plan |
 | M1-FDROID | — | Optionally send the appeal email; keep fork/branch | Appeal sent or explicitly deferred |
 
-**Phase 1 progress (2026-12-17):** `M1-A1`–`M1-A15` are implemented and
-verified (`:app:testDebugUnitTest --rerun-tasks`: 341 tests / 42 classes / 0
-failures; `:app:lintDebug` 0 errors). `M1-A16` (MainViewModel split) is
-deferred as a nice-to-have. Remaining Phase 1 work: `M1-A11Y` (device/TalkBack
-pass), `M1-DEPS`/`M1-DEPS-2`, `M1-CI`, `M1-DOCS`, `M1-FDROID`, and the
-`v1.11.0`/`v1.11.1` releases.
+**Phase 1 progress (2026-12-17):** `M1-A1`–`M1-A15` implemented and verified
+(341 tests / 42 classes / 0 failures; `:app:lintDebug` 0 errors). `M1-DEPS`:
+Media3 1.11.1 and coroutines 1.11.0 merged in 3abd4244a; Compose BOM 2026.09.00
+closed (needs compileSdk 37, not targeted); stale npm PRs closed. `M1-CI`:
+Japanese content QA job added; Spanish QA and G2P test stay local (heavy ML/TTS
+stack). `M1-DOCS`: historical banner on roadmap §2–4. `v1.11.0` (code 23)
+released. Remaining Phase 1: `M1-A16` (deferred nice-to-have), `M1-A11Y`
+device/TalkBack pass, full Spanish QA in CI, F-Droid appeal.
 
 **Release:** `v1.11.0` at the end of week 1 (must-fix audit tickets);
 `v1.11.1` at the end of week 3 (should-fix + lean + quick wins).

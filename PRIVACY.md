@@ -1,7 +1,7 @@
 # Privacy Policy — OpenLingo
 
 **Last updated: 16 December 2026**
-**Applies to: OpenLingo for Android (`com.openlingo.app`), version 1.10.1 and later**
+**Applies to: OpenLingo for Android (`com.openlingo.app`), version 1.11.0 and later**
 
 OpenLingo is a free, open-source (MIT) language-learning app for Castilian Spanish (Spain; CEFR A1–B2 foundation), Latin American Spanish (Mexico) and Japanese (standard Tokyo; JLPT N5–N3 foundation). Its mascot is a capybara named OpenLingo, who is chill, offline, and does not phone home.
 

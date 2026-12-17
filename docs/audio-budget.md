@@ -1,6 +1,6 @@
 # Bundled audio budget and distribution decision
 
-Status: **v1.10.1 (versionCode 22)**; signed APK `OpenLingo-1.10.1.apk` is 137,522,180 bytes (~131.2 MiB), SHA-256 `b20c012748760870e933fb6942524b71488c09b8ff11f7d1802224abe5b154be`.
+Status: **v1.11.0 (versionCode 23)**; signed APK `OpenLingo-1.11.0.apk` is 137,587,736 bytes (~131.2 MiB), SHA-256 `1b60b395eef0b2a0e8698cd550edefcfe55933465efc34c028b52d395ab5d089`.
 
 ## Current bundle
 
@@ -12,7 +12,7 @@ Status: **v1.10.1 (versionCode 22)**; signed APK `OpenLingo-1.10.1.apk` is 137,5
 | Manifest rows (`tools/audio/audio_manifest.tsv`) | 15,991 |
 | Japanese example clips (`ja_example_*.ogg`) | 2,520 (24 kbps Opus) |
 | Manifest hashes | SHA-256 per clip; checked by `CurriculumAudioTest` |
-| Signed release APK | 137,522,180 bytes (~131.2 MiB) |
+| Signed release APK | 137,587,736 bytes (~131.2 MiB) |
 
 Core speech is pre-rendered Kokoro-82M audio encoded as mono Opus (32 kbps for
 vocabulary/passages, 24 kbps for example sentences). The app has no `INTERNET`
@@ -21,7 +21,7 @@ the privacy contract; device TTS is only a fallback for clips that are absent.
 
 ## Decision
 
-Accept the offline bundle at roughly 126 MiB of audio for v1.10.1. The release
+Accept the offline bundle at roughly 126 MiB of audio for v1.11.0. The release
 APK remains a single signed APK with bundled assets. Do not add a network
 download path. If the APK grows beyond about 150 MB, reduce encode bitrate or
 tier optional/extra content rather than silently dropping required coverage.
