@@ -194,6 +194,7 @@ This is the portability mechanism that replaces any server-side sync.
 | `docs/curriculum-scope/` | Level targets (lemmas, kanji, passages), kanji scope lists and the census baseline contract | **Active build contract** (Phase 1) |
 | `docs/fluency-roadmap.md` | Gap analysis toward fluency, words/audio plan, tickets and release gates | **Active roadmap** |
 | `docs/three-month-plan.md` | Dec 2026 – Mar 2027 multiphase plan with code-review and audit checkpoints | **Active plan** |
+| `docs/audit-2026-12-17.md` | Baseline whole-repo audit, findings `F1`–`F16` and ticket map | **Baseline audit** |
 
 ### Handoff checklist
 

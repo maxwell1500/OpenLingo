@@ -20,6 +20,7 @@ code review and an audit.
 | F-Droid | Recipe lint-clean; MR [!62695](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/62695) opened 2026-12-17, closed same day on the six-month public-maintenance policy (source public since 2026-09-15). Fork `maxwell1500-group/open-lingo`, branch `com.openlingo.app` kept. Appeal draft at `../fdroiddata/APPEAL.md`; policy lists a "proven to have some users" exception. |
 | User evidence | 17 tagged releases, 187 APK downloads, 5 stars, 0 issues/forks, 172 commits since 2026-09-15 |
 | Open maintenance debt | 5 Android Dependabot PRs (Compose BOM, Media3 ×2, coroutines ×2); 5 stale npm Dependabot PRs from the removed web app |
+| Baseline audit (2026-12-17) | 16 findings in `docs/audit-2026-12-17.md`: 6 must fix, 7 should fix, 3 nice to have; all scheduled in Phase 1 as `M1-A1`–`M1-A16` |
 
 ### Non-negotiable constraints
 
@@ -54,41 +55,96 @@ code review and an audit.
 5. **W5 — F-Droid & distribution**: appeal/exception decision, release cadence,
    resubmission on 2027-03-15, optional self-hosted F-Droid repo.
 
+### 2.1 Baseline audit findings (2026-12-17)
+
+The whole-repo audit (`docs/audit-2026-12-17.md`) produced 16 findings. Every
+one is scheduled in Phase 1; a finding is done only when its regression test
+exists and the Phase 1 close-out audit confirms it.
+
+| # | Severity | Finding | Ticket |
+|---|---|---|---|
+| F1 | Must fix | `unlockedWords` passes every completed challenge ID into one SQL `IN` query → `SQLiteException` after ~1,000 completions on Android 8–11 | M1-A1 |
+| F2 | Must fix | Streak counter never rises on consecutive days (and survives skipping practice if the app is opened) because `refreshDailyState` advances `lastActiveDate` | M1-A2 |
+| F3 | Must fix | Japanese typed answers ignore dakuten: `WritingPractice.normalize` strips `が` → `か` (review, dictation, writing practice, level checks) | M1-A3 |
+| F4 | Must fix | B2/N3 checkpoints omit extension units (54–55 / 52–53), so half the level is never sampled | M1-A4 |
+| F5 | Must fix | Placement fast-forward can run twice on double-tap, awarding points twice | M1-A5 |
+| F6 | Must fix | Back while an answer saves lets the stale grading coroutine reopen the abandoned exercise | M1-A6 |
+| F7 | Should fix | Daily reminder defaults ON without `POST_NOTIFICATIONS` and is re-scheduled on boot/launch even when off | M1-A7 |
+| F8 | Should fix | Backup import accepts impossible counters/XP (`correct > attempts`, non-positive totals, negative XP) | M1-A8 |
+| F9 | Should fix | Double-tap skips consecutive INTRO cards and LISTEN cards; the INTRO `FeedbackState.Intro` path is unused by the UI | M1-A9 |
+| F10 | Should fix | Resume ticket restarts a live lesson when the Activity is recreated (uiMode/fontScale/locale change) | M1-A10 |
+| F11 | Should fix | `PRIVACY.md` still describes hearts and a reset that wipes preferences; export is described as a file but shares text | M1-A11 |
+| F12 | Should fix | Course challenges loaded three times at startup; all met words reloaded on every answer | M1-A12 |
+| F13 | Should fix | TTS readiness not awaited (`ttsReady` unused); `playVoice`/`speakText` default language `"ja"` | M1-A13 |
+| F14 | Nice to have | Nine seed functions repeat the same insert loop | M1-A14 |
+| F15 | Nice to have | Dead/duplicated constants and branches (`MainViewModel` thresholds, `currentBand`, duplicate early return, stale comment) | M1-A15 |
+| F16 | Nice to have | `MainViewModel` (1,476 lines) mixes navigation, grading, audio, settings, backups and widget jobs | M1-A16 |
+
 ## 3. Multiphase plan
 
 Total: 13 weeks (2026-12-21 → 2027-03-21). Releases every 1–2 weeks; each
 release bumps `versionCode`/`versionName`, adds a changelog under 500 chars,
 updates the F-Droid recipe commit, and syncs docs.
 
+- Phase 1: weeks 1–3 — audit remediation + quick wins
+- Phase 2: weeks 4–5 — audio budget pass
+- Phase 3: weeks 6–9 — content depth
+- Phase 4: weeks 10–12 — assessment & skills
+- Phase 5: week 13 — release hardening + F-Droid resubmission
+
 ### Phase 0 — Baseline (half day)
 
 - Confirm clean tree, run full suite + lint, record baseline numbers.
 - Open tracking issue(s) per workstream on GitHub (labels `a11y`, `deps`,
-  `content`, `assessment`, `fdroid`).
+  `content`, `assessment`, `fdroid`) plus one issue per must-fix audit finding
+  (`F1`–`F6`, label `audit`).
+- Read `docs/audit-2026-12-17.md` and confirm the ticket map (Section 2.1).
 - Decide whether to send the F-Droid appeal now (`../fdroiddata/APPEAL.md`).
 
 Exit gate: baseline test/lint/corpus numbers recorded; no unrelated changes.
 
-### Phase 1 — Quick wins (weeks 1–2)
+### Phase 1 — Audit remediation + quick wins (weeks 1–3)
 
-| ID | Task | Files / areas | Exit criteria |
+Audit tickets run first: must-fix bugs in week 1, should-fix in week 2, and the
+refactor/lean tickets plus quick wins by week 3. Each fix ships with the
+regression test named in `docs/audit-2026-12-17.md`.
+
+| ID | Audit # | Task | Exit criteria |
 |---|---|---|---|
-| M1-A11Y | Physical-device smoke + TalkBack walkthrough of map, lesson, practice, settings, checkpoint, dialogue, FSRS | `duo-android/app/src/main/java/.../ui/**`, res | Findings logged and fixed; TalkBack can complete one full lesson; screenshots/notes in `docs/` |
-| M1-A11Y-2 | Content descriptions, touch targets, font-scale check (large text), contrast check | `res/values/strings.xml`, Compose screens | Lint clean; TalkBack labels non-empty; no clipped text at 200% font |
-| M1-DEPS | Merge open Android Dependabot PRs (Compose BOM, Media3 common/ExoPlayer, coroutines/test) | `duo-android/gradle/libs.versions.toml`, `app/build.gradle.kts` | Tests + lint green; APK builds; no API breaks |
-| M1-DEPS-2 | Close stale npm Dependabot PRs (web app removed) | GitHub UI/`gh` | 0 open npm PRs; `dependabot.yml` still gradle-only |
-| M1-CI | Run `check_spanish_content.py`, `check_japanese_content.py`, `test_g2p_fixes.py` in GitHub Actions | `.github/workflows/android.yml` | CI job green; failures fail the PR |
-| M1-DOCS | Refresh stale sections 2–4 of `docs/fluency-roadmap.md` to match current state | `docs/fluency-roadmap.md` | No pre-B2/N3 claims left; links to this plan |
-| M1-FDROID | Optionally send the appeal email; keep fork/branch | `../fdroiddata/APPEAL.md` | Appeal sent or explicitly deferred |
+| M1-A1 | F1 | Chunk/join the completed-challenge query (≤500 IDs per query or join `challenge_progress`) in `getChallengesWithOptionsByIds` and `loadOptionsByChallenge` | Test with 1,500 completed IDs passes; Practice tab loads |
+| M1-A2 | F2 | Stop `refreshDailyState` advancing `lastActiveDate`; key `getTodayXp` on the clock; make streak increment/break work | Tests: two consecutive answering days → 2; opening without answering changes nothing |
+| M1-A3 | F3 | Restrict combining-mark stripping in `WritingPractice.normalize` to Latin bases (match `AnswerGrader`) | Test: `がっこう` rejects `かっこう`; `café` still accepts `cafe` |
+| M1-A4 | F4 | Add units 54–55 to B2 and 52–53 to N3 in `SessionLogic.getUnitIdsForLevel` | Test: every unit at a band is covered by the band's unit list (incl. 1000 offset) |
+| M1-A5 | F5 | Switch placement result screen synchronously and guard `applyPlacementScore`; make `completeChallengesUpToUnit` transactional and award only new completions | Double-invoke test awards points once |
+| M1-A6 | F6 | Guard `checkAnswer` screen write by current screen/ID and cancel grading job in `exitExercise` | Test: exit during delayed answer stays on map |
+| M1-A7 | F7 | Reminder default/permission-aware; check pref+permission before scheduling in Application, boot receiver and receiver reschedule | Disabled reminder leaves no alarm; enabling requests permission |
+| M1-A8 | F8 | Per-row backup validation (counters, totals, XP, points cap) | Rejection tests for impossible stats/checkpoints/XP |
+| M1-A9 | F9 | Route INTRO button through `checkAnswer`; pass current challenge ID to continue/skip and ignore stale IDs | Double-tap tests skip zero cards |
+| M1-A10 | F10 | Resume once per ViewModel (`init` or map-only guard); test Activity-composition re-entry | Recreated composition does not restart a live lesson |
+| M1-A11 | F11 | Correct `PRIVACY.md` (hearts, reset semantics, export wording) and README/store copy to match `ACTION_SEND` text export; add `CreateDocument` only if copy stays "file" | Docs/code match; no hearts or reset-preference claims |
+| M1-A12 | F12 | Share one course `StateFlow` for rule texts, drill counts and unit vocabulary; incremental unlocked-word update | One full-course query per map load; per-answer work bounded |
+| M1-A13 | F13 | Use `ttsReady` with a queued first utterance; make language required or device default | Unit/behaviour check; no silent first fallback |
+| M1-A14 | F14 | Fold the nine seed functions into one unit-payload helper and one lesson-payload helper | Line count drops; seed order unchanged; census tests pass |
+| M1-A15 | F15 | Delete unused constants, dead branch, duplicate early return; fix stale comment | Tests + lint green |
+| M1-A16 | F16 | Split exercise session/grading state out of `MainViewModel` (like `SessionLogic`) | Session tests green; ViewModel delegates; no behaviour change |
+| M1-A11Y | — | Physical-device smoke + TalkBack walkthrough of map, lesson, practice, settings, checkpoint, dialogue, FSRS | Findings logged and fixed; TalkBack can complete one full lesson; screenshots/notes in `docs/` |
+| M1-A11Y-2 | — | Content descriptions, touch targets, font-scale check (large text), contrast check | Lint clean; TalkBack labels non-empty; no clipped text at 200% font |
+| M1-DEPS | — | Merge open Android Dependabot PRs (Compose BOM, Media3 common/ExoPlayer, coroutines/test) | Tests + lint green; APK builds; no API breaks |
+| M1-DEPS-2 | — | Close stale npm Dependabot PRs (web app removed) | 0 open npm PRs; `dependabot.yml` still gradle-only |
+| M1-CI | — | Run `check_spanish_content.py`, `check_japanese_content.py`, `test_g2p_fixes.py` in GitHub Actions | CI job green; failures fail the PR |
+| M1-DOCS | — | Refresh stale sections 2–4 of `docs/fluency-roadmap.md` to match current state | No pre-B2/N3 claims left; links to this plan |
+| M1-FDROID | — | Optionally send the appeal email; keep fork/branch | Appeal sent or explicitly deferred |
 
-**Release:** `v1.11.0` if any user-visible change, else `v1.10.2`.
-**Exit gates**: 327+ tests / 0 failures, lint 0 errors, QA scripts green in CI,
-release installed over previous version on emulator.
-**Review**: `/ponytail-review` on the phase diff. **Audit**: `/ponytail-audit`
-(scoped to app code + CI) at phase end; findings fixed or filed before the
-next phase.
+**Release:** `v1.11.0` at the end of week 1 (must-fix audit tickets);
+`v1.11.1` at the end of week 3 (should-fix + lean + quick wins).
+**Exit gates**: 327+ tests / 0 failures (plus new regression tests), lint 0
+errors, QA scripts green in CI, release installed over previous version on
+emulator, all 16 audit findings fixed or explicitly deferred.
+**Review**: `/ponytail-review` on the phase diff and per audit ticket.
+**Audit**: `/ponytail-audit` (scoped to app code + CI) at phase end; confirm
+F1–F16 closed or listed with reasons before Phase 2.
 
-### Phase 2 — Audio budget pass (weeks 3–4)
+### Phase 2 — Audio budget pass (weeks 4–5)
 
 | ID | Task | Exit criteria |
 |---|---|---|
@@ -102,7 +158,7 @@ before Phase 3.
 **Review**: `/ponytail-review` (generator + manifest). **Audit**: targeted audit
 of audio pipeline and storage.
 
-### Phase 3 — Content depth (weeks 5–8)
+### Phase 3 — Content depth (weeks 6–9)
 
 | ID | Task | Exit criteria |
 |---|---|---|
@@ -117,7 +173,7 @@ Gate: every gate from `docs/fluency-roadmap.md` §5; APK remains ≤ 145 MiB.
 at phase end (midpoint of the window) covering the whole repo; ranked findings
 triaged and scheduled.
 
-### Phase 4 — Assessment & skills (weeks 9–11)
+### Phase 4 — Assessment & skills (weeks 10–12)
 
 | ID | Task | Exit criteria |
 |---|---|---|
@@ -128,7 +184,7 @@ triaged and scheduled.
 **Review**: `/ponytail-review` per feature. **Audit**: targeted audit of scoring,
 permissions, privacy copy.
 
-### Phase 5 — Release hardening & F-Droid resubmission (weeks 12–13)
+### Phase 5 — Release hardening & F-Droid resubmission (week 13)
 
 | ID | Task | Exit criteria |
 |---|---|---|
@@ -146,7 +202,8 @@ permissions, privacy copy.
 - **Every PR**: `/ponytail-review` on the diff (logic, safety, load, tests,
   speed, bloat). Fix findings or record why deferred.
 - **Phase boundaries**: audit checkpoint:
-  - Phase 1 end: scoped `/ponytail-audit` (app + CI).
+  - Phase 1 end: scoped `/ponytail-audit` (app + CI) verifying `F1`–`F16`
+    from `docs/audit-2026-12-17.md` are fixed with tests or deferred.
   - Phase 3 end: full-repo `/ponytail-audit` (midpoint).
   - Phase 5 end: final `/ponytail-audit` + `/ponytail-review` of the whole
     window.
@@ -160,12 +217,13 @@ permissions, privacy copy.
 
 | Week | Target | Notes |
 |---|---|---|
-| 1 | Phase 0 + Phase 1 work | baseline, a11y, deps, CI |
-| 2 | `v1.11.0` (Phase 1) | a11y/deps/CI release |
-| 3–4 | Phase 2 + `v1.11.1` | audio budget result |
-| 5–8 | Phase 3 content releases (2–3 tags) | B2/N3/N2 + examples |
-| 9–11 | Phase 4 + `v1.12.0` | exam mode, speaking decision, writing |
-| 12–13 | Phase 5 + F-Droid MR | resubmission after 2027-03-15 |
+| 1 | Phase 0 + audit must-fix (`F1`–`F6`) | baseline, crash/streak/grading fixes; `v1.11.0` |
+| 2 | Phase 1 should-fix (`F7`–`F13`) | reminders, backup, double-tap, resume, docs, perf, TTS |
+| 3 | Phase 1 lean/refactor (`F14`–`F16`) + quick wins; `v1.11.1` | a11y, deps, CI; Phase 1 close-out audit |
+| 4–5 | Phase 2 + `v1.11.2` | audio budget result |
+| 6–9 | Phase 3 content releases (2–3 tags) | B2/N3/N2 + examples |
+| 10–12 | Phase 4 + `v1.12.0` | exam mode, speaking decision, writing |
+| 13 | Phase 5 + F-Droid MR | hardening; resubmission on/after 2027-03-15 |
 
 Each tag: bump `versionCode`/`versionName`, changelog `<500` chars, signed APK,
 GitHub release, update `duo-android/dist/fdroid/com.openlingo.app.yml` commit
@@ -181,11 +239,14 @@ and versions, sync README/audio-budget numbers.
 | F-Droid appeal rejected or policy changes | Fallback is resubmission on/after 2027-03-15; fork/branch kept |
 | No native-speaker review | Automated gates + report loop; copy never claims native review |
 | Stale roadmap misleads work | M1-DOCS refreshes sections 2–4 before Phase 2 |
+| Audit remediation expands past Phase 1 | Must-fix tickets (`F1`–`F6`) are mandatory in week 1; should-fix stops at week 2 and any remaining nice-to-have moves to the roadmap with a note |
 
 ## 7. Definition of done (2027-03-21)
 
 - All Phase 1–5 exit criteria met or deferred with an entry in
   `docs/fluency-roadmap.md`.
+- All 16 baseline audit findings (`docs/audit-2026-12-17.md`) fixed with their
+  regression tests or explicitly deferred with a reason.
 - Latest release installed over the previous one on emulator; signed APK,
   SHA-256 and size recorded; APK ≤ 145 MiB.
 - Full test suite, lint, content QA scripts green in CI.
