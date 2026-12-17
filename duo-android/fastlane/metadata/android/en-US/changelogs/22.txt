@@ -1,0 +1,4 @@
+- Corrected third-party curriculum-data attribution in LICENSE/NOTICE.
+- F-Droid recipe now uses F-Droid's verified Gradle build method; project wrapper is removed during source scanning.
+- Shortened historical release notes to F-Droid's 500-character limit.
+- No curriculum, permissions or app behavior changed.

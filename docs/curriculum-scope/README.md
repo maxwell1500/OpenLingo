@@ -76,7 +76,7 @@ strings including inflected forms and phrases) — it is not a lemma count.
 - Spanish A1: 771/500 lemmas taught, 25/25 passages (25–60 words).
 - Spanish A2: 1,221/1,200 cumulative lemmas, 25/25 passages (80–150 words), present perfect, future, object pronouns, por/para.
 - Spanish B1: **2,521/2,500 cumulative lemmas**, **34 passages** (30 visible of 180–350 words + 4 held-out checkpoint passages), imperfect subjunctive, more reporting verbs and reported commands.
-- Spanish B2: **3,373/3,350 cumulative lemmas**, **10 passages** (2,353–3,100 chars? see contract word range 180–350), 400-word extension across units 54–55 mirrored to Latin American units 1054–1055.
+- Spanish B2: **3,373/3,350 cumulative lemmas**, **10 passages** (180–350 words), 400-word extension across units 54–55 mirrored to Latin American units 1054–1055.
 - Japanese N3: **2,812/2,800 cumulative lemmas**, **12 passages**, 723 cumulative kanji; 500-word extension across units 52–53.
 - Automated QA tool: `duo-android/tools/curriculum/check_spanish_content.py` runs LanguageTool (`es`), spaCy (`es_core_news_md`) scope-coverage and multilingual sentence-embedding QA triage over all 84 Spanish passages and the B1 grammar items. Latest run:
   - LanguageTool: 0 errors on passage bodies (5 flags reviewed as false positives/style), 0 errors on correct-form-filled B1 grammar sentences.

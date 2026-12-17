@@ -1,6 +1,6 @@
 # Fluency roadmap — what OpenLingo still needs
 
-Status snapshot: **v1.10.0 (versionCode 21)**, 327 tests / 41 classes passing, `:app:lintDebug` 0 errors.
+Status snapshot: **v1.10.1 (versionCode 22)**, 327 tests / 41 classes passing, `:app:lintDebug` 0 errors.
 
 This document is the working backlog for turning OpenLingo from a solid recognition and
 grammar trainer into an app that can actually help someone reach conversational fluency.
@@ -19,31 +19,28 @@ risks.
 | Latin American Spanish (Mexico) | A1–B2 foundation | Mirrors course 1 | 94 mirrored | Derived 1:1 from Castilian with offset IDs, regional lexicon and `ustedes` grammar tweaks. Separate progress/checkpoints. |
 | Japanese | N5–N3 foundation | N5: 826; N4: 1,972; N3: 2,812 cumulative | N5: 20; N4: 25; N3: 12 | Scope lists and passages in place (2,800 N3 target); out-of-scope kanji converted to kana; Japanese QA passes. |
 
-Corpus totals: **54 units / 851 lessons / 12,069 seeded challenges** (11,969 on lesson paths,
-100 held-out). Spanish scope lists hold A1 803 / A2 2,353 cumulative / B1 2,974 cumulative / B2 3,374 cumulative
-lemmas and are larger than the 2,500 minimum taught.
+Corpus totals: **66 units / 1,487 lessons / 21,332 seeded challenges** (21,232 on lesson paths,
+100 held-out) and **245 graded passages**. Spanish scope lists hold A1 803 / A2 2,353 cumulative /
+B1 2,974 cumulative / B2 3,374 cumulative lemmas. Japanese scope lists hold N5 826 / N4 1,972 /
+N3 2,812 cumulative lemmas and 723 cumulative N3 kanji.
 
 ### 1.2 What the learner can practise today
 
 - Multiple choice (`SELECT`, `ASSIST`, `MATCH_PAIRS`, `CONJUGATE`, `STORY`, `LISTEN`).
 - Constrained production (`WORD_BANK`, `FILL_BLANK`).
 - Ungraded `INTRO` cards.
-- Reading passages are first-class content for Spanish (title → body → question).
-- FSRS-4.5 spaced repetition exists, but vocabulary is only taught as **INTRO → SELECT**:
-  recognition of isolated words, no example sentences, no productive recall.
-- Checkpoints use held-out grammar and B1 reading items.
+- Reading passages are first-class content for all three courses (title → body → comprehension questions).
+- Spanish vocabulary has example sentences across all 3,353 taught forms; Japanese has 2,520 attributed examples with bundled audio.
+- FSRS review includes typed recall, sentence cloze, context and audio reveal.
+- Practice provides shadowing/recording, typed writing, dictation, dialogues, skills checks and timed per-band mock sections; speaking scoring remains self-assessed.
 
-### 1.3 What is missing entirely
+### 1.3 Remaining gaps
 
-- No speaking practice, no microphone permission, no recording/playback, no speech recognition.
-- No dialogue/listening-comprehension units; almost no listening exercises.
-- No free writing/translation practice; production is limited to word banks and single blanks.
-- No audio for reading passages, vocabulary example sentences or dialogues.
-- No skill-based checkpoints (listening, speaking, writing).
-- No Japanese automated QA (LanguageTool has no Japanese) and no Japanese reading content.
-- No native-speaker audit by design; validation comes from automated gates plus user-reported corrections.
-- No content beyond B1 Spanish / N4 Japanese, so no path from "independent user" to
-  comfortable everyday fluency.
+- Full B2 Spanish and N3/N2 Japanese breadth beyond the current 3,373 / 2,812 lemma totals.
+- Official-style exam papers are not simulated; timed mocks are local practice, not certified scores.
+- Pronunciation scoring is not available; speaking remains self-shadowed/self-assessed.
+- Native-speaker review is not a release gate by design; automated QA plus user reports are the quality loop.
+- A physical-device and TalkBack pass remain release-quality work.
 
 ### 1.4 Vocabulary/audio numbers checked for this roadmap
 

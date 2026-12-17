@@ -1,6 +1,6 @@
 # Bundled audio budget and distribution decision
 
-Status: **v1.10.0 (versionCode 21)**; signed APK `OpenLingo-1.10.0.apk` is 137,522,180 bytes (~131.2 MiB).
+Status: **v1.10.1 (versionCode 22)**; signed APK `OpenLingo-1.10.1.apk` is 137,522,180 bytes (~131.2 MiB), SHA-256 `b20c012748760870e933fb6942524b71488c09b8ff11f7d1802224abe5b154be`.
 
 ## Current bundle
 
@@ -21,7 +21,7 @@ the privacy contract; device TTS is only a fallback for clips that are absent.
 
 ## Decision
 
-Accept the offline bundle at roughly 126 MiB of audio for v1.10.0. The release
+Accept the offline bundle at roughly 126 MiB of audio for v1.10.1. The release
 APK remains a single signed APK with bundled assets. Do not add a network
 download path. If the APK grows beyond about 150 MB, reduce encode bitrate or
 tier optional/extra content rather than silently dropping required coverage.

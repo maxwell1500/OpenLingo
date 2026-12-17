@@ -1,6 +1,4 @@
-- New Spanish B2 and Japanese N3 foundation bands: 453 Spanish lemmas (+6 readings) and 340 Japanese lemmas (+8 readings), with bundled audio in Castilian Spanish, Latin American Spanish and Japanese
-- Speaking practice: listen, shadow a sentence, record yourself and compare playback — entirely on-device
-- Writing practice and listening dictation with tolerant local grading, plus dialogue practice (15 dialogues with audio and comprehension questions)
-- Level skills check samples reading, listening, writing and speaking per band and saves each section; timed mock test included
-- Flashcards now prompt meaning first and reveal word, reading, example sentence and audio; skills-check scores persist per course
-- Japanese N5/N4/N3 scope tightened and validated by an automated QA script; Spanish example sentences extended to all 2,953 taught lemmas
+- Added Spanish B2 and Japanese N3 foundation content with offline audio.
+- Added on-device speaking shadowing, typed writing, listening dictation and 15-dialogue practice.
+- Added per-band skills checks, saved section scores and a timed mock.
+- Added example-sentence FSRS context, Japanese scope QA and Spanish Tatoeba examples.

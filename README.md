@@ -4,7 +4,7 @@
 
 OpenLingo is a 100% free, open-source, native Android app for learning Castilian Spanish (Spain; CEFR A1–B2 foundation), Latin American Spanish (Mexico; CEFR A1–B2 foundation) and Japanese (standard Tokyo; JLPT N5–N3 foundation) — an offline-first, privacy-respecting Duolingo alternative with FSRS-4.5 spaced repetition and bundled Kokoro-82M speech audio. There is no account, no ads, no billing, no tracking, and no `INTERNET` permission at all. Your progress lives entirely on your device — and a chill capybara keeps you company along the way.
 
-**Website:** [maxwell1500.github.io/OpenLingo](https://maxwell1500.github.io/OpenLingo/) · **Download APK:** [Latest GitHub Release](https://github.com/maxwell1500/OpenLingo/releases/latest) · **Current release:** `v1.10.0` (`versionName 1.10.0`, `versionCode 21`) — [GitHub release](https://github.com/maxwell1500/OpenLingo/releases/tag/v1.10.0). Latest full suite: **327 tests / 41 classes / 0 failures**, `:app:lintDebug` **0 errors**.
+**Website:** [maxwell1500.github.io/OpenLingo](https://maxwell1500.github.io/OpenLingo/) · **Download APK:** [Latest GitHub Release](https://github.com/maxwell1500/OpenLingo/releases/latest) · **Current release:** `v1.10.1` (`versionName 1.10.1`, `versionCode 22`) — [GitHub release](https://github.com/maxwell1500/OpenLingo/releases/tag/v1.10.1). Latest full suite: **327 tests / 41 classes / 0 failures**, `:app:lintDebug` **0 errors**.
 
 <p align="center">
   <img src="duo-android/fastlane/metadata/android/en-US/images/phoneScreenshots/1_map.png" width="22%" alt="Lesson map" />
@@ -58,7 +58,7 @@ Thanks to Sanidhya for building the project this started from, and for licensing
 - Home-screen widget showing your streak and daily quest progress
 - Optional 7 PM offline streak reminder
 - JSON backup export/import (v2 with checkpoints and FSRS schedules) for moving progress between devices — no cloud required
-- Fully offline: no `INTERNET` permission, no telemetry, and nothing is sent by the app. The only copy that leaves the device through OpenLingo is a JSON export you share yourself; Android's own system backup may also include the app's database and preferences under your device backup settings (see [PRIVACY.md](PRIVACY.md#5-your-backups-are-yours)).
+- Offline by default: no `INTERNET` permission, no telemetry, and no in-app network requests. If you tap **Report a content issue**, OpenLingo opens your browser on a prefilled GitHub URL containing the course and exercise text; the browser sends that URL to GitHub when it loads, and you decide whether to submit the issue. Progress leaves through a JSON export only if you choose to share it. Android's own system backup may also include the app database and preferences (see [PRIVACY.md](PRIVACY.md#5-your-backups-are-yours)).
 
 ## Language standard, dialect and QA
 
@@ -142,7 +142,7 @@ The signed release APK lands in `duo-android/app/build/outputs/apk/release/`.
 
 `duo-android/dist/fdroid/com.openlingo.app.yml` is the build recipe F-Droid builds this app from. Nothing in the Gradle build reads it: it is a standalone file you copy into a fork of [fdroiddata](https://gitlab.com/fdroid/fdroiddata) (the recipes repository, formerly `fdroid/recipes`) and open a merge request against. The file is named after the application ID because fdroiddata requires `metadata/<applicationId>.yml`.
 
-Store metadata — name, summary, description, icon, feature graphic, screenshots, privacy policy and the per-version changelog — is deliberately **not** in the recipe. It already lives in `duo-android/fastlane/metadata/android/en-US/`, which is the arrangement F-Droid recommends: metadata kept in the app's own source repository is copied into the F-Droid repository automatically, and it is the only way to ship an icon or screenshots. Repeating those fields in the recipe would override the upstream text and then quietly drift away from it.
+Store metadata — name, summary, description, icon, feature graphic, screenshots, privacy policy and the per-version changelog — is deliberately **not** duplicated in the recipe. Its canonical copy is `duo-android/fastlane/metadata/android/en-US/`; a repository-root `fastlane` symlink exposes the same files at the path F-Droid's metadata importer scans. This lets F-Droid copy upstream descriptions and images without a second copy drifting out of sync.
 
 To submit:
 
@@ -162,12 +162,11 @@ git push origin com.openlingo.app
 
 `fdroid readmeta` and friends come from fdroidserver (`pip install git+https://gitlab.com/fdroid/fdroidserver.git`). Then open a merge request at <https://gitlab.com/fdroid/fdroiddata/-/merge_requests/new>, titled `New app: OpenLingo`, and fill in the "App inclusion" checklist. Its CI pipeline builds the APK the way the real buildserver does, so a green run is the closest thing to a rehearsal of the submission.
 
-Two things about the recipe itself are worth knowing before editing it:
+The recipe uses F-Droid's standard Gradle build method (`gradle: yes`) and passes `allowDebugSigning` via `gradleprops`. F-Droid's source scan removes project `gradlew` scripts; its buildserver provides `gradlew-fdroid`, which verifies and selects the Gradle 9.6.0 required by AGP 9.4.0. Do not call `./gradlew` from a custom `build` command. The throwaway debug signature is re-signed by F-Droid before publication; no signing secret is needed. The recipe omits `AuthorEmail` (optional); `IssueTracker` points to public GitHub issues.
 
-- The build runs `./gradlew :app:assembleRelease -PallowDebugSigning` through the committed wrapper, the same command CI runs. The flag is mandatory, not a shortcut — [the guard above](#building-a-release-apk) refuses to package a release artifact with no keystore — and F-Droid re-signs every build with its own key, so the throwaway debug signature is discarded before the APK is published. No secret, keystore or credential is involved at any point.
-- The recipe sets no `AuthorEmail`. This project publishes no contact address on purpose; public GitHub issues are the only reporting route, and the F-Droid metadata reference says that field can be omitted. `IssueTracker` points at them.
+Before submitting, run `fdroid readmeta`, `fdroid rewritemeta com.openlingo.app`, and `fdroid lint com.openlingo.app` in a current fdroiddata checkout. Ensure every changelog stays under F-Droid's 500-character limit. The current recipe has passed metadata lint, but no merge request has been submitted. F-Droid's inclusion policy asks for six months of public development unless the app has demonstrable users or an exception; Android source first appeared publicly on 2026-09-15, so that threshold falls on 2027-03-15. GitHub download counters are not unique-user proof; discuss an exception with maintainers or wait for the threshold.
 
-For a new release: tag it (`v1.7.2`), add a `Builds` entry with the full 40-character commit hash, and add `duo-android/fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (`fdroid checkupdates` fills in `CurrentVersion` and `CurrentVersionCode` from the tag).
+For each new release: tag it, add a `Builds` entry with the full 40-character source commit hash, update `CurrentVersion` / `CurrentVersionCode`, and add `duo-android/fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (`fdroid checkupdates` reads the tags).
 
 ## Progress backup & restore
 
@@ -187,8 +186,8 @@ This is the portability mechanism that replaces any server-side sync.
 | `PRIVACY.md` | Permissions, local storage, system-backup disclosure | **Current** |
 | `../ROADMAP.md` (workspace root) | Overhaul and audit ledger; §8 is the handoff state | **Current** |
 | `../AUDIT_FOLLOWUP_PLAN.md` (workspace root) | 12-finding audit plan, results and post-plan fixes | **Current** |
-| `duo-android/fastlane/metadata/android/en-US/` | Store copy, screenshots and changelogs (versionCodes 1, 2, 6–21) | **Current** at v1.10.0 |
-| `duo-android/dist/fdroid/com.openlingo.app.yml` | F-Droid build recipe | **Current** at 1.10.0 / code 21; MR not submitted (needs GitLab credentials) |
+| `duo-android/fastlane/metadata/android/en-US/` | Store copy, screenshots and changelogs (versionCodes 1, 2, 6–22) | **Current** at v1.10.1 |
+| `duo-android/dist/fdroid/com.openlingo.app.yml` | F-Droid build recipe | **Current** at 1.10.1 / code 22; `fdroid lint` clean; MR not submitted |
 | `duo-android/docs/GRAMMAR_TEACHING_SPEC.md`, `duo-android/docs/AUDIT_*.md`, `duo-android/docs/CURRICULUM_B1_N4_ROADMAP.md` | Historical workstream and audit snapshots | **Historical** — numbers frozen at their dates |
 | `../OverHaul.md`, `../.scratch/audit_*.md` | Pre-overhaul source audits | **Historical** |
 | `docs/content-sourcing.md`, `docs/kokoro-tts.md` | Attribution record and TTS evaluation | **Historical by design** |
@@ -197,7 +196,7 @@ This is the portability mechanism that replaces any server-side sync.
 
 ### Handoff checklist
 
-- Release tag `v1.10.0`, versionCode 21; signed APK asset `OpenLingo-1.10.0.apk`, cert `CN=OpenLingo, O=OpenLingo FOSS`. Documentation may have later doc-only commits.
+- Release tag `v1.10.1`, versionCode 22; signed APK asset `OpenLingo-1.10.1.apk`, cert `CN=OpenLingo, O=OpenLingo FOSS`. Documentation may have later doc-only commits.
 - From `duo-android/`, run `cmd.exe /c gradlew.bat :app:testDebugUnitTest --rerun-tasks`; expect 327 tests, 41 classes, 0 failures/errors/skipped. Read totals from `app/build/test-results/testDebugUnitTest/`, not the console. CI also runs `:app:lintDebug` (0 errors).
 - From `duo-android/`, `cmd.exe /c gradlew.bat :app:assembleRelease` requires the gitignored `keystore.properties`; a debug-signed release is only possible with explicit `-PallowDebugSigning`.
 - Corpus contract: 66 units / 1,487 lessons / 21,332 challenges / 245 passages; Spanish A1–B1 and B2 through 3,350 lemmas / 10 passages, and Japanese N5–N4 plus N3 through 2,800 lemmas / 12 passages, with 327 tests / 41 classes.
@@ -205,7 +204,7 @@ This is the portability mechanism that replaces any server-side sync.
 
 ## Privacy
 
-There is no account, no analytics, and no tracking of any kind. Because the app requests no `INTERNET` permission, nothing is sent by the app; the only copy that leaves the device through OpenLingo is a JSON export you share yourself. Android's own system backup may include the app database and preferences under your device backup settings — see [PRIVACY.md](PRIVACY.md#5-your-backups-are-yours).
+There is no account, no analytics, and no tracking of any kind. The app requests no `INTERNET` permission and makes no in-app network requests. If you tap a content-report link, your browser loads a prefilled GitHub URL containing exercise context; you choose whether to submit it. Progress leaves through an export only if you share it. Android's own system backup may include the app database and preferences — see [PRIVACY.md](PRIVACY.md#5-your-backups-are-yours).
 
 The full policy, including exactly which permissions are declared and why, what is stored on your device, and how to delete it, is in [PRIVACY.md](PRIVACY.md).
 

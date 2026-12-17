@@ -1,11 +1,11 @@
 # Privacy Policy — OpenLingo
 
 **Last updated: 16 December 2026**
-**Applies to: OpenLingo for Android (`com.openlingo.app`), version 1.10.0 and later**
+**Applies to: OpenLingo for Android (`com.openlingo.app`), version 1.10.1 and later**
 
 OpenLingo is a free, open-source (MIT) language-learning app for Castilian Spanish (Spain; CEFR A1–B2 foundation), Latin American Spanish (Mexico) and Japanese (standard Tokyo; JLPT N5–N3 foundation). Its mascot is a capybara named OpenLingo, who is chill, offline, and does not phone home.
 
-The short version: **OpenLingo collects nothing, sends nothing, and has nowhere to send it to.** There is no account, no server, no analytics, and no tracking. Your learning history never leaves your phone unless you personally export it and hand it to someone.
+The short version: **OpenLingo has no account, backend, analytics or tracking, and the app itself has no network permission.** Your learning history stays on your phone unless you export it. If you tap **Report a content issue**, OpenLingo opens your browser on a prefilled public GitHub URL; the browser sends that URL (course, exercise prompt, your selected answer, and the displayed answer) to GitHub when it loads. No issue is submitted until you choose to submit it there.
 
 ---
 
@@ -32,7 +32,7 @@ The shipped APK was checked and confirmed to contain:
 - No `usesCleartextTraffic` — no unencrypted network traffic of any kind
 - No advertising SDKs, no analytics SDKs, no crash reporters, no A/B testing frameworks
 
-There is no network code in the app. There is no web server, no API, no telemetry endpoint, and no third party to send data to. This is verifiable by anyone: install the app, then read `AndroidManifest.xml` in the open-source repository, or inspect the merged manifest of the release APK with `aapt dump permissions`.
+There is no in-app HTTP client, backend API, telemetry endpoint or analytics service. The explicit GitHub report action is a browser hand-off, not an in-app network request; GitHub receives the prefilled URL when the browser loads it, and only the user can submit the issue. This is verifiable by anyone: inspect `AndroidManifest.xml` or the merged release APK; it has no `INTERNET` permission.
 
 Because there is no backend, we cannot see who you are, which lessons you have completed, or how many days your streak has survived. We do not know whether you have ever opened the app.
 

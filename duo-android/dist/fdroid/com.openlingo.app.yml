@@ -27,6 +27,7 @@ License: MIT
 # and only reporting route, by design.
 AuthorName: maxwell1500
 
+WebSite: https://maxwell1500.github.io/OpenLingo/
 SourceCode: https://github.com/maxwell1500/OpenLingo
 IssueTracker: https://github.com/maxwell1500/OpenLingo/issues
 
@@ -38,13 +39,11 @@ Builds:
     versionCode: 21
     commit: 09e04fab002cc1b51ba2a2634b23a0bdd96b400f
     subdir: duo-android
-    # A cold build — Gradle 9.6.0 download, AGP 9.4.0, KSP, Room, Compose —
-    # has no warm cache to lean on, so drop the 2-hour server default.
-    timeout: 0
-    prebuild:
-      - chmod +x gradlew
-    build:
-      - ./gradlew :app:assembleRelease -PallowDebugSigning
+    # F-Droid removes gradlew during its source scan. Its gradle-fdroid command
+    # selects verified Gradle 9.6.0 from AGP 9.4.0 and assembles the release.
+    gradle: yes
+    gradleprops:
+      - allowDebugSigning
     output: app/build/outputs/apk/release/app-release.apk
 
 AutoUpdateMode: Version
@@ -63,13 +62,12 @@ MaintainerNotes: |-
   produces is discarded before the APK is published. No keystore, secret or
   credential of any kind is needed, and none is committed.
 
-  Build method: the wrapper is invoked directly instead of using the
-  `gradle:` build method. F-Droid's buildserver `gradle` is gradlew-fdroid, a
-  pinned distribution that need not match what AGP 9.4.0 requires, and
-  fdroidserver deletes gradlew and gradlew.bat before a `gradle:`-method
-  build, which would take the wrapper away from the very command that needs
-  it. Running the wrapper also pins the build to the Gradle version the
-  project has actually tested, exactly as CI does.
+  Build method: use F-Droid's standard `gradle: yes` method. During the source
+  scan fdroidserver removes the project's gradlew scripts; its buildserver
+  `gradlew-fdroid` launcher selects a checksum-verified Gradle distribution
+  from the AGP version (AGP 9.4.0 requires Gradle 9.6.0). `gradleprops` passes
+  the explicit `allowDebugSigning` opt-in required by this project, and the
+  output path identifies the single release APK for F-Droid to re-sign.
 
   Toolchain: JDK 17 and Android SDK platform 36. The buildserver preinstalls
   platforms only up to android-33, but it makes $ANDROID_HOME/platforms and
@@ -80,6 +78,12 @@ MaintainerNotes: |-
   privacy policy and the per-version changelog all live in
   duo-android/fastlane/metadata/android/en-US/ in this repository, and
   F-Droid copies them across. Do not duplicate them in this file.
+
+  Content licenses: application code is MIT. NOTICE records Tatoeba text
+  (CC BY 2.0 FR), Kaikki/Wiktionary-derived Spanish glosses (CC BY-SA as
+  applicable), EDRDG JMdict entries, Open Anki JLPT source data (MIT plus its
+  upstream deck attribution), and Kokoro model/audio licensing. No user media,
+  analytics, advertising SDK or network endpoint is included.
 
   Per release: tag the release (the tag is what UpdateCheckMode: Tags reads),
   add a Builds entry with the full 40-character commit hash, and add

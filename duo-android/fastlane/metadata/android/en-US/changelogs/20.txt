@@ -1,6 +1,4 @@
-- Added 2,022 Japanese example sentences with bundled audio, attribution and N5/N4/N3 coverage across vocabulary, practice and FSRS context
-- FSRS flashcards now require typed target-word recall, show sentence cloze clues and reveal the example sentence and audio
-- Wrong-answer feedback and Settings now offer Report a content issue, opening a prefilled GitHub issue with course/challenge/prompt/answer details
-- Level skills checks sample more questions with a per-band countdown mock; band checks no longer mix higher-level words
-- Cleared the 41 legacy Spanish A1/A2 out-of-scope INTRO forms; updated scope documentation and store copy
-- Audio bundle documented at ~114.7 MiB (14,618 clips; 14,223 manifest rows); tests 327/41 and lint 0 errors
+- Added 2,022 attributed Japanese example sentences with bundled audio across N5/N4/N3.
+- Flashcards now require typed word recall and reveal sentence cloze, context and audio.
+- Added prefilled content reports; fixed wrong-answer visibility and level sampling.
+- Cleared 41 legacy Spanish scope entries. Audio bundle: 14,618 clips.

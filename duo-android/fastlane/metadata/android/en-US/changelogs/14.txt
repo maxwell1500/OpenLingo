@@ -1,4 +1,4 @@
-- Hearts are gone: a wrong answer just waits in your review list, with no lives and no refills
-- Checkpoints are now star-gated by level band (A1/A2/B1, N5/N4): earn a star to unlock the next band, and reset a band's stars from the map
-- Lessons and checkpoints resume after Android kills the app; home-screen widget taps open Practice, even from the background
-- Fixes: skip LISTEN no longer reveals the answer, kana prompts hide giveaway romaji, profile accuracy uses real attempt counts, failed checkpoints no longer celebrate, and Reset keeps your course, theme and daily goal
+- Removed hearts: mistakes go to review, with no lives or refills.
+- Checkpoint stars unlock the next level; reset a level from the map.
+- Lessons and checkpoints resume after Android restarts; widget taps open Practice.
+- Fixed listening skips, kana hints, profile accuracy, failed checkpoint results and progress reset behavior.

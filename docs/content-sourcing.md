@@ -8,20 +8,17 @@
 > It is kept for the record because the survey and the licensing analysis are
 > useful, and because it explains what was considered.
 >
-> **That pipeline was not broadly adopted.** The Spanish and Japanese curriculum
-> bundled in the application is **hand-authored original Kotlin content**, written
-> for this project, **except** for the Spanish and Japanese vocabulary example
-> sentences sourced from Tatoeba (CC BY 2.0 FR; 3,345 Spanish and 2,520 Japanese
-> sentences) and Japanese N3 glosses derived from JMdict (EDRDG), with the N3
-> extension selected from the open-anki-jlpt-decks N3 list (CC BY-SA 4.0). Both example
-> files record sentence IDs and contributors in
-> `docs/curriculum-scope/spanish-examples.tsv` and
-> `docs/curriculum-scope/japanese-examples.tsv`; see `NOTICE`. The Japanese
-> examples are selected by a checked-in UniDic lexical match
-> (`duo-android/tools/curriculum/gen_japanese_examples.py`), not by a
-> native-speaker audit. No Kaikki/Wiktionary entries or Common Voice recordings
-> are shipped. There is no native-speaker review of any course by design — see
-> `docs/language-quality-plan.md`.
+> **That pipeline was not broadly adopted.** Most Spanish and Japanese curriculum
+> content is original Kotlin content written for this project, except for 3,345
+> Spanish and 2,520 Japanese Tatoeba examples (CC BY 2.0 FR), 400 Spanish B2
+> glosses adapted from the Kaikki Spanish Wiktionary extract (CC BY-SA 3.0/4.0
+> as applicable), Japanese N3 glosses derived from JMdict (EDRDG), and a 500-word
+> N3 slice selected from Open Anki JLPT Decks (MIT-licensed repository; its README
+> credits earlier WTFPL deck data). Dataset sources, attribution and licenses are
+> documented in `NOTICE`. Japanese examples are selected by a checked-in UniDic
+> lexical matcher (`duo-android/tools/curriculum/gen_japanese_examples.py`), not
+> by a native-speaker audit. No Common Voice recordings are shipped. There is no
+> native-speaker review of any course by design — see `docs/language-quality-plan.md`.
 >
 > Read this document as a design exploration, not as a statement of where the
 > shipped content came from. Nothing below describes the current state of the
