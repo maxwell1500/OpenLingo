@@ -164,7 +164,7 @@ git push origin com.openlingo.app
 
 The recipe uses F-Droid's standard Gradle build method (`gradle: yes`) and passes `allowDebugSigning` via `gradleprops`. F-Droid's source scan removes project `gradlew` scripts; its buildserver provides `gradlew-fdroid`, which verifies and selects the Gradle 9.6.0 required by AGP 9.4.0. Do not call `./gradlew` from a custom `build` command. The throwaway debug signature is re-signed by F-Droid before publication; no signing secret is needed. The recipe omits `AuthorEmail` (optional); `IssueTracker` points to public GitHub issues.
 
-Before submitting, run `fdroid readmeta`, `fdroid rewritemeta com.openlingo.app`, and `fdroid lint com.openlingo.app` in a current fdroiddata checkout. Ensure every changelog stays under F-Droid's 500-character limit. The current recipe has passed metadata lint, but no merge request has been submitted. F-Droid's inclusion policy asks for six months of public development unless the app has demonstrable users or an exception; Android source first appeared publicly on 2026-09-15, so that threshold falls on 2027-03-15. GitHub download counters are not unique-user proof; discuss an exception with maintainers or wait for the threshold.
+The recipe passed `fdroid readmeta`, `fdroid rewritemeta` and `fdroid lint` in a current fdroiddata checkout, and every changelog stays under F-Droid's 500-character limit. Merge request [!62695](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/62695) was submitted on 2026-12-17 and closed the same day by a maintainer because the app has not yet been maintained in public for six months (policy requirement; source first appeared publicly on 2026-09-15). Resubmit after **2027-03-15** by reopening the MR or pushing the same `com.openlingo.app` branch from the fork; keep the fork and branch. GitHub download counters are not unique-user proof.
 
 For each new release: tag it, add a `Builds` entry with the full 40-character source commit hash, update `CurrentVersion` / `CurrentVersionCode`, and add `duo-android/fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (`fdroid checkupdates` reads the tags).
 
@@ -187,7 +187,7 @@ This is the portability mechanism that replaces any server-side sync.
 | `../ROADMAP.md` (workspace root) | Overhaul and audit ledger; §8 is the handoff state | **Current** |
 | `../AUDIT_FOLLOWUP_PLAN.md` (workspace root) | 12-finding audit plan, results and post-plan fixes | **Current** |
 | `duo-android/fastlane/metadata/android/en-US/` | Store copy, screenshots and changelogs (versionCodes 1, 2, 6–22) | **Current** at v1.10.1 |
-| `duo-android/dist/fdroid/com.openlingo.app.yml` | F-Droid build recipe | **Current** at 1.10.1 / code 22; `fdroid lint` clean; MR not submitted |
+| `duo-android/dist/fdroid/com.openlingo.app.yml` | F-Droid build recipe | **Current** at 1.10.1 / code 22; `fdroid lint` clean; MR !62695 closed on the six-month policy, resubmit after 2027-03-15 |
 | `duo-android/docs/GRAMMAR_TEACHING_SPEC.md`, `duo-android/docs/AUDIT_*.md`, `duo-android/docs/CURRICULUM_B1_N4_ROADMAP.md` | Historical workstream and audit snapshots | **Historical** — numbers frozen at their dates |
 | `../OverHaul.md`, `../.scratch/audit_*.md` | Pre-overhaul source audits | **Historical** |
 | `docs/content-sourcing.md`, `docs/kokoro-tts.md` | Attribution record and TTS evaluation | **Historical by design** |
@@ -200,7 +200,7 @@ This is the portability mechanism that replaces any server-side sync.
 - From `duo-android/`, run `cmd.exe /c gradlew.bat :app:testDebugUnitTest --rerun-tasks`; expect 327 tests, 41 classes, 0 failures/errors/skipped. Read totals from `app/build/test-results/testDebugUnitTest/`, not the console. CI also runs `:app:lintDebug` (0 errors).
 - From `duo-android/`, `cmd.exe /c gradlew.bat :app:assembleRelease` requires the gitignored `keystore.properties`; a debug-signed release is only possible with explicit `-PallowDebugSigning`.
 - Corpus contract: 66 units / 1,487 lessons / 21,332 challenges / 245 passages; Spanish A1–B1 and B2 through 3,350 lemmas / 10 passages, and Japanese N5–N4 plus N3 through 2,800 lemmas / 12 passages, with 327 tests / 41 classes.
-- Still open: full B2 Spanish/N3 Japanese lemma expansion, speech-recognition pronunciation scoring, F-Droid MR submission (needs GitLab credentials), physical-device smoke, and a real TalkBack pass.
+- Still open: full B2 Spanish/N3 Japanese lemma expansion, speech-recognition pronunciation scoring, F-Droid resubmission after 2027-03-15, physical-device smoke, and a real TalkBack pass.
 
 ## Privacy
 
