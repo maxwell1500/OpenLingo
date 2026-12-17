@@ -1,0 +1,195 @@
+# OpenLingo three-month plan (December 2026 – March 2027)
+
+Working plan for the window before OpenLingo becomes eligible for F-Droid
+inclusion on **2027-03-15**. It covers every open workstream from
+`docs/fluency-roadmap.md` and `docs/language-quality-plan.md`, sequenced so
+that each phase leaves the repository releasable and every phase ends with a
+code review and an audit.
+
+## 1. Starting point
+
+| Item | Value at 2026-12-17 |
+|---|---|
+| Latest release | `v1.10.1` (versionCode 22), signed APK 137,522,180 bytes (~131.2 MiB), SHA-256 `b20c012748760870e933fb6942524b71488c09b8ff11f7d1802224abe5b154be` |
+| Tests / lint | 327 tests / 41 classes / 0 failures; `:app:lintDebug` 0 errors |
+| Corpus | 66 units / 1,487 lessons / 21,332 challenges (21,232 on lesson paths) / 245 passages |
+| Spanish | A1–B1 contract met; B2 3,373 / 3,350 lemmas, 10 / 10 passages; scope lists A1 803 / A2 2,353 / B1 2,974 / B2 3,374; 3,353 example sentences |
+| Japanese | N5–N4 contract met; N3 2,812 / 2,800 cumulative lemmas, 12 / 12 passages, 723 kanji; scope lists N5 826 / N4 1,972 / N3 2,812; 2,520 example sentences (292 words fall back to word clips) |
+| Audio | 16,386 clips, 132,036,283 bytes (~125.9 MiB), manifest 15,991 rows; soft APK cap ~150 MB |
+| Permissions | `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`, `POST_NOTIFICATIONS`, `VIBRATE`, `RECORD_AUDIO`; **no `INTERNET`** |
+| F-Droid | Recipe lint-clean; MR [!62695](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/62695) opened 2026-12-17, closed same day on the six-month public-maintenance policy (source public since 2026-09-15). Fork `maxwell1500-group/open-lingo`, branch `com.openlingo.app` kept. Appeal draft at `../fdroiddata/APPEAL.md`; policy lists a "proven to have some users" exception. |
+| User evidence | 17 tagged releases, 187 APK downloads, 5 stars, 0 issues/forks, 172 commits since 2026-09-15 |
+| Open maintenance debt | 5 Android Dependabot PRs (Compose BOM, Media3 ×2, coroutines ×2); 5 stale npm Dependabot PRs from the removed web app |
+
+### Non-negotiable constraints
+
+- **No native-speaker audit** (`docs/language-quality-plan.md`): automated gates
+  plus user-reported corrections; store copy must never claim native review.
+- **Offline guarantee**: no `INTERNET` permission, no in-app network calls.
+  Content-report links remain browser hand-offs.
+- **APK budget**: audio is ~126 MiB of a ~150 MB soft cap. Content expansion
+  must start with an audio budget pass, not with new clips.
+- **One Gradle process at a time**, run from `duo-android/`;
+  `--rerun-tasks` is mandatory for test runs; read totals from
+  `app/build/test-results/testDebugUnitTest/*.xml`.
+- **Content sourcing stays attributed**: Tatoeba (CC BY 2.0 FR),
+  JMdict/EDRDG, Kaikki/Wiktionary-derived glosses, Open Anki JLPT Decks (MIT +
+  upstream credits), Kokoro audio. Update `NOTICE`/`LICENSE` before shipping
+  any new data source.
+- **F-Droid metadata**: changelogs under 500 characters; recipe `commit` is the
+  full 40-character hash of the tagged release; `fastlane` metadata lives at
+  the repo root (symlink to `duo-android/fastlane`).
+
+## 2. Workstreams (ranked)
+
+1. **W1 — Accessibility & device readiness**: physical-device smoke, real
+   TalkBack pass, font scaling, touch targets, content descriptions.
+2. **W2 — Maintenance & CI hygiene**: merge Android dependency PRs, close stale
+   npm PRs, run content QA scripts in CI, refresh stale roadmap sections.
+3. **W3 — Audio budget + content depth**: bitrate/dedupe pass, then Spanish B2
+   stretch, Japanese N3 completion and N2 foundation scope, full Japanese
+   example coverage, more passages and dialogues.
+4. **W4 — Assessment & skills**: official-style exam mode (DELE/JLPT), speaking
+   scoring spike (offline-only), richer writing prompts.
+5. **W5 — F-Droid & distribution**: appeal/exception decision, release cadence,
+   resubmission on 2027-03-15, optional self-hosted F-Droid repo.
+
+## 3. Multiphase plan
+
+Total: 13 weeks (2026-12-21 → 2027-03-21). Releases every 1–2 weeks; each
+release bumps `versionCode`/`versionName`, adds a changelog under 500 chars,
+updates the F-Droid recipe commit, and syncs docs.
+
+### Phase 0 — Baseline (half day)
+
+- Confirm clean tree, run full suite + lint, record baseline numbers.
+- Open tracking issue(s) per workstream on GitHub (labels `a11y`, `deps`,
+  `content`, `assessment`, `fdroid`).
+- Decide whether to send the F-Droid appeal now (`../fdroiddata/APPEAL.md`).
+
+Exit gate: baseline test/lint/corpus numbers recorded; no unrelated changes.
+
+### Phase 1 — Quick wins (weeks 1–2)
+
+| ID | Task | Files / areas | Exit criteria |
+|---|---|---|---|
+| M1-A11Y | Physical-device smoke + TalkBack walkthrough of map, lesson, practice, settings, checkpoint, dialogue, FSRS | `duo-android/app/src/main/java/.../ui/**`, res | Findings logged and fixed; TalkBack can complete one full lesson; screenshots/notes in `docs/` |
+| M1-A11Y-2 | Content descriptions, touch targets, font-scale check (large text), contrast check | `res/values/strings.xml`, Compose screens | Lint clean; TalkBack labels non-empty; no clipped text at 200% font |
+| M1-DEPS | Merge open Android Dependabot PRs (Compose BOM, Media3 common/ExoPlayer, coroutines/test) | `duo-android/gradle/libs.versions.toml`, `app/build.gradle.kts` | Tests + lint green; APK builds; no API breaks |
+| M1-DEPS-2 | Close stale npm Dependabot PRs (web app removed) | GitHub UI/`gh` | 0 open npm PRs; `dependabot.yml` still gradle-only |
+| M1-CI | Run `check_spanish_content.py`, `check_japanese_content.py`, `test_g2p_fixes.py` in GitHub Actions | `.github/workflows/android.yml` | CI job green; failures fail the PR |
+| M1-DOCS | Refresh stale sections 2–4 of `docs/fluency-roadmap.md` to match current state | `docs/fluency-roadmap.md` | No pre-B2/N3 claims left; links to this plan |
+| M1-FDROID | Optionally send the appeal email; keep fork/branch | `../fdroiddata/APPEAL.md` | Appeal sent or explicitly deferred |
+
+**Release:** `v1.11.0` if any user-visible change, else `v1.10.2`.
+**Exit gates**: 327+ tests / 0 failures, lint 0 errors, QA scripts green in CI,
+release installed over previous version on emulator.
+**Review**: `/ponytail-review` on the phase diff. **Audit**: `/ponytail-audit`
+(scoped to app code + CI) at phase end; findings fixed or filed before the
+next phase.
+
+### Phase 2 — Audio budget pass (weeks 3–4)
+
+| ID | Task | Exit criteria |
+|---|---|---|
+| M2-AUDIO-AUDIT | Inventory manifest by bitrate/text/voice; measure size savings of 32→24 kbps vocab/passages, dropping duplicate text/voice rows, dropping word clips where an example clip exists | Report in `docs/audio-budget.md` with projected savings |
+| M2-AUDIO-REENCODE | Update `tools/audio/generate_audio.py` + plans; regenerate affected clips; update manifest hashes | `CurriculumAudioTest` green; manifest rows consistent; APK size measured |
+| M2-AUDIO-DOC | Update `docs/audio-budget.md` and README numbers | Numbers match a fresh `assembleRelease` APK |
+
+Gate: APK ≤ 140 MiB (leaves ≥10 MB headroom under the cap) **before** adding any
+new content. If savings are insufficient, stop and re-decide bitrate/tiering
+before Phase 3.
+**Review**: `/ponytail-review` (generator + manifest). **Audit**: targeted audit
+of audio pipeline and storage.
+
+### Phase 3 — Content depth (weeks 5–8)
+
+| ID | Task | Exit criteria |
+|---|---|---|
+| M3-ES-B2 | Spanish B2 stretch: scope lists to ~4,500–5,000 cumulative lemmas; new units/passages; `targets.tsv` update | Census gates pass; `check_spanish_content.py` clean; examples + audio generated; docs updated |
+| M3-JA-EX | Fill the 292 Japanese words without example sentences (to 100% coverage) with Tatoeba attribution + audio | `JapaneseExampleSentenceTest` green; audio manifest covers new clips |
+| M3-JA-N3 | Grow N3 toward ~3,200–3,500 lemmas with passages and kanji-scope audit | `check_japanese_content.py` clean; 0 out-of-scope kanji; passages count met |
+| M3-JA-N2 | Scope N2 foundation: new `targets.tsv` row, baseline list, first passages/units | Contract documented and enforced by census (targets may be staged) |
+| M3-DIALOG | More graded dialogues and listening items at B1/B2 and N4/N3 | Playback tests; dialogues covered by existing screens; QA clean |
+
+Gate: every gate from `docs/fluency-roadmap.md` §5; APK remains ≤ 145 MiB.
+**Review**: `/ponytail-review` per content PR. **Audit**: full `/ponytail-audit`
+at phase end (midpoint of the window) covering the whole repo; ranked findings
+triaged and scheduled.
+
+### Phase 4 — Assessment & skills (weeks 9–11)
+
+| ID | Task | Exit criteria |
+|---|---|---|
+| M4-EXAM | Official-style exam mode: DELE A1–B2 / JLPT N5–N3-style papers with sections, timers, score breakdown, clearly labelled as practice | Unit tests for scoring/timing; screen on emulator; no certification claims in copy |
+| M4-SPEAK | Speaking scoring spike: evaluate offline `SpeechRecognizer` or a small bundled model; decide build vs improve self-assessment | Decision recorded in `docs/language-quality-plan.md`; if built, offline-only, no new permissions without privacy update; if not, rubric ships |
+| M4-WRITE | Writing prompts per unit/level with tolerant grading and error hints | Tests for accent/alternative tolerance; prompts linked to units |
+
+**Review**: `/ponytail-review` per feature. **Audit**: targeted audit of scoring,
+permissions, privacy copy.
+
+### Phase 5 — Release hardening & F-Droid resubmission (weeks 12–13)
+
+| ID | Task | Exit criteria |
+|---|---|---|
+| M5-RELEASE | Final release (`v1.12.0` or latest): full suite, lint, QA scripts, signed APK, emulator install-over check | 327+ tests / 0 failures; APK size recorded; SHA-256 recorded |
+| M5-FDROID | Resubmit/open MR after 2027-03-15 (or earlier if the appeal succeeds): update recipe `commit`, `CurrentVersion`, `CurrentVersionCode`, changelog `<versionCode>.txt`, run `fdroid readmeta`/`rewritemeta`/`lint` | MR open against `fdroid/fdroiddata`; CI request in description |
+| M5-DOCS | Sync README, `docs/language-quality-plan.md`, `docs/fluency-roadmap.md`, store copy | Claims match shipped content; no native-review claim |
+| M5-FINAL | Final `/ponytail-audit` + `/ponytail-review` of the full 3-month diff; remediation or documented deferrals | Audit report filed; deferred items listed as known issues |
+
+## 4. Code review and audit cadence
+
+- **Every change**: run `:app:testDebugUnitTest --rerun-tasks` (read XML
+  totals), `:app:lintDebug`, and the content QA scripts when content/audio
+  changes. Never let a script rewrite a source file; verify with
+  `git status --porcelain`.
+- **Every PR**: `/ponytail-review` on the diff (logic, safety, load, tests,
+  speed, bloat). Fix findings or record why deferred.
+- **Phase boundaries**: audit checkpoint:
+  - Phase 1 end: scoped `/ponytail-audit` (app + CI).
+  - Phase 3 end: full-repo `/ponytail-audit` (midpoint).
+  - Phase 5 end: final `/ponytail-audit` + `/ponytail-review` of the whole
+    window.
+- **Audit outputs** are ranked, plain-English findings; each is either fixed in
+  a later phase or added to `docs/fluency-roadmap.md` as a known gap.
+- **Release gate** (from `docs/language-quality-plan.md`): automated gates
+  pass, signed APK installs over the previous version, copy accurate, audio
+  budget within cap.
+
+## 5. Release schedule
+
+| Week | Target | Notes |
+|---|---|---|
+| 1 | Phase 0 + Phase 1 work | baseline, a11y, deps, CI |
+| 2 | `v1.11.0` (Phase 1) | a11y/deps/CI release |
+| 3–4 | Phase 2 + `v1.11.1` | audio budget result |
+| 5–8 | Phase 3 content releases (2–3 tags) | B2/N3/N2 + examples |
+| 9–11 | Phase 4 + `v1.12.0` | exam mode, speaking decision, writing |
+| 12–13 | Phase 5 + F-Droid MR | resubmission after 2027-03-15 |
+
+Each tag: bump `versionCode`/`versionName`, changelog `<500` chars, signed APK,
+GitHub release, update `duo-android/dist/fdroid/com.openlingo.app.yml` commit
+and versions, sync README/audio-budget numbers.
+
+## 6. Risks and mitigations
+
+| Risk | Mitigation |
+|---|---|
+| Audio regen breaks manifest/tests or APK grows | Gate at end of Phase 2; do not start Phase 3 until APK ≤ 140 MiB |
+| Content expansion slips its gates | Reuse the B2/N3 extension pipeline and scripts; stage N2 as scope contract before content |
+| Speech scoring adds size/permissions/privacy risk | Spike first; strict no-`INTERNET`; update `PRIVACY.md`/store copy if a permission changes |
+| F-Droid appeal rejected or policy changes | Fallback is resubmission on/after 2027-03-15; fork/branch kept |
+| No native-speaker review | Automated gates + report loop; copy never claims native review |
+| Stale roadmap misleads work | M1-DOCS refreshes sections 2–4 before Phase 2 |
+
+## 7. Definition of done (2027-03-21)
+
+- All Phase 1–5 exit criteria met or deferred with an entry in
+  `docs/fluency-roadmap.md`.
+- Latest release installed over the previous one on emulator; signed APK,
+  SHA-256 and size recorded; APK ≤ 145 MiB.
+- Full test suite, lint, content QA scripts green in CI.
+- F-Droid MR open (or merged) once the six-month requirement is met; recipe
+  and changelogs valid.
+- Final audit and review reports filed; README, store copy and docs consistent
+  with shipped content.
