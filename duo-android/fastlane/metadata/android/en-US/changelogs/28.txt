@@ -1,0 +1,3 @@
+- Japanese example sentences reach 100% coverage: 2,812 / 2,812 scope words (2,733 Tatoeba + 79 original OpenLingo-authored sentences).
+- 79 new 24 kbps clips bring the Japanese example audio to 2,812 clips.
+- No permission, audio-format or behaviour changes.

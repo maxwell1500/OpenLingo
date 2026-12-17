@@ -297,6 +297,7 @@ ja	jf_alpha	お店に詰め替え用しか置いてなくて困った。	ja_exam
 ja	jf_alpha	9月末まで本屋で正社員として働きます。	ja_example_295.ogg
 ja	jf_alpha	あの子は、地元の花屋さんで働いてるよ。	ja_example_296.ogg
 ja	jf_alpha	魚屋の前でハエがぶんぶん飛んでいる。	ja_example_297.ogg
+ja	jf_alpha	駅の近くの肉屋で牛肉を買いました。	ja_example_298.ogg
 ja	jf_alpha	あの八百屋のおじさんはいつも元気です。	ja_example_299.ogg
 ja	jf_alpha	毎朝パンやシリアルを食べることは偏食に当たりますか？	ja_example_300.ogg
 ja	jf_alpha	およそ百年前には、薬剤として薬屋で売っていた。	ja_example_301.ogg
@@ -356,6 +357,7 @@ ja	jf_alpha	ここはアメリカからの船が停泊する港です。	ja_exam
 ja	jf_alpha	この新しいモデルは市場で入手可能ですか。	ja_example_355.ogg
 ja	jf_alpha	ぬかるんだ道で新しい靴が台無しになった。	ja_example_356.ogg
 ja	jf_alpha	あなたは言われた通りにしさえすればいい。	ja_example_357.ogg
+ja	jf_alpha	この交差点を右に曲がってください。	ja_example_358.ogg
 ja	jf_alpha	いい案かどうかは、よく分かんないけどね。	ja_example_359.ogg
 ja	jf_alpha	二つ目の信号を左に曲がらないといけない。	ja_example_360.ogg
 ja	jf_alpha	「フェスティバ」ってフォードの車でしょ？	ja_example_361.ogg
@@ -491,6 +493,7 @@ ja	jf_alpha	トムが話をしかけたその時、灯りが消えた。	ja_exam
 ja	jf_alpha	トムなら、ストーブの灯油を買いに行ったよ。	ja_example_491.ogg
 ja	jf_alpha	このエアコンは沢山電気を無駄遣いしてる。	ja_example_492.ogg
 ja	jf_alpha	秋には列車の扇風機にカバーがかけられる。	ja_example_493.ogg
+ja	jf_alpha	新しい洗濯機はとても静かです。	ja_example_494.ogg
 ja	jf_alpha	トムは押し入れに掃除機をしまいました。	ja_example_495.ogg
 ja	jf_alpha	トムは何かがプールに浮いているのを見た。	ja_example_496.ogg
 ja	jf_alpha	シャワーを浴びたら、気分がスッキリした。	ja_example_497.ogg
@@ -512,6 +515,7 @@ ja	jf_alpha	あの頃はコーヒー１杯が２００円だったよ。	ja_exam
 ja	jf_alpha	コンビニでお札くずしてきて。	ja_example_513.ogg
 ja	jf_alpha	トムは、いくつかの古い硬貨を私にくれた。	ja_example_514.ogg
 ja	jf_alpha	このノートパソコンって、値段いくらなの？	ja_example_515.ogg
+ja	jf_alpha	旅行者にとって安い円は助かります。	ja_example_516.ogg
 ja	jf_alpha	私のクレジットカードがATMで拒絶された。	ja_example_517.ogg
 ja	jf_alpha	10月以降、ボストンには行ってないんだ。	ja_example_518.ogg
 ja	jf_alpha	「あの本持ってきた？」「あっ、忘れた！」	ja_example_519.ogg
@@ -651,6 +655,7 @@ ja	jf_alpha	その歳でそんな格好してたら、笑われるよ。	ja_exam
 ja	jf_alpha	このようにしてその事故は起こったのです。	ja_example_653.ogg
 ja	jf_alpha	あなたは疲れているので、休んだ方がよい。	ja_example_654.ogg
 ja	jf_alpha	早寝したのに寝坊するなんて......。	ja_example_655.ogg
+ja	jf_alpha	寒い日は風邪を引きやすいです。	ja_example_656.ogg
 ja	jf_alpha	マラルちゃん喉が痛いので熱がありました。	ja_example_657.ogg
 ja	jf_alpha	あんたが叩いた腕のとこ、超痛いんだけど。	ja_example_658.ogg
 ja	jf_alpha	また危ないことしてる。怪我しないでよ？	ja_example_659.ogg
@@ -815,6 +820,7 @@ ja	jf_alpha	あんな奴とはもう二度と口をききたくない。	ja_exam
 ja	jf_alpha	この国では東西の文化が交じり合っている。	ja_example_818.ogg
 ja	jf_alpha	「忙しい」と言う字は心が亡くなると書く。	ja_example_819.ogg
 ja	jf_alpha	こちらの文ですが、削除してもいいですか？	ja_example_820.ogg
+ja	jf_alpha	祖父は田でお米を作っています。	ja_example_821.ogg
 ja	jf_alpha	1番目が一番良いというわけじゃなかった。	ja_example_822.ogg
 ja	jf_alpha	そのヘッドフォンをすると、耳が痛くなる。	ja_example_823.ogg
 ja	jf_alpha	あなたたちはヴォラピュク語を話しますか？	ja_example_824.ogg
@@ -833,6 +839,7 @@ ja	jf_alpha	その画家はいつもひとりで絵を描いていた。	ja_exam
 ja	jf_alpha	その作家の名前は我々によく知られている。	ja_example_837.ogg
 ja	jf_alpha	直してある古い汽車に乗ることも出来ます。	ja_example_838.ogg
 ja	jf_alpha	この新聞社の編集室はどこですか？	ja_example_839.ogg
+ja	jf_alpha	兄は雑誌社で働いています。	ja_example_840.ogg
 ja	jf_alpha	ジョンはその本を合衆国の出版社に注文した。	ja_example_841.ogg
 ja	jf_alpha	反乱軍は放送局を占拠した。	ja_example_842.ogg
 ja	jf_alpha	その研究所が設立されたのは１９６０年代後半です。	ja_example_843.ogg
@@ -890,6 +897,7 @@ ja	jf_alpha	俺らの学校の校長って、アメリカ人なんだ。	ja_exam
 ja	jf_alpha	部屋の前に立っている人は歴史学科の教授です。	ja_example_895.ogg
 ja	jf_alpha	娘が学校で一番好きな科目は、美術です。	ja_example_896.ogg
 ja	jf_alpha	その会社では高度な専門性が要求されます。	ja_example_897.ogg
+ja	jf_alpha	大学から研究費をもらいました。	ja_example_898.ogg
 ja	jf_alpha	固定電話を使うことはほとんどありません。	ja_example_899.ogg
 ja	jf_alpha	この調味料、万能すぎて何にでもかけてる。	ja_example_900.ogg
 ja	jf_alpha	図書室の隅にある、古い本に心を奪われた。	ja_example_901.ogg
@@ -963,6 +971,7 @@ ja	jf_alpha	オーストラリアの最低賃金はいくらですか？	ja_exam
 ja	jf_alpha	これはそれほど費用がかかりませんでした。	ja_example_969.ogg
 ja	jf_alpha	平日料金と休日料金で、１万円も違うんだ。	ja_example_970.ogg
 ja	jf_alpha	ここは入場料を払わなきゃいけないんだ。	ja_example_971.ogg
+ja	jf_alpha	高速道路の料金所で止まりました。	ja_example_972.ogg
 ja	jf_alpha	１００ドル札でおつりをいただけませんか。	ja_example_973.ogg
 ja	jf_alpha	セール前に値上げして割引率を高く見せる。	ja_example_974.ogg
 ja	jf_alpha	まとめて２個買いますから値引きしてください。	ja_example_975.ogg
@@ -991,6 +1000,7 @@ ja	jf_alpha	彼は親切にも私を切符売場まで連れていってくれ�
 ja	jf_alpha	改札口まで来たのに引き返すことになった。	ja_example_998.ogg
 ja	jf_alpha	「乗車券を拝見できますか」「はい、どうぞ」	ja_example_999.ogg
 ja	jf_alpha	すみません、タクシー乗り場はどこですか？	ja_example_1000.ogg
+ja	jf_alpha	タクシーの停車場は駅の前です。	ja_example_1001.ogg
 ja	jf_alpha	電車は６時に発車して、１０時に着きます。	ja_example_1002.ogg
 ja	jf_alpha	ジュネーブから来る列車が駅に到着します。	ja_example_1003.ogg
 ja	jf_alpha	トムがいつ出発するのかよく分かりません。	ja_example_1004.ogg
@@ -1265,6 +1275,7 @@ ja	jf_alpha	そのうわさは根も葉もないことが分かった。	ja_exam
 ja	jf_alpha	この種の仕事は大変な忍耐力を必要とする。	ja_example_1273.ogg
 ja	jf_alpha	川面に桜の花びらがゆっくり流れていた。	ja_example_1274.ogg
 ja	jf_alpha	あなたの努力はいつか実を結ぶだろう。	ja_example_1275.ogg
+ja	jf_alpha	祖母の野菜畑にはトマトがあります。	ja_example_1276.ogg
 ja	jf_alpha	家畜はみんなまるまるしている。	ja_example_1277.ogg
 ja	jf_alpha	牛は私達に牛乳を与え、鶏は卵を与える。	ja_example_1278.ogg
 ja	jf_alpha	「雄牛の乳を搾る」ってことわざあるかな。	ja_example_1279.ogg
@@ -1273,8 +1284,12 @@ ja	jf_alpha	私は酒屋でビールを一本買った。	ja_example_1281.ogg
 ja	jf_alpha	大きくなったら、お菓子屋さんになりたい。	ja_example_1282.ogg
 ja	jf_alpha	私は古本屋で偶然珍しい本を見つけた。	ja_example_1283.ogg
 ja	jf_alpha	彼は靴屋を経営している。	ja_example_1284.ogg
+ja	jf_alpha	古い時計屋で時計を直しました。	ja_example_1285.ogg
 ja	jf_alpha	僕の女の友達は、夫と共に乗り物で走り去った。	ja_example_1286.ogg
+ja	jf_alpha	自転車屋でタイヤを交換しました。	ja_example_1287.ogg
 ja	jf_alpha	うちの商店街も、からあげ屋が増えてきた。	ja_example_1288.ogg
+ja	jf_alpha	朝の青物市場はとてもにぎやかです。	ja_example_1289.ogg
+ja	jf_alpha	露天商が道で果物を売っています。	ja_example_1290.ogg
 ja	jf_alpha	この食料品店は自然食品のみを売っている。	ja_example_1291.ogg
 ja	jf_alpha	この価格には、物品税は含まれていません。	ja_example_1292.ogg
 ja	jf_alpha	半額でも高いんだからお得感ないよなあ。	ja_example_1293.ogg
@@ -1284,15 +1299,19 @@ ja	jf_alpha	ゆでこぼしでくさみを取るのがポイント！	ja_example
 ja	jf_alpha	普段は現金じゃなくてクレカを使うんだ。	ja_example_1297.ogg
 ja	jf_alpha	あなたの引いたカードは赤のマークですね。	ja_example_1298.ogg
 ja	jf_alpha	クレジットカードで支払いたいのですが。	ja_example_1299.ogg
+ja	jf_alpha	店員に領収書をもらいました。	ja_example_1300.ogg
 ja	jf_alpha	この小切手で支払いを認めてくれますか。	ja_example_1301.ogg
 ja	jf_alpha	これ、私のお勘定につけといて。	ja_example_1302.ogg
 ja	jf_alpha	お会計は1階レジにてお願いいたします。	ja_example_1303.ogg
+ja	jf_alpha	小銭入れに百円玉が入っています。	ja_example_1304.ogg
 ja	jf_alpha	レジ袋はたたんでバッグに入れておきます。	ja_example_1305.ogg
 ja	jf_alpha	例えば、宅配便の受け取りには、判子は必要有りません。	ja_example_1306.ogg
 ja	jf_alpha	自転車の配達をよく見かけるようになった。	ja_example_1307.ogg
 ja	jf_alpha	郵便屋さんがまだ来てないなんて、おかしいな。	ja_example_1308.ogg
 ja	jf_alpha	あなたからの手紙が郵便受けに入ってたよ。	ja_example_1309.ogg
 ja	jf_alpha	封筒の宛先、書き間違えちゃった。	ja_example_1310.ogg
+ja	jf_alpha	封筒の差出人の名前を確認します。	ja_example_1311.ogg
+ja	jf_alpha	荷物の受取人は母です。	ja_example_1312.ogg
 ja	jf_alpha	この本文の全ての行を翻訳しなさい。	ja_example_1313.ogg
 ja	jf_alpha	あの時家を売らなかったトムは賢明だった。	ja_example_1314.ogg
 ja	jf_alpha	圧縮したファイルを添付で送ってください。	ja_example_1315.ogg
@@ -1317,6 +1336,7 @@ ja	jf_alpha	うちの商店街も、からあげ屋が増えてきた。	ja_exam
 ja	jf_alpha	フランス語で歌うことはあんまりないよ。	ja_example_1334.ogg
 ja	jf_alpha	クラスで歌った合唱が、思い出に残っている。	ja_example_1335.ogg
 ja	jf_alpha	彼の名演技に観客はやんやの喝采を送った。	ja_example_1336.ogg
+ja	jf_alpha	会場には多くの入場者がいました。	ja_example_1337.ogg
 ja	jf_alpha	学校の美術の時間に描いた絵が展示された。	ja_example_1338.ogg
 ja	jf_alpha	この絵はピカソの作品だと考えられている。	ja_example_1339.ogg
 ja	jf_alpha	あなたと同様私も芸術家ではないのです。	ja_example_1340.ogg
@@ -1327,6 +1347,7 @@ ja	jf_alpha	事故かと思ったら実は映画撮影だった。	ja_example_13
 ja	jf_alpha	彼には映画監督になるという夢があります。	ja_example_1345.ogg
 ja	jf_alpha	2017年のベルリン映画祭は2月9日に開催された。	ja_example_1346.ogg
 ja	jf_alpha	この映画にはフランス語の字幕があります。	ja_example_1347.ogg
+ja	jf_alpha	映画を日本語の吹き替えで見ました。	ja_example_1348.ogg
 ja	jf_alpha	その場面はスローモーションで再生された。	ja_example_1349.ogg
 ja	jf_alpha	彼の名演技に観客はやんやの喝采を送った。	ja_example_1350.ogg
 ja	jf_alpha	いっそ脚本家を目指した方がいいかとも考えた。	ja_example_1351.ogg
@@ -1348,6 +1369,7 @@ ja	jf_alpha	誰しも他人には見せない一面があるはずだ。	ja_exam
 ja	jf_alpha	その騎士は勇敢と言うよりも向こう見ずだ。	ja_example_1367.ogg
 ja	jf_alpha	彼の公式の肩書きは環境庁長官です。	ja_example_1368.ogg
 ja	jf_alpha	少年はそこに座って週刊誌を読んでいた。	ja_example_1369.ogg
+ja	jf_alpha	書店で月刊誌を買いました。	ja_example_1370.ogg
 ja	jf_alpha	１冊の新しい辞書の発行が計画されている。	ja_example_1371.ogg
 ja	jf_alpha	待ちに待った新作ゲームの発売日に胸が躍る。	ja_example_1372.ogg
 ja	jf_alpha	あなたの新しい小説はいつ出版されますか？	ja_example_1373.ogg
@@ -1363,6 +1385,7 @@ ja	jf_alpha	私は手もとによい参考書を持っていない。	ja_example
 ja	jf_alpha	この問題集、解説があまりに不親切だなぁ。	ja_example_1383.ogg
 ja	jf_alpha	すべてを網羅した教科書など存在しない。	ja_example_1384.ogg
 ja	jf_alpha	授業で使った教材が、とても面白かった。	ja_example_1385.ogg
+ja	jf_alpha	先生は授業で新しい教具を使います。	ja_example_1386.ogg
 ja	jf_alpha	黒板消しを落としたら、粉が舞い上がった。	ja_example_1387.ogg
 ja	jf_alpha	すべての学生が出席したわけではなかった。	ja_example_1388.ogg
 ja	jf_alpha	体調不良でやむなく欠席を余儀なくされた。	ja_example_1389.ogg
@@ -1383,12 +1406,19 @@ ja	jf_alpha	また大学の入学試験を受けるなんてやだ。	ja_example
 ja	jf_alpha	トムは昨日卒業論文を提出した。	ja_example_1404.ogg
 ja	jf_alpha	多くの大学で学位授与式が中止になった。	ja_example_1405.ogg
 ja	jf_alpha	ファウスト博士は、錬金術に精通していた。	ja_example_1406.ogg
+ja	jf_alpha	留学生会の交流会に参加しました。	ja_example_1407.ogg
 ja	jf_alpha	当大学では外国人留学生の受け入れ施設が十分でない。	ja_example_1408.ogg
+ja	jf_alpha	兄は日本語学校に通っています。	ja_example_1409.ogg
 ja	jf_alpha	昨年は日本語能力試験Ｎ3を受験したんだ。	ja_example_1410.ogg
 ja	jf_alpha	彼女の英会話力はクラスメイトの誰よりも上だ。	ja_example_1411.ogg
 ja	jf_alpha	上級者が英語力（特に読解力）をつけたければ、語彙を増やすのが王道ですね。	ja_example_1412.ogg
+ja	jf_alpha	毎日ニュースを聞いて聴解力を伸ばしています。	ja_example_1413.ogg
+ja	jf_alpha	日記を書いて作文力を鍛えています。	ja_example_1414.ogg
 ja	jf_alpha	省略は立派な表現技法の一つであり、多くの文法書でも紹介されています。	ja_example_1415.ogg
 ja	jf_alpha	発音記号が読めますか？	ja_example_1416.ogg
+ja	jf_alpha	漢字辞典で読み方を調べました。	ja_example_1417.ogg
+ja	jf_alpha	この漢字の部首は何ですか。	ja_example_1418.ogg
+ja	jf_alpha	先生に筆順を教えてもらいました。	ja_example_1419.ogg
 ja	jf_alpha	子供たちは、時計の読み方を習っています。	ja_example_1420.ogg
 ja	jf_alpha	フランス語は話すより書く方が得意です。	ja_example_1421.ogg
 ja	jf_alpha	お金の使い方はちゃんと考えた方がいいよ。	ja_example_1422.ogg
@@ -1398,8 +1428,11 @@ ja	jf_alpha	この小説は心の機微をよく表現できている。	ja_exam
 ja	jf_alpha	もっと、優しい言い方はできないのかしら？	ja_example_1426.ogg
 ja	jf_alpha	相手を尊重し、丁寧な言葉遣いを心がける。	ja_example_1427.ogg
 ja	jf_alpha	最近、目上の人に敬語を使わない若者が多い。	ja_example_1428.ogg
+ja	jf_alpha	目上の人には丁寧語を使います。	ja_example_1429.ogg
+ja	jf_alpha	謙譲語は自分の行動をへりくだって表します。	ja_example_1430.ogg
 ja	jf_alpha	目上の人のすることについて話す時、尊敬語を使います。	ja_example_1431.ogg
 ja	jf_alpha	言語学者はその方言のことをかなり良く知っている。	ja_example_1432.ogg
+ja	jf_alpha	ニュースでは標準語が使われています。	ja_example_1433.ogg
 ja	jf_alpha	トムは強いフランス語訛りの英語を話す。	ja_example_1434.ogg
 ja	jf_alpha	とうとう発言の意味すら分からなくなった。	ja_example_1435.ogg
 ja	jf_alpha	3月11日に未曾有の大震災が発生した。	ja_example_1436.ogg
@@ -1420,6 +1453,7 @@ ja	jf_alpha	ミス・イタリアは本当に悲しい催しだ。	ja_example_14
 ja	jf_alpha	学校行事のためにみんなで準備をしている。	ja_example_1451.ogg
 ja	jf_alpha	それはとても伝統的な儀式だった。	ja_example_1452.ogg
 ja	jf_alpha	街では毎年、氷彫刻の祭典が開催されます。	ja_example_1453.ogg
+ja	jf_alpha	祭り屋台で焼きそばを食べました。	ja_example_1454.ogg
 ja	jf_alpha	焦げくさいと思ったら屋台でだんご売ってた。	ja_example_1455.ogg
 ja	jf_alpha	夏祭りや花火大会はその街の夏の風物詩だ。	ja_example_1456.ogg
 ja	jf_alpha	「今夜、盆踊りに行くの？」「もちろん！」	ja_example_1457.ogg
@@ -1429,7 +1463,9 @@ ja	jf_alpha	ハワイには和食のレストランがいっぱいある。	ja_e
 ja	jf_alpha	養殖の魚は天然物より安くて、味もまあまあだ。	ja_example_1461.ogg
 ja	jf_alpha	ここが、私のお気に入りの中華料理店です。	ja_example_1462.ogg
 ja	jf_alpha	ニューヨークにはたくさんの日本料理店がある。	ja_example_1463.ogg
+ja	jf_alpha	その町の郷土料理を味わいました。	ja_example_1464.ogg
 ja	jf_alpha	地元の特産品を見つけると、つい手が伸びる。	ja_example_1465.ogg
+ja	jf_alpha	この地方の名産はりんごです。	ja_example_1466.ogg
 ja	jf_alpha	この店の名物料理はありますか。	ja_example_1467.ogg
 ja	jf_alpha	この辺りの観光名所はどこですか？	ja_example_1468.ogg
 ja	jf_alpha	観光地では地元ならではのものを食べたい。	ja_example_1469.ogg
@@ -1439,10 +1475,12 @@ ja	jf_alpha	あの民宿は７千円で、素泊まりは２千円安いよ。	j
 ja	jf_alpha	トムとメアリーは高級ホテルに宿泊した。	ja_example_1473.ogg
 ja	jf_alpha	宿が見つからなかったら、野宿しかないね。	ja_example_1474.ogg
 ja	jf_alpha	和室が好きな英国人もいると言われます。	ja_example_1475.ogg
+ja	jf_alpha	ホテルは洋室を予約しました。	ja_example_1476.ogg
 ja	jf_alpha	トムは押し入れに掃除機をしまいました。	ja_example_1477.ogg
 ja	jf_alpha	ベッドの上には、布団が敷いてありました。	ja_example_1478.ogg
 ja	jf_alpha	トムは枕を掴んでメアリーに投げつけた。	ja_example_1479.ogg
 ja	jf_alpha	寒かったので一日中毛布が手離せなかった。	ja_example_1480.ogg
+ja	jf_alpha	夏はタオルケットを掛けて寝ます。	ja_example_1481.ogg
 ja	jf_alpha	彼女はベッドにきれいなシーツを敷いた。	ja_example_1482.ogg
 ja	jf_alpha	あなたのベッドの下でこれを見つけました。	ja_example_1483.ogg
 ja	jf_alpha	「あなたの本はどこですか」「机の上です」	ja_example_1484.ogg
@@ -1460,6 +1498,7 @@ ja	jf_alpha	風呂場の体重計で体重を測った。	ja_example_1495.ogg
 ja	jf_alpha	洗面台の上に赤いろうそくがあります。	ja_example_1496.ogg
 ja	jf_alpha	トムはドアノブをガタガタ鳴らした。	ja_example_1497.ogg
 ja	jf_alpha	３６０号室の合い鍵を貸していただきませんか。	ja_example_1498.ogg
+ja	jf_alpha	手紙を郵便ポストに入れました。	ja_example_1499.ogg
 ja	jf_alpha	麻理は自分の郵便受の表札の文字を黄金比になる様に並べた。	ja_example_1500.ogg
 ja	jf_alpha	「これが探していたものだ」と彼は叫んだ。	ja_example_1501.ogg
 ja	jf_alpha	隣人が塀の上からちょこっと顔を覗かせた。	ja_example_1502.ogg
@@ -1472,11 +1511,15 @@ ja	jf_alpha	ここは換気がとても悪いですね。	ja_example_1508.ogg
 ja	jf_alpha	うちにはちゃんとした暖房施設があります。	ja_example_1509.ogg
 ja	jf_alpha	冷房では、冷え過ぎが、問題になる。	ja_example_1510.ogg
 ja	jf_alpha	電気代がえげつないほど上がってる。	ja_example_1511.ogg
+ja	jf_alpha	今月の水道代は高かったです。	ja_example_1512.ogg
 ja	jf_alpha	家賃は常に月初に払うことになっています。	ja_example_1513.ogg
 ja	jf_alpha	店子は毎月末に大家に家賃を払わなければならない。	ja_example_1514.ogg
+ja	jf_alpha	借家人は家賃を毎月払います。	ja_example_1515.ogg
+ja	jf_alpha	不動産屋で部屋を探しています。	ja_example_1516.ogg
 ja	jf_alpha	トムの両親はオーストラリアに引っ越した。	ja_example_1517.ogg
 ja	jf_alpha	スーツケースの荷造り、手伝ってくれない？	ja_example_1518.ogg
 ja	jf_alpha	この問題をいっしょに解いてみよう。	ja_example_1519.ogg
+ja	jf_alpha	引っ越しの後で住所変更をしました。	ja_example_1520.ogg
 ja	jf_alpha	明後日、転校生が来ることになっている。	ja_example_1521.ogg
 ja	jf_alpha	ひさしぶりだね。また転職したんだって？	ja_example_1522.ogg
 ja	jf_alpha	「娘さんて、今年就職？」「ううん。来年よ」	ja_example_1523.ogg
@@ -1484,8 +1527,10 @@ ja	jf_alpha	それでも、早期の退職を選択する人は多い。	ja_exam
 ja	jf_alpha	失業しても、私は貯金があるから大丈夫よ。	ja_example_1525.ogg
 ja	jf_alpha	私はその求人広告に応募したいと思います。	ja_example_1526.ogg
 ja	jf_alpha	新卒募集してたけど、取りやめたみたいだ。	ja_example_1527.ogg
+ja	jf_alpha	面接官は私の話を聞きました。	ja_example_1528.ogg
 ja	jf_alpha	応募者にふさわしい職務遂行能力があるか？	ja_example_1529.ogg
 ja	jf_alpha	トムはわたしたちの簿記の方法を採用した。	ja_example_1530.ogg
+ja	jf_alpha	残念ながら今回は不採用でした。	ja_example_1531.ogg
 ja	jf_alpha	この資料は上司の指示に従って作成された。	ja_example_1532.ogg
 ja	jf_alpha	隊長は部下に直ちに集合するように命令した。	ja_example_1533.ogg
 ja	jf_alpha	ダンは誕生日に同僚から招き猫をもらった。	ja_example_1534.ogg
@@ -1512,10 +1557,14 @@ ja	jf_alpha	「居住外国人」とは、どういう意味ですか。	ja_exam
 ja	jf_alpha	ゲーム機の国内市場は飽和状態で、大きなヒットは期待できない。	ja_example_1555.ogg
 ja	jf_alpha	先日母と二人で海外旅行に行ってきました。	ja_example_1556.ogg
 ja	jf_alpha	輸入品には重い税金をかけるべきだと思う。	ja_example_1557.ogg
+ja	jf_alpha	車は日本のおもな輸出品です。	ja_example_1558.ogg
+ja	jf_alpha	父は貿易会社に勤めています。	ja_example_1559.ogg
 ja	jf_alpha	私は商社で働いています。	ja_example_1560.ogg
 ja	jf_alpha	その契約書をフランス語に翻訳しました。	ja_example_1561.ogg
 ja	jf_alpha	寝転がると、天井の照明が思いの外眩しい。	ja_example_1562.ogg
 ja	jf_alpha	こちらに印鑑かサインをお願いします。	ja_example_1563.ogg
+ja	jf_alpha	書類に捺印してください。	ja_example_1564.ogg
+ja	jf_alpha	書類提出の期限は明日です。	ja_example_1565.ogg
 ja	jf_alpha	牛はヒンズー教徒にとって神聖な動物です。	ja_example_1566.ogg
 ja	jf_alpha	手続きを説明していただけますか。	ja_example_1567.ogg
 ja	jf_alpha	修理費には部品代と手数料が含まれます。	ja_example_1568.ogg
@@ -1529,6 +1578,7 @@ ja	jf_alpha	ご連絡先の電話番号は何番でしょうか。	ja_example_15
 ja	jf_alpha	彼は小さく息を吐き、スマートフォンの画面を見つめた。	ja_example_1576.ogg
 ja	jf_alpha	携帯の充電って、どれぐらいの間隔でしてる？	ja_example_1577.ogg
 ja	jf_alpha	うわ、最悪なタイミングで電池切れやがった。	ja_example_1578.ogg
+ja	jf_alpha	画面表示が急に暗くなりました。	ja_example_1579.ogg
 ja	jf_alpha	このメッセージを見たら、返事をください。	ja_example_1580.ogg
 ja	jf_alpha	各ロボットには通話機が取り付けられています。	ja_example_1581.ogg
 ja	jf_alpha	この着信音は彼女が選んでくれたものだ。	ja_example_1582.ogg
@@ -1541,13 +1591,18 @@ ja	jf_alpha	今回の通信障害はハードウェアの故障が原因だ。	j
 ja	jf_alpha	この郵便物を出しておいてもらえますか。	ja_example_1589.ogg
 ja	jf_alpha	ピザの宅配の兄ちゃん、まだ来ないんだけど。	ja_example_1590.ogg
 ja	jf_alpha	１０個ではなく５個だけが配送されました。	ja_example_1591.ogg
+ja	jf_alpha	荷物の届け先を教えてください。	ja_example_1592.ogg
 ja	jf_alpha	郵便配達員は毎朝郵便物を分類します。	ja_example_1593.ogg
+ja	jf_alpha	品物の受領を確認しました。	ja_example_1594.ogg
 ja	jf_alpha	５万円以上の領収書には収入印紙が必要です。	ja_example_1595.ogg
+ja	jf_alpha	窓口で支払証明書をもらいました。	ja_example_1596.ogg
 ja	jf_alpha	申請書は黒か青のボールペンで記入してください。	ja_example_1597.ogg
 ja	jf_alpha	右よ～し、左よ～し・・・、よし。大丈夫。	ja_example_1598.ogg
 ja	jf_alpha	お金はただの紙切れだ。	ja_example_1599.ogg
 ja	jf_alpha	座ってばかりいないで、メモを取りなさい。	ja_example_1600.ogg
 ja	jf_alpha	予定表を見てみましょう。	ja_example_1601.ogg
+ja	jf_alpha	時間表で授業の時間を確認します。	ja_example_1602.ogg
+ja	jf_alpha	地図帳で山の名前を調べました。	ja_example_1603.ogg
 ja	jf_alpha	バスの路線図がほしいのですが。	ja_example_1604.ogg
 ja	jf_alpha	私は２回もバスを乗り換えなくてはならない。	ja_example_1605.ogg
 ja	jf_alpha	改札口まで来たのに引き返すことになった。	ja_example_1606.ogg
@@ -1559,16 +1614,20 @@ ja	jf_alpha	これはプロジェクトの廃物撤去輸送支払いです。	j
 ja	jf_alpha	世界で一番長いトンネルは何でしょうか？	ja_example_1612.ogg
 ja	jf_alpha	彼女は道路を横断するとき、足を滑らせた。	ja_example_1613.ogg
 ja	jf_alpha	東名高速道路は東京と名古屋を結んでいる。	ja_example_1614.ogg
+ja	jf_alpha	有料道路を通って早く着きました。	ja_example_1615.ogg
+ja	jf_alpha	国道をまっすぐ行くと駅に着きます。	ja_example_1616.ogg
 ja	jf_alpha	剣道には試合があるが、居合道には試合がない。	ja_example_1617.ogg
 ja	jf_alpha	深夜、バイクで市街地を爆走す。	ja_example_1618.ogg
 ja	jf_alpha	そのバスに乗れば、市の中心部に行けます。	ja_example_1619.ogg
 ja	jf_alpha	この計画については口外しないでください。	ja_example_1620.ogg
 ja	jf_alpha	トムとメアリーは閑静な住宅街に住んでいる。	ja_example_1621.ogg
 ja	jf_alpha	彼は得意げな顔で繁華街を闊歩していた。	ja_example_1622.ogg
+ja	jf_alpha	その町には大きな工場地帯があります。	ja_example_1623.ogg
 ja	jf_alpha	私は彼らを見送りに飛行場まで行った。	ja_example_1624.ogg
 ja	jf_alpha	飛行機は優しくふわりと日本の大地に触れ、速度を落としながら滑走路を走っていった。	ja_example_1625.ogg
 ja	jf_alpha	駐輪場がないからあちこちに自転車がとめられてる。	ja_example_1626.ogg
 ja	jf_alpha	一キロ先に、ガソリンスタンドがあります。	ja_example_1627.ogg
+ja	jf_alpha	父は自動車整備工場で働いています。	ja_example_1628.ogg
 ja	jf_alpha	最後に洗車したのって、いつだったの？	ja_example_1629.ogg
 ja	jf_alpha	トムは、警察官に運転免許証を見せました。	ja_example_1630.ogg
 ja	jf_alpha	交通規則には従わなければならない。	ja_example_1631.ogg
@@ -1576,11 +1635,13 @@ ja	jf_alpha	この標識の意味が分からないのよね。	ja_example_1632.
 ja	jf_alpha	信号機は「赤・黄・青」の3色です。	ja_example_1633.ogg
 ja	jf_alpha	その横断歩道を渡った先が公園です。	ja_example_1634.ogg
 ja	jf_alpha	植木鉢が歩道に落ちて、ガチャンと割れた。	ja_example_1635.ogg
+ja	jf_alpha	車道を渡るときは気をつけてください。	ja_example_1636.ogg
 ja	jf_alpha	ラッキーなことに渋滞に引っかからなかった。	ja_example_1637.ogg
 ja	jf_alpha	ファランフさんは駐車違反で罰金を払った。	ja_example_1638.ogg
 ja	jf_alpha	ファランフさんは駐車違反で罰金を払った。	ja_example_1639.ogg
 ja	jf_alpha	同じ速度、同じ感覚で会話は進んでいった。	ja_example_1640.ogg
 ja	jf_alpha	カトリック教徒は産児制限に反対している。	ja_example_1641.ogg
+ja	jf_alpha	この道路の速度制限は時速四十キロです。	ja_example_1642.ogg
 ja	jf_alpha	時間はあるんだから、安全運転してくれよ。	ja_example_1643.ogg
 ja	jf_alpha	お前なら運転免許は簡単に取れると思うぜ。	ja_example_1644.ogg
 ja	jf_alpha	このデータを集めるのに三ヶ月を費やした。	ja_example_1645.ogg
@@ -1605,6 +1666,7 @@ ja	jf_alpha	そんな暗い顔してたら幸せが逃げちゃうよ。	ja_exam
 ja	jf_alpha	どこに宝物が隠されたのかわかっていない。	ja_example_1664.ogg
 ja	jf_alpha	なんであいつ、ベッドの下に隠れてるんだ？	ja_example_1665.ogg
 ja	jf_alpha	トムを上下左右前後探したが見つからない。	ja_example_1666.ogg
+ja	jf_alpha	手伝ってくれた友達にお礼を言いました。	ja_example_1667.ogg
 ja	jf_alpha	前に手紙を書かなかったことをお詫びします。	ja_example_1668.ogg
 ja	jf_alpha	友達の誕生日をみんなでお祝いした。	ja_example_1669.ogg
 ja	jf_alpha	アメリカ大統領が中国を公式に訪問した。	ja_example_1670.ogg
@@ -1620,6 +1682,7 @@ ja	jf_alpha	この件については、明日話し合いましょう。	ja_exam
 ja	jf_alpha	トムにメアリーと言い争う気はなかった。	ja_example_1680.ogg
 ja	jf_alpha	あなたとトムってちょくちょく喧嘩するの？	ja_example_1681.ogg
 ja	jf_alpha	トムとメアリーって、仲直りしたの？	ja_example_1682.ogg
+ja	jf_alpha	二人はすぐに謝り合って仲直りしました。	ja_example_1683.ogg
 ja	jf_alpha	君がそうすることを許すわけにはいかない。	ja_example_1684.ogg
 ja	jf_alpha	あんまり期待しすぎない方がいいと思うよ。	ja_example_1685.ogg
 ja	jf_alpha	あきらめた方が良いのではないでしょうか。	ja_example_1686.ogg
@@ -1656,6 +1719,7 @@ ja	jf_alpha	喜びも悲しみもいつまでも続くことはない。	ja_exam
 ja	jf_alpha	お前はカルキとチーズを比べているんだぞ！	ja_example_1717.ogg
 ja	jf_alpha	彼は約束を違えるところを最も想像しがたい男だ。	ja_example_1718.ogg
 ja	jf_alpha	ドアが開くかどうか自分で確かめてみろよ。	ja_example_1719.ogg
+ja	jf_alpha	答えをもう一度調べ直しました。	ja_example_1720.ogg
 ja	jf_alpha	お兄ちゃんに自転車を直してもらったんだ。	ja_example_1721.ogg
 ja	jf_alpha	毎日日本語の文章を読んで語彙を増やす。	ja_example_1722.ogg
 ja	jf_alpha	ごはんの量を減らさなければ、痩せません。	ja_example_1723.ogg
@@ -1664,6 +1728,7 @@ ja	jf_alpha	もうちょっとボリュームを下げてください。	ja_exam
 ja	jf_alpha	うちの子はみんな、いい大学に進みました。	ja_example_1726.ogg
 ja	jf_alpha	この３冊の本のうち、どれが一番オススメ？	ja_example_1727.ogg
 ja	jf_alpha	寒波が稲の発育を遅らせた。	ja_example_1728.ogg
+ja	jf_alpha	レポートを期限までに間に合わせるつもりです。	ja_example_1729.ogg
 ja	jf_alpha	彼女は私を急がせた。	ja_example_1730.ogg
 ja	jf_alpha	今着いたばっかりなのよ。少し休ませて。	ja_example_1731.ogg
 ja	jf_alpha	その部長は、よく長時間働かせる。	ja_example_1732.ogg
@@ -1672,6 +1737,9 @@ ja	jf_alpha	トムからやらないように頼まれてるんだよ。	ja_exam
 ja	jf_alpha	彼は彼らに囚人を釈放するように命令した。	ja_example_1735.ogg
 ja	jf_alpha	両親は私がまたトムと会うことを禁止した。	ja_example_1736.ogg
 ja	jf_alpha	先生が外出を許可してくれなかったんだ。	ja_example_1737.ogg
+ja	jf_alpha	学校では規則を守らなければなりません。	ja_example_1738.ogg
+ja	jf_alpha	彼はいつも文句を言っています。	ja_example_1739.ogg
+ja	jf_alpha	客は店に苦情を言いました。	ja_example_1740.ogg
 ja	jf_alpha	あそこのテーブルをお願いしたいのですが。	ja_example_1741.ogg
 ja	jf_alpha	あなたにはもっとよい案を提案してほしい。	ja_example_1742.ogg
 ja	jf_alpha	だれも彼を議長に選ぶのに反対しなかった。	ja_example_1743.ogg
@@ -1705,6 +1773,7 @@ ja	jf_alpha	どうして折り返し電話してくれなかったの？	ja_exam
 ja	jf_alpha	誰がなんと言おうと彼女は自説を曲げない。	ja_example_1771.ogg
 ja	jf_alpha	旅行を延ばしたことであなたを非難しない。	ja_example_1772.ogg
 ja	jf_alpha	ピノキオは「ぼくの鼻が伸びてる」と言う。	ja_example_1773.ogg
+ja	jf_alpha	このシャツは洗ったら縮みました。	ja_example_1774.ogg
 ja	jf_alpha	テレビは私たちの知識を広げてくれます。	ja_example_1775.ogg
 ja	jf_alpha	照明を落とすと満天の星が眼前に広がった。	ja_example_1776.ogg
 ja	jf_alpha	ウインドウを狭めてもレイアウトが崩れない方法を教えて下さい。	ja_example_1777.ogg
@@ -1713,6 +1782,7 @@ ja	jf_alpha	だれも彼を議長に選ぶのに反対しなかった。	ja_exam
 ja	jf_alpha	だれも彼を議長に選ぶのに反対しなかった。	ja_example_1780.ogg
 ja	jf_alpha	おにぎりはシーチキンと鮭。決まっていた。	ja_example_1781.ogg
 ja	jf_alpha	キャベツが思ったより小さくて買うか迷う。	ja_example_1782.ogg
+ja	jf_alpha	複雑な説明は聞く人を迷わせます。	ja_example_1783.ogg
 ja	jf_alpha	お店に詰め替え用しか置いてなくて困った。	ja_example_1784.ogg
 ja	jf_alpha	彼は私を困らせるためにわざと花瓶を割った。	ja_example_1785.ogg
 ja	jf_alpha	３人の隣人はお互いに助け合った。	ja_example_1786.ogg
@@ -1727,7 +1797,9 @@ ja	jf_alpha	「彼は成功するだろうか」「どうも怪しい」	ja_exam
 ja	jf_alpha	トムの助けがなかったら僕は失敗してたよ。	ja_example_1795.ogg
 ja	jf_alpha	4月10日から仕事に通うことになります。	ja_example_1796.ogg
 ja	jf_alpha	適度な運動を習慣にすると体調が良くなる。	ja_example_1797.ogg
+ja	jf_alpha	毎日この場所で練習できます。	ja_example_1798.ogg
 ja	jf_alpha	フランス語を話すのが上手になってきた。	ja_example_1799.ogg
+ja	jf_alpha	練習しないと泳ぎが下手になります。	ja_example_1800.ogg
 ja	jf_alpha	こんなに遅くまで残業しているのは珍しい。	ja_example_1801.ogg
 ja	jf_alpha	どうしてそんなに日本の歴史に詳しいの？	ja_example_1802.ogg
 ja	jf_alpha	「彼は正しいですか」「そうは思いません」	ja_example_1803.ogg
@@ -1821,6 +1893,7 @@ ja	jf_alpha	たしかに言われてみると、そんな気もする。	ja_exam
 ja	jf_alpha	トムがしたみたいなことは、絶対にしない。	ja_example_1891.ogg
 ja	jf_alpha	これはそれほど費用がかかりませんでした。	ja_example_1892.ogg
 ja	jf_alpha	そのパーティーはちっとも楽しくなかった。	ja_example_1893.ogg
+ja	jf_alpha	普通は七時に家を出ます。	ja_example_1894.ogg
 ja	jf_alpha	トムは普段、朝食の前にシャワーを浴びる。	ja_example_1895.ogg
 ja	jf_alpha	喜びも悲しみもいつまでも続くことはない。	ja_example_1896.ogg
 ja	jf_alpha	あの若夫婦は今でも親におんぶに抱っこだ。	ja_example_1897.ogg
@@ -1859,6 +1932,7 @@ ja	jf_alpha	下手な例え話は、よけいに混乱するだけだ。	ja_exam
 ja	jf_alpha	彼の部屋はいつもきちんと整頓されている。	ja_example_1930.ogg
 ja	jf_alpha	あなたは自分の意見をちゃんと言うべきだ。	ja_example_1931.ogg
 ja	jf_alpha	誰が選ばれようと私には大して関係ない。	ja_example_1932.ogg
+ja	jf_alpha	なるたけ早く帰ってきてください。	ja_example_1933.ogg
 ja	jf_alpha	できる限りのことはしてみるつもりだ。	ja_example_1934.ogg
 ja	jf_alpha	私のものは、そのままにしておいて下さい。	ja_example_1935.ogg
 ja	jf_alpha	月に旅行できる時がそのうちに来るだろう。	ja_example_1936.ogg
@@ -1870,6 +1944,7 @@ ja	jf_alpha	雨が降っていたけれども彼女は外出した。	ja_example
 ja	jf_alpha	アナの髪は栗色だがマグダレナは金髪です。	ja_example_1942.ogg
 ja	jf_alpha	「お茶でも入れようか？」「うん、お願い」	ja_example_1943.ogg
 ja	jf_alpha	このセーター、首のところがチクチクする。	ja_example_1944.ogg
+ja	jf_alpha	雨が降っていた。それなのに出かけました。	ja_example_1945.ogg
 ja	jf_alpha	「当たって砕けよ」が俺の持ち味だからね。	ja_example_1946.ogg
 ja	jf_alpha	内緒にしておくれ、知れたら大変ですから。	ja_example_1947.ogg
 ja	jf_alpha	あなたが話をしたがっていたのは誰ですか。	ja_example_1948.ogg
@@ -1884,9 +1959,11 @@ ja	jf_alpha	例えば、猫や犬のような動物が好きです。	ja_example
 ja	jf_alpha	わざわざ電話していただくには及びません。	ja_example_1957.ogg
 ja	jf_alpha	ユーザー名またはパスワードが間違っています。	ja_example_1958.ogg
 ja	jf_alpha	キャサリン、もしくは略してキャス。	ja_example_1959.ogg
+ja	jf_alpha	黒ないしは青のペンで書いてください。	ja_example_1960.ogg
 ja	jf_alpha	「ただの冗談だ」というのは、言い訳です。	ja_example_1961.ogg
 ja	jf_alpha	なぜなら彼らはちょうどテレビを見ている。	ja_example_1962.ogg
 ja	jf_alpha	それなら、なんの問題もないじゃないですか。	ja_example_1963.ogg
+ja	jf_alpha	それならば明日もう一度来ます。	ja_example_1964.ogg
 ja	jf_alpha	「彼女は音楽が好きではない」「そうだね」	ja_example_1965.ogg
 ja	jf_alpha	1番目が一番良いというわけじゃなかった。	ja_example_1966.ogg
 ja	jf_alpha	それでは、結果を見ていきたいと思います。	ja_example_1967.ogg
@@ -2439,6 +2516,7 @@ ja	jf_alpha	論文は時間をかけて書かなければならない。	ja_exam
 ja	jf_alpha	どちらが得かは、意見が分かれるとこだ。	ja_example_2514.ogg
 ja	jf_alpha	ファランプさんはケーキを二つに分けた。	ja_example_2515.ogg
 ja	jf_alpha	その老人は見かけほど意地悪くなかった。	ja_example_2516.ogg
+ja	jf_alpha	衣料の値段が上がっています。	ja_example_2517.ogg
 ja	jf_alpha	恩人に礼節を欠いてはなりませんよ。	ja_example_2518.ogg
 ja	jf_alpha	給料は、経験と学歴に基づいて決まります。	ja_example_2519.ogg
 ja	jf_alpha	彼は部屋を片付けなければならなかった。	ja_example_2520.ogg
@@ -2473,6 +2551,7 @@ ja	jf_alpha	宗教は道徳の立場を無視するものではない。	ja_exam
 ja	jf_alpha	トムとビルはそれぞれ独自の結論に達した。	ja_example_2549.ogg
 ja	jf_alpha	中身たっぷりのシュークリームが食べたい。	ja_example_2550.ogg
 ja	jf_alpha	このたびはお取引ありがとうございました。	ja_example_2551.ogg
+ja	jf_alpha	この数字が偶か奇かを見分けましょう。	ja_example_2552.ogg
 ja	jf_alpha	トムは階段を2段飛ばしで駆け上がった。	ja_example_2553.ogg
 ja	jf_alpha	ため息をつくと、男子たちは散っていった。	ja_example_2554.ogg
 ja	jf_alpha	トムは別れを告げて、地下鉄に乗り込んだ。	ja_example_2555.ogg

@@ -23,6 +23,7 @@ REPO = ROOT.parent
 SCOPE = REPO / "docs/curriculum-scope"
 SCOPE_FILES = (("N5", "ja-n5.tsv"), ("N4", "ja-n4.tsv"), ("N3", "ja-n3.tsv"))
 ALIASES = SCOPE / "ja-kanji-aliases.tsv"
+ORIGINAL = SCOPE / "japanese-original-examples.tsv"
 CURRICULUM = ROOT / "app/src/main/java/com/openlingo/app/data/local/curriculum"
 HEADER = ["level", "lemma", "sentence_id", "contributor", "sentence", "audio_file"]
 PLAN_HEADER = ["lang", "voice", "text", "file"]
@@ -87,6 +88,22 @@ def read_aliases() -> dict[str, list[str]]:
             if kana and kanji:
                 aliases[kana].append(kanji)
     return aliases
+
+
+def read_original_examples() -> dict[str, str]:
+    """Authored OpenLingo examples for lemmas with no attributable Tatoeba sentence."""
+    originals: dict[str, str] = {}
+    if not ORIGINAL.is_file():
+        return originals
+    with ORIGINAL.open(encoding="utf-8", newline="") as stream:
+        reader = csv.DictReader(stream, delimiter="\t")
+        if reader.fieldnames != ["lemma", "sentence"]:
+            raise SystemExit(f"bad original-example header: {ORIGINAL}")
+        for row in reader:
+            lemma, sentence = row["lemma"].strip(), row["sentence"].strip()
+            if lemma and sentence:
+                originals[lemma] = sentence
+    return originals
 
 
 def read_authored_readings() -> dict[str, str]:
@@ -298,28 +315,41 @@ def main() -> int:
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
     words = read_scope()
+    scope_index = {lemma: index for index, (lemma, _) in enumerate(words)}
+    level_by_lemma = dict(words)
     selected, missing = select_examples(args.input)
     filled = fill_missing(args.input, missing)
-    if filled:
-        scope_index = {lemma: index for index, (lemma, _) in enumerate(words)}
-        level_by_lemma = dict(words)
-        for lemma, choices in filled.items():
-            _, _, sentence, sentence_id, contributor = choices[0]
-            selected.append({
-                "level": level_by_lemma[lemma],
-                "lemma": lemma,
-                "sentence_id": sentence_id,
-                "contributor": contributor,
-                "sentence": sentence,
-                "audio_file": f"ja_example_{scope_index[lemma]}.ogg",
-            })
-        selected.sort(key=lambda row: scope_index[row["lemma"]])
-        remaining = [lemma for lemma in missing if lemma not in filled]
-    else:
-        remaining = missing
+    for lemma, choices in filled.items():
+        _, _, sentence, sentence_id, contributor = choices[0]
+        selected.append({
+            "level": level_by_lemma[lemma],
+            "lemma": lemma,
+            "sentence_id": sentence_id,
+            "contributor": contributor,
+            "sentence": sentence,
+            "audio_file": f"ja_example_{scope_index[lemma]}.ogg",
+        })
+    remaining = [lemma for lemma in missing if lemma not in filled]
+    originals = read_original_examples()
+    authored = 0
+    for lemma in remaining:
+        sentence = originals.get(lemma)
+        if not sentence:
+            continue
+        selected.append({
+            "level": level_by_lemma[lemma],
+            "lemma": lemma,
+            "sentence_id": "original",
+            "contributor": "OpenLingo",
+            "sentence": sentence,
+            "audio_file": f"ja_example_{scope_index[lemma]}.ogg",
+        })
+        authored += 1
+    remaining = [lemma for lemma in remaining if lemma not in originals]
+    selected.sort(key=lambda row: scope_index[row["lemma"]])
     write_tsv(args.output, HEADER, [[row[key] for key in HEADER] for row in selected], args.force)
     write_tsv(args.plan, PLAN_HEADER, [["ja", "jf_alpha", row["sentence"], row["audio_file"]] for row in selected], args.force)
-    print(f"Selected {len(selected):,}/{len(words):,} examples ({len(remaining):,} unmatched; {len(filled):,} filled via kanji alias)")
+    print(f"Selected {len(selected):,}/{len(words):,} examples ({len(remaining):,} unmatched; {len(filled):,} alias-matched; {authored:,} original)")
     print(f"Scope file: {args.output}\nAudio plan: {args.plan}")
     if remaining:
         print("Unmatched lemmas:", " | ".join(remaining))

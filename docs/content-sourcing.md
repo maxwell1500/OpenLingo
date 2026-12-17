@@ -10,7 +10,7 @@
 >
 > **That pipeline was not broadly adopted.** Most Spanish and Japanese curriculum
 > content is original Kotlin content written for this project, except for 3,345
-> Spanish and 2,733 Japanese Tatoeba examples (CC BY 2.0 FR), 400 Spanish B2
+> Spanish and 2,733 Japanese Tatoeba examples (plus 79 original Japanese examples) (CC BY 2.0 FR), 400 Spanish B2
 > glosses adapted from the Kaikki Spanish Wiktionary extract (CC BY-SA 3.0/4.0
 > as applicable), Japanese N3 glosses derived from JMdict (EDRDG), and a 500-word
 > N3 slice selected from Open Anki JLPT Decks (MIT-licensed repository; its README

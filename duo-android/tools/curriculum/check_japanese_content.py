@@ -164,8 +164,10 @@ def check_examples() -> list[str]:
         if lemma in seen_lemmas:
             failures.append(f"Japanese examples: duplicate lemma {lemma}")
         seen_lemmas.add(lemma)
-        if not sid.isdigit() or not contributor or contributor == r"\N":
-            failures.append(f"Japanese example {lemma}: missing Tatoeba attribution")
+        is_tatoeba = sid.isdigit() and contributor and contributor != r"\N"
+        is_original = sid == "original" and contributor == "OpenLingo"
+        if not (is_tatoeba or is_original):
+            failures.append(f"Japanese example {lemma}: missing Tatoeba or OpenLingo attribution")
         if not 8 <= len(sentence) <= 48 or not JP_RE.search(sentence) or "\t" in sentence:
             failures.append(f"Japanese example {lemma}: invalid Japanese sentence shape")
         if not re.fullmatch(r"ja_example_\d+\.ogg", filename) or filename in seen_files:

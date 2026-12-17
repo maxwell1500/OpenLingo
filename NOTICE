@@ -141,7 +141,9 @@ Creative Commons Attribution 2.0 France (CC BY 2.0 FR). The Japanese vocabulary
 example sentences in `docs/curriculum-scope/japanese-examples.tsv` (bundled at
 `duo-android/app/src/main/assets/curriculum/japanese-examples.tsv` and read aloud by
 generated Kokoro-82M clips) include 2,733 sentences from Tatoeba under the same
-licence. Each row in both files records the Tatoeba sentence id and contributor
+licence, plus 79 original OpenLingo-authored sentences (sentence id `original`,
+contributor `OpenLingo`; see `docs/curriculum-scope/japanese-original-examples.tsv`).
+Each Tatoeba row in both files records the Tatoeba sentence id and contributor
 username; the eight remaining Spanish sentences are original to OpenLingo.
 Tatoeba attribution and licence: https://tatoeba.org/eng/terms_of_use
 
