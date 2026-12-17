@@ -22,6 +22,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOn
@@ -36,15 +37,30 @@ import com.openlingo.app.data.local.models.UserProgressBackup
 import com.openlingo.app.data.local.models.CheckpointScoreBackup
 import com.openlingo.app.data.local.models.VocabScheduleBackup
 import com.openlingo.app.data.local.models.ChallengeType
+import com.openlingo.app.data.local.curriculum.AdvancedCurriculumData
+import com.openlingo.app.data.local.curriculum.B1CurriculumData
+import com.openlingo.app.data.local.curriculum.BaseCurriculumData
+import com.openlingo.app.data.local.curriculum.ExpandedCurriculumData
 import com.openlingo.app.data.local.curriculum.JapaneseExampleSentences
+import com.openlingo.app.data.local.curriculum.JapaneseN3ExtensionVocabData
+import com.openlingo.app.data.local.curriculum.JapaneseN3VocabData
+import com.openlingo.app.data.local.curriculum.JapaneseN4CurriculumData
+import com.openlingo.app.data.local.curriculum.JapaneseN4ReadingData
+import com.openlingo.app.data.local.curriculum.JapaneseN4VocabData
+import com.openlingo.app.data.local.curriculum.JapaneseN5ReadingData
+import com.openlingo.app.data.local.curriculum.JapaneseN5VocabData
 import com.openlingo.app.data.local.curriculum.LatinAmericanSpanishData
+import com.openlingo.app.data.local.curriculum.ReadingUnitPayload
 import com.openlingo.app.data.local.curriculum.SpanishA1A2VocabData
 import com.openlingo.app.data.local.curriculum.SpanishA2GrammarData
 import com.openlingo.app.data.local.curriculum.SpanishB1GrammarData
 import com.openlingo.app.data.local.curriculum.SpanishB1ReadingData
 import com.openlingo.app.data.local.curriculum.SpanishB1VocabData
+import com.openlingo.app.data.local.curriculum.SpanishB2ExtensionVocabData
+import com.openlingo.app.data.local.curriculum.SpanishB2VocabData
 import com.openlingo.app.data.local.curriculum.SpanishReadingA1A2Data
 import com.openlingo.app.data.local.curriculum.SpanishReadingA1A2MoreData
+import com.openlingo.app.data.local.curriculum.UnitPayload
 import com.openlingo.app.data.local.entities.CharacterMasteryEntity
 import com.openlingo.app.data.local.entities.MistakeEntity
 import com.openlingo.app.data.local.entities.CheckpointScoreEntity
@@ -109,6 +125,8 @@ class LocalProgressRepository(
         const val KEY_SEED_VERSION = "curriculum_seed_version_code"
         /** `checkpoint_scores.level` key used only for persisted skills-check snapshots. */
         const val SKILL_CHECK_LEVEL = "SKILLS"
+        /** SQLite before 3.32 allows 999 bind variables per query; stay well under it. */
+        private const val SQL_IN_CHUNK = 500
     }
 
     private val courseDao = database.courseDao()
@@ -161,16 +179,7 @@ class LocalProgressRepository(
             val sampleUnit = courseDao.getUnitsForCourseDirect(1)
             val seededVersion = seedPrefs?.getInt(KEY_SEED_VERSION, -1) ?: -1
             if (sampleUnit.size < 8 || seedPrefs == null || seededVersion != BuildConfig.VERSION_CODE) {
-                seedSpanishCourse()
-                seedJapaneseCourse()
-                seedExpandedCurricula()
-                seedAdvancedCurricula()
-                seedB1Curricula()
-                seedJapaneseN5()
-                seedSpanishB2()
-                seedJapaneseN3()
-                seedSpanishReading()
-                seedLatinAmericanSpanish()
+                seedAllCurricula()
                 seedInitialVocabSchedule()
                 seedPrefs?.edit()?.putInt(KEY_SEED_VERSION, BuildConfig.VERSION_CODE)?.apply()
             }
@@ -182,21 +191,21 @@ class LocalProgressRepository(
      */
     suspend fun refreshDailyState(userId: String = GUEST_USER_ID) = withContext(Dispatchers.IO) {
         val existingUser = userProgressDao.getUserProgressDirect(userId) ?: return@withContext
-        // Maintain streak based on date
+        // Maintain streak based on date. lastActiveDate advances only inside
+        // submitAnswer when a challenge is actually answered; advancing it here
+        // would make submitAnswer skip the consecutive-day increment and keep
+        // the streak frozen at 1 forever.
         val today = java.time.LocalDate.now()
         val lastActive = runCatching { java.time.LocalDate.parse(existingUser.lastActiveDate) }.getOrNull()
         if (lastActive != null) {
             val daysBetween = java.time.temporal.ChronoUnit.DAYS.between(lastActive, today)
             if (daysBetween > 1) {
                 // Missed a full day: stash the broken streak for repair, reset to 1.
-                // A newer break overwrites an unrepaired older one.
-                userProgressDao.setBrokenStreak(existingUser.userId, existingUser.streak)
+                // Keep an unrepaired earlier break (streak is already 1 in that state).
+                if (existingUser.brokenStreak == 0) {
+                    userProgressDao.setBrokenStreak(existingUser.userId, existingUser.streak)
+                }
                 userProgressDao.updateStreak(existingUser.userId, 1, today.toString())
-            } else if (daysBetween == 1L) {
-                // Consecutive day: the streak carries over, but lastActiveDate
-                // must advance too — otherwise getTodayXp() keeps querying
-                // yesterday's row and shows yesterday's XP all day.
-                userProgressDao.updateStreak(existingUser.userId, existingUser.streak, today.toString())
             }
         }
     }
@@ -261,7 +270,7 @@ class LocalProgressRepository(
             val mistakes = mistakeDao.getMistakesForCourseDirect(courseId)
             val challengeIds = mistakes.map { it.challengeId }.distinct()
             if (challengeIds.isEmpty()) return@withContext emptyList()
-            val challenges = lessonDao.getChallengesByIds(challengeIds)
+            val challenges = loadChallengesByIds(challengeIds)
             val statsMap = exerciseTypeStatsDao.getAllStatsDirect().associateBy { it.type }
             // Sort weakest type first (lowest accuracy percent), then by challenge order
             val sortedChallenges = challenges.sortedBy { challenge ->
@@ -297,11 +306,9 @@ class LocalProgressRepository(
     /**
      * Writes the learner's single completion row for one challenge.
      *
-     * The row id is auto-generated, so Room's REPLACE on `markChallengeCompleted`
-     * never fires for a re-answer and every call appended another row. Duplicate
-     * (userId, challengeId) rows inflate the GROUP BY count behind
-     * `getCompletedLessonIds`, which un-completes a finished lesson and keeps the
-     * next one locked. Delete this learner's row for the challenge, then insert.
+     * The unique (userId, challengeId) index turns the insert into an idempotent
+     * `INSERT OR IGNORE`, so a re-answer keeps exactly one progress row per
+     * challenge.
      */
     private suspend fun markChallengeCompletedOnce(challengeId: Int) {
         challengeProgressDao.insertProgressOnce(
@@ -432,12 +439,12 @@ class LocalProgressRepository(
     /** XP earned today (local date); backs the daily quest card. */
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
     fun getTodayXp(): Flow<Int> =
-        getUserProgress()
-            // The date comes from the profile row, which refreshDailyState updates
-            // at rollover. Capturing LocalDate.now() here froze the quest to the
-            // day the app was opened, so a lesson after midnight paid XP into
-            // today's row while the badge kept showing yesterday's total.
-            .map { it?.lastActiveDate ?: java.time.LocalDate.now().toString() }
+        clockFlow
+            // The date comes from the clock rather than the profile row: the row
+            // only advances when a challenge is answered (which the streak needs),
+            // so keying the quest on it would show yesterday's XP after midnight.
+            .map { java.time.LocalDate.now().toString() }
+            .distinctUntilChanged()
             .flatMapLatest { date -> dailyActivityDao.getXp(date) }
             .map { it ?: 0 }
             .flowOn(Dispatchers.IO)
@@ -487,10 +494,23 @@ class LocalProgressRepository(
         check(unitIds.isNotEmpty()) { "placement fast-forward has no units" }
         val challenges = lessonDao.getChallengesForUnits(unitIds)
         check(challenges.isNotEmpty()) { "placement fast-forward matched no unit (units $unitIds)" }
-        for (c in challenges) {
-            markChallengeCompletedOnce(c.id)
+        database.withTransaction {
+            var newlyCompleted = 0
+            for (c in challenges) {
+                val rowId = challengeProgressDao.insertProgressOnce(
+                    ChallengeProgressEntity(
+                        userId = GUEST_USER_ID,
+                        challengeId = c.id,
+                        completed = true,
+                        synced = false,
+                    )
+                )
+                if (rowId != -1L) newlyCompleted++
+            }
+            if (newlyCompleted > 0) {
+                userProgressDao.addPoints(GUEST_USER_ID, newlyCompleted * POINTS_PER_CHALLENGE)
+            }
         }
-        userProgressDao.addPoints(GUEST_USER_ID, challenges.size * POINTS_PER_CHALLENGE)
     }
 
     /**
@@ -616,114 +636,69 @@ class LocalProgressRepository(
     fun getMistakeCount(courseId: Int): Flow<Int> =
         mistakeDao.getMistakeCount(courseId).flowOn(Dispatchers.IO)
 
-    private suspend fun seedSpanishCourse() {
+    private suspend fun seedAllCurricula() {
         courseDao.insertCourses(
             listOf(
-                CourseEntity(id = 1, title = "Castilian Spanish (Spain)", imageSrc = "🇪🇸")
+                CourseEntity(id = 1, title = "Castilian Spanish (Spain)", imageSrc = "🇪🇸"),
+                CourseEntity(id = 2, title = "Japanese", imageSrc = "🇯🇵"),
+                LatinAmericanSpanishData.course,
             )
         )
-        for (payload in com.openlingo.app.data.local.curriculum.BaseCurriculumData.spanishBaseUnits) {
-            courseDao.insertUnits(listOf(payload.unit))
-            courseDao.insertLessons(payload.lessons)
-            lessonDao.insertChallenges(payload.challenges)
-            lessonDao.insertOptions(payload.options)
-            lessonDao.insertReadingPassages(payload.passages)
+        val unitPayloads = BaseCurriculumData.spanishBaseUnits +
+            BaseCurriculumData.japaneseBaseUnits +
+            ExpandedCurriculumData.spanishExpandedUnits +
+            ExpandedCurriculumData.japaneseExpandedUnits +
+            AdvancedCurriculumData.spanishAdvancedUnits +
+            AdvancedCurriculumData.japaneseAdvancedUnits +
+            B1CurriculumData.spanishA2Units +
+            B1CurriculumData.spanishB1Units +
+            B1CurriculumData.japaneseN4Units +
+            JapaneseN4CurriculumData.japaneseN4ExtensionUnits +
+            SpanishB2VocabData.spanishB2Units +
+            SpanishB2ExtensionVocabData.spanishB2ExtensionUnits +
+            LatinAmericanSpanishData.payloads
+        for (payload in unitPayloads) {
+            insertUnitPayload(payload)
+        }
+        for (payload in JapaneseN3VocabData.japaneseN3Units + JapaneseN3ExtensionVocabData.japaneseN3ExtensionUnits) {
+            insertUnitPayload(JapaneseExampleSentences.attach(payload, japaneseExamples))
+        }
+        val japaneseLessonPayloads: List<ReadingUnitPayload> =
+            JapaneseN5VocabData.payloads +
+                JapaneseN5ReadingData.payloads +
+                JapaneseN4VocabData.payloads +
+                JapaneseN4ReadingData.payloads
+        for (payload in japaneseLessonPayloads) {
+            insertLessonPayload(JapaneseExampleSentences.attach(payload, japaneseExamples))
+        }
+        val supplemental: List<ReadingUnitPayload> = SpanishReadingA1A2Data.payloads +
+            SpanishA1A2VocabData.payloads + SpanishReadingA1A2MoreData.payloads +
+            SpanishA2GrammarData.payloads + SpanishB1VocabData.payloads +
+            SpanishB1ReadingData.payloads + SpanishB1GrammarData.payloads
+        for (payload in supplemental) {
+            insertLessonPayload(payload)
         }
     }
 
-    private suspend fun seedJapaneseCourse() {
-        courseDao.insertCourses(
-            listOf(
-                CourseEntity(id = 2, title = "Japanese", imageSrc = "🇯🇵")
-            )
-        )
-        for (payload in com.openlingo.app.data.local.curriculum.BaseCurriculumData.japaneseBaseUnits) {
-            courseDao.insertUnits(listOf(payload.unit))
-            courseDao.insertLessons(payload.lessons)
-            lessonDao.insertChallenges(payload.challenges)
-            lessonDao.insertOptions(payload.options)
-            lessonDao.insertReadingPassages(payload.passages)
-        }
+    private suspend fun insertUnitPayload(payload: UnitPayload) {
+        courseDao.insertUnits(listOf(payload.unit))
+        insertLessonPayload(payload.lessons, payload.passages, payload.challenges, payload.options)
     }
 
-    private suspend fun seedExpandedCurricula() {
-        val spanishUnits = com.openlingo.app.data.local.curriculum.ExpandedCurriculumData.spanishExpandedUnits
-        val japaneseUnits = com.openlingo.app.data.local.curriculum.ExpandedCurriculumData.japaneseExpandedUnits
-
-        for (payload in (spanishUnits + japaneseUnits)) {
-            courseDao.insertUnits(listOf(payload.unit))
-            courseDao.insertLessons(payload.lessons)
-            lessonDao.insertChallenges(payload.challenges)
-            lessonDao.insertOptions(payload.options)
-            lessonDao.insertReadingPassages(payload.passages)
-        }
+    private suspend fun insertLessonPayload(payload: ReadingUnitPayload) {
+        insertLessonPayload(payload.lessons, payload.passages, payload.challenges, payload.options)
     }
 
-    private suspend fun seedSpanishB2() {
-        val payloads = com.openlingo.app.data.local.curriculum.SpanishB2VocabData.spanishB2Units +
-            com.openlingo.app.data.local.curriculum.SpanishB2ExtensionVocabData.spanishB2ExtensionUnits
-        for (payload in payloads) {
-            courseDao.insertUnits(listOf(payload.unit))
-            courseDao.insertLessons(payload.lessons)
-            lessonDao.insertReadingPassages(payload.passages)
-            lessonDao.insertChallenges(payload.challenges)
-            lessonDao.insertOptions(payload.options)
-        }
-    }
-
-    private suspend fun seedJapaneseN3() {
-        val payloads = com.openlingo.app.data.local.curriculum.JapaneseN3VocabData.japaneseN3Units +
-            com.openlingo.app.data.local.curriculum.JapaneseN3ExtensionVocabData.japaneseN3ExtensionUnits
-        for (payload in payloads) {
-            val withExamples = JapaneseExampleSentences.attach(payload, japaneseExamples)
-            courseDao.insertUnits(listOf(withExamples.unit))
-            courseDao.insertLessons(withExamples.lessons)
-            lessonDao.insertReadingPassages(withExamples.passages)
-            lessonDao.insertChallenges(withExamples.challenges)
-            lessonDao.insertOptions(withExamples.options)
-        }
-    }
-
-    private suspend fun seedJapaneseN5() {
-        val payloads = com.openlingo.app.data.local.curriculum.JapaneseN5VocabData.payloads +
-            com.openlingo.app.data.local.curriculum.JapaneseN5ReadingData.payloads +
-            com.openlingo.app.data.local.curriculum.JapaneseN4VocabData.payloads +
-            com.openlingo.app.data.local.curriculum.JapaneseN4ReadingData.payloads
-        for (payload in payloads) {
-            val withExamples = JapaneseExampleSentences.attach(payload, japaneseExamples)
-            courseDao.insertLessons(withExamples.lessons)
-            lessonDao.insertReadingPassages(withExamples.passages)
-            lessonDao.insertChallenges(withExamples.challenges)
-            lessonDao.insertOptions(withExamples.options)
-        }
-    }
-
-    private suspend fun seedAdvancedCurricula() {
-        val spanishUnits = com.openlingo.app.data.local.curriculum.AdvancedCurriculumData.spanishAdvancedUnits
-        val japaneseUnits = com.openlingo.app.data.local.curriculum.AdvancedCurriculumData.japaneseAdvancedUnits
-
-        for (payload in (spanishUnits + japaneseUnits)) {
-            courseDao.insertUnits(listOf(payload.unit))
-            courseDao.insertLessons(payload.lessons)
-            lessonDao.insertChallenges(payload.challenges)
-            lessonDao.insertOptions(payload.options)
-            lessonDao.insertReadingPassages(payload.passages)
-        }
-    }
-
-    private suspend fun seedB1Curricula() {
-        val spanishUnits = com.openlingo.app.data.local.curriculum.B1CurriculumData.spanishA2Units +
-            com.openlingo.app.data.local.curriculum.B1CurriculumData.spanishB1Units
-        val japaneseUnits = com.openlingo.app.data.local.curriculum.B1CurriculumData.japaneseN4Units +
-            com.openlingo.app.data.local.curriculum.JapaneseN4CurriculumData.japaneseN4ExtensionUnits
-
-        for (payload in (spanishUnits + japaneseUnits)) {
-            courseDao.insertUnits(listOf(payload.unit))
-            courseDao.insertLessons(payload.lessons)
-            lessonDao.insertChallenges(payload.challenges)
-            lessonDao.insertOptions(payload.options)
-            lessonDao.insertReadingPassages(payload.passages)
-        }
+    private suspend fun insertLessonPayload(
+        lessons: List<LessonEntity>,
+        passages: List<ReadingPassageEntity>,
+        challenges: List<ChallengeEntity>,
+        options: List<ChallengeOptionEntity>,
+    ) {
+        courseDao.insertLessons(lessons)
+        lessonDao.insertReadingPassages(passages)
+        lessonDao.insertChallenges(challenges)
+        lessonDao.insertOptions(options)
     }
 
     /**
@@ -752,7 +727,7 @@ class LocalProgressRepository(
     suspend fun getChallengesWithOptionsByIds(ids: Collection<Int>): List<ChallengeWithOptions> =
         withContext(Dispatchers.IO) {
             if (ids.isEmpty()) return@withContext emptyList()
-            val challenges = lessonDao.getChallengesByIds(ids.toList())
+            val challenges = loadChallengesByIds(ids)
             val optionsByChallenge = loadOptionsByChallenge(challenges)
             val passagesByChallenge = loadPassagesByChallenge(challenges)
             challenges.map { challenge ->
@@ -788,12 +763,19 @@ class LocalProgressRepository(
             }
         }
 
-    /** One query for the options of [challenges], replacing one query per challenge. */
+    /** IDs are chunked so no query exceeds SQLite's bind-variable limit on older Android. */
+    private suspend fun loadChallengesByIds(ids: Collection<Int>): List<ChallengeEntity> =
+        ids.distinct().chunked(SQL_IN_CHUNK)
+            .flatMap { lessonDao.getChallengesByIds(it) }
+            .sortedWith(compareBy({ it.lessonId }, { it.orderIndex }))
+
+    /** Options for [challenges], chunked to stay under SQLite's bind-variable limit. */
     private suspend fun loadOptionsByChallenge(
         challenges: List<ChallengeEntity>,
     ): Map<Int, List<ChallengeOptionEntity>> {
         if (challenges.isEmpty()) return emptyMap()
-        return lessonDao.getOptionsForChallenges(challenges.map { it.id })
+        return challenges.map { it.id }.chunked(SQL_IN_CHUNK)
+            .flatMap { lessonDao.getOptionsForChallenges(it) }
             .groupBy { it.challengeId }
     }
 
@@ -803,7 +785,9 @@ class LocalProgressRepository(
     ): Map<Int, ReadingPassageEntity> {
         val passageIds = challenges.mapNotNull { it.passageId }.distinct()
         if (passageIds.isEmpty()) return emptyMap()
-        val byId = lessonDao.getReadingPassagesByIds(passageIds).associateBy { it.id }
+        val byId = passageIds.chunked(SQL_IN_CHUNK)
+            .flatMap { lessonDao.getReadingPassagesByIds(it) }
+            .associateBy { it.id }
         return challenges.mapNotNull { challenge ->
             byId[challenge.passageId]?.let { challenge.id to it }
         }.toMap()
@@ -891,35 +875,6 @@ class LocalProgressRepository(
                 )
             }
         }
-
-    private suspend fun seedSpanishReading() {
-        for (payload in SpanishReadingA1A2Data.payloads) {
-            courseDao.insertLessons(payload.lessons)
-            lessonDao.insertReadingPassages(payload.passages)
-            lessonDao.insertChallenges(payload.challenges)
-            lessonDao.insertOptions(payload.options)
-        }
-        val supplemental = SpanishA1A2VocabData.payloads + SpanishReadingA1A2MoreData.payloads +
-            SpanishA2GrammarData.payloads + SpanishB1VocabData.payloads +
-            SpanishB1ReadingData.payloads + SpanishB1GrammarData.payloads
-        for (payload in supplemental) {
-            courseDao.insertLessons(payload.lessons)
-            lessonDao.insertReadingPassages(payload.passages)
-            lessonDao.insertChallenges(payload.challenges)
-            lessonDao.insertOptions(payload.options)
-        }
-    }
-
-    private suspend fun seedLatinAmericanSpanish() {
-        courseDao.insertCourses(listOf(LatinAmericanSpanishData.course))
-        for (payload in LatinAmericanSpanishData.payloads) {
-            courseDao.insertUnits(listOf(payload.unit))
-            courseDao.insertLessons(payload.lessons)
-            lessonDao.insertReadingPassages(payload.passages)
-            lessonDao.insertChallenges(payload.challenges)
-            lessonDao.insertOptions(payload.options)
-        }
-    }
 
     private suspend fun seedInitialVocabSchedule() {
         if (vocabScheduleDao.getTotalCount() > 0) return

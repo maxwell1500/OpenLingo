@@ -249,8 +249,6 @@ object DictionaryIndex {
         val optionsByChallenge = options.groupBy { it.challengeId }
         val pending = LinkedHashMap<String, Pending>()
 
-        if (challenges.isEmpty() && options.isEmpty() && vocab.isEmpty()) return Dictionary.EMPTY
-
         for (challenge in challenges) {
             val correct = optionsByChallenge[challenge.id].orEmpty().filter { it.correct }
             if (correct.isEmpty()) continue

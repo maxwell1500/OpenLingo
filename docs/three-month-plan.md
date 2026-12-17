@@ -11,7 +11,7 @@ code review and an audit.
 | Item | Value at 2026-12-17 |
 |---|---|
 | Latest release | `v1.10.1` (versionCode 22), signed APK 137,522,180 bytes (~131.2 MiB), SHA-256 `b20c012748760870e933fb6942524b71488c09b8ff11f7d1802224abe5b154be` |
-| Tests / lint | 327 tests / 41 classes / 0 failures; `:app:lintDebug` 0 errors |
+| Tests / lint | 341 tests / 42 classes / 0 failures; `:app:lintDebug` 0 errors |
 | Corpus | 66 units / 1,487 lessons / 21,332 challenges (21,232 on lesson paths) / 245 passages |
 | Spanish | A1–B1 contract met; B2 3,373 / 3,350 lemmas, 10 / 10 passages; scope lists A1 803 / A2 2,353 / B1 2,974 / B2 3,374; 3,353 example sentences |
 | Japanese | N5–N4 contract met; N3 2,812 / 2,800 cumulative lemmas, 12 / 12 passages, 723 kanji; scope lists N5 826 / N4 1,972 / N3 2,812; 2,520 example sentences (292 words fall back to word clips) |
@@ -134,6 +134,13 @@ regression test named in `docs/audit-2026-12-17.md`.
 | M1-CI | — | Run `check_spanish_content.py`, `check_japanese_content.py`, `test_g2p_fixes.py` in GitHub Actions | CI job green; failures fail the PR |
 | M1-DOCS | — | Refresh stale sections 2–4 of `docs/fluency-roadmap.md` to match current state | No pre-B2/N3 claims left; links to this plan |
 | M1-FDROID | — | Optionally send the appeal email; keep fork/branch | Appeal sent or explicitly deferred |
+
+**Phase 1 progress (2026-12-17):** `M1-A1`–`M1-A15` are implemented and
+verified (`:app:testDebugUnitTest --rerun-tasks`: 341 tests / 42 classes / 0
+failures; `:app:lintDebug` 0 errors). `M1-A16` (MainViewModel split) is
+deferred as a nice-to-have. Remaining Phase 1 work: `M1-A11Y` (device/TalkBack
+pass), `M1-DEPS`/`M1-DEPS-2`, `M1-CI`, `M1-DOCS`, `M1-FDROID`, and the
+`v1.11.0`/`v1.11.1` releases.
 
 **Release:** `v1.11.0` at the end of week 1 (must-fix audit tickets);
 `v1.11.1` at the end of week 3 (should-fix + lean + quick wins).

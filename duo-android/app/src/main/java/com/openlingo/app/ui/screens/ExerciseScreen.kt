@@ -101,7 +101,7 @@ internal fun ExerciseScreen(
     onSelectPairTile: (Int) -> Unit = {},
     onRemoveWordTile: (Int) -> Unit,
     onPlayVoice: (String, Float, String?) -> Unit = { _, _, _ -> },
-    onSkipListening: () -> Unit = {},
+    onSkipListening: (Int) -> Unit = {},
     onTypedAnswerChange: (String) -> Unit = {},
     onCheckAnswer: () -> Unit,
     onNextChallenge: () -> Unit,
@@ -363,7 +363,7 @@ internal fun ExerciseScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontWeight = FontWeight.Medium,
                             modifier = Modifier
-                                .clickable(onClick = onSkipListening)
+                                .clickable { onSkipListening(challenge.id) }
                                 .padding(vertical = 4.dp),
                         )
                     }

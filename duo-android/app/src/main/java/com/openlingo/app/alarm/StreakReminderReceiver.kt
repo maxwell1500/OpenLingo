@@ -1,5 +1,6 @@
 package com.openlingo.app.alarm
 
+import android.Manifest
 import android.app.AlarmManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -7,8 +8,10 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import com.openlingo.app.OpenLingoApplication
 import com.openlingo.app.MainActivity
 import com.openlingo.app.R
@@ -30,22 +33,25 @@ class StreakReminderReceiver : BroadcastReceiver() {
         val pendingResult = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {
+                if (!StreakReminderScheduler.isEnabled(context) ||
+                    !StreakReminderScheduler.notificationsAllowed(context)
+                ) {
+                    return@launch
+                }
                 val app = context.applicationContext as? OpenLingoApplication ?: return@launch
                 val today = LocalDate.now().toString()
                 val todayXp = app.database.dailyActivityDao().getXpDirect(today) ?: 0
                 val user = app.repository.getUserProgressDirect()
                 val streak = user?.streak ?: 1
 
-                val prefs = context.getSharedPreferences("openlingo_settings", Context.MODE_PRIVATE)
-                val remindersEnabled = prefs.getBoolean("reminders_enabled", true)
-
-                if (todayXp == 0 && remindersEnabled) {
+                if (todayXp == 0) {
                     showNotification(context, streak)
                 }
             } catch (e: Exception) {
                 android.util.Log.e("StreakReminder", "reminder check failed: ${e.message}")
             } finally {
-                StreakReminderScheduler.schedule(context)
+                // Disabled reminders must stay off; scheduleIfEnabled checks the pref and permission.
+                StreakReminderScheduler.scheduleIfEnabled(context)
                 pendingResult.finish()
             }
         }
@@ -96,6 +102,24 @@ class StreakReminderReceiver : BroadcastReceiver() {
 object StreakReminderScheduler {
     const val REQUEST_CODE = 1702
     const val ACTION_STREAK_REMINDER = "com.openlingo.app.action.STREAK_REMINDER"
+    private const val PREFS_NAME = "openlingo_settings"
+    private const val KEY_REMINDERS_ENABLED = "reminders_enabled"
+
+    fun notificationsAllowed(context: Context): Boolean =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
+            PackageManager.PERMISSION_GRANTED
+
+    /** True when the learner switched reminders on; defaults on only when notifications are allowed. */
+    fun isEnabled(context: Context): Boolean {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        return prefs.getBoolean(KEY_REMINDERS_ENABLED, notificationsAllowed(context))
+    }
+
+    /** Schedules the 19:00 alarm only when reminders are on and notifications are permitted. */
+    fun scheduleIfEnabled(context: Context) {
+        if (isEnabled(context) && notificationsAllowed(context)) schedule(context)
+    }
 
     fun schedule(context: Context) {
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return

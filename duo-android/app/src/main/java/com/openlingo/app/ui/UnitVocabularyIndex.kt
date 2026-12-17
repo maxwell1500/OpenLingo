@@ -104,10 +104,16 @@ object UnitVocabularyIndex {
     suspend fun wordsByUnit(
         repository: LocalProgressRepository,
         units: List<UnitWithLessons>,
-    ): Map<Int, List<UnitWord>> = bucketByUnit(
+    ): Map<Int, List<UnitWord>> = wordsByUnit(
         repository.getChallengesForUnits(units.map { it.unit.id }),
         units,
     )
+
+    /** Same derivation from already-loaded lesson-path challenges; used by the map UI. */
+    fun wordsByUnit(
+        challenges: List<ChallengeWithOptions>,
+        units: List<UnitWithLessons>,
+    ): Map<Int, List<UnitWord>> = bucketByUnit(challenges, units)
 
     /**
      * Word count per unit, for the unit header. Units with nothing to list are left out
@@ -147,9 +153,20 @@ object LearnerVocabulary {
         repository: LocalProgressRepository,
         units: List<UnitWithLessons>,
         completedChallengeIds: Set<Int>,
+    ): List<UnitWord> = wordsMet(
+        units,
+        repository.getChallengesWithOptionsByIds(completedChallengeIds),
+        completedChallengeIds,
+    )
+
+    /** Same derivation from the already-loaded course challenges; no per-answer DB query. */
+    fun wordsMet(
+        units: List<UnitWithLessons>,
+        challenges: List<ChallengeWithOptions>,
+        completedChallengeIds: Set<Int>,
     ): List<UnitWord> {
         if (units.isEmpty() || completedChallengeIds.isEmpty()) return emptyList()
-        val taught = repository.getChallengesWithOptionsByIds(completedChallengeIds)
+        val taught = challenges.filter { it.challenge.id in completedChallengeIds }
         return bucketByUnit(taught, units).values.flatten()
             .distinctBy { UnitVocabularyIndex.key(it.term) }
     }

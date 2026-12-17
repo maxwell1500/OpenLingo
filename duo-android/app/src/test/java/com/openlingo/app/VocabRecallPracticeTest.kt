@@ -28,5 +28,6 @@ class VocabRecallPracticeTest {
         assertEquals(WritingGrade.CORRECT, VocabRecallPractice.grade(card("学校", "がっこう"), "がっこう"))
         assertEquals(WritingGrade.CORRECT, VocabRecallPractice.grade(card("学校", "がっこう"), "学校"))
         assertEquals(WritingGrade.WRONG, VocabRecallPractice.grade(card("学校", "がっこう"), "こうこう"))
+        assertEquals(WritingGrade.WRONG, VocabRecallPractice.grade(card("学校", "がっこう"), "かっこう"))
     }
 }

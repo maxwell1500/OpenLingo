@@ -44,7 +44,7 @@ OpenLingo keeps everything locally, in a private, on-device SQLite database (`op
 
 Depending on how you use the app, that local data includes:
 
-- Which challenges you have completed, and your points (XP), hearts, and current streak
+- Which challenges you have completed, and your points (XP) and current streak
 - Your daily quest goal and daily activity history
 - Mistake entries and the spaced-repetition review schedule (FSRS) for vocabulary
 - Kana (Hiragana / Katakana) mastery records
@@ -61,8 +61,8 @@ OpenLingo's merged manifest declares exactly five permissions. All of them are o
 
 | Permission | Why OpenLingo needs it |
 |---|---|
-| `RECEIVE_BOOT_COMPLETED` | To re-register its local alarms after you restart the phone. The midnight streak/heart reset and the optional 7 PM reminder are scheduled with `AlarmManager`, and Android clears pending alarms on reboot. Without this, your daily reset would silently stop working until you next opened the app. |
-| `SCHEDULE_EXACT_ALARM` | So the midnight reset fires at midnight and the streak reminder fires at 7 PM rather than "sometime later", which would make the heart refill and the daily quest behave inconsistently. |
+| `RECEIVE_BOOT_COMPLETED` | To re-register its local alarms after you restart the phone. The midnight streak reset and the optional 7 PM reminder are scheduled with `AlarmManager`, and Android clears pending alarms on reboot. Without this, your daily reset would silently stop working until you next opened the app. |
+| `SCHEDULE_EXACT_ALARM` | So the midnight reset fires at midnight and the streak reminder fires at 7 PM rather than "sometime later", which would make the streak and daily quest behave inconsistently. |
 | `POST_NOTIFICATIONS` | To show the optional 7 PM streak reminder. Android 13+ requires this permission for any app to post a notification. On Android 13 and later your system prompt is what actually grants it, and on any version the reminder itself is a setting you can switch off in Settings. |
 | `VIBRATE` | For the short haptic ticks and buzzes that acknowledge correct and incorrect answers. It is a normal (non-prompt) permission, it cannot observe anything about you, and it is governed by the haptics toggle in Settings. |
 | `RECORD_AUDIO` | Only requested when you tap Record in the optional Speaking practice screen. The recording is written to the app's private cache so you can play it back and compare it with the model clip; it is never uploaded (the app has no network permission) and is deleted when the app cleans its cache or you uninstall. |
@@ -77,8 +77,8 @@ OpenLingo opens no network connection and does not contact another app on its ow
 
 OpenLingo has no cloud sync and no account, so if you want to keep or move your progress, you do it explicitly:
 
-- **Export** (Settings) — the app serialises your full progress to a readable JSON document and hands it to Android's share sheet. Your device then asks *you* which app to send it to — a file manager, an email app, a cloud drive, a messaging app, or nothing at all. OpenLingo does not choose a destination, does not upload the file, and never sees where it goes.
-- **Import** (Settings) — you paste or open a JSON backup yourself, and the app restores it.
+- **Export** (Settings) — the app serialises your full progress to a readable JSON document and hands it to Android's share sheet as plain text. Your device then asks *you* which app to send it to — a notes app, an email app, a messaging app, or nothing at all. OpenLingo does not choose a destination, does not upload it, and never sees where it goes.
+- **Import** (Settings) — you paste that JSON backup into the import box yourself, and the app restores it.
 
 If you exported a backup and sent it somewhere, that copy is now under the control of whatever app you chose, governed by *that* app's privacy policy. We never receive it, cannot see it, and cannot delete it for you. Any backup you no longer want is yours to remove — from that destination, and from your device's storage.
 
@@ -95,9 +95,9 @@ Two related notes on device-level behaviour that is controlled by Android, not b
 
 To erase what is on your device:
 
-1. **Reset progress** — in Settings, tap **"🗑 Reset all progress"** and confirm. This wipes your lesson completions, points, hearts, streak, mistake history, kana mastery, and daily quest history, and writes a fresh learner profile in their place. Because that fresh profile is a full replacement, your theme choice, accent colour, daily XP goal, and the sound/haptics/romaji toggles also return to their defaults. The daily reminder toggle is stored separately and is left as you set it, and the bundled course content is never touched. This is not reversible — export a backup first if you want to keep your history. It is entirely an on-device operation.
+1. **Reset progress** — in Settings, tap **"🗑 Reset all progress"** and confirm. This wipes your lesson completions, points, streak, mistake history, kana mastery, daily quest history, checkpoint scores, exercise-type stats and spaced-repetition schedule (the initial review deck is restored). Your course, theme choice, accent colour, daily XP goal, and the sound/haptics/romaji toggles are preserved. The daily reminder toggle is stored separately and is left as you set it, and the bundled course content is never touched. This is not reversible — export a backup first if you want to keep your history. It is entirely an on-device operation.
 2. **Uninstall** — removing the app deletes its sandbox entirely, database included. This is the most complete deletion available, and it is the one to use if you want everything gone rather than just your learning history cleared.
-3. **Your exported backups** — delete any JSON backup files you shared, from wherever you sent them. We have no copy to remove.
+3. **Your exported backups** — delete any JSON backups you shared, from wherever you sent them. We have no copy to remove.
 
 There is no retention period to describe, because nothing is received and nothing is stored on a server. No log of your activity exists anywhere outside your device.
 
@@ -123,7 +123,7 @@ This policy covers the OpenLingo Android application distributed from this repos
 
 - the source code repository host (for example, GitHub) and its own privacy practices and server logs, which govern viewing the repository, not using the app;
 - the bundled Kokoro-82M audio assets, which are part of the app and never leave your device;
-- any backup file you have exported, once you have shared it with a third-party app (see §5);
+- any backup you have exported, once you have shared it with a third-party app (see §5);
 - other applications on your device, which are entirely outside our control.
 
 **Changes to this policy.** If OpenLingo ever gains a feature that changes how data is handled — a sign-in, a sync service, an ad, a crash reporter, or any network capability — this document will be rewritten before that version is released, the version it applies to will be updated at the top, and the change will be noted in that release's changelog. Any such change would also require adding a network permission to the manifest, which is the change you would notice first: if a future build asks for `INTERNET`, it is no longer the app described here.

@@ -221,7 +221,7 @@ internal fun ExerciseBottomBar(
                 }
                 null -> {
                     Button(
-                        onClick = { if (isIntro) onContinue() else onCheck() },
+                        onClick = onCheck,
                         enabled = if (isIntro) true else hasSelection,
                         modifier = Modifier
                             .fillMaxWidth()

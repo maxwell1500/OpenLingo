@@ -26,7 +26,19 @@ object WritingPractice {
     fun normalize(text: String): String {
         val decomposed = Normalizer.normalize(text.lowercase(Locale.ROOT), Normalizer.Form.NFD)
         val stripped = buildString {
-            decomposed.forEach { c -> if (Character.getType(c) != Character.NON_SPACING_MARK.toInt()) append(c) }
+            for ((index, ch) in decomposed.withIndex()) {
+                if (Character.getType(ch) == Character.NON_SPACING_MARK.toInt()) {
+                    // Drop marks on Latin letters (Spanish accents) but keep Japanese
+                    // dakuten/handakuten: が is か + U+3099 and must stay distinct from か.
+                    val base = decomposed.take(index).lastOrNull {
+                        !it.isWhitespace() && Character.getType(it) != Character.NON_SPACING_MARK.toInt()
+                    }
+                    if (base != null && Character.UnicodeScript.of(base.code) == Character.UnicodeScript.LATIN) {
+                        continue
+                    }
+                }
+                append(ch)
+            }
         }
         return stripped
             .replace(Regex("[¿¡!?.,;:\"'()\\[\\]]"), " ")

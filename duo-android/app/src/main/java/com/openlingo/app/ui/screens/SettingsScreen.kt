@@ -79,7 +79,12 @@ internal fun SettingsScreen(
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
     val prefs = remember { context.getSharedPreferences("openlingo_settings", android.content.Context.MODE_PRIVATE) }
-    var remindersEnabled by remember { androidx.compose.runtime.mutableStateOf(prefs.getBoolean("reminders_enabled", true)) }
+    val notificationsAllowed = remember { StreakReminderScheduler.notificationsAllowed(context) }
+    var remindersEnabled by remember {
+        androidx.compose.runtime.mutableStateOf(
+            notificationsAllowed && prefs.getBoolean("reminders_enabled", true)
+        )
+    }
     val requestReminderPermission = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
     ) { granted ->

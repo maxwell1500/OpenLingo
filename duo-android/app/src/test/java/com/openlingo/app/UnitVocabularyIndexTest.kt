@@ -366,4 +366,21 @@ class UnitVocabularyIndexTest {
             offered.any { DictionaryIndex.key(it.foreign) == UnitVocabularyIndex.key(word.text) },
         )
     }
+
+    @Test
+    fun `preloaded challenges derive the same words as the repository overload`() = runTest {
+        repository.initializeIfNeeded()
+        val units = unitsOf(1)
+        val all = repository.getChallengesForUnits(units.map { it.unit.id })
+        val completed = all.take(25).map { it.challenge.id }.toSet()
+
+        assertEquals(
+            UnitVocabularyIndex.wordsByUnit(repository, units),
+            UnitVocabularyIndex.wordsByUnit(all, units),
+        )
+        assertEquals(
+            LearnerVocabulary.wordsMet(repository, units, completed),
+            LearnerVocabulary.wordsMet(units, all, completed),
+        )
+    }
 }

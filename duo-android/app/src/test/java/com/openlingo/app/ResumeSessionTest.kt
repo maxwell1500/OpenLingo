@@ -179,6 +179,35 @@ class ResumeSessionTest {
         )
     }
 
+    @Test
+    fun `a repeated resume call on the same ViewModel does not restart a live lesson`() = runTest {
+        seedRealLesson(307)
+        val vm = MainViewModel(app)
+        vm.userProgress.first { it?.soundEnabled == false }
+        vm.startLesson(307)
+        val started = awaitReal {
+            vm.activeScreen.first { it is ActiveScreen.Exercise }
+        } as ActiveScreen.Exercise
+        val option = started.currentChallenge.options.first { it.correct }
+        vm.selectOption(option.id)
+        vm.checkAnswer()
+        awaitReal {
+            vm.activeScreen.first { (it as? ActiveScreen.Exercise)?.feedback != null }
+        }
+        vm.nextChallengeOrFinish()
+        val atSecond = vm.activeScreen.value as ActiveScreen.Exercise
+        assertEquals(1, atSecond.challengeIndex)
+
+        // A recreated composition calls resumePendingSession again on the same ViewModel.
+        vm.resumePendingSession()
+        awaitReal { delay(150) }
+
+        val after = vm.activeScreen.value as? ActiveScreen.Exercise
+        assertTrue("the live lesson must still be on screen: ${vm.activeScreen.value}", after != null)
+        assertEquals(1, after!!.challengeIndex)
+        assertEquals(atSecond.currentChallenge.challenge.id, after.currentChallenge.challenge.id)
+    }
+
     private suspend fun seedEmptyLesson(id: Int) {
         db.seedOneLessonCorpus(
             course = CourseEntity(id = 1, title = "Spanish", imageSrc = "ES"),

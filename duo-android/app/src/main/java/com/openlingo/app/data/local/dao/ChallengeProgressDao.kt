@@ -48,8 +48,9 @@ interface ChallengeProgressDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun markChallengeCompleted(progress: ChallengeProgressEntity)
 
+    /** Returns the new row id, or -1 when the (userId, challengeId) row already exists. */
     @Insert(onConflict = OnConflictStrategy.IGNORE)
-    suspend fun insertProgressOnce(progress: ChallengeProgressEntity)
+    suspend fun insertProgressOnce(progress: ChallengeProgressEntity): Long
 
     /**
      * Deletes the learner's progress row for one challenge.

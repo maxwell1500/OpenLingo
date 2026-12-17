@@ -51,6 +51,8 @@ class WritingPracticeTest {
         assertEquals(WritingGrade.CORRECT, WritingPractice.grade(prompt, "学校"))
         assertEquals(WritingGrade.CORRECT, WritingPractice.grade(prompt, "がっこう"))
         assertEquals(WritingGrade.WRONG, WritingPractice.grade(prompt, "がっこ"))
+        // Japanese dakuten is part of the word, not an accent to forgive.
+        assertEquals(WritingGrade.WRONG, WritingPractice.grade(prompt, "かっこう"))
     }
 
     @Test

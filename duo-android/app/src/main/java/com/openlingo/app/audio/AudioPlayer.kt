@@ -25,13 +25,21 @@ class AudioPlayer(private val context: Context) {
     }
 
     private var tts: TextToSpeech? = null
-    private var ttsReady = false
+    @Volatile private var ttsReady = false
+    /** Last text requested before TTS finished initialising (cold start). */
+    private var pendingSpeech: Triple<String, String, Float>? = null
 
     init {
         try {
             tts = TextToSpeech(context.applicationContext) { status ->
                 if (status == TextToSpeech.SUCCESS) {
                     ttsReady = true
+                    pendingSpeech?.let { pending ->
+                        pendingSpeech = null
+                        android.os.Handler(android.os.Looper.getMainLooper()).post {
+                            speakText(pending.first, pending.second, pending.third)
+                        }
+                    }
                 }
             }
         } catch (_: Exception) {}
@@ -44,7 +52,7 @@ class AudioPlayer(private val context: Context) {
         audioSource: String,
         speed: Float = 1.0f,
         fallbackText: String? = null,
-        languageCode: String = "ja",
+        languageCode: String,
     ) {
         if (audioSource.isBlank()) {
             if (!fallbackText.isNullOrBlank()) {
@@ -96,8 +104,12 @@ class AudioPlayer(private val context: Context) {
      * Native offline TextToSpeech fallback. Ensures 100% audio coverage
      * even when a specific sentence audio file is not bundled in assets.
      */
-    fun speakText(text: String, languageCode: String = "ja", speed: Float = 1.0f) {
+    fun speakText(text: String, languageCode: String, speed: Float = 1.0f) {
         if (text.isBlank() || tts == null) return
+        if (!ttsReady) {
+            pendingSpeech = Triple(text, languageCode, speed)
+            return
+        }
         try {
             // Speech replacing a clip must silence the clip first.
             runCatching { exoPlayer.stop() }
@@ -263,6 +275,7 @@ class AudioPlayer(private val context: Context) {
         runCatching { exoPlayer.release() }
         tts?.shutdown()
         tts = null
+        pendingSpeech = null
         ttsReady = false
     }
 

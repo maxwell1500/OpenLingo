@@ -25,6 +25,7 @@ import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withContext
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -279,6 +280,59 @@ class LessonProgressionTest {
         assertEquals(1, (screen as ActiveScreen.CheckpointResult).correct)
         assertNull("a finished checkpoint must clear its ticket", ResumeSessionStore(app).read())
         assertEquals("a checkpoint must not pay a lesson bonus", pointsBefore, repository.getUserProgressDirect()!!.points)
+    }
+
+    @Test
+    fun `a double tap on an INTRO continue does not skip the next INTRO card`() = runTest {
+        seedLesson(9801 to ChallengeType.INTRO, 9802 to ChallengeType.INTRO, 9803 to ChallengeType.SELECT)
+        startLesson()
+        viewModel.checkAnswer()
+        assertTrue(
+            "the INTRO card must clear through checkAnswer",
+            (viewModel.activeScreen.value as ActiveScreen.Exercise).feedback is FeedbackState.Intro,
+        )
+        viewModel.nextChallengeOrFinish()
+        // Second tap of a fast double-tap lands on the next INTRO card with no feedback yet.
+        viewModel.nextChallengeOrFinish()
+
+        val current = viewModel.activeScreen.value as ActiveScreen.Exercise
+        assertEquals(9802, current.currentChallenge.challenge.id)
+        assertEquals(1, current.challengeIndex)
+    }
+
+    @Test
+    fun `a stale skip tap cannot skip the next LISTEN card`() = runTest {
+        seedLesson(9901 to ChallengeType.LISTEN, 9902 to ChallengeType.LISTEN, 9903 to ChallengeType.SELECT)
+        startLesson()
+        viewModel.skipListeningChallenge(9901)
+        viewModel.skipListeningChallenge(9901) // second tap of a fast double-tap
+
+        val current = viewModel.activeScreen.value as? ActiveScreen.Exercise
+        assertNotNull("the second LISTEN card must still be on screen", current)
+        assertEquals(9902, current!!.currentChallenge.challenge.id)
+        awaitReal {
+            while (9901 !in repository.getCompletedChallengeIds().first()) delay(10)
+        }
+        val completed = repository.getCompletedChallengeIds().first().toSet()
+        assertTrue(9901 in completed)
+        assertFalse("the second LISTEN card was skipped without being heard", 9902 in completed)
+    }
+
+    @Test
+    fun `leaving while an answer is being saved keeps the map`() = runTest {
+        seedLesson(9951 to ChallengeType.SELECT)
+        startLesson()
+        val exercise = viewModel.activeScreen.value as ActiveScreen.Exercise
+        val option = exercise.currentChallenge.options.first { it.correct }
+        viewModel.selectOption(option.id)
+        viewModel.checkAnswer()
+        viewModel.exitExercise()
+        awaitReal { delay(200) }
+
+        assertTrue(
+            "a late grading result must not reopen the exited exercise",
+            viewModel.activeScreen.value is ActiveScreen.LessonMap,
+        )
     }
 
     // --------------------------------------------------------------------- helpers

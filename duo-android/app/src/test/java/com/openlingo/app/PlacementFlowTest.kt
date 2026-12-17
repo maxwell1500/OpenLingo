@@ -6,6 +6,10 @@ import com.openlingo.app.data.local.entities.ChallengeEntity
 import com.openlingo.app.data.local.entities.ChallengeOptionEntity
 import com.openlingo.app.data.local.entities.CourseEntity
 import com.openlingo.app.data.local.entities.LessonEntity
+import com.openlingo.app.data.local.curriculum.JapaneseN3ExtensionVocabData
+import com.openlingo.app.data.local.curriculum.JapaneseN3VocabData
+import com.openlingo.app.data.local.curriculum.SpanishB2ExtensionVocabData
+import com.openlingo.app.data.local.curriculum.SpanishB2VocabData
 import com.openlingo.app.data.local.entities.UnitEntity
 import com.openlingo.app.data.local.models.ChallengeType
 import com.openlingo.app.data.repository.AnswerResult
@@ -14,6 +18,7 @@ import com.openlingo.app.data.repository.LocalProgressRepository
 import com.openlingo.app.ui.ActiveScreen
 import com.openlingo.app.ui.MainViewModel
 import com.openlingo.app.ui.MatchPairs
+import com.openlingo.app.ui.SessionLogic
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -110,10 +115,11 @@ class PlacementFlowTest {
         viewModel.applyPlacementScore(correct = 20, total = 25) // 80%: the N4 tier
         viewModel.activeScreen.first { it is ActiveScreen.LessonMap }
 
-        val completed = repository.getCompletedChallengeIds().first().toSet()
         val n5Challenges = repository.getChallengesForUnits((20..27).toList())
             .map { it.challenge.id }
             .toSet()
+        awaitCompleted(n5Challenges)
+        val completed = repository.getCompletedChallengeIds().first().toSet()
         assertEquals("the N4 tier must complete all of N5", n5Challenges, completed)
         assertTrue(
             "a japanese run completed spanish challenges: ${completed intersect spanishChallenges}",
@@ -133,6 +139,7 @@ class PlacementFlowTest {
         val midN5Challenges = repository.getChallengesForUnits((20..23).toList())
             .map { it.challenge.id }
             .toSet()
+        awaitCompleted(midN5Challenges)
         assertEquals(
             "the mid-N5 tier must complete units 20-23",
             midN5Challenges,
@@ -287,6 +294,7 @@ class PlacementFlowTest {
         startPlacement()
         viewModel.applyPlacementScore(correct = 25, total = 25)
         viewModel.activeScreen.first { it is ActiveScreen.LessonMap }
+        awaitCompleted(a1Challenges)
         val completed = repository.getCompletedChallengeIds().first().toSet()
         assertEquals("a perfect run must complete all of A1", a1Challenges, completed intersect a1Challenges)
     }
@@ -338,8 +346,10 @@ class PlacementFlowTest {
         // The tier the screen named is the one the unlock lands: mid-N5 is 20-23.
         viewModel.closeCheckpointResult()
         viewModel.activeScreen.first { it is ActiveScreen.LessonMap }
+        val expected = repository.getChallengesForUnits((20..23).toList()).map { it.challenge.id }.toSet()
+        awaitCompleted(expected)
         assertEquals(
-            repository.getChallengesForUnits((20..23).toList()).map { it.challenge.id }.toSet(),
+            expected,
             repository.getCompletedChallengeIds().first().toSet(),
         )
     }
@@ -438,7 +448,42 @@ class PlacementFlowTest {
         assertEquals(listOf("N5"), persisted)
     }
 
+    @Test
+    fun `checkpoint band unit map covers extension units`() {
+        val b2 = (SpanishB2VocabData.spanishB2Units + SpanishB2ExtensionVocabData.spanishB2ExtensionUnits)
+            .map { it.unit.id }.toSet()
+        assertEquals(b2, SessionLogic.getUnitIdsForLevel(1, "B2").toSet())
+        assertEquals(b2.map { it + 1000 }.toSet(), SessionLogic.getUnitIdsForLevel(3, "B2").toSet())
+        val n3 = (JapaneseN3VocabData.japaneseN3Units + JapaneseN3ExtensionVocabData.japaneseN3ExtensionUnits)
+            .map { it.unit.id }.toSet()
+        assertEquals(n3, SessionLogic.getUnitIdsForLevel(2, "N3").toSet())
+    }
+
+    @Test
+    fun `applying the same placement score twice awards points once`() = runTest {
+        startPlacement()
+        val expectedPoints = repository.getChallengesForUnits((10..17).toList()).size * 10
+
+        viewModel.applyPlacementScore(correct = 25, total = 25)
+        viewModel.applyPlacementScore(correct = 25, total = 25)
+
+        withContext(Dispatchers.IO) {
+            withTimeout(5_000) {
+                while ((repository.getUserProgressDirect()?.points ?: 0) < expectedPoints) delay(10)
+            }
+            delay(200)
+        }
+        assertEquals(expectedPoints, repository.getUserProgressDirect()?.points)
+    }
+
     // --------------------------------------------------------------------- helpers
+
+    /** Placement writes asynchronously now that the screen leaves synchronously. */
+    private suspend fun awaitCompleted(expected: Set<Int>) = withContext(Dispatchers.IO) {
+        withTimeout(5_000) {
+            while (!repository.getCompletedChallengeIds().first().containsAll(expected)) delay(10)
+        }
+    }
 
     private suspend fun switchTo(courseId: Int) {
         repository.switchCourse(courseId)

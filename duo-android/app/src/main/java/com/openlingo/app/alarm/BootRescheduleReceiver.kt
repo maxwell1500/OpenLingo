@@ -15,7 +15,7 @@ class BootRescheduleReceiver : BroadcastReceiver() {
             "android.intent.action.TIME_SET",
             -> {
                 DailyResetScheduler.schedule(context)
-                StreakReminderScheduler.schedule(context)
+                StreakReminderScheduler.scheduleIfEnabled(context)
             }
         }
     }

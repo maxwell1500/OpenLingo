@@ -49,7 +49,6 @@ object LevelSkillCheck {
 
     fun currentBand(courseId: Int, stars: Map<String, Int>): String {
         val bands = LevelStars.levelsForCourse(courseId)
-        if (bands.isEmpty()) return bands.firstOrNull() ?: "A1"
         var current = bands.first()
         for (band in bands) {
             if (LevelStars.isBandUnlocked(band, bands, stars)) current = band

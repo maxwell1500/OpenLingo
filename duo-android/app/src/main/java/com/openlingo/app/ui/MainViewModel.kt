@@ -133,10 +133,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private companion object {
         const val MAX_CHECKPOINT_CHALLENGES = 30
-        /** A placement score at or above this completes the level below the tier. */
-        const val PLACEMENT_ADVANCED_PERCENT = 80
-        /** A placement score at or above this completes half of that level. */
-        const val PLACEMENT_PARTIAL_PERCENT = 50
         /** A level checkpoint's own pass mark; it grants no tier. */
         const val CHECKPOINT_PASS_PERCENT = 70
     }
@@ -146,6 +142,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     /** One-shot ticket letting a killed process reopen the lesson/checkpoint it died in. */
     private val resumeStore = ResumeSessionStore(application)
+    private var resumeChecked = false
 
 
     val userProgress: StateFlow<UserProgressEntity?> = repository.getUserProgress()
@@ -162,34 +159,41 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     /**
+     * The active course's lesson-path challenges, loaded once and shared by every
+     * derivation below (rule texts, drill counts, unit vocabulary, unlocked words).
+     */
+    private val courseChallenges: StateFlow<List<ChallengeWithOptions>> = unitsWithLessons
+        .flatMapLatest { units ->
+            flow {
+                emit(
+                    if (units.isEmpty()) emptyList()
+                    else repository.getChallengesForUnits(units.map { it.unit.id })
+                )
+            }
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    /**
      * Rule text per unit id, derived from the unit's challenges (WI-01b) rather
      * than stored on `units`, so a header and its lessons can never disagree
      * about what they teach. Reuses the lesson-path challenge query, which
      * already excludes held-out checkpoint items — a rule the learner has not
      * been taught must not advertise itself on the unit header.
      */
-    val unitRuleTexts: StateFlow<Map<Int, List<String>>> = unitsWithLessons
-        .flatMapLatest { units ->
-            flow {
-                if (units.isEmpty()) {
-                    emit(emptyMap())
-                } else {
-                    val unitIdByLesson = units.flatMap { u -> u.lessons.map { it.id to u.unit.id } }.toMap()
-                    val rules = LinkedHashMap<Int, MutableList<String>>()
-                    repository.getChallengesForUnits(units.map { it.unit.id })
-                        .forEach { withOptions ->
-                            val unitId = unitIdByLesson[withOptions.challenge.lessonId] ?: return@forEach
-                            val rule = withOptions.challenge.ruleText?.trim().orEmpty()
-                            if (rule.isNotEmpty()) {
-                                rules.getOrPut(unitId) { mutableListOf() }.let { if (rule !in it) it.add(rule) }
-                            }
-                        }
-                    emit(rules.mapValues { (_, value) -> value.toList() })
+    val unitRuleTexts: StateFlow<Map<Int, List<String>>> =
+        combine(unitsWithLessons, courseChallenges) { units, challenges ->
+            val unitIdByLesson = units.flatMap { u -> u.lessons.map { it.id to u.unit.id } }.toMap()
+            val rules = LinkedHashMap<Int, MutableList<String>>()
+            challenges.forEach { withOptions ->
+                val unitId = unitIdByLesson[withOptions.challenge.lessonId] ?: return@forEach
+                val rule = withOptions.challenge.ruleText?.trim().orEmpty()
+                if (rule.isNotEmpty()) {
+                    rules.getOrPut(unitId) { mutableListOf() }.let { if (rule !in it) it.add(rule) }
                 }
             }
+            rules.mapValues { (_, value) -> value.toList() }
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
-
     val completedChallengeIds: StateFlow<List<Int>> = repository.getCompletedChallengeIds()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
     val completedLessonIds: StateFlow<Set<Int>> = repository.getCompletedLessonIds()
@@ -283,9 +287,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), com.openlingo.app.dictionary.Dictionary.EMPTY)
 
     /** The headwords each unit teaches, keyed by unit id. */
-    private val wordsByUnit: StateFlow<Map<Int, List<UnitWord>>> = unitsWithLessons
-        .flatMapLatest { units ->
-            flow { emit(UnitVocabularyIndex.wordsByUnit(repository, units)) }
+    private val wordsByUnit: StateFlow<Map<Int, List<UnitWord>>> =
+        combine(unitsWithLessons, courseChallenges) { units, challenges ->
+            UnitVocabularyIndex.wordsByUnit(challenges, units)
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
 
@@ -306,15 +310,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      * mistake and no exercise-type statistic.
      */
     val grammarDrills: StateFlow<List<com.openlingo.app.grammar.drills.Paradigm>> =
-        openDrillUnitId
-            .map { unitId ->
-                if (unitId == null) {
-                    emptyList()
-                } else {
-                    StructureDrill.paradigms(repository.getChallengesForUnits(listOf(unitId)))
-                }
+        combine(openDrillUnitId, unitsWithLessons, courseChallenges) { unitId, units, challenges ->
+            if (unitId == null) {
+                emptyList()
+            } else {
+                val lessonIds = units.firstOrNull { it.unit.id == unitId }
+                    ?.lessons?.map { it.id }?.toSet().orEmpty()
+                StructureDrill.paradigms(challenges.filter { it.challenge.lessonId in lessonIds })
             }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     /**
      * Words the open unit teaches. See [UnitVocabularyIndex] for why the unit grouping
@@ -342,8 +347,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      * [LearnerVocabulary]; reading progress to describe it writes nothing.
      */
     val unlockedWords: StateFlow<List<UnitWord>> =
-        combine(unitsWithLessons, completedChallengeIds) { units, completed ->
-            LearnerVocabulary.wordsMet(repository, units, completed.toSet())
+        combine(unitsWithLessons, courseChallenges, completedChallengeIds) { units, challenges, completed ->
+            LearnerVocabulary.wordsMet(units, challenges, completed.toSet())
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     /**
@@ -391,23 +396,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      * with six. Slicing per unit first makes this the same computation the screen
      * performs, and the counts agree by construction rather than by coincidence.
      */
-    val unitDrillCounts: StateFlow<Map<Int, Int>> = unitsWithLessons
-        .flatMapLatest { units ->
-            flow {
-                if (units.isEmpty()) {
-                    emit(emptyMap())
-                } else {
-                    val unitIdByLesson = units.flatMap { u -> u.lessons.map { it.id to u.unit.id } }.toMap()
-                    val byUnit = repository.getChallengesForUnits(units.map { it.unit.id })
-                        .filter { it.challenge.lessonId in unitIdByLesson }
-                        .groupBy { unitIdByLesson.getValue(it.challenge.lessonId) }
-                    emit(
-                        byUnit.mapValues { (_, challenges) ->
-                            StructureDrill.paradigms(challenges).sumOf { it.entries.size }
-                        },
-                    )
+    val unitDrillCounts: StateFlow<Map<Int, Int>> =
+        combine(unitsWithLessons, courseChallenges) { units, challenges ->
+            val unitIdByLesson = units.flatMap { u -> u.lessons.map { it.id to u.unit.id } }.toMap()
+            challenges
+                .filter { it.challenge.lessonId in unitIdByLesson }
+                .groupBy { unitIdByLesson.getValue(it.challenge.lessonId) }
+                .mapValues { (_, unitChallenges) ->
+                    StructureDrill.paradigms(unitChallenges).sumOf { it.entries.size }
                 }
-            }
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
 
@@ -599,6 +596,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val dailyQuest: StateFlow<DailyQuest> = repository.getDailyQuest()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), DailyQuest(0, 30))
     private var gradingChallengeId = -1
+    private var gradingJob: Job? = null
 
 
     fun switchCourse(courseId: Int) {
@@ -874,6 +872,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      */
     fun applyPlacementScore(correct: Int, total: Int) {
         val courseId = checkpointCourseId
+        // Leave the result screen before writing, so a second Done tap cannot apply twice.
+        _activeScreen.value = ActiveScreen.LessonMap
         viewModelScope.launch {
             val units = placementOutcome(courseId, correct, total).units
             if (units.isNotEmpty()) {
@@ -881,7 +881,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
             repository.setOnboardingSeen()
             refreshProfileStats()
-            _activeScreen.value = ActiveScreen.LessonMap
         }
     }
 
@@ -893,6 +892,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      * drop the resume. The ticket is cleared once it has been consumed or refused.
      */
     fun resumePendingSession() {
+        if (resumeChecked) return
+        // A recreated composition while a live session is on screen must not resume
+        // the still-pending start ticket and restart that session from challenge 0.
+        if (_activeScreen.value !is ActiveScreen.LessonMap) return
+        resumeChecked = true
         val saved = resumeStore.read() ?: return
         when (saved.first) {
             ResumeSessionStore.KIND_LESSON -> {
@@ -1227,7 +1231,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         // return before launch, and latching there made every later check for
         // this challenge a silent no-op (feedback never arrived).
         gradingChallengeId = challenge.id
-        viewModelScope.launch {
+        gradingJob?.cancel()
+        gradingJob = viewModelScope.launch {
             try {
             // A recovery-round miss carries no further charge: it is still recorded
             // for the persistent review list, and that is the whole cost.
@@ -1247,8 +1252,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                             android.widget.Toast.LENGTH_LONG,
                         ).show()
                     }
-                    _activeScreen.value = current.copy(
-                        feedback = FeedbackState.Correct(result.pointsGained, lessonCombo, result.streakRepaired)
+                    applyFeedback(
+                        current,
+                        FeedbackState.Correct(result.pointsGained, lessonCombo, result.streakRepaired),
                     )
                 }
                 is AnswerResult.Incorrect -> {
@@ -1267,8 +1273,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     if (hapticsOn()) com.openlingo.app.feedback.Haptics.incorrect(getApplication())
                     lessonMistakes += 1
                     lessonCombo = 0
-                    _activeScreen.value = current.copy(
-                        feedback = FeedbackState.Incorrect(correctSolution, challenge.ruleText, hint)
+                    applyFeedback(
+                        current,
+                        FeedbackState.Incorrect(correctSolution, challenge.ruleText, hint),
                     )
                 }
             }
@@ -1277,6 +1284,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 if (gradingChallengeId == challenge.id) gradingChallengeId = -1
             }
         }
+    }
+
+    /** Applies grading feedback only if the same exercise is still on screen. */
+    private fun applyFeedback(graded: ActiveScreen.Exercise, feedback: FeedbackState) {
+        val latest = _activeScreen.value as? ActiveScreen.Exercise ?: return
+        if (latest.lessonId != graded.lessonId ||
+            latest.challengeIndex != graded.challengeIndex ||
+            latest.currentChallenge.challenge.id != graded.currentChallenge.challenge.id
+        ) return
+        _activeScreen.value = latest.copy(feedback = feedback)
     }
 
     /**
@@ -1307,10 +1324,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     /** Skips a LISTEN challenge when the learner can't listen right now (0 XP, never a mistake). */
-    fun skipListeningChallenge() {
+    fun skipListeningChallenge(expectedChallengeId: Int) {
         val current = _activeScreen.value as? ActiveScreen.Exercise ?: return
         val challenge = current.currentChallenge.challenge
         if (challenge.type != ChallengeType.LISTEN || current.feedback != null) return
+        if (challenge.id != expectedChallengeId) return
         if (!isInPracticeSession && !isInCheckpoint) {
             viewModelScope.launch { repository.skipChallenge(challenge.id) }
         }
@@ -1320,9 +1338,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun nextChallengeOrFinish() {
         val current = _activeScreen.value as? ActiveScreen.Exercise ?: return
         // Only valid from CONTINUE, i.e. after feedback. A double-tap's second
-        // call lands on the next challenge, whose feedback is null; INTRO
-        // cards are exempt because they now continue straight through.
-        if (current.feedback == null && current.currentChallenge.challenge.type != ChallengeType.INTRO) return
+        // call lands on the next challenge, whose feedback is null.
+        if (current.feedback == null) return
         advanceFromExercise(current)
     }
 
@@ -1464,6 +1481,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun exitExercise() {
         audioPlayer.stopVoice()
         sessionStartJob?.cancel()
+        gradingJob?.cancel()
+        gradingJob = null
+        gradingChallengeId = -1
         isInCheckpoint = false
         isInPracticeSession = false
         isReviewingMistakes = false

@@ -21,7 +21,7 @@ Key Features:
 • Kana Mastery: full syllabaries for all 46 Hiragana and 46 Katakana with stroke tracing canvas, plus 60-second Kana Blitz.
 • Your Own Daily Goal: set your daily XP quest to 10, 20, 30, 50 or 100 in Settings.
 • Dark Mode & Custom Accents: System, Light and Dark themes with Onsen Teal, Matcha Green, Sakura Pink and Yuzu Citrus accents.
-• Accountless Data Ownership: export and import your progress as a portable local JSON file.
+• Accountless Data Ownership: export and import your progress as a portable local JSON backup.
 • Content Reports: tap a report link to open your browser on a prefilled GitHub issue URL with the course, challenge ID, prompt and answers. The browser sends the URL when it loads; no issue is submitted unless you choose to post it.
 • Private Local Reminders: optional 7 PM offline reminder to keep your streak alive.
 • Android Home Screen Widget: track your daily quest and streak flame from your home screen.

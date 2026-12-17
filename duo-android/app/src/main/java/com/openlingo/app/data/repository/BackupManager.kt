@@ -116,7 +116,7 @@ internal class BackupManager(
             require(jsonString.length <= 5_000_000) { "backup too large" }
             val backup = BackupJson.format.decodeFromString(OpenLingoBackup.serializer(), jsonString)
             val progress = backup.userProgress
-            require((progress?.points ?: 0) >= 0) { "backup points cannot be negative" }
+            require((progress?.points ?: 0) in 0..10_000_000) { "backup points out of range" }
             require((progress?.streak ?: 1) > 0) { "backup streak must be positive" }
             require(progress == null || progress.activeCourseId in 1..3) {
                 "backup activeCourseId must be 1, 2 or 3"
@@ -128,11 +128,22 @@ internal class BackupManager(
             require(progress == null || runCatching { java.time.LocalDate.parse(progress.lastActiveDate) }.isSuccess) {
                 "backup lastActiveDate is not a valid date"
             }
-            require(backup.vocabSchedule.all { it.difficulty.isFinite() && it.stability.isFinite() && it.difficulty in 1.0..10.0 && it.stability > 0.0 }) {
+            require(backup.vocabSchedule.all {
+                it.difficulty.isFinite() && it.stability.isFinite() &&
+                    it.difficulty in 1.0..10.0 && it.stability > 0.0 &&
+                    it.reps >= 0 && it.lapses >= 0 && it.state in 0..3
+            }) {
                 "backup contains invalid FSRS values"
             }
-            require(backup.exerciseTypeStats.all { it.attempts >= 0 && it.correct >= 0 }) {
-                "backup exercise stats are negative"
+            require(backup.exerciseTypeStats.all { it.attempts >= 0 && it.correct in 0..it.attempts }) {
+                "backup exercise stats are invalid"
+            }
+            require(backup.checkpointScores.all { it.total >= 0 && it.correct in 0..it.total }) {
+                "backup checkpoint scores are invalid"
+            }
+            require(backup.dailyActivity.all { it.xp >= 0 }) { "backup daily XP cannot be negative" }
+            require(backup.characterMastery.all { it.attempts >= 0 }) {
+                "backup character mastery attempts cannot be negative"
             }
             // One transaction: a failed or interrupted restore must leave the
             // previous progress intact, not half-cleared.

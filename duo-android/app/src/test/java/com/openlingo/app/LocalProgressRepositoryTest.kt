@@ -733,25 +733,80 @@ class LocalProgressRepositoryTest {
     }
 
     @Test
-    fun `daily quest observes a new day's XP after the profile date rolls over`() = runTest {
+    fun `daily quest reads today's XP row independent of a stale profile date`() = runTest {
         repository.initializeIfNeeded()
         val today = LocalDate.now().toString()
         val yesterday = LocalDate.now().minusDays(1).toString()
         db.dailyActivityDao().putDay(DailyActivityEntity(yesterday, 30))
         db.dailyActivityDao().putDay(DailyActivityEntity(today, 7))
 
-        // The app was opened yesterday: the quest reads yesterday's row.
+        // The profile row still says yesterday (no answer yet today): the quest
+        // must read the clock's date, not the profile's lastActiveDate.
         db.userProgressDao().updateStreak("guest_local", 1, yesterday)
-        assertEquals(30, repository.getTodayXp().first())
+        assertEquals(7, repository.getTodayXp().first())
+    }
 
-        // Midnight reset writes the new date to the same profile row the flow reads.
-        db.userProgressDao().updateStreak("guest_local", 1, today)
-        withContext(Dispatchers.IO) {
-            withTimeout(5_000) {
-                assertEquals(7, repository.getTodayXp().first { it == 7 })
-            }
-            delay(200)
-        }
+    @Test
+    fun `answering on consecutive days increments the streak`() = runTest {
+        repository.initializeIfNeeded()
+        val userDao = db.userProgressDao()
+        userDao.updateStreak("guest_local", 3, LocalDate.now().minusDays(1).toString())
+        repository.refreshDailyState()
+
+        repository.submitAnswer(challengeId = 2001, isCorrect = true)
+
+        val user = userDao.getUserProgressDirect("guest_local")
+        assertEquals(4, user?.streak)
+        assertEquals(LocalDate.now().toString(), user?.lastActiveDate)
+    }
+
+    @Test
+    fun `opening the app without answering neither extends nor breaks the streak`() = runTest {
+        repository.initializeIfNeeded()
+        val userDao = db.userProgressDao()
+        val yesterday = LocalDate.now().minusDays(1).toString()
+        userDao.updateStreak("guest_local", 5, yesterday)
+
+        repository.refreshDailyState()
+
+        val user = userDao.getUserProgressDirect("guest_local")
+        assertEquals(5, user?.streak)
+        assertEquals(yesterday, user?.lastActiveDate)
+    }
+
+    @Test
+    fun `challenge lookup chunks large id lists`() = runTest {
+        val ids = (1..1500).toList()
+        db.lessonDao().insertChallenges(ids.map { id ->
+            ChallengeEntity(
+                id = id,
+                lessonId = 9000 + id / 15,
+                type = ChallengeType.SELECT,
+                question = "Q$id",
+                orderIndex = id,
+            )
+        })
+        db.lessonDao().insertOptions(ids.map { id ->
+            ChallengeOptionEntity(id = 800000 + id, challengeId = id, text = "A$id", correct = true)
+        })
+
+        val loaded = repository.getChallengesWithOptionsByIds(ids)
+
+        assertEquals(1500, loaded.size)
+        assertTrue(loaded.all { it.options.size == 1 })
+    }
+
+    @Test
+    fun `backups with impossible counters or XP are rejected`() = runTest {
+        repository.initializeIfNeeded()
+        val badStats = """{"version":2,"exerciseTypeStats":[{"type":"SELECT","attempts":1,"correct":2}]}"""
+        assertTrue(repository.importBackupJson(badStats).isFailure)
+        val badCheckpoint = """{"version":2,"checkpointScores":[{"courseId":1,"level":"A1","correct":3,"total":2,"timestamp":1}]}"""
+        assertTrue(repository.importBackupJson(badCheckpoint).isFailure)
+        val badDaily = """{"version":2,"dailyActivity":[{"date":"2026-09-01","xp":-5}]}"""
+        assertTrue(repository.importBackupJson(badDaily).isFailure)
+        val badPoints = """{"version":2,"userProgress":{"points":999999999,"lastActiveDate":"2026-09-01"}}"""
+        assertTrue(repository.importBackupJson(badPoints).isFailure)
     }
 
     @Test
