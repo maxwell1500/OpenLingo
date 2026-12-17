@@ -161,6 +161,12 @@ F1–F16 closed or listed with reasons before Phase 2.
 | M2-AUDIO-REENCODE | Update `tools/audio/generate_audio.py` + plans; regenerate affected clips; update manifest hashes | `CurriculumAudioTest` green; manifest rows consistent; APK size measured |
 | M2-AUDIO-DOC | Update `docs/audio-budget.md` and README numbers | Numbers match a fresh `assembleRelease` APK |
 
+**Phase 2 progress (2026-12-17):** `M2-AUDIO-AUDIT` done — see
+`docs/audio-budget.md`. v1.11.0 APK is 131.2 MiB (below the 140 MiB gate), so
+`M2-AUDIO-REENCODE` is deferred until Phase 3 content needs the headroom; the
+audit projects ~16.8 MiB from 32→24 kbps and up to ~5.9 MiB from deduping 472
+identical-text groups.
+
 Gate: APK ≤ 140 MiB (leaves ≥10 MB headroom under the cap) **before** adding any
 new content. If savings are insufficient, stop and re-decide bitrate/tiering
 before Phase 3.
