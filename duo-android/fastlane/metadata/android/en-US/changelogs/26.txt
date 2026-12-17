@@ -1,0 +1,3 @@
+- Fixed the top bar on narrow phones: course chips scroll horizontally so the streak, XP and settings gear stay on screen.
+- Makes Settings (including the new Check for updates on GitHub button) reachable when three course chips overflow.
+- No curriculum, audio or permission changes.

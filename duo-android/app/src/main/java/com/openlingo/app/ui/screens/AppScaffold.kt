@@ -3,6 +3,8 @@ package com.openlingo.app.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -158,7 +160,10 @@ internal fun OpenLingoTopAppBar(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(
+                modifier = Modifier.weight(1f).horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
                 courses.forEach { course ->
                     val isSelected = course.id == activeCourseId
                     Box(
@@ -185,8 +190,10 @@ internal fun OpenLingoTopAppBar(
                 }
             }
 
-            // Stats
+            // Stats stay pinned to the right; the course chips scroll instead of
+            // pushing the settings gear off-screen on narrow phones.
             Row(
+                modifier = Modifier.padding(start = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {

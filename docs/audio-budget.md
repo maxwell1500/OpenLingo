@@ -1,6 +1,6 @@
 # Bundled audio budget and distribution decision
 
-Status: **v1.12.0 (versionCode 25)**; signed APK `OpenLingo-1.12.0.apk` is 120,634,568 bytes (~115.0 MiB), SHA-256 `e09d02040c7a49136d1db8de5814286927b72496438bf6da5b388b8aaca6d7b3`.
+Status: **v1.12.1 (versionCode 26)**; signed APK `OpenLingo-1.12.1.apk` is 120,634,568 bytes (~115.0 MiB), SHA-256 `159207e7768ba3363d385562ad455a7fb7fb06180eb0689a22b27449710ab6f4`.
 
 ## Current bundle
 
