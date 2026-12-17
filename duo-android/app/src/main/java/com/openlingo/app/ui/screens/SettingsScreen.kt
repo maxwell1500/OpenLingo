@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 
+import com.openlingo.app.BuildConfig
 import com.openlingo.app.alarm.StreakReminderScheduler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -52,6 +53,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import com.openlingo.app.data.local.entities.UserProgressEntity
 import com.openlingo.app.data.repository.LocalProgressRepository
+import com.openlingo.app.ui.AppUpdate
 import com.openlingo.app.ui.ContentIssueReporter
 import com.openlingo.app.ui.ContentIssueTarget
 
@@ -362,6 +364,19 @@ internal fun SettingsScreen(
         ) {
             Text(text = "✍ Report a content issue", color = Color(0xFF3D7EA6), fontWeight = FontWeight.Bold)
         }
+
+        OutlinedButton(
+            onClick = { runCatching { uriHandler.openUri(AppUpdate.RELEASES_LATEST_URL) } },
+            modifier = Modifier.fillMaxWidth().height(50.dp),
+            shape = RoundedCornerShape(14.dp),
+        ) {
+            Text(text = "⬆ Check for updates on GitHub", color = Color(0xFF3D7EA6), fontWeight = FontWeight.Bold)
+        }
+        Text(
+            text = AppUpdate.installedVersionLabel(BuildConfig.VERSION_NAME),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
 
         Card(
             modifier = Modifier.fillMaxWidth(),

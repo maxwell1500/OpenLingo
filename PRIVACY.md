@@ -5,7 +5,7 @@
 
 OpenLingo is a free, open-source (MIT) language-learning app for Castilian Spanish (Spain; CEFR A1–B2 foundation), Latin American Spanish (Mexico) and Japanese (standard Tokyo; JLPT N5–N3 foundation). Its mascot is a capybara named OpenLingo, who is chill, offline, and does not phone home.
 
-The short version: **OpenLingo has no account, backend, analytics or tracking, and the app itself has no network permission.** Your learning history stays on your phone unless you export it. If you tap **Report a content issue**, OpenLingo opens your browser on a prefilled public GitHub URL; the browser sends that URL (course, exercise prompt, your selected answer, and the displayed answer) to GitHub when it loads. No issue is submitted until you choose to submit it there.
+The short version: **OpenLingo has no account, backend, analytics or tracking, and the app itself has no network permission.** Your learning history stays on your phone unless you export it. If you tap **Report a content issue**, OpenLingo opens your browser on a prefilled public GitHub URL; the browser sends that URL (course, exercise prompt, your selected answer, and the displayed answer) to GitHub when it loads. No issue is submitted until you choose to submit it there. Tapping **Check for updates on GitHub** likewise opens the public releases page in your browser.
 
 ---
 
@@ -32,7 +32,7 @@ The shipped APK was checked and confirmed to contain:
 - No `usesCleartextTraffic` — no unencrypted network traffic of any kind
 - No advertising SDKs, no analytics SDKs, no crash reporters, no A/B testing frameworks
 
-There is no in-app HTTP client, backend API, telemetry endpoint or analytics service. The explicit GitHub report action is a browser hand-off, not an in-app network request; GitHub receives the prefilled URL when the browser loads it, and only the user can submit the issue. This is verifiable by anyone: inspect `AndroidManifest.xml` or the merged release APK; it has no `INTERNET` permission.
+There is no in-app HTTP client, backend API, telemetry endpoint or analytics service. The explicit GitHub actions (**Report a content issue**, **Check for updates on GitHub**) are browser hand-offs, not in-app network requests; GitHub receives the URL when the browser loads it, and only the user can submit an issue. This is verifiable by anyone: inspect `AndroidManifest.xml` or the merged release APK; it has no `INTERNET` permission.
 
 Because there is no backend, we cannot see who you are, which lessons you have completed, or how many days your streak has survived. We do not know whether you have ever opened the app.
 

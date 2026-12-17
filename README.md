@@ -4,7 +4,7 @@
 
 OpenLingo is a 100% free, open-source, native Android app for learning Castilian Spanish (Spain; CEFR A1–B2 foundation), Latin American Spanish (Mexico; CEFR A1–B2 foundation) and Japanese (standard Tokyo; JLPT N5–N3 foundation) — an offline-first, privacy-respecting Duolingo alternative with FSRS-4.5 spaced repetition and bundled Kokoro-82M speech audio. There is no account, no ads, no billing, no tracking, and no `INTERNET` permission at all. Your progress lives entirely on your device — and a chill capybara keeps you company along the way.
 
-**Website:** [maxwell1500.github.io/OpenLingo](https://maxwell1500.github.io/OpenLingo/) · **Download APK:** [Latest GitHub Release](https://github.com/maxwell1500/OpenLingo/releases/latest) · **Current release:** `v1.11.1` (`versionName 1.11.1`, `versionCode 24`) — [GitHub release](https://github.com/maxwell1500/OpenLingo/releases/tag/v1.11.1). Latest full suite: **341 tests / 42 classes / 0 failures**, `:app:lintDebug` **0 errors**.
+**Website:** [maxwell1500.github.io/OpenLingo](https://maxwell1500.github.io/OpenLingo/) · **Download APK:** [Latest GitHub Release](https://github.com/maxwell1500/OpenLingo/releases/latest) · **Current release:** `v1.11.1` (`versionName 1.11.1`, `versionCode 24`) — [GitHub release](https://github.com/maxwell1500/OpenLingo/releases/tag/v1.11.1). Latest full suite: **343 tests / 43 classes / 0 failures**, `:app:lintDebug` **0 errors**.
 
 <p align="center">
   <img src="duo-android/fastlane/metadata/android/en-US/images/phoneScreenshots/1_map.png" width="22%" alt="Lesson map" />
@@ -58,7 +58,7 @@ Thanks to Sanidhya for building the project this started from, and for licensing
 - Home-screen widget showing your streak and daily quest progress
 - Optional 7 PM offline streak reminder
 - JSON backup export/import (v2 with checkpoints and FSRS schedules) for moving progress between devices — no cloud required
-- Offline by default: no `INTERNET` permission, no telemetry, and no in-app network requests. If you tap **Report a content issue**, OpenLingo opens your browser on a prefilled GitHub URL containing the course and exercise text; the browser sends that URL to GitHub when it loads, and you decide whether to submit the issue. Progress leaves through a JSON export only if you choose to share it. Android's own system backup may also include the app database and preferences (see [PRIVACY.md](PRIVACY.md#5-your-backups-are-yours)).
+- Offline by default: no `INTERNET` permission, no telemetry, and no in-app network requests. If you tap **Report a content issue**, OpenLingo opens your browser on a prefilled GitHub URL containing the course and exercise text; **Check for updates on GitHub** in Settings opens the public releases page the same way; the browser sends the request to GitHub, and you decide what to do there. Progress leaves through a JSON export only if you choose to share it. Android's own system backup may also include the app database and preferences (see [PRIVACY.md](PRIVACY.md#5-your-backups-are-yours)).
 
 ## Language standard, dialect and QA
 
@@ -199,14 +199,14 @@ This is the portability mechanism that replaces any server-side sync.
 ### Handoff checklist
 
 - Release tag `v1.11.1`, versionCode 24; signed APK asset `OpenLingo-1.11.1.apk`, cert `CN=OpenLingo, O=OpenLingo FOSS`. Documentation may have later doc-only commits.
-- From `duo-android/`, run `cmd.exe /c gradlew.bat :app:testDebugUnitTest --rerun-tasks`; expect 341 tests, 42 classes, 0 failures/errors/skipped. Read totals from `app/build/test-results/testDebugUnitTest/`, not the console. CI also runs `:app:lintDebug` (0 errors).
+- From `duo-android/`, run `cmd.exe /c gradlew.bat :app:testDebugUnitTest --rerun-tasks`; expect 343 tests, 43 classes, 0 failures/errors/skipped. Read totals from `app/build/test-results/testDebugUnitTest/`, not the console. CI also runs `:app:lintDebug` (0 errors).
 - From `duo-android/`, `cmd.exe /c gradlew.bat :app:assembleRelease` requires the gitignored `keystore.properties`; a debug-signed release is only possible with explicit `-PallowDebugSigning`.
-- Corpus contract: 66 units / 1,487 lessons / 21,332 challenges / 245 passages; Spanish A1–B1 and B2 through 3,350 lemmas / 10 passages, and Japanese N5–N4 plus N3 through 2,800 lemmas / 12 passages, with 341 tests / 42 classes.
+- Corpus contract: 66 units / 1,487 lessons / 21,332 challenges / 245 passages; Spanish A1–B1 and B2 through 3,350 lemmas / 10 passages, and Japanese N5–N4 plus N3 through 2,800 lemmas / 12 passages, with 343 tests / 43 classes.
 - Still open: full B2 Spanish/N3 Japanese lemma expansion, speech-recognition pronunciation scoring, F-Droid resubmission after 2027-03-15, physical-device smoke, and a real TalkBack pass.
 
 ## Privacy
 
-There is no account, no analytics, and no tracking of any kind. The app requests no `INTERNET` permission and makes no in-app network requests. If you tap a content-report link, your browser loads a prefilled GitHub URL containing exercise context; you choose whether to submit it. Progress leaves through an export only if you share it. Android's own system backup may include the app database and preferences — see [PRIVACY.md](PRIVACY.md#5-your-backups-are-yours).
+There is no account, no analytics, and no tracking of any kind. The app requests no `INTERNET` permission and makes no in-app network requests. If you tap a content-report link or Check for updates on GitHub, your browser loads the GitHub URL; you choose whether to submit anything. Progress leaves through an export only if you share it. Android's own system backup may include the app database and preferences — see [PRIVACY.md](PRIVACY.md#5-your-backups-are-yours).
 
 The full policy, including exactly which permissions are declared and why, what is stored on your device, and how to delete it, is in [PRIVACY.md](PRIVACY.md).
 
