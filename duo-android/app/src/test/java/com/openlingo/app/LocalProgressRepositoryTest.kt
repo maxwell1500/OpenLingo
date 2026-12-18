@@ -340,7 +340,7 @@ class LocalProgressRepositoryTest {
 
         val user = db.userProgressDao().getUserProgressDirect("guest_local")
         assertEquals(0, user?.points)
-        assertEquals(1, user?.streak)
+        assertEquals(0, user?.streak)
         assertTrue(
             db.challengeProgressDao().getCompletedChallengeIdsDirect("guest_local").isEmpty(),
         )
@@ -376,7 +376,7 @@ class LocalProgressRepositoryTest {
 
         val user = repository.getUserProgressDirect()!!
         assertEquals(0, user.points)
-        assertEquals(1, user.streak)
+        assertEquals(0, user.streak)
         assertEquals(2, user.activeCourseId)
         assertEquals("SAKURA", user.themeAccent)
         assertEquals("DARK", user.themeMode)
@@ -393,6 +393,32 @@ class LocalProgressRepositoryTest {
         assertTrue(lessonIds.isNotEmpty())
         lessonIds.forEach { repository.submitAnswer(challengeId = it, isCorrect = true) }
         assertEquals(1, repository.getCompletedLessonCount())
+    }
+
+    @Test
+    fun `a fresh profile has zero streak until the first correct answer earns one`() = runTest {
+        repository.initializeIfNeeded()
+        val userDao = db.userProgressDao()
+        assertEquals(0, userDao.getUserProgressDirect("guest_local")?.streak)
+
+        repository.submitAnswer(challengeId = 2001, isCorrect = true)
+        assertEquals(1, userDao.getUserProgressDirect("guest_local")?.streak)
+        assertEquals(LocalDate.now().toString(), userDao.getUserProgressDirect("guest_local")?.lastActiveDate)
+
+        // Another correct answer on the same day keeps the one-day streak.
+        repository.submitAnswer(challengeId = 2002, isCorrect = true)
+        assertEquals(1, userDao.getUserProgressDirect("guest_local")?.streak)
+    }
+
+    @Test
+    fun `a zero streak backup restores and zero-total skill sections are not saved`() = runTest {
+        repository.initializeIfNeeded()
+        val zero = """{"version":2,"userProgress":{"points":10,"streak":0,"lastActiveDate":"2026-09-01"}}"""
+        assertTrue(repository.importBackupJson(zero).isSuccess)
+        assertEquals(0, repository.getUserProgressDirect()?.streak)
+
+        repository.saveSkillSectionScore("guest_local", 1, "A1", "READING", 0, 0)
+        assertTrue(db.checkpointScoreDao().getAllScoresDirect("guest_local").isEmpty())
     }
 
     @Test
@@ -418,7 +444,7 @@ class LocalProgressRepositoryTest {
         repository.refreshDailyState()
 
         val user = userDao.getUserProgressDirect("guest_local")
-        assertEquals(1, user?.streak)
+        assertEquals(0, user?.streak)
         assertEquals(7, user?.brokenStreak)
     }
 
@@ -662,7 +688,7 @@ class LocalProgressRepositoryTest {
     }
 
     @Test
-    fun `missed day resets streak to one`() = runTest {
+    fun `missed day resets streak to zero`() = runTest {
         repository.initializeIfNeeded()
         val userDao = db.userProgressDao()
         userDao.updateStreak("guest_local", 9, LocalDate.now().minusDays(2).toString())
@@ -670,7 +696,7 @@ class LocalProgressRepositoryTest {
         repository.refreshDailyState()
 
         val user = userDao.getUserProgressDirect("guest_local")
-        assertEquals(1, user?.streak)
+        assertEquals(0, user?.streak)
     }
 
     @Test
@@ -823,8 +849,8 @@ class LocalProgressRepositoryTest {
         val completedBefore = db.challengeProgressDao()
             .getCompletedChallengeIdsDirect("guest_local").toSet()
 
-        val bad = """{"version":2,"userProgress":{"points":999,"streak":0,"lastActiveDate":"2026-09-01"},"completedChallengeIds":[9999]}"""
-        assertTrue("invalid streak must be rejected", repository.importBackupJson(bad).isFailure)
+        val bad = """{"version":2,"userProgress":{"points":999,"streak":-1,"lastActiveDate":"2026-09-01"},"completedChallengeIds":[9999]}"""
+        assertTrue("negative streak must be rejected", repository.importBackupJson(bad).isFailure)
 
         assertEquals(pointsBefore, repository.getUserProgressDirect()!!.points)
         assertEquals(

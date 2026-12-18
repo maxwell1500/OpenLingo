@@ -11,8 +11,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -21,7 +23,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -36,6 +40,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.openlingo.app.ui.ExamPaper
 import com.openlingo.app.ui.ExamPractice
 import com.openlingo.app.ui.ExamResult
 import com.openlingo.app.ui.ExamSection
@@ -68,6 +76,8 @@ fun LevelSkillCheckScreen(
 ) {
     var mode by remember { mutableStateOf<String?>(null) }
     val allChecks = checksByBand.ifEmpty { listOf(check) }
+    val mockReadiness = remember(check) { LevelSkillCheck.mockReadiness(check) }
+    val examReady = remember(allChecks) { allChecks.any { ExamPractice.readiness(it).canStart } }
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -75,33 +85,30 @@ fun LevelSkillCheckScreen(
             .padding(horizontal = 20.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(
-                text = "← Practice",
-                modifier = Modifier.clickable { onBack() }.padding(vertical = 6.dp),
-                color = Color(0xFF3D7EA6),
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 15.sp,
-            )
-            Text(
-                text = "Level ${check.band} skills check",
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-            )
-        }
         when (mode) {
             null -> {
+                LevelSkillHeader(check.band, onBack)
                 SkillModeCard(
                     title = "Section skills check",
                     detail = "Reading, listening, writing and speaking sections for ${check.band}.",
                 ) { mode = "band" }
                 SkillModeCard(
                     title = "Timed mock test",
-                    detail = "Mixed reading, dictation and writing questions against the clock.",
+                    detail = if (mockReadiness.canStart) {
+                        "Mixed reading, dictation and writing questions against the clock (${LevelSkillCheck.MOCK_SECTION_SIZE} per section)."
+                    } else {
+                        "Needs ${LevelSkillCheck.MOCK_SECTION_SIZE} questions in every section: ${LevelSkillCheck.countsLine(check.reading.size, check.listening.size, check.writing.size, LevelSkillCheck.MOCK_SECTION_SIZE)}. Unlock more words by finishing lessons."
+                    },
+                    enabled = mockReadiness.canStart,
                 ) { mode = "mock" }
                 SkillModeCard(
                     title = "Practice exam",
-                    detail = "Optional DELE/JLPT-style paper for any level: reading, listening and writing sections with timers and a score breakdown. Practice only, not an official score.",
+                    detail = if (examReady) {
+                        "Optional DELE/JLPT-style paper for any level: reading, listening and writing sections with timers and a score breakdown (${ExamPractice.EXAM_SECTION_SIZE} per section). Practice only, not an official score."
+                    } else {
+                        "Unlock more words first: a full paper needs ${ExamPractice.EXAM_SECTION_SIZE} reading, listening and writing questions."
+                    },
+                    enabled = examReady,
                 ) { mode = "exam" }
                 if (check.totalQuestions == 0) {
                     Text(
@@ -110,12 +117,15 @@ fun LevelSkillCheckScreen(
                     )
                 }
             }
-            "band" -> BandCheck(
-                check = check,
-                onPlayVoice = onPlayVoice,
-                onSaveSection = onSaveSection,
-                onDone = onBack,
-            )
+            "band" -> {
+                LevelSkillHeader(check.band, onBack)
+                BandCheck(
+                    check = check,
+                    onPlayVoice = onPlayVoice,
+                    onSaveSection = onSaveSection,
+                    onDone = onBack,
+                )
+            }
             "mock" -> MockCheck(
                 check = check,
                 onPlayVoice = onPlayVoice,
@@ -134,15 +144,38 @@ fun LevelSkillCheckScreen(
 }
 
 @Composable
-private fun SkillModeCard(title: String, detail: String, onClick: () -> Unit) {
+private fun LevelSkillHeader(band: String, onBack: () -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+            text = "← Practice",
+            modifier = Modifier.clickable { onBack() }.padding(vertical = 6.dp),
+            color = Color(0xFF3D7EA6),
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 15.sp,
+        )
+        Text(
+            text = "Level $band skills check",
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold,
+        )
+    }
+}
+
+@Composable
+private fun SkillModeCard(title: String, detail: String, enabled: Boolean = true, onClick: () -> Unit) {
     Card(
-        modifier = Modifier.fillMaxWidth().clickable { onClick() },
+        modifier = if (enabled) Modifier.fillMaxWidth().clickable { onClick() } else Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFF6C5CE7)),
+        border = androidx.compose.foundation.BorderStroke(1.5.dp, if (enabled) Color(0xFF6C5CE7) else Color(0xFFBDBDBD)),
     ) {
         Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(
+                title,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
@@ -157,6 +190,20 @@ private fun SectionResult(band: String, section: String, correct: Int, total: In
         fontSize = 14.sp,
         fontWeight = FontWeight.SemiBold,
     )
+}
+
+@Composable
+private fun SectionScore(band: String, section: String, correct: Int, total: Int) {
+    if (total > 0) {
+        SectionResult(band, section, correct, total)
+    } else {
+        Text(
+            text = "$section: not available yet — unlock more words or dialogues.",
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.SemiBold,
+        )
+    }
 }
 
 /** One typed-answer item used by band, mock and practice-exam sections. */
@@ -197,15 +244,31 @@ private fun rememberCountdown(
     var remaining by remember(resetKey, limitSeconds) { mutableIntStateOf(limitSeconds) }
     val timeout by rememberUpdatedState(onTimeout)
     val tick by rememberUpdatedState(onTick)
-    LaunchedEffect(resetKey, limitSeconds, active) {
-        if (!active) return@LaunchedEffect
-        remaining = limitSeconds
+    val lifecycleOwner = LocalLifecycleOwner.current
+    var foreground by remember {
+        mutableStateOf(lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED))
+    }
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_START, Lifecycle.Event.ON_RESUME -> foreground = true
+                Lifecycle.Event.ON_STOP -> foreground = false
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    val ticking = active && foreground
+    LaunchedEffect(resetKey, limitSeconds, ticking) {
+        if (!ticking) return@LaunchedEffect
+        // Pausing (exit dialog, backgrounding) keeps the remaining time; resuming continues from it.
         while (remaining > 0) {
             delay(1000)
             remaining--
             tick()
         }
-        timeout()
+        if (remaining <= 0) timeout()
     }
     return remaining
 }
@@ -216,11 +279,13 @@ private fun ReadingSection(
     questions: List<LevelReadingQuestion>,
     showDialogueId: Boolean = false,
     finishButtonLabel: String = "Finish reading",
+    revealOnSubmit: Boolean = true,
     onFinished: (Int) -> Unit,
     onScoreChanged: (Int) -> Unit = {},
 ) {
     var index by remember(questions) { mutableIntStateOf(0) }
-    var pick by remember(questions) { mutableStateOf<Int?>(null) }
+    var selected by remember(questions) { mutableStateOf<Int?>(null) }
+    var submitted by remember(questions) { mutableStateOf(false) }
     var correct by remember(questions) { mutableIntStateOf(0) }
     var finished by remember(questions) { mutableStateOf(false) }
     fun finish(count: Int) {
@@ -238,6 +303,8 @@ private fun ReadingSection(
         LaunchedEffect(questions) { finish(correct) }
         return
     }
+    val showResult = revealOnSubmit && submitted
+    val isLast = index + 1 >= questions.size
     Text(
         text = if (showDialogueId) {
             "Reading ${index + 1}/${questions.size} — Dialogue ${question.dialogueId}"
@@ -248,33 +315,64 @@ private fun ReadingSection(
     )
     Text(question.prompt, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
     question.options.forEachIndexed { i, option ->
-        val picked = pick == i
+        val isSelected = selected == i
         Surface(
-            modifier = Modifier.fillMaxWidth().clickable(enabled = pick == null) { pick = i },
+            modifier = Modifier.fillMaxWidth().clickable(enabled = !showResult) { selected = i },
             shape = RoundedCornerShape(12.dp),
             color = when {
-                pick != null && i == question.correctIndex -> Color(0xFFDDF4DD)
-                picked && i != question.correctIndex -> Color(0xFFFBE0E0)
-                picked -> Color(0xFFDDF4FF)
+                showResult && i == question.correctIndex -> Color(0xFFDDF4DD)
+                showResult && isSelected -> Color(0xFFFBE0E0)
+                isSelected -> Color(0xFFDDF4FF)
                 else -> MaterialTheme.colorScheme.surface
             },
         ) {
             Text(option, modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp))
         }
     }
+    if (showResult) {
+        Text(
+            text = if (selected == question.correctIndex) "✓ Correct" else "Correct answer: ${question.options[question.correctIndex]}",
+            color = if (selected == question.correctIndex) Color(0xFF2E9E6B) else Color(0xFFC0392B),
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 14.sp,
+        )
+    }
     Button(
         onClick = {
-            val finalCorrect = correct + if (pick == question.correctIndex) 1 else 0
-            correct = finalCorrect
-            onScoreChanged(finalCorrect)
-            val next = index + 1
-            pick = null
-            if (next < questions.size) index = next else finish(finalCorrect)
+            when {
+                revealOnSubmit && !submitted -> {
+                    val nextCorrect = correct + if (selected == question.correctIndex) 1 else 0
+                    correct = nextCorrect
+                    onScoreChanged(nextCorrect)
+                    submitted = true
+                }
+                else -> {
+                    val nextCorrect = if (revealOnSubmit) {
+                        correct
+                    } else {
+                        val updated = correct + if (selected == question.correctIndex) 1 else 0
+                        correct = updated
+                        onScoreChanged(updated)
+                        updated
+                    }
+                    selected = null
+                    submitted = false
+                    if (!isLast) index++ else finish(nextCorrect)
+                }
+            }
         },
-        enabled = pick != null,
+        enabled = if (revealOnSubmit && !submitted) selected != null else selected != null || submitted,
         shape = RoundedCornerShape(14.dp),
         modifier = Modifier.fillMaxWidth(),
-    ) { Text(if (index + 1 < questions.size) "Next" else finishButtonLabel) }
+    ) {
+        Text(
+            when {
+                revealOnSubmit && !submitted -> "Check"
+                !isLast -> "Next"
+                else -> finishButtonLabel
+            }
+        )
+    }
 }
 
 /** One reusable typed section; empty sections finish via an effect instead of mid-composition writes. */
@@ -357,12 +455,12 @@ private fun BandCheck(
     if (step == 4) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("📊 ${check.band} skills check complete", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            SectionResult(check.band, "READING", readingCorrect, check.reading.size)
-            SectionResult(check.band, "LISTENING", listenCorrect, check.listening.size)
-            SectionResult(check.band, "WRITING", writeCorrect, check.writing.size)
-            SectionResult(check.band, "SPEAKING", speakCorrect, check.speaking.size)
+            SectionScore(check.band, "READING", readingCorrect, check.reading.size)
+            SectionScore(check.band, "LISTENING", listenCorrect, check.listening.size)
+            SectionScore(check.band, "WRITING", writeCorrect, check.writing.size)
+            SectionScore(check.band, "SPEAKING", speakCorrect, check.speaking.size)
             Text(
-                text = "Scores are saved locally per section.",
+                text = "Available section scores are saved locally per section.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -377,6 +475,7 @@ private fun BandCheck(
     }
 
     fun finishSection(section: String, correct: Int, total: Int) {
+        if (total <= 0) return
         if (section !in savedSections) {
             savedSections = savedSections + section
             onSaveSection(check.band, section, correct, total)
@@ -526,85 +625,126 @@ private fun MockCheck(
     onSaveMock: (band: String, correct: Int, total: Int) -> Unit,
     onDone: () -> Unit,
 ) {
-    val limitSeconds = LevelSkillCheck.mockTimeLimitSeconds(check.band)
-    val totalExpected = check.reading.size + check.listening.size + check.writing.size
+    val readiness = remember(check) { LevelSkillCheck.mockReadiness(check) }
+    val paper = remember(check) { LevelSkillCheck.mockPaper(check) }
+    val limitSeconds = LevelSkillCheck.mockTimeLimitSeconds(paper.band)
+    val totalExpected = paper.reading.size + paper.listening.size + paper.writing.size
     var finished by remember { mutableStateOf(false) }
     var saved by remember { mutableStateOf(false) }
     var completedCorrect by remember { mutableIntStateOf(0) }
     var sectionCorrect by remember { mutableIntStateOf(0) }
     var finishedCorrect by remember { mutableIntStateOf(0) }
     var stage by remember { mutableIntStateOf(0) }
+    var showExitConfirm by remember { mutableStateOf(false) }
+
+    fun requestExit() {
+        when {
+            showExitConfirm -> showExitConfirm = false
+            !readiness.canStart || finished -> onDone()
+            else -> showExitConfirm = true
+        }
+    }
 
     fun finish(correctCount: Int) {
         val safeCorrect = correctCount.coerceIn(0, totalExpected)
         if (!saved) {
             saved = true
-            onSaveMock(check.band, safeCorrect, totalExpected)
+            onSaveMock(paper.band, safeCorrect, totalExpected)
         }
         finishedCorrect = safeCorrect
         finished = true
     }
 
+    BackHandler { requestExit() }
     val remaining = rememberCountdown(
         limitSeconds = limitSeconds,
         resetKey = check.band,
-        active = !finished,
+        active = readiness.canStart && !finished && !showExitConfirm,
         onTimeout = { finish(completedCorrect + sectionCorrect) },
     )
-    if (finished) {
-        val elapsed = (limitSeconds - remaining).coerceAtLeast(0)
-        val timedOut = remaining <= 0
-        val pct = LevelSkillCheck.percent(finishedCorrect, totalExpected)
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        LevelSkillHeader(check.band, ::requestExit)
+        if (!readiness.canStart) {
             Text(
-                "⏱ ${if (timedOut) "Time up" else "Mock complete"} in ${elapsed / 60}:${(elapsed % 60).toString().padStart(2, '0')}",
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
+                text = "This timed mock needs ${LevelSkillCheck.MOCK_SECTION_SIZE} questions in every section: ${LevelSkillCheck.countsLine(check.reading.size, check.listening.size, check.writing.size, LevelSkillCheck.MOCK_SECTION_SIZE)}. Unlock more words by finishing lessons.",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Text("$finishedCorrect/$totalExpected (${pct}%) — ${LevelSkillCheck.canDo(check.band, pct)}", fontWeight = FontWeight.SemiBold)
             Button(
                 onClick = onDone,
                 shape = RoundedCornerShape(14.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E9E6B)),
                 modifier = Modifier.fillMaxWidth(),
             ) { Text("Back to Practice") }
+        } else if (finished) {
+            val elapsed = (limitSeconds - remaining).coerceAtLeast(0)
+            val timedOut = remaining <= 0
+            val pct = LevelSkillCheck.percent(finishedCorrect, totalExpected)
+            Text(
+                "⏱ ${if (timedOut) "Time up" else "Mock complete"} in ${elapsed / 60}:${(elapsed % 60).toString().padStart(2, '0')}",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+            )
+            Text("$finishedCorrect/$totalExpected (${pct}%) — ${LevelSkillCheck.canDo(paper.band, pct)}", fontWeight = FontWeight.SemiBold)
+            Button(
+                onClick = onDone,
+                shape = RoundedCornerShape(14.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E9E6B)),
+                modifier = Modifier.fillMaxWidth(),
+            ) { Text("Back to Practice") }
+        } else {
+            Text(
+                text = "⏱ ${remaining / 60}:${(remaining % 60).toString().padStart(2, '0')} remaining (limit ${limitSeconds / 60} min)",
+                fontWeight = FontWeight.Bold,
+                color = if (remaining <= 60) Color(0xFFC0392B) else Color(0xFF3D7EA6),
+            )
+            when (stage) {
+                0 -> ReadingSection(
+                    questions = paper.reading,
+                    finishButtonLabel = "Next",
+                    revealOnSubmit = false,
+                    onScoreChanged = { sectionCorrect = it },
+                    onFinished = { count ->
+                        completedCorrect += count
+                        sectionCorrect = 0
+                        stage = 1
+                    },
+                )
+                1 -> TypedSection(
+                    titlePrefix = "Dictation",
+                    items = paper.listening.map(::listeningItem),
+                    onPlayVoice = onPlayVoice,
+                    onScoreChanged = { sectionCorrect = it },
+                    onFinished = { count ->
+                        completedCorrect += count
+                        sectionCorrect = 0
+                        stage = 2
+                    },
+                )
+                else -> TypedSection(
+                    titlePrefix = "Writing",
+                    items = paper.writing.map(::writingItem),
+                    onPlayVoice = onPlayVoice,
+                    onScoreChanged = { sectionCorrect = it },
+                    onFinished = { count ->
+                        finish(completedCorrect + count)
+                    },
+                )
+            }
         }
-        return
     }
-    Text(
-        text = "⏱ ${remaining / 60}:${(remaining % 60).toString().padStart(2, '0')} remaining (limit ${limitSeconds / 60} min)",
-        fontWeight = FontWeight.Bold,
-        color = if (remaining <= 60) Color(0xFFC0392B) else Color(0xFF3D7EA6),
-    )
-    when (stage) {
-        0 -> ReadingSection(
-            questions = check.reading,
-            finishButtonLabel = "Next",
-            onScoreChanged = { sectionCorrect = it },
-            onFinished = { count ->
-                completedCorrect += count
-                sectionCorrect = 0
-                stage = 1
+    if (showExitConfirm) {
+        AlertDialog(
+            onDismissRequest = { showExitConfirm = false },
+            title = { Text("End mock test?") },
+            text = { Text("Your unfinished attempt won't be saved.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    showExitConfirm = false
+                    onDone()
+                }) { Text("End test", color = Color(0xFFC0392B)) }
             },
-        )
-        1 -> TypedSection(
-            titlePrefix = "Dictation",
-            items = check.listening.map(::listeningItem),
-            onPlayVoice = onPlayVoice,
-            onScoreChanged = { sectionCorrect = it },
-            onFinished = { count ->
-                completedCorrect += count
-                sectionCorrect = 0
-                stage = 2
-            },
-        )
-        else -> TypedSection(
-            titlePrefix = "Writing",
-            items = check.writing.map(::writingItem),
-            onPlayVoice = onPlayVoice,
-            onScoreChanged = { sectionCorrect = it },
-            onFinished = { count ->
-                finish(completedCorrect + count)
+            dismissButton = {
+                TextButton(onClick = { showExitConfirm = false }) { Text("Keep testing") }
             },
         )
     }
@@ -640,81 +780,120 @@ private fun ExamCheck(
     onDone: () -> Unit,
 ) {
     var selectedBand by remember(papers) { mutableStateOf(initialBand) }
-    var runningPaper by remember { mutableStateOf<LevelSkillCheckData?>(null) }
+    var runningPaper by remember { mutableStateOf<ExamPaper?>(null) }
     var result by remember { mutableStateOf<ExamResult?>(null) }
+    var showExitConfirm by remember { mutableStateOf(false) }
     val selected = papers.firstOrNull { it.band == selectedBand } ?: papers.firstOrNull()
-    when {
-        result != null -> ExamResultView(result!!, onDone)
-        runningPaper != null -> ExamRun(
-            paper = runningPaper!!,
-            onPlayVoice = onPlayVoice,
-            onSaveSection = onSaveSection,
-            onFinished = { final ->
-                result = final
-                runningPaper = null
-            },
-        )
-        else -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("Practice exam", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Text(
-                ExamPractice.DISCLAIMER,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 13.sp,
+    val paper = remember(selected) { selected?.let { ExamPractice.paperFrom(it) } }
+    val readiness = paper?.let { ExamPractice.readiness(it) }
+
+    fun requestExit() {
+        when {
+            showExitConfirm -> showExitConfirm = false
+            runningPaper != null && result == null -> showExitConfirm = true
+            else -> onDone()
+        }
+    }
+
+    BackHandler { requestExit() }
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        LevelSkillHeader(selected?.band ?: initialBand, ::requestExit)
+        when {
+            result != null -> ExamResultView(result!!, onDone)
+            runningPaper != null -> ExamRun(
+                paper = runningPaper!!,
+                paused = showExitConfirm,
+                onPlayVoice = onPlayVoice,
+                onSaveSection = onSaveSection,
+                onFinished = { final ->
+                    result = final
+                    runningPaper = null
+                },
             )
-            Text(
-                "Choose a level and sit a timed paper made from the words and dialogues you have unlocked. Optional — nothing here affects lessons, streaks or checkpoints.",
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 13.sp,
-            )
-            if (papers.isNotEmpty()) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    papers.forEach { paper ->
-                        ExamBandChip(paper.band, paper.band == selected?.band) {
-                            selectedBand = paper.band
+            else -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text("Practice exam", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text(
+                    ExamPractice.DISCLAIMER,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 13.sp,
+                )
+                Text(
+                    "Choose a level and sit a timed paper made from the words and dialogues you have unlocked. Optional — nothing here affects lessons, streaks or checkpoints.",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 13.sp,
+                )
+                if (papers.isNotEmpty()) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        papers.forEach { candidate ->
+                            ExamBandChip(candidate.band, candidate.band == selected?.band) {
+                                selectedBand = candidate.band
+                            }
                         }
                     }
                 }
-            }
-            if (selected == null) {
-                Text("Unlock some words first — finish a lesson, then come back.", color = MaterialTheme.colorScheme.onSurfaceVariant)
-            } else {
-                val readingCount = selected.reading.size
-                val listeningCount = selected.listening.size
-                val writingCount = selected.writing.size
-                if (readingCount + listeningCount + writingCount == 0) {
+                if (selected == null) {
+                    Text("Unlock some words first — finish a lesson, then come back.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                } else if (paper == null || paper.totalQuestions == 0) {
                     Text("No exam questions are available yet for ${selected.band}.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 } else {
-                    Text("${selected.band} paper", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                    Text("$readingCount reading · $listeningCount listening · $writingCount writing questions")
+                    val currentPaper = paper
+                    val currentReadiness = readiness ?: ExamPractice.readiness(currentPaper)
+                    Text("${currentPaper.band} paper", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(ExamPractice.countsLine(currentPaper))
                     ExamSection.entries.forEach { section ->
                         Text(
-                            "• ${section.title}: ${ExamPractice.formatClock(ExamPractice.sectionTimeLimitSeconds(selected.band, section))}",
+                            "• ${section.title}: ${ExamPractice.formatClock(ExamPractice.sectionTimeLimitSeconds(currentPaper.band, section))}",
                             fontSize = 13.sp,
                         )
                     }
                     Text(
-                        "Total time: ${ExamPractice.formatClock(ExamPractice.totalTimeLimitSeconds(selected.band))}",
+                        "Total time: ${ExamPractice.formatClock(ExamPractice.totalTimeLimitSeconds(currentPaper.band))}",
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 13.sp,
                     )
                     Button(
-                        onClick = { runningPaper = selected },
+                        onClick = { runningPaper = currentPaper },
+                        enabled = currentReadiness.canStart,
                         shape = RoundedCornerShape(14.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF6C5CE7)),
                         modifier = Modifier.fillMaxWidth(),
-                    ) { Text("Start ${selected.band} practice exam") }
+                    ) { Text("Start ${currentPaper.band} practice exam") }
+                    if (!currentReadiness.canStart) {
+                        Text(
+                            text = "Unlock more words by finishing lessons to enable a full paper — every section needs ${ExamPractice.EXAM_SECTION_SIZE} questions.",
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontSize = 13.sp,
+                        )
+                    }
                 }
             }
         }
+    }
+    if (showExitConfirm) {
+        AlertDialog(
+            onDismissRequest = { showExitConfirm = false },
+            title = { Text("End practice exam?") },
+            text = { Text("Completed sections are saved, but this attempt won't count as a complete exam.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    showExitConfirm = false
+                    onDone()
+                }) { Text("End test", color = Color(0xFFC0392B)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showExitConfirm = false }) { Text("Keep testing") }
+            },
+        )
     }
 }
 
 @Composable
 private fun ExamRun(
-    paper: LevelSkillCheckData,
+    paper: ExamPaper,
+    paused: Boolean,
     onPlayVoice: (String, String?) -> Unit,
     onSaveSection: (band: String, section: String, correct: Int, total: Int) -> Unit,
     onFinished: (ExamResult) -> Unit,
@@ -745,6 +924,7 @@ private fun ExamRun(
     fun finishSection(section: ExamSection, correct: Int) {
         if (section in savedSections) return
         val total = totalFor(section)
+        if (total <= 0) return
         val safeCorrect = correct.coerceIn(0, total)
         savedSections = savedSections + section
         val updated = results + ExamSectionResult(section, safeCorrect, total)
@@ -755,7 +935,9 @@ private fun ExamRun(
             sectionIndex = next
         } else {
             val finalResult = ExamPractice.result(paper.band, updated)
-            onSaveSection(paper.band, "EXAM", finalResult.correct, finalResult.total)
+            if (finalResult.complete) {
+                onSaveSection(paper.band, "EXAM", finalResult.correct, finalResult.total)
+            }
             onFinished(finalResult)
         }
     }
@@ -763,7 +945,7 @@ private fun ExamRun(
     val remaining = rememberCountdown(
         limitSeconds = ExamPractice.sectionTimeLimitSeconds(paper.band, currentSection),
         resetKey = sectionIndex,
-        active = sectionIndex <= sections.lastIndex,
+        active = sectionIndex <= sections.lastIndex && !paused,
         onTick = { elapsed++ },
         onTimeout = { finishSection(currentSection, correctFor(currentSection)) },
     )
@@ -792,6 +974,7 @@ private fun ExamRun(
         when (currentSection) {
             ExamSection.READING -> ReadingSection(
                 questions = paper.reading,
+                revealOnSubmit = false,
                 onScoreChanged = { readingCorrect = it },
                 onFinished = { count ->
                     readingCorrect = count
@@ -848,10 +1031,10 @@ private fun ExamResultView(result: ExamResult, onDone: () -> Unit) {
             fontWeight = FontWeight.SemiBold,
         )
         Text(
-            text = if (result.passedPractice) {
-                "Practice threshold met (${ExamPractice.PRACTICE_PASS_PERCENT}%). This is still not an official result."
-            } else {
-                "Below the ${ExamPractice.PRACTICE_PASS_PERCENT}% practice threshold — review and try again."
+            text = when {
+                !result.complete -> "This paper was incomplete, so it does not count as a full practice exam."
+                result.passedPractice -> "Practice threshold met (${ExamPractice.PRACTICE_PASS_PERCENT}%). This is still not an official result."
+                else -> "Below the ${ExamPractice.PRACTICE_PASS_PERCENT}% practice threshold — review and try again."
             },
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = 13.sp,

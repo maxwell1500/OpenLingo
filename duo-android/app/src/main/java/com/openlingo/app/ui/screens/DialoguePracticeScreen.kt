@@ -36,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.openlingo.app.ui.Dialogue
+import com.openlingo.app.ui.shuffledOptions
 
 /**
  * Offline dialogue listening practice: choose an authored dialogue, play each
@@ -148,6 +149,7 @@ private fun DialogueDetail(
     modifier: Modifier = Modifier,
 ) {
     val answers = remember(dialogue.id) { mutableStateMapOf<Int, Int>() }
+    val questions = remember(dialogue.id) { dialogue.questions.map { it.shuffledOptions() } }
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
@@ -219,7 +221,7 @@ private fun DialogueDetail(
                 fontWeight = FontWeight.Bold,
             )
         }
-        itemsIndexed(dialogue.questions) { qIndex, question ->
+        itemsIndexed(questions) { qIndex, question ->
             val picked = answers[qIndex]
             val isAnswered = picked != null
             Card(

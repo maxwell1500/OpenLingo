@@ -57,7 +57,7 @@ class OpenLingoWidgetProvider : AppWidgetProvider() {
             if (ids.isEmpty()) return
 
             val user = app.repository.getUserProgressDirect()
-            val streak = user?.streak ?: 1
+            val streak = user?.streak ?: 0
             val quest = app.repository.getDailyQuestDirect()
 
             val launchIntent = Intent(context, MainActivity::class.java).apply {
@@ -82,7 +82,10 @@ class OpenLingoWidgetProvider : AppWidgetProvider() {
                     setTextViewText(R.id.widget_subtitle, "Great job today! Stay chill ☕")
                 } else {
                     setTextViewText(R.id.widget_quest_title, "🎯 Daily Quest")
-                    setTextViewText(R.id.widget_subtitle, "Tap to practice • Keep the streak! 🦫")
+                    setTextViewText(
+                        R.id.widget_subtitle,
+                        if (streak > 0) "Tap to practice • Keep the streak! 🦫" else "Tap to practice • Start your streak! 🦫",
+                    )
                 }
             }
 

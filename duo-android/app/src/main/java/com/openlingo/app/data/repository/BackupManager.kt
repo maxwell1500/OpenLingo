@@ -117,8 +117,8 @@ internal class BackupManager(
             val backup = BackupJson.format.decodeFromString(OpenLingoBackup.serializer(), jsonString)
             val progress = backup.userProgress
             require((progress?.points ?: 0) in 0..10_000_000) { "backup points out of range" }
-            require(progress == null || progress.streak in 1..1_000_000) {
-                "backup streak must be in 1..1000000"
+            require(progress == null || progress.streak in 0..1_000_000) {
+                "backup streak must be in 0..1000000"
             }
             require(progress == null || progress.brokenStreak in 0..1_000_000) {
                 "backup brokenStreak must be in 0..1000000"

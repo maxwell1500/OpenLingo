@@ -2,6 +2,7 @@ package com.openlingo.app.ui
 
 import com.openlingo.app.dictionary.Dictionary
 import com.openlingo.app.domain.LevelStars
+import kotlin.random.Random
 
 /** One reading-comprehension question sampled from a dialogue. */
 data class LevelReadingQuestion(
@@ -10,6 +11,17 @@ data class LevelReadingQuestion(
     val options: List<String>,
     val correctIndex: Int,
 )
+
+/** Shuffle the choices while keeping the same correct answer. */
+fun LevelReadingQuestion.shuffledOptions(random: Random = Random.Default): LevelReadingQuestion {
+    val order = options.indices.shuffled(random)
+    return copy(options = order.map { options[it] }, correctIndex = order.indexOf(correctIndex))
+}
+
+/** How many questions a fixed-size paper is short of in each section. */
+data class SectionReadiness(val missing: Map<String, Int>) {
+    val canStart: Boolean get() = missing.isEmpty()
+}
 
 /** One dictation question sampled from an unlocked example sentence. */
 data class LevelListeningQuestion(
@@ -47,6 +59,10 @@ data class LevelSkillCheckData(
 /** Builds and grades the formal per-band skills check and the mixed mock test. */
 object LevelSkillCheck {
 
+    const val MOCK_SECTION_SIZE = 3
+    const val EXAM_SECTION_SIZE = 6
+    const val READING_BANK_LIMIT = 12
+
     fun currentBand(courseId: Int, stars: Map<String, Int>): String {
         val bands = LevelStars.levelsForCourse(courseId)
         var current = bands.first()
@@ -56,7 +72,13 @@ object LevelSkillCheck {
         return current
     }
 
-    fun build(words: List<UnitWord>, dictionary: Dictionary, courseId: Int, band: String): LevelSkillCheckData {
+    fun build(
+        words: List<UnitWord>,
+        dictionary: Dictionary,
+        courseId: Int,
+        band: String,
+        random: Random = Random.Default,
+    ): LevelSkillCheckData {
         val bands = LevelStars.levelsForCourse(courseId)
         val bandIndex = bands.indexOf(band).coerceAtLeast(0)
         val eligibleWords = words.filter { it.level == band } + words.filter {
@@ -65,10 +87,12 @@ object LevelSkillCheck {
         val reading = DialogueCatalog.forCourseAndLevel(courseId, band)
             .flatMap { dialogue ->
                 dialogue.questions.map { q ->
-                    LevelReadingQuestion(dialogue.id, q.prompt, q.options, q.correctIndex)
+                    val shuffled = q.shuffledOptions(random)
+                    LevelReadingQuestion(dialogue.id, shuffled.prompt, shuffled.options, shuffled.correctIndex)
                 }
             }
-            .take(9)
+            .shuffled(random)
+            .take(READING_BANK_LIMIT)
 
         val listPrompts = ListeningPractice.prompts(eligibleWords, dictionary)
             .filter { it.sentence != it.term }
@@ -97,6 +121,34 @@ object LevelSkillCheck {
 
         return LevelSkillCheckData(band, reading, listening, writing, speaking)
     }
+
+    fun readinessOf(reading: Int, listening: Int, writing: Int, required: Int): SectionReadiness {
+        val missing = linkedMapOf<String, Int>()
+        if (reading < required) missing["reading"] = required - reading
+        if (listening < required) missing["listening"] = required - listening
+        if (writing < required) missing["writing"] = required - writing
+        return SectionReadiness(missing)
+    }
+
+    fun mockReadiness(check: LevelSkillCheckData): SectionReadiness =
+        readinessOf(check.reading.size, check.listening.size, check.writing.size, MOCK_SECTION_SIZE)
+
+    fun countsLine(reading: Int, listening: Int, writing: Int, required: Int): String =
+        "Reading $reading/$required · Listening $listening/$required · Writing $writing/$required"
+
+    internal fun <T> sampleForPaper(items: List<T>, count: Int, random: Random): List<T> =
+        items.shuffled(random).take(count)
+
+    /** A fixed short mock paper: 3 questions in each section, shuffled for this attempt. */
+    fun mockPaper(check: LevelSkillCheckData, random: Random = Random.Default): LevelSkillCheckData =
+        LevelSkillCheckData(
+            band = check.band,
+            reading = sampleForPaper(check.reading, MOCK_SECTION_SIZE, random)
+                .map { it.shuffledOptions(random) },
+            listening = sampleForPaper(check.listening, MOCK_SECTION_SIZE, random),
+            writing = sampleForPaper(check.writing, MOCK_SECTION_SIZE, random),
+            speaking = emptyList(),
+        )
 
     fun gradeTyped(accepted: Set<String>, input: String): WritingGrade {
         val normalized = WritingPractice.normalize(input)

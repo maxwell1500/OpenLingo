@@ -4,10 +4,14 @@ import com.openlingo.app.data.local.entities.ChallengeEntity
 import com.openlingo.app.data.local.entities.ChallengeOptionEntity
 import com.openlingo.app.data.local.models.ChallengeType
 import com.openlingo.app.dictionary.DictionaryIndex
+import com.openlingo.app.ui.DialogueCatalog
+import com.openlingo.app.ui.ExamPractice
 import com.openlingo.app.ui.LevelSkillCheck
 import com.openlingo.app.ui.UnitWord
 import com.openlingo.app.ui.WritingGrade
+import kotlin.random.Random
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -94,6 +98,49 @@ class LevelSkillCheckTest {
         assertTrue(a1 > 0 && a1 < a2 && a2 < b1 && b1 < b2)
         assertTrue(LevelSkillCheck.mockTimeLimitSeconds("N5") > 0)
         assertTrue(LevelSkillCheck.mockTimeLimitSeconds("unknown") > 0)
+    }
+
+    @Test
+    fun `reading choices are shuffled without changing the correct answer`() {
+        val sourceAnswers = DialogueCatalog.all
+            .flatMap { it.questions }
+            .associate { it.prompt to it.options[it.correctIndex] }
+        val check = LevelSkillCheck.build(words, dictionary, courseId = 1, band = "A1", random = Random(0))
+        assertTrue(check.reading.isNotEmpty())
+        check.reading.forEach { question ->
+            assertEquals(
+                "shuffled options changed the answer for '${question.prompt}'",
+                sourceAnswers[question.prompt],
+                question.options[question.correctIndex],
+            )
+        }
+        assertTrue("some reading answer should not stay first", check.reading.any { it.correctIndex != 0 })
+    }
+
+    @Test
+    fun `mock paper fixes three questions per section and refuses an incomplete bank`() {
+        val fresh = LevelSkillCheck.build(emptyList(), dictionary, courseId = 1, band = "A1", random = Random(0))
+        assertFalse("fresh learner has no listening or writing prompts", LevelSkillCheck.mockReadiness(fresh).canStart)
+        assertFalse("fresh learner cannot start a full practice exam", ExamPractice.readiness(fresh).canStart)
+        assertEquals(0, fresh.listening.size)
+        assertEquals(0, fresh.writing.size)
+
+        val base = LevelSkillCheck.build(words, dictionary, courseId = 1, band = "A1", random = Random(1))
+        assertFalse("four words leave writing short of three prompts", LevelSkillCheck.mockReadiness(base).canStart)
+        val ready = base.copy(
+            listening = (0 until LevelSkillCheck.MOCK_SECTION_SIZE).map {
+                base.listening[it % base.listening.size]
+            },
+            writing = (0 until LevelSkillCheck.MOCK_SECTION_SIZE).map {
+                base.writing[it % base.writing.size]
+            },
+        )
+        assertTrue(LevelSkillCheck.mockReadiness(ready).canStart)
+        val paper = LevelSkillCheck.mockPaper(ready, Random(2))
+        assertEquals(LevelSkillCheck.MOCK_SECTION_SIZE, paper.reading.size)
+        assertEquals(LevelSkillCheck.MOCK_SECTION_SIZE, paper.listening.size)
+        assertEquals(LevelSkillCheck.MOCK_SECTION_SIZE, paper.writing.size)
+        assertTrue(paper.speaking.isEmpty())
     }
 
     @Test

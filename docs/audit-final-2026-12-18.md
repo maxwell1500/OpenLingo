@@ -1,3 +1,5 @@
+> **UX follow-up (v1.15.3):** the UX audit's 7 findings were fixed; see `docs/ux-remediation-2026-12-18.md`.
+
 > **Follow-up:** the next full-repo audit produced 9 more findings; all were fixed in v1.15.2. See `docs/remediation-2026-12-18.md`.
 
 # Final audit & code review — OpenLingo v1.15.1 (2026-12-18)

@@ -170,11 +170,20 @@ class LocalProgressRepository(
                         userImageSrc = "/mascot.svg",
                         activeCourseId = 1, // Default to Spanish
                         points = 0,
-                        streak = 1,
+                        streak = 0,
                         lastActiveDate = java.time.LocalDate.now().toString(),
                     )
                 )
             } else {
+                // Old no-activity profiles stored a placeholder streak of 1. No earned XP
+                // means no earned streak, so normalize them once on upgrade/start.
+                if (existingUser.points == 0 && existingUser.streak <= 1 && existingUser.brokenStreak <= 1) {
+                    if (existingUser.streak != 0 || existingUser.brokenStreak != 0) {
+                        userProgressDao.upsertUserProgress(
+                            existingUser.copy(streak = 0, brokenStreak = 0)
+                        )
+                    }
+                }
                 refreshDailyState(existingUser.userId)
             }
 
@@ -196,20 +205,20 @@ class LocalProgressRepository(
     suspend fun refreshDailyState(userId: String = GUEST_USER_ID) = withContext(Dispatchers.IO) {
         val existingUser = userProgressDao.getUserProgressDirect(userId) ?: return@withContext
         // Maintain streak based on date. lastActiveDate advances only inside
-        // submitAnswer when a challenge is actually answered; advancing it here
-        // would make submitAnswer skip the consecutive-day increment and keep
-        // the streak frozen at 1 forever.
+        // submitAnswer when a challenge is actually answered; a day with no answer
+        // has no active streak to count until the next correct lesson answer.
         val today = java.time.LocalDate.now()
         val lastActive = runCatching { java.time.LocalDate.parse(existingUser.lastActiveDate) }.getOrNull()
         if (lastActive != null) {
             val daysBetween = java.time.temporal.ChronoUnit.DAYS.between(lastActive, today)
             if (daysBetween > 1) {
-                // Missed a full day: stash the broken streak for repair, reset to 1.
-                // Keep an unrepaired earlier break (streak is already 1 in that state).
-                if (existingUser.brokenStreak == 0) {
+                // Missed a full day: stash the broken streak for repair, then clear
+                // the active streak instead of showing an unearned 1-day streak.
+                // Keep an unrepaired earlier break (streak is already zero in that state).
+                if (existingUser.streak > 0 && existingUser.brokenStreak == 0) {
                     userProgressDao.setBrokenStreak(existingUser.userId, existingUser.streak)
                 }
-                userProgressDao.updateStreak(existingUser.userId, 1, today.toString())
+                userProgressDao.updateStreak(existingUser.userId, 0, today.toString())
             }
         }
     }
@@ -370,19 +379,20 @@ class LocalProgressRepository(
                     userProgressDao.addPoints(GUEST_USER_ID, POINTS_PER_CHALLENGE)
                     dailyActivityDao.addXp(today, POINTS_PER_CHALLENGE)
                     val newPoints = user.points + POINTS_PER_CHALLENGE
-                    if (user.lastActiveDate != today) {
-                        val lastActive = runCatching { java.time.LocalDate.parse(user.lastActiveDate) }.getOrNull()
-                        val consecutive = lastActive?.plusDays(1)?.toString() == today
-                        userProgressDao.updateStreak(
-                            GUEST_USER_ID,
-                            if (consecutive) user.streak + 1 else 1,
-                            today,
-                        )
-                    }
                     if (user.brokenStreak > 0) {
                         userProgressDao.updateStreak(GUEST_USER_ID, user.brokenStreak + 1, today)
                         userProgressDao.setBrokenStreak(GUEST_USER_ID, 0)
                         streakRepaired = true
+                    } else if (user.lastActiveDate != today || user.streak == 0) {
+                        val lastActive = runCatching { java.time.LocalDate.parse(user.lastActiveDate) }.getOrNull()
+                        val consecutive = lastActive?.plusDays(1)?.toString() == today
+                        val nextStreak = when {
+                            user.streak == 0 -> 1
+                            user.lastActiveDate == today -> user.streak
+                            consecutive -> user.streak + 1
+                            else -> 1
+                        }
+                        userProgressDao.updateStreak(GUEST_USER_ID, nextStreak, today)
                     }
                     AnswerResult.Correct(
                         pointsGained = POINTS_PER_CHALLENGE,
@@ -553,7 +563,7 @@ class LocalProgressRepository(
             userProgressDao.upsertUserProgress(
                 current.copy(
                     points = 0,
-                    streak = 1,
+                    streak = 0,
                     lastActiveDate = java.time.LocalDate.now().toString(),
                     brokenStreak = 0,
                 )
@@ -848,7 +858,10 @@ class LocalProgressRepository(
         section: String,
         correct: Int,
         total: Int,
-    ) = saveCheckpointScore(userId, courseId, "$band:$section", correct, total)
+    ) {
+        if (total <= 0) return
+        saveCheckpointScore(userId, courseId, "$band:$section", correct, total)
+    }
 
     /** Latest formal skills/mock score for one level key such as "B1:MOCK". */
     fun observeSkillBandScore(userId: String, courseId: Int, levelKey: String) =

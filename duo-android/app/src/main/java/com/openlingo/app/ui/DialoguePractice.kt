@@ -1,5 +1,7 @@
 package com.openlingo.app.ui
 
+import kotlin.random.Random
+
 /** One speaker line in a dialogue practice script. */
 data class DialogueLine(
     val speaker: String,
@@ -14,6 +16,12 @@ data class DialogueQuestion(
     val options: List<String>,
     val correctIndex: Int,
 )
+
+/** Shuffle the choices while keeping the same correct answer. */
+fun DialogueQuestion.shuffledOptions(random: Random = Random.Default): DialogueQuestion {
+    val order = options.indices.shuffled(random)
+    return copy(options = order.map { options[it] }, correctIndex = order.indexOf(correctIndex))
+}
 
 /** A short authored listening-comprehension dialogue. */
 data class Dialogue(
@@ -45,6 +53,9 @@ object DialogueCatalog {
                 DialogueQuestion("Where are Ana and Luis?", listOf("In a café", "At a train station", "In a library"), 0),
                 DialogueQuestion("What does Luis order?", listOf("Coffee with milk and toast", "Tea and cake", "Water and fruit"), 0),
                 DialogueQuestion("How much does it cost?", listOf("Three euros", "Two euros", "Five euros"), 0),
+                DialogueQuestion("What does Ana ask Luis first?", listOf("Where he is going", "What he would like to drink", "How old he is"), 1),
+                DialogueQuestion("What does Luis ask at the end?", listOf("When the café closes", "Where the toilet is", "How much it costs"), 2),
+                DialogueQuestion("What does Luis say when Ana asks if he wants anything else?", listOf("Yes, another coffee", "No, thanks", "Only the bill"), 1),
             ),
         ),
         Dialogue(
@@ -64,6 +75,9 @@ object DialogueCatalog {
                 DialogueQuestion("What are Marta's symptoms?", listOf("A sore throat and a slight fever", "A headache and a cough", "A stomach ache and a cold"), 0),
                 DialogueQuestion("When did the symptoms start?", listOf("On Monday", "On Tuesday", "On Sunday"), 0),
                 DialogueQuestion("What does the doctor tell Marta to do?", listOf("Take a tablet twice a day and rest", "Go to hospital immediately", "Drink more coffee"), 0),
+                DialogueQuestion("Who is Marta talking to?", listOf("A pharmacist", "A doctor", "A friend"), 1),
+                DialogueQuestion("How often should Marta take the tablet?", listOf("Twice a day", "Once a day", "Three times a day"), 0),
+                DialogueQuestion("What does the doctor ask after hearing the symptoms?", listOf("What she ate yesterday", "Where she lives", "Since when she has felt like this"), 2),
             ),
         ),
         Dialogue(
@@ -83,6 +97,7 @@ object DialogueCatalog {
                 DialogueQuestion("Where is Carlos going?", listOf("To Seville", "To Córdoba", "To Madrid"), 0),
                 DialogueQuestion("When does the train leave?", listOf("At 9:30 in the morning", "At 9:00 in the morning", "At 10:30 in the morning"), 0),
                 DialogueQuestion("Where must Carlos change trains?", listOf("In Córdoba", "In Seville", "In Madrid"), 0),
+                DialogueQuestion("What kind of ticket does Carlos want?", listOf("A single ticket", "A return ticket", "A season ticket"), 1),
             ),
         ),
         Dialogue(
@@ -102,6 +117,9 @@ object DialogueCatalog {
                 DialogueQuestion("Who is the first speaker looking for?", listOf("Mr. Tanaka", "The librarian", "A teacher"), 0),
                 DialogueQuestion("Where did Mr. Tanaka go?", listOf("To the library", "To the classroom", "To the station"), 0),
                 DialogueQuestion("Why did he go there?", listOf("To borrow a book", "To buy a book", "To study"), 0),
+                DialogueQuestion("What time of day is it in the dialogue?", listOf("In the evening", "In the morning", "At night"), 1),
+                DialogueQuestion("What does B say about Mr. Tanaka?", listOf("He is in the classroom", "He is not here", "He is at home"), 1),
+                DialogueQuestion("What does A say after hearing where Mr. Tanaka went?", listOf("Please wait here", "I don't know", "I understand. Thank you."), 2),
             ),
         ),
         Dialogue(
@@ -121,6 +139,7 @@ object DialogueCatalog {
                 DialogueQuestion("Where do they decide to go?", listOf("Kyoto", "Osaka", "Tokyo"), 0),
                 DialogueQuestion("When will they go?", listOf("On Friday", "On Saturday", "On Sunday"), 0),
                 DialogueQuestion("How will speaker A buy their ticket?", listOf("Online", "At the station", "By phone"), 0),
+                DialogueQuestion("Why do they decide to go on Friday?", listOf("Because the hotel is closed at weekends", "Because weekends are crowded", "Because Friday is cheaper"), 1),
             ),
         ),
         Dialogue(
@@ -140,6 +159,9 @@ object DialogueCatalog {
                 DialogueQuestion("Why is Lucía at the hotel?", listOf("She has a reservation", "She is looking for work", "She is visiting a friend"), 0),
                 DialogueQuestion("For how many nights is the room booked?", listOf("Two nights", "One night", "Three nights"), 0),
                 DialogueQuestion("When is breakfast served?", listOf("From eight to ten", "From seven to nine", "From nine to eleven"), 0),
+                DialogueQuestion("What kind of room does the receptionist confirm?", listOf("A single room", "A double room", "A family room"), 1),
+                DialogueQuestion("Where is breakfast served?", listOf("On the ground floor", "In the room", "On the top floor"), 0),
+                DialogueQuestion("What does Lucía ask about at the end?", listOf("When she must leave", "Where the hotel is", "Where the lift is"), 2),
             ),
         ),
         Dialogue(
@@ -159,6 +181,9 @@ object DialogueCatalog {
                 DialogueQuestion("How much do the apples cost per kilo?", listOf("Two euros", "Three euros", "One euro"), 0),
                 DialogueQuestion("How many tomatoes does Pablo want?", listOf("Four", "Five", "Six"), 0),
                 DialogueQuestion("What does Pablo ask at the end?", listOf("Whether they accept card", "Where the exit is", "If the shop is open"), 0),
+                DialogueQuestion("How many apples does Pablo buy?", listOf("Two kilos", "One kilo", "Four kilos"), 1),
+                DialogueQuestion("Who is helping Pablo?", listOf("A fruit seller", "A doctor", "A teacher"), 0),
+                DialogueQuestion("How are the apples today, according to the seller?", listOf("Very sour", "Out of season", "Very sweet"), 2),
             ),
         ),
         Dialogue(
@@ -177,7 +202,8 @@ object DialogueCatalog {
             questions = listOf(
                 DialogueQuestion("Why can't Jorge go to the mountains?", listOf("He twisted his ankle", "He is working", "He has no money"), 0),
                 DialogueQuestion("What alternative does Carmen suggest?", listOf("A gentle walk near the river", "Staying at home all day", "Going to the beach"), 0),
-                DialogueQuestion("Who will prepare the sandwiches?", listOf("Carmen", "Jorge", "Lis parents"), 1),
+                DialogueQuestion("Who will prepare the sandwiches?", listOf("Carmen", "Jorge", "Jorge's parents"), 0),
+                DialogueQuestion("What will Jorge bring for the walk?", listOf("Nothing at all", "A tent and a map", "Water and something to eat"), 2),
             ),
         ),
         Dialogue(
@@ -236,6 +262,9 @@ object DialogueCatalog {
                 DialogueQuestion("What time does B get up?", listOf("At six", "At seven", "At eight"), 0),
                 DialogueQuestion("What does B eat for breakfast?", listOf("Rice, egg and miso soup", "Bread and milk", "Fish and salad"), 0),
                 DialogueQuestion("When does B go to sleep?", listOf("At around ten", "At around nine", "At around eleven"), 0),
+                DialogueQuestion("How often does B get up at six?", listOf("Only on Sundays", "Every morning", "Twice a week"), 1),
+                DialogueQuestion("Who asks the questions in the dialogue?", listOf("B", "A", "A teacher"), 1),
+                DialogueQuestion("What food does B mention with rice and egg?", listOf("Miso soup", "Bread", "Fish"), 0),
             ),
         ),
         Dialogue(
@@ -255,6 +284,7 @@ object DialogueCatalog {
                 DialogueQuestion("What happens on Saturday?", listOf("The sister's school culture festival", "A family trip", "A school exam"), 0),
                 DialogueQuestion("Where will B go on Sunday?", listOf("To the sea", "To the mountains", "To a museum"), 0),
                 DialogueQuestion("What does A ask B to bring back?", listOf("A souvenir", "A book", "Photos"), 0),
+                DialogueQuestion("Who has a school culture festival?", listOf("B's brother", "A's sister", "B's sister"), 2),
             ),
         ),
         Dialogue(
@@ -333,6 +363,7 @@ object DialogueCatalog {
                 DialogueQuestion("Why does the candidate want the job?", listOf("Because the pay is higher", "Because they are interested in the sector and can learn", "Because the office is near home"), 1),
                 DialogueQuestion("What experience does the candidate have?", listOf("Two years in a shop", "Three years in a bank", "No experience"), 0),
                 DialogueQuestion("When could the candidate start?", listOf("Next week", "Tomorrow", "Next month"), 0),
+                DialogueQuestion("What did the candidate learn from working in a shop?", listOf("To repair computers", "To solve problems calmly", "To manage a large team"), 1),
             ),
         ),
         Dialogue(
@@ -413,6 +444,7 @@ object DialogueCatalog {
                 DialogueQuestion("How many days a week can the student work?", listOf("Three", "Two", "Five"), 0),
                 DialogueQuestion("What experience does the student have?", listOf("Working at a café", "Working at a bank", "Teaching"), 0),
                 DialogueQuestion("When can the student start?", listOf("Next Monday", "Next Sunday", "Tomorrow"), 0),
+                DialogueQuestion("When can the student work on those days?", listOf("From the afternoon", "Only in the morning", "Only at night"), 0),
             ),
         ),
         Dialogue(
@@ -473,6 +505,15 @@ object DialogueCatalog {
                 DialogueQuestion("Why is the city reviewing the plans now?", listOf("More elderly residents take longer to evacuate", "The city has no budget", "There are fewer disasters"), 0),
                 DialogueQuestion("What does B think the announcements need?", listOf("Easy-to-understand language", "More maps", "Fewer drills"), 0),
                 DialogueQuestion("Who will the city cooperate with?", listOf("Local neighbourhood associations", "Foreign companies", "Schools only"), 0),
+                DialogueQuestion("When does the city plan to start reviewing the drills?", listOf("Next month", "From next year", "In five years"), 1),
+                DialogueQuestion("How does the city plan to organise the review of the drills?", listOf("At one central site", "Only online", "District by district"), 2),
+                DialogueQuestion("What is the city's plan for the disaster drills?", listOf("Cancel them", "Review their content", "Make them shorter"), 1),
+                DialogueQuestion("What is causing evacuation to take longer in more districts?", listOf("An increase in elderly residents", "Fewer volunteers", "New roads"), 0),
+                DialogueQuestion("What does the city plan to do with neighbourhood associations?", listOf("Ignore them", "Work together with them", "Ask them to pay for the drills"), 1),
+                DialogueQuestion("Why does the city want to cooperate with local associations?", listOf("So neighbours can help each other", "To reduce the city budget", "To train only young people"), 0),
+                DialogueQuestion("Why does B decide to take part?", listOf("To become a city official", "To get a certificate", "So B can act quickly when a disaster happens"), 2),
+                DialogueQuestion("Which areas does the city worry about?", listOf("Areas with no schools", "Areas where evacuation takes longer", "Areas far from the sea"), 1),
+                DialogueQuestion("What is B's attitude at the end of the conversation?", listOf("B disagrees with the city", "B has not decided yet", "B will join the efforts"), 2),
             ),
         ),
     )

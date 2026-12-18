@@ -146,7 +146,7 @@ internal fun OpenLingoTopAppBar(
 ) {
     val activeCourseId = userProgress?.activeCourseId ?: 1
     val points = userProgress?.points ?: 0
-    val streak = userProgress?.streak ?: 1
+    val streak = userProgress?.streak ?: 0
     Surface(
         modifier = Modifier.fillMaxWidth(),
         color = MaterialTheme.colorScheme.surface,

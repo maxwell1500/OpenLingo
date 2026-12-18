@@ -1,6 +1,6 @@
 # Fluency roadmap — what OpenLingo still needs
 
-Status snapshot: **v1.15.2 (versionCode 32)**, 361 tests / 47 classes passing, `:app:lintDebug` 0 errors; Phases 1–5 and all 9 follow-up audit findings done (F-Droid resubmission deferred by date/request).
+Status snapshot: **v1.15.3 (versionCode 33)**, 370 tests / 48 classes passing, `:app:lintDebug` 0 errors; Phases 1–5, all 9 follow-up audit findings and all 7 UX audit findings done (F-Droid resubmission deferred by date/request).
 
 This document is the working backlog for turning OpenLingo from a solid recognition and
 grammar trainer into an app that can actually help someone reach conversational fluency.
@@ -41,7 +41,7 @@ N3 3,200 / N2 3,300 cumulative lemmas and 125 / 360 / 1,047 / 1,047 cumulative k
 - Pronunciation scoring is not available: Phase 4 decided against bundling a speech-recognition model and ships a self-check rubric instead (`docs/language-quality-plan.md`).
 - Native-speaker review is not a release gate by design; automated QA plus user reports are the quality loop.
 - A physical-device and full spoken TalkBack pass remain release-quality work (emulator TalkBack smoke done on v1.15.1).
-- F16 `MainViewModel` split is done in v1.15.2 (`MainUiModels`, `LearnerContentState`, `ExerciseSession`, `ExerciseGrader`); remaining documented deferrals are ~1.4 MiB Spanish duplicate example-clip dedupe, 29 multilingual-embedding question flags for manual triage, and Kokoro G2P as a local pre-release check (not CI). See `docs/audit-final-2026-12-18.md` and `docs/remediation-2026-12-18.md`.
+- F16 `MainViewModel` split is done in v1.15.2 (`MainUiModels`, `LearnerContentState`, `ExerciseSession`, `ExerciseGrader`); remaining documented deferrals are ~1.4 MiB Spanish duplicate example-clip dedupe, 29 multilingual-embedding question flags for manual triage, and Kokoro G2P as a local pre-release check (not CI). See `docs/audit-final-2026-12-18.md`, `docs/remediation-2026-12-18.md` and `docs/ux-remediation-2026-12-18.md`.
 - F-Droid resubmission is deferred until on/after 2027-03-15 (MR !62695 was closed on the six-month policy); recipe is at 1.15.1 / code 31.
 - No in-app auto-update: the app stays fully offline (no `INTERNET` permission). Settings shows the installed version and a browser hand-off "Check for updates on GitHub" link; users install new APKs via GitHub Releases (or Obtainium).
 

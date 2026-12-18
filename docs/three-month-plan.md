@@ -10,8 +10,8 @@ code review and an audit.
 
 | Item | Value after Phase 5 (2026-12-18) |
 |---|---|
-| Latest release (after Phase 5 follow-up) | `v1.15.2` (versionCode 32), signed APK 146,817,115 bytes (~140.0 MiB), SHA-256 `4c26106c3f7cc3d83bdc7aae0b4c678dd161ded9e58988a2912be21e71b3ec55` |
-| Tests / lint | 361 tests / 47 classes / 0 failures; `:app:lintDebug` 0 errors |
+| Latest release (after UX follow-up) | `v1.15.3` (versionCode 33), signed APK 146,833,499 bytes (~140.0 MiB), SHA-256 `86de87393383c8993e837049a72f69c418b943827cb3b5e4ab6aec38bfd68da9` |
+| Tests / lint | 370 tests / 48 classes / 0 failures; `:app:lintDebug` 0 errors |
 | Corpus | 81 units (including the 28-unit Mexican mirror) / 1,846 lessons / 26,894 challenges (26,794 on lesson paths) / 267 passages |
 | Spanish | A1–B2 contract met; B2 4,503 / 4,500 lemmas, 18 / 18 passages; scope lists A1 803 / A2 2,353 / B1 2,974 / B2 4,504; 4,483 example sentences (4,475 Tatoeba + 8 original) |
 | Japanese | N5–N2 contract met; N3 3,200 / 3,200 cumulative lemmas, 16 / 16 passages, 935 taught kanji (scope 1,047); N2 3,300 / 3,300 lemmas, 2 / 2 passages, 136 taught kanji (scope 1,047); scope lists N5 826 / N4 1,972 / N3 3,200 / N2 3,300; 3,300 example sentences (3,215 Tatoeba + 85 original) on 2,607 shared clips |
@@ -247,7 +247,7 @@ permissions, privacy copy.
 
 | ID | Task | Exit criteria |
 |---|---|---|
-| M5-RELEASE | Final release (`v1.15.2` or latest): full suite, lint, QA scripts, signed APK, emulator install-over check | 361+ tests / 0 failures; APK size recorded; SHA-256 recorded |
+| M5-RELEASE | Final release (`v1.15.3` or latest): full suite, lint, QA scripts, signed APK, emulator install-over check | 370+ tests / 0 failures; APK size recorded; SHA-256 recorded |
 | M5-FDROID | Resubmit/open MR after 2027-03-15 (or earlier if the appeal succeeds): update recipe `commit`, `CurrentVersion`, `CurrentVersionCode`, changelog `<versionCode>.txt`, run `fdroid readmeta`/`rewritemeta`/`lint` | MR open against `fdroid/fdroiddata`; CI request in description |
 | M5-DOCS | Sync README, `docs/language-quality-plan.md`, `docs/fluency-roadmap.md`, store copy | Claims match shipped content; no native-review claim |
 | M5-FINAL | Final `/ponytail-audit` + `/ponytail-review` of the full 3-month diff; remediation or documented deferrals | Audit report filed; deferred items listed as known issues |
@@ -259,6 +259,7 @@ permissions, privacy copy.
 - **M5-FINAL done:** final audit and code review filed in `docs/audit-final-2026-12-18.md`. Must-fix/should-fix findings were fixed in v1.15.1 (manifest/privacy mismatch, reset copy, microphone on prompt change, speaking rubric surface, Spanish QA CI gate, test N+1 timeout); deferred items are listed in `docs/fluency-roadmap.md`.
 - **M5-FDROID deferred by request/date:** no MR resubmission, no appeal sent. Recipe is updated to 1.15.1 / code 31 and stays lint-clean; resubmit on/after 2027-03-15.
 - **Post-audit remediation (`v1.15.2`, code 32):** all 9 findings from the follow-up audit fixed — review-card/dictionary gloss, backup streak bounds, placement INTRO XP, empty mock/exam sections, widget refresh after goal/reset, reminder-permission helper + tests, F16 split (`MainUiModels`, `LearnerContentState`, `ExerciseSession`, `ExerciseGrader`), shared mock/exam reading/typed/countdown components, website N5–N2 copy. Tests **361 / 47 classes / 0 failures**; signed APK **146,817,115 bytes (~140.0 MiB)**, SHA-256 `4c26106c3f7cc3d83bdc7aae0b4c678dd161ded9e58988a2912be21e71b3ec55`; installed over v1.15.1 on `emulator-5556`, timed-mock screen smoke-tested. No audio, permissions or `PRIVACY.md` change. Ledger: `docs/remediation-2026-12-18.md`.
+- **UX audit remediation (`v1.15.3`, code 33):** all 7 user-experience findings fixed — shuffled reading/mock/exam choices with 12-question banks per band (+33 original dialogue questions), full-section readiness gating (mock 3/section, exam 6/section; incomplete papers cannot pass), explicit Check vs timed Next with no early reveal, fixed paper sizes and pause-safe timers, truthful zero-streak fresh/reset/reminder/widget state, exit confirmation and timer pause for mock/exam, lesson-map scroll waiting for loaded completion history. Tests **370 / 48 classes / 0 failures**; signed APK **146,833,499 bytes (~140.0 MiB)**, SHA-256 `86de87393383c8993e837049a72f69c418b943827cb3b5e4ab6aec38bfd68da9`; installed over v1.15.2 on `emulator-5556` (menu readiness, 12-question shuffled A1 reading, explicit Check). No audio, permissions or `PRIVACY.md` change. Ledger: `docs/ux-remediation-2026-12-18.md`.
 
 ## 4. Code review and audit cadence
 
@@ -290,7 +291,7 @@ permissions, privacy copy.
 | 4–5 | Phase 2 + `v1.11.2` | audio budget result |
 | 6–9 | Phase 3 content releases (2–3 tags) | B2/N3/N2 + examples |
 | 10–12 | Phase 4 + `v1.15.0` | exam mode, speaking decision, writing |
-| 13 | Phase 5 + `v1.15.1` + follow-up `v1.15.2` (F-Droid MR deferred) | hardening; resubmission on/after 2027-03-15 |
+| 13 | Phase 5 + `v1.15.1` + `v1.15.2` + UX `v1.15.3` (F-Droid MR deferred) | hardening; resubmission on/after 2027-03-15 |
 
 Each tag: bump `versionCode`/`versionName`, changelog `<500` chars, signed APK,
 GitHub release, update `duo-android/dist/fdroid/com.openlingo.app.yml` commit
@@ -314,10 +315,10 @@ and versions, sync README/audio-budget numbers.
   `docs/fluency-roadmap.md`.
 - All 16 baseline audit findings (`docs/audit-2026-12-17.md`) fixed with their
   regression tests or explicitly deferred with a reason.
-- Latest release (`v1.15.2`, code 32) installed over the previous one on emulator; signed APK,
-  SHA-256 and size recorded (146,817,115 bytes, ~140.0 MiB); APK ≤ 145 MiB.
-- Full test suite (361 tests / 47 classes), lint (0 errors), Japanese and Spanish content QA green in CI;
+- Latest release (`v1.15.3`, code 33) installed over the previous one on emulator; signed APK,
+  SHA-256 and size recorded (146,833,499 bytes, ~140.0 MiB); APK ≤ 145 MiB.
+- Full test suite (370 tests / 48 classes), lint (0 errors), Japanese and Spanish content QA green in CI;
   Kokoro G2P stays a local pre-release check (documented deferral).
 - F-Droid MR open (or merged) once the six-month requirement is met; **deferred in Phase 5 by request/date** — recipe at 1.15.1 / code 31 and changelogs valid.
-- Final audit and review reports filed (`docs/audit-final-2026-12-18.md`, follow-up remediation in `docs/remediation-2026-12-18.md`); README, store copy and docs consistent
-  with shipped content. All nine follow-up findings (including the F16 `MainViewModel` split) are fixed.
+- Final audit and review reports filed (`docs/audit-final-2026-12-18.md`, follow-up remediation in `docs/remediation-2026-12-18.md`, UX remediation in `docs/ux-remediation-2026-12-18.md`); README, store copy and docs consistent
+  with shipped content. All nine follow-up findings (including the F16 `MainViewModel` split) and all seven UX findings are fixed.

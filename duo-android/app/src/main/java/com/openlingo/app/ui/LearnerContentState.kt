@@ -77,16 +77,18 @@ internal class LearnerContentState(
         .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyMap())
     val completedChallengeIds: StateFlow<List<Int>> = repository.getCompletedChallengeIds()
         .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyList())
-    val completedLessonIds: StateFlow<Set<Int>> = repository.getCompletedLessonIds()
-        .map { it.toSet() }
-        .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptySet())
+    /** Null until the saved completion history has loaded from Room. */
+    val completedLessonIds: StateFlow<Set<Int>?> = repository.getCompletedLessonIds()
+        .map { it.toSet() as Set<Int>? }
+        .stateIn(scope, SharingStarted.WhileSubscribed(5000), null)
 
     val courseComplete: StateFlow<Boolean> = combine(
         unitsWithLessons,
         completedLessonIds,
     ) { units, completed ->
+        val done = completed ?: return@combine false
         val allLessonIds = units.flatMap { it.lessons.map { l -> l.id } }
-        allLessonIds.isNotEmpty() && allLessonIds.all { completed.contains(it) }
+        allLessonIds.isNotEmpty() && allLessonIds.all { done.contains(it) }
     }.stateIn(scope, SharingStarted.WhileSubscribed(5000), false)
 
 

@@ -42,9 +42,9 @@ class StreakReminderReceiver : BroadcastReceiver() {
                 val today = LocalDate.now().toString()
                 val todayXp = app.database.dailyActivityDao().getXpDirect(today) ?: 0
                 val user = app.repository.getUserProgressDirect()
-                val streak = user?.streak ?: 1
+                val streak = user?.streak ?: 0
 
-                if (todayXp == 0) {
+                if (todayXp == 0 && streak > 0) {
                     showNotification(context, streak)
                 }
             } catch (e: Exception) {

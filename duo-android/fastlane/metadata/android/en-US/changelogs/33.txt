@@ -1,0 +1,4 @@
+- Level checks and practice exams shuffle choices and use a 12-question reading bank; 33 new dialogue questions add retake variety.
+- Timed mock (3/section) and practice exam (6/section) need full sections, keep partial timeout scores, and confirm before exit.
+- Reading choices can change until submit; timed tests reveal answers only in the untimed check.
+- New/reset profiles start at 0 streak; reminders and widget match. Lesson map waits for completion history before scrolling.

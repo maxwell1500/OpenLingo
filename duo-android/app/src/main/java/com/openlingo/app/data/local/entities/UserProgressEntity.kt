@@ -10,7 +10,7 @@ data class UserProgressEntity(
     val userImageSrc: String = "/mascot.svg",
     val activeCourseId: Int = 1, // 1 = Castilian Spanish, 2 = Japanese, 3 = Latin American Spanish
     val points: Int = 0,
-    val streak: Int = 1,
+    val streak: Int = 0,
     val lastActiveDate: String = java.time.LocalDate.now().toString(),
     val showRomaji: Boolean = true,
     val soundEnabled: Boolean = true,

@@ -106,6 +106,28 @@ internal fun lessonStateFor(
     }
 }
 
+/** The first core lesson still to complete, falling back to any uncompleted lesson. */
+internal fun nextIncompleteLessonId(
+    allLessons: List<LessonEntity>,
+    completedLessonIds: Set<Int>,
+): Int? =
+    allLessons.firstOrNull {
+        !isSupplementalLesson(it.title) && it.id !in completedLessonIds
+    }?.id ?: allLessons.firstOrNull { it.id !in completedLessonIds }?.id
+
+/** LazyColumn item offset to scroll to for the next incomplete lesson, or null when already at top. */
+internal fun nextLessonScrollOffset(
+    unitsWithLessons: List<UnitWithLessons>,
+    completedLessonIds: Set<Int>,
+    brokenStreak: Int,
+): Int? {
+    val sortedUnits = unitsWithLessons.sortedBy { it.unit.orderIndex }
+    val allLessons = sortedUnits.flatMap { it.lessons.sortedBy { l -> l.orderIndex } }
+    val nextLessonId = nextIncompleteLessonId(allLessons, completedLessonIds) ?: return null
+    val unitIdx = sortedUnits.indexOfFirst { uwl -> uwl.lessons.any { it.id == nextLessonId } }
+    return if (unitIdx > 0) 1 + (if (brokenStreak > 0) 1 else 0) + unitIdx else null
+}
+
 @Composable
 internal fun LessonMapScreen(
     unitsWithLessons: List<UnitWithLessons>,
@@ -123,8 +145,10 @@ internal fun LessonMapScreen(
     onStartCheckpoint: (String) -> Unit,
     checkpointStars: Map<String, Int>,
     onResetCheckpointStar: (String) -> Unit,
+    progressLoaded: Boolean = true,
 ) {
     val listState = rememberLazyListState()
+    var initialScrollDone by remember(courseId) { mutableStateOf(false) }
     // Reset flow for checkpoint stars: the picker only lists bands that actually
     // hold a star, and erasing one band asks for confirmation first.
     var resetPickerOpen by remember { mutableStateOf(false) }
@@ -137,19 +161,16 @@ internal fun LessonMapScreen(
     val allLessons = remember(sortedUnits) {
         sortedUnits.flatMap { it.lessons.sortedBy { l -> l.orderIndex } }
     }
-    // Scroll to the unit containing the next uncompleted lesson when entering the map.
-    androidx.compose.runtime.LaunchedEffect(courseId, sortedUnits.isNotEmpty()) {
+    // Scroll once to the unit containing the next uncompleted lesson when entering the map,
+    // waiting for the saved completion history so a cold start does not land on the first unit.
+    androidx.compose.runtime.LaunchedEffect(courseId, sortedUnits, completedLessonIds, brokenStreak, progressLoaded) {
+        if (initialScrollDone || !progressLoaded || sortedUnits.isEmpty()) return@LaunchedEffect
+        initialScrollDone = true
         // Keep the map focused on the main course path; supplemental reading/
         // vocabulary stays available in each unit's separate optional section.
-        val nextLessonId = allLessons.firstOrNull {
-            !isSupplementalLesson(it.title) && it.id !in completedLessonIds
-        }?.id ?: allLessons.firstOrNull { it.id !in completedLessonIds }?.id
-        if (nextLessonId != null) {
-            val unitIdx = sortedUnits.indexOfFirst { uwl -> uwl.lessons.any { it.id == nextLessonId } }
-            if (unitIdx > 0) {
-                val itemOffset = 1 + (if (brokenStreak > 0) 1 else 0) + unitIdx
-                listState.scrollToItem(itemOffset)
-            }
+        val itemOffset = nextLessonScrollOffset(sortedUnits, completedLessonIds, brokenStreak)
+        if (itemOffset != null) {
+            listState.scrollToItem(itemOffset)
         }
     }
 

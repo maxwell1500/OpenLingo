@@ -2,6 +2,7 @@ package com.openlingo.app.ui
 
 import com.openlingo.app.dictionary.Dictionary
 import com.openlingo.app.domain.LevelStars
+import kotlin.random.Random
 
 /** Auto-graded sections of an optional practice exam paper. */
 enum class ExamSection(val key: String, val title: String) {
@@ -34,7 +35,8 @@ data class ExamResult(
     val correct: Int get() = sections.sumOf { it.correct }
     val total: Int get() = sections.sumOf { it.total }
     val percent: Int get() = LevelSkillCheck.percent(correct, total)
-    val passedPractice: Boolean get() = total > 0 && percent >= ExamPractice.PRACTICE_PASS_PERCENT
+    val complete: Boolean get() = sections.size == ExamSection.entries.size && sections.all { it.total > 0 }
+    val passedPractice: Boolean get() = complete && total > 0 && percent >= ExamPractice.PRACTICE_PASS_PERCENT
 }
 
 /**
@@ -46,6 +48,7 @@ data class ExamResult(
  */
 object ExamPractice {
     const val PRACTICE_PASS_PERCENT = 60
+    const val EXAM_SECTION_SIZE = LevelSkillCheck.EXAM_SECTION_SIZE
     const val DISCLAIMER = "Practice only — not an official DELE or JLPT exam, score or certificate."
 
     fun storageKey(section: ExamSection): String = "EXAM_${section.key}"
@@ -85,20 +88,45 @@ object ExamPractice {
         return "${safe / 60}:${(safe % 60).toString().padStart(2, '0')}"
     }
 
-    /** Builds one paper for [band] using only words the learner has unlocked. */
-    fun paper(words: List<UnitWord>, dictionary: Dictionary, courseId: Int, band: String): ExamPaper {
-        val check = LevelSkillCheck.build(words, dictionary, courseId, band)
+    fun readiness(check: LevelSkillCheckData): SectionReadiness =
+        LevelSkillCheck.readinessOf(check.reading.size, check.listening.size, check.writing.size, EXAM_SECTION_SIZE)
+
+    fun readiness(paper: ExamPaper): SectionReadiness =
+        LevelSkillCheck.readinessOf(paper.reading.size, paper.listening.size, paper.writing.size, EXAM_SECTION_SIZE)
+
+    fun countsLine(paper: ExamPaper): String =
+        LevelSkillCheck.countsLine(paper.reading.size, paper.listening.size, paper.writing.size, EXAM_SECTION_SIZE)
+
+    /** Builds a fixed-size paper from the available band questions, shuffled for this attempt. */
+    fun paperFrom(check: LevelSkillCheckData, random: Random = Random.Default): ExamPaper {
+        val reading = LevelSkillCheck.sampleForPaper(check.reading, EXAM_SECTION_SIZE, random)
+            .map { it.shuffledOptions(random) }
         return ExamPaper(
-            band = band,
-            reading = check.reading,
-            listening = check.listening,
-            writing = check.writing,
+            band = check.band,
+            reading = reading,
+            listening = LevelSkillCheck.sampleForPaper(check.listening, EXAM_SECTION_SIZE, random),
+            writing = LevelSkillCheck.sampleForPaper(check.writing, EXAM_SECTION_SIZE, random),
         )
     }
 
+    /** Builds one paper for [band] using only words the learner has unlocked. */
+    fun paper(
+        words: List<UnitWord>,
+        dictionary: Dictionary,
+        courseId: Int,
+        band: String,
+        random: Random = Random.Default,
+    ): ExamPaper = paperFrom(LevelSkillCheck.build(words, dictionary, courseId, band, random), random)
+
     /** Every band for [courseId], in course order; optional papers are never required to progress. */
-    fun papers(words: List<UnitWord>, dictionary: Dictionary, courseId: Int): List<ExamPaper> =
-        LevelStars.levelsForCourse(courseId).map { band -> paper(words, dictionary, courseId, band) }
+    fun papers(
+        words: List<UnitWord>,
+        dictionary: Dictionary,
+        courseId: Int,
+        random: Random = Random.Default,
+    ): List<ExamPaper> = LevelStars.levelsForCourse(courseId).map { band ->
+        paper(words, dictionary, courseId, band, random)
+    }
 
     fun result(band: String, sectionResults: List<ExamSectionResult>): ExamResult =
         ExamResult(band = band, sections = sectionResults)

@@ -7,7 +7,9 @@ import com.openlingo.app.dictionary.DictionaryIndex
 import com.openlingo.app.ui.ExamPractice
 import com.openlingo.app.ui.ExamSection
 import com.openlingo.app.ui.ExamSectionResult
+import com.openlingo.app.ui.LevelSkillCheck
 import com.openlingo.app.ui.UnitWord
+import kotlin.random.Random
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -96,6 +98,47 @@ class ExamPracticeTest {
         assertEquals(68, above.percent)
         assertTrue(above.passedPractice)
         assertEquals(60, above.sections.first().percent)
+    }
+
+    @Test
+    fun `full exam needs six questions in every section and an incomplete result never passes`() {
+        val check = LevelSkillCheck.build(words, dictionary, courseId = 1, band = "A1", random = Random(0))
+        val partialPaper = ExamPractice.paperFrom(check, Random(1))
+        assertEquals(ExamPractice.EXAM_SECTION_SIZE, partialPaper.reading.size)
+        assertFalse("four unlocked words are not enough for all sections", ExamPractice.readiness(partialPaper).canStart)
+        assertFalse(ExamPractice.readiness(partialPaper).missing.isEmpty())
+        assertEquals(
+            "Reading 6/6 · Listening ${partialPaper.listening.size}/6 · Writing ${partialPaper.writing.size}/6",
+            ExamPractice.countsLine(partialPaper),
+        )
+
+        val completeCheck = check.copy(
+            listening = (0 until 6).map { check.listening[it % check.listening.size] },
+            writing = (0 until 6).map { check.writing[it % check.writing.size] },
+        )
+        val fullPaper = ExamPractice.paperFrom(completeCheck, Random(2))
+        assertTrue(ExamPractice.readiness(fullPaper).canStart)
+        assertEquals(6, fullPaper.reading.size)
+        assertEquals(6, fullPaper.listening.size)
+        assertEquals(6, fullPaper.writing.size)
+
+        val partialResult = ExamPractice.result(
+            "A1",
+            listOf(ExamSectionResult(ExamSection.READING, 6, 6)),
+        )
+        assertFalse(partialResult.complete)
+        assertFalse("one perfect section cannot pass a full exam", partialResult.passedPractice)
+
+        val fullResult = ExamPractice.result(
+            "A1",
+            listOf(
+                ExamSectionResult(ExamSection.READING, 6, 6),
+                ExamSectionResult(ExamSection.LISTENING, 6, 6),
+                ExamSectionResult(ExamSection.WRITING, 6, 6),
+            ),
+        )
+        assertTrue(fullResult.complete)
+        assertTrue(fullResult.passedPractice)
     }
 
     @Test
