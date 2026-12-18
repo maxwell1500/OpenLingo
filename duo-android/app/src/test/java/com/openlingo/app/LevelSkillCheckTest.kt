@@ -50,6 +50,15 @@ class LevelSkillCheckTest {
     }
 
     @Test
+    fun `a brand-new learner has reading questions but empty typed and speaking sections`() {
+        val check = LevelSkillCheck.build(emptyList(), dictionary, courseId = 1, band = "A1")
+        assertTrue("dialogue reading questions exist without unlocked words", check.reading.isNotEmpty())
+        assertTrue("no unlocked words means no dictation", check.listening.isEmpty())
+        assertTrue("no unlocked words means no writing prompts", check.writing.isEmpty())
+        assertTrue("no unlocked words means no speaking prompts", check.speaking.isEmpty())
+    }
+
+    @Test
     fun `band check does not leak words from a higher band`() {
         val banded = words.map { word ->
             word.copy(level = if (word.term == "casa") "B2" else "A1")

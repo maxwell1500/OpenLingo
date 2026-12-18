@@ -466,7 +466,9 @@ class PlacementFlowTest {
     @Test
     fun `applying the same placement score twice awards points once`() = runTest {
         startPlacement()
-        val expectedPoints = repository.getChallengesForUnits((10..17).toList()).size * 10
+        val a1Challenges = repository.getChallengesForUnits((10..17).toList())
+        assertTrue("test needs INTRO cards to prove they pay zero", a1Challenges.any { it.challenge.type == ChallengeType.INTRO })
+        val expectedPoints = a1Challenges.count { it.challenge.type != ChallengeType.INTRO } * 10
 
         viewModel.applyPlacementScore(correct = 25, total = 25)
         viewModel.applyPlacementScore(correct = 25, total = 25)

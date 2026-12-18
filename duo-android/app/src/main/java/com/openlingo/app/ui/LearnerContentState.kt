@@ -1,0 +1,287 @@
+package com.openlingo.app.ui
+
+import com.openlingo.app.data.local.entities.CourseEntity
+import com.openlingo.app.data.local.entities.UnitWithLessons
+import com.openlingo.app.data.local.entities.UserProgressEntity
+import com.openlingo.app.data.repository.ChallengeWithOptions
+import com.openlingo.app.data.repository.DailyQuest
+import com.openlingo.app.data.repository.LocalProgressRepository
+import com.openlingo.app.grammar.drills.StructureDrill
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+
+/** Repository-backed flows for the active course; read-only view state split out of MainViewModel (F16). */
+@OptIn(ExperimentalCoroutinesApi::class)
+internal class LearnerContentState(
+    private val repository: LocalProgressRepository,
+    private val scope: CoroutineScope,
+    private val activeScreen: StateFlow<ActiveScreen>,
+) {
+    val userProgress: StateFlow<UserProgressEntity?> = repository.getUserProgress()
+        .stateIn(scope, SharingStarted.WhileSubscribed(5000), null)
+
+    val courses: StateFlow<List<CourseEntity>> = repository.getAllCourses()
+        .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    val unitsWithLessons: StateFlow<List<UnitWithLessons>> = userProgress
+        .flatMapLatest { progress ->
+            val courseId = progress?.activeCourseId ?: 1
+            repository.getUnitsWithLessonsForCourse(courseId)
+        }
+        .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    /**
+     * The active course's lesson-path challenges, loaded once and shared by every
+     * derivation below (rule texts, drill counts, unit vocabulary, unlocked words).
+     */
+    private val courseChallenges: StateFlow<List<ChallengeWithOptions>> = unitsWithLessons
+        .flatMapLatest { units ->
+            flow {
+                emit(
+                    if (units.isEmpty()) emptyList()
+                    else repository.getChallengesForUnits(units.map { it.unit.id })
+                )
+            }
+        }
+        .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    /**
+     * Rule text per unit id, derived from the unit's challenges (WI-01b) rather
+     * than stored on `units`, so a header and its lessons can never disagree
+     * about what they teach. Reuses the lesson-path challenge query, which
+     * already excludes held-out checkpoint items — a rule the learner has not
+     * been taught must not advertise itself on the unit header.
+     */
+    val unitRuleTexts: StateFlow<Map<Int, List<String>>> =
+        combine(unitsWithLessons, courseChallenges) { units, challenges ->
+            val unitIdByLesson = units.flatMap { u -> u.lessons.map { it.id to u.unit.id } }.toMap()
+            val rules = LinkedHashMap<Int, MutableList<String>>()
+            challenges.forEach { withOptions ->
+                val unitId = unitIdByLesson[withOptions.challenge.lessonId] ?: return@forEach
+                val rule = withOptions.challenge.ruleText?.trim().orEmpty()
+                if (rule.isNotEmpty()) {
+                    rules.getOrPut(unitId) { mutableListOf() }.let { if (rule !in it) it.add(rule) }
+                }
+            }
+            rules.mapValues { (_, value) -> value.toList() }
+        }
+        .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyMap())
+    val completedChallengeIds: StateFlow<List<Int>> = repository.getCompletedChallengeIds()
+        .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyList())
+    val completedLessonIds: StateFlow<Set<Int>> = repository.getCompletedLessonIds()
+        .map { it.toSet() }
+        .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptySet())
+
+    val courseComplete: StateFlow<Boolean> = combine(
+        unitsWithLessons,
+        completedLessonIds,
+    ) { units, completed ->
+        val allLessonIds = units.flatMap { it.lessons.map { l -> l.id } }
+        allLessonIds.isNotEmpty() && allLessonIds.all { completed.contains(it) }
+    }.stateIn(scope, SharingStarted.WhileSubscribed(5000), false)
+
+
+
+    val masteredCharacters: StateFlow<Set<String>> = repository.getCharacterMastery()
+        .map { list -> list.map { it.character }.toSet() }
+        .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptySet())
+
+    /**
+     * The active course's review queue, scoped the same way the lesson path is
+     * (see [unitsWithLessons]): switching course switches which misses show.
+     */
+    val mistakes: StateFlow<List<com.openlingo.app.data.local.entities.MistakeEntry>> = userProgress
+        .flatMapLatest { progress ->
+            repository.getMistakes(progress?.activeCourseId ?: 1)
+        }
+        .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    val exerciseTypeStats: StateFlow<List<com.openlingo.app.data.local.entities.ExerciseTypeStatsEntity>> =
+        repository.getExerciseTypeStats()
+            .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    private val courseLanguage: StateFlow<String> = userProgress
+        .map { progress -> if (progress?.activeCourseId == 2) "ja" else "es" }
+        .stateIn(scope, SharingStarted.WhileSubscribed(5000), "es")
+
+    private val dueCards: StateFlow<List<com.openlingo.app.data.local.entities.VocabScheduleEntity>> =
+        courseLanguage
+            .flatMapLatest { language -> repository.getDueVocab(language) }
+            .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    private val allCards: StateFlow<List<com.openlingo.app.data.local.entities.VocabScheduleEntity>> =
+        courseLanguage
+            .flatMapLatest { language -> repository.getAllVocab(language) }
+            .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+
+    /**
+     * WI-11: the offline dictionary, built once from the tables already on the
+     * device. Empty until it loads, and an empty dictionary declines every
+     * lookup, so a sheet can never open on a half-built index.
+     */
+    val dictionary: StateFlow<com.openlingo.app.dictionary.Dictionary> = flow {
+        emit(repository.loadDictionary())
+    }.stateIn(scope, SharingStarted.WhileSubscribed(5000), com.openlingo.app.dictionary.Dictionary.EMPTY)
+
+    /** The headwords each unit teaches, keyed by unit id. */
+    private val wordsByUnit: StateFlow<Map<Int, List<UnitWord>>> =
+        combine(unitsWithLessons, courseChallenges) { units, challenges ->
+            UnitVocabularyIndex.wordsByUnit(challenges, units)
+        }
+        .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyMap())
+
+    private val openUnitId: StateFlow<Int?> = activeScreen
+        .map { (it as? ActiveScreen.UnitVocabulary)?.unitId }
+        .stateIn(scope, SharingStarted.WhileSubscribed(5000), null)
+
+    private val openDrillUnitId: StateFlow<Int?> = activeScreen
+        .map { (it as? ActiveScreen.GrammarDrills)?.unitId }
+        .stateIn(scope, SharingStarted.WhileSubscribed(5000), null)
+
+    /**
+     * The conjugation paradigms the open unit's lessons generate.
+     *
+     * Read from the lesson-path query, so held-out checkpoint items are excluded twice
+     * over: the query filters them and [StructureDrill] refuses them again. Nothing here
+     * is written back — a drill is study, not a lesson, so it records no progress, no
+     * mistake and no exercise-type statistic.
+     */
+    val grammarDrills: StateFlow<List<com.openlingo.app.grammar.drills.Paradigm>> =
+        combine(openDrillUnitId, unitsWithLessons, courseChallenges) { unitId, units, challenges ->
+            if (unitId == null) {
+                emptyList()
+            } else {
+                val lessonIds = units.firstOrNull { it.unit.id == unitId }
+                    ?.lessons?.map { it.id }?.toSet().orEmpty()
+                StructureDrill.paradigms(challenges.filter { it.challenge.lessonId in lessonIds })
+            }
+        }
+        .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    /**
+     * Words the open unit teaches. See [UnitVocabularyIndex] for why the unit grouping
+     * is derived from the corpus rather than stored, and why the FSRS review schedule
+     * does not gate it; a unit that teaches no indexable term shows the empty state.
+     */
+    val unitVocabulary: StateFlow<List<UnitWord>> =
+        combine(openUnitId, wordsByUnit) { unitId, words ->
+            if (unitId == null) emptyList() else words[unitId].orEmpty()
+        }.stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    /** Word count per unit, for the unit header affordance. */
+    val unitVocabCounts: StateFlow<Map<Int, Int>> =
+        wordsByUnit
+            .map { UnitVocabularyIndex.countsByUnit(it) }
+            .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyMap())
+
+    /**
+     * Words this learner has actually met, across the whole course.
+     *
+     * Drives the Practice tab's "words unlocked" count, which used to be a hardcoded
+     * 14-row list rendered before the learner had done anything. A fresh install has
+     * completed no challenge, so this is empty and the count is zero — the honest answer
+     * — and it grows one distinct headword at a time as challenges are completed. See
+     * [LearnerVocabulary]; reading progress to describe it writes nothing.
+     */
+    val unlockedWords: StateFlow<List<UnitWord>> =
+        combine(unitsWithLessons, courseChallenges, completedChallengeIds) { units, challenges, completed ->
+            LearnerVocabulary.wordsMet(units, challenges, completed.toSet())
+        }.stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    /**
+     * The FSRS cards this learner has met, and the ones among them that are due.
+     *
+     * The schedule table ships fourteen authored cards with the app, so an
+     * untouched install had six Spanish rows sitting due. Counting them made the
+     * Practice tab read "6 cards due" directly above "0 words unlocked", and both
+     * were being computed for the same learner. Narrowing the deck to the words
+     * [unlockedWords] says the learner has met is what makes the two agree by
+     * construction: the due count is a subset of the unlocked words, so a
+     * learner who has answered nothing is owed nothing.
+     *
+     * The scheduler itself is untouched — the rows still carry their stability,
+     * reps, lapses and due dates, and a met card is still scheduled exactly as
+     * before. Nor does this touch what a unit lists: that is
+     * [UnitVocabularyIndex], derived from the corpus and reading none of this.
+     */
+    val dueVocab: StateFlow<List<com.openlingo.app.data.local.entities.VocabScheduleEntity>> =
+        combine(dueCards, unlockedWords) { cards, met -> LearnerReview.cardsMet(cards, met) }
+            .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    val dueVocabCount: StateFlow<Int> = dueVocab
+        .map { it.size }
+        .stateIn(scope, SharingStarted.WhileSubscribed(5000), 0)
+
+    /** The whole review deck for this learner, not the whole schedule table. */
+    val allVocab: StateFlow<List<com.openlingo.app.data.local.entities.VocabScheduleEntity>> =
+        combine(allCards, unlockedWords) { cards, met -> LearnerReview.cardsMet(cards, met) }
+            .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    /**
+     * Drillable forms per unit, for the unit header chip. Derived the same way the drill
+     * itself is — from the lesson-path challenges — so the number on the chip and the
+     * table behind it cannot disagree. Units with nothing drillable are left out, so
+     * a caller can tell "no drill" from "not loaded yet".
+     *
+     * Grouping happens **per unit, before** paradigms are built, because that is the
+     * only order the two can agree in. `StructureDrill.paradigms` folds two rows for
+     * the same form of the same focus into one, and that fold is correct for a table
+     * — a form taught twice is one conjugation, not two. Run across every unit at
+     * once, though, the fold also collapses a form that unit 9 and unit 10 each teach
+     * under the same slug, and the survivor is attributed to whichever unit won, so
+     * the other unit silently lost a row. The chip then read "5 forms" above a table
+     * with six. Slicing per unit first makes this the same computation the screen
+     * performs, and the counts agree by construction rather than by coincidence.
+     */
+    val unitDrillCounts: StateFlow<Map<Int, Int>> =
+        combine(unitsWithLessons, courseChallenges) { units, challenges ->
+            val unitIdByLesson = units.flatMap { u -> u.lessons.map { it.id to u.unit.id } }.toMap()
+            challenges
+                .filter { it.challenge.lessonId in unitIdByLesson }
+                .groupBy { unitIdByLesson.getValue(it.challenge.lessonId) }
+                .mapValues { (_, unitChallenges) ->
+                    StructureDrill.paradigms(unitChallenges).sumOf { it.entries.size }
+                }
+        }
+        .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyMap())
+
+
+    /** Latest formal skills/mock scores for the active course, keyed like "B1:READING". */
+    val skillBandScores: StateFlow<Map<String, com.openlingo.app.data.local.entities.CheckpointScoreEntity>> = userProgress
+        .flatMapLatest { p -> repository.observeSkillBandScores(p?.userId ?: "guest_local", p?.activeCourseId ?: 1) }
+        .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyMap())
+
+
+    val dailyQuest: StateFlow<DailyQuest> = repository.getDailyQuest()
+        .stateIn(scope, SharingStarted.WhileSubscribed(5000), DailyQuest(0, 30))
+
+    /** Best-ever mastery stars per band of the active course, derived from stored attempts. */
+    val checkpointStars: StateFlow<Map<String, Int>> = userProgress
+        .flatMapLatest { p -> repository.observeLevelScores(p?.userId ?: "guest_local", p?.activeCourseId ?: 1) }
+        .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyMap())
+
+    /** Latest persisted local skills-check snapshot for the active course. */
+    val skillCheckScore: StateFlow<com.openlingo.app.data.local.entities.CheckpointScoreEntity?> = userProgress
+        .flatMapLatest { p ->
+            repository.observeSkillCheckScore(p?.userId ?: "guest_local", p?.activeCourseId ?: 1)
+        }
+        .stateIn(scope, SharingStarted.WhileSubscribed(5000), null)
+
+    private val _completedLessonCount = MutableStateFlow(0)
+    val completedLessonCount: StateFlow<Int> = _completedLessonCount.asStateFlow()
+
+    suspend fun refreshProfileStats() {
+        _completedLessonCount.value = repository.getCompletedLessonCount()
+    }
+}
+

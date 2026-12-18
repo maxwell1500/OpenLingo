@@ -186,6 +186,7 @@ class LocalProgressRepository(
                 seedInitialVocabSchedule()
                 seedPrefs?.edit()?.putInt(KEY_SEED_VERSION, BuildConfig.VERSION_CODE)?.apply()
             }
+            repairStoredVocabTranslations()
         }
     }
     /**
@@ -498,7 +499,7 @@ class LocalProgressRepository(
         val challenges = lessonDao.getChallengesForUnits(unitIds)
         check(challenges.isNotEmpty()) { "placement fast-forward matched no unit (units $unitIds)" }
         database.withTransaction {
-            var newlyCompleted = 0
+            var newlyCompletedGraded = 0
             for (c in challenges) {
                 val rowId = challengeProgressDao.insertProgressOnce(
                     ChallengeProgressEntity(
@@ -508,10 +509,20 @@ class LocalProgressRepository(
                         synced = false,
                     )
                 )
-                if (rowId != -1L) newlyCompleted++
+                if (rowId != -1L && c.type != ChallengeType.INTRO) newlyCompletedGraded++
             }
-            if (newlyCompleted > 0) {
-                userProgressDao.addPoints(GUEST_USER_ID, newlyCompleted * POINTS_PER_CHALLENGE)
+            if (newlyCompletedGraded > 0) {
+                userProgressDao.addPoints(GUEST_USER_ID, newlyCompletedGraded * POINTS_PER_CHALLENGE)
+            }
+        }
+    }
+
+    /** One-time repair for cards written before review-card translations stripped quiz prompts. */
+    private suspend fun repairStoredVocabTranslations() {
+        for (card in vocabScheduleDao.getAllVocabDirect()) {
+            val repaired = DictionaryIndex.cardTranslation(card.translation)
+            if (repaired != card.translation) {
+                vocabScheduleDao.update(card.copy(translation = repaired))
             }
         }
     }
@@ -580,7 +591,7 @@ class LocalProgressRepository(
                     language = language,
                     foreign = foreign.trim(),
                     romaji = correctOption?.romaji,
-                    translation = challenge.question.trim(),
+                    translation = DictionaryIndex.cardTranslation(challenge.question),
                     audioSrc = correctOption?.audioSrc,
                     category = challenge.grammaticalFocus ?: "Lesson vocabulary",
                     difficulty = 5.0,

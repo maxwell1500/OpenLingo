@@ -1,6 +1,6 @@
 # Bundled audio budget and distribution decision
 
-Status: **v1.15.1 (versionCode 31)**; signed APK `OpenLingo-1.15.1.apk` is 146,817,115 bytes (~140.0 MiB), SHA-256 `1a43e66789f4f5efbd39133073ae622821c06cac0d2db1400196f6230409e7cb`.
+Status: **v1.15.2 (versionCode 32)**; signed APK `OpenLingo-1.15.2.apk` is 146,817,115 bytes (~140.0 MiB), SHA-256 `4c26106c3f7cc3d83bdc7aae0b4c678dd161ded9e58988a2912be21e71b3ec55`.
 
 ## Current bundle
 
@@ -22,7 +22,7 @@ absent.
 
 ## Decision
 
-Accept the offline bundle at roughly 134 MiB of audio for v1.15.1; APK 140.0 MiB
+Accept the offline bundle at roughly 134 MiB of audio for v1.15.2; APK 140.0 MiB
 is under the 145 MiB Phase 3 gate and the ~150 MB soft cap. The release APK
 remains a single signed APK with bundled assets. Do not add a network download
 path. If the APK grows beyond about 150 MB, reduce encode bitrate or tier
@@ -104,8 +104,8 @@ example duplicates (~1.4 MiB) remain a future optional dedupe.
 Final bundle: **20,420 clips / 140,341,292 bytes (~133.8 MiB)**, manifest
 **20,025** rows; v1.14.0 release APK **146,800,759 bytes (~140.0 MiB)**.
 Phase 4 (v1.15.0) adds no audio: signed APK **146,817,143 bytes (~140.0 MiB)**.
-Phase 5 (v1.15.1) removes the unused Media3 `WAKE_LOCK` permission and adds no audio:
+Phase 5 (v1.15.1/v1.15.2) removes the unused Media3 `WAKE_LOCK` permission and adds no audio:
 signed APK **146,817,115 bytes (~140.0 MiB)**, SHA-256 `1a43e66789f4f5efbd39133073ae622821c06cac0d2db1400196f6230409e7cb`.
 `check_spanish_content.py` runs on 102 passages with 0 LanguageTool/dialect issues and now
-fails CI on hard issues; `check_japanese_content.py` passes; full unit suite at v1.15.1 is
-351 tests / 44 classes.
+fails CI on hard issues; `check_japanese_content.py` passes; full unit suite at v1.15.2 is
+361 tests / 47 classes.

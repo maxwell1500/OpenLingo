@@ -6,25 +6,13 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.openlingo.app.data.ResumeSessionStore
 import com.openlingo.app.OpenLingoApplication
-import com.openlingo.app.data.local.entities.CourseEntity
 import com.openlingo.app.data.local.entities.ChallengeOptionEntity
-import com.openlingo.app.data.local.entities.LessonEntity
-import com.openlingo.app.data.local.entities.UnitEntity
-import com.openlingo.app.data.local.entities.UserProgressEntity
-import com.openlingo.app.data.local.entities.UnitWithLessons
 import com.openlingo.app.data.local.models.ChallengeType
 import com.openlingo.app.data.repository.AnswerResult
 import com.openlingo.app.data.repository.ChallengeWithOptions
-import com.openlingo.app.data.repository.DailyQuest
 import com.openlingo.app.data.repository.LocalProgressRepository
-import com.openlingo.app.grammar.AnswerGrader
-import com.openlingo.app.grammar.ErrorHint
-import com.openlingo.app.grammar.drills.StructureDrill
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.filterNotNull
@@ -32,101 +20,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-
-sealed interface MainTab {
-    data object Learn : MainTab
-    data object Characters : MainTab
-    data object Practice : MainTab
-    data object Profile : MainTab
-}
-
-sealed interface ActiveScreen {
-    data object LessonMap : ActiveScreen
-    data class Exercise(
-        val lessonId: Int,
-        val challengeIndex: Int,
-        val totalChallenges: Int,
-        val currentChallenge: ChallengeWithOptions,
-        val selectedOptionId: Int? = null,
-        val selectedWordTileIds: List<Int> = emptyList(),
-        val selectedPairFirstId: Int? = null,
-        val matchedPairIds: Set<Int> = emptySet(),
-        /** One wrong pair is enough to book the miss; later fumbles only clear the selection. */
-        val pairMissCharged: Boolean = false,
-        val pairMissHint: String? = null,
-        val feedback: FeedbackState? = null,
-        /** Free text typed by the learner on a FILL_BLANK challenge. */
-        val typedAnswer: String = "",
-    ) : ActiveScreen
-    data class CharacterDrawing(
-        val character: com.openlingo.app.data.local.character.JapaneseCharacter,
-        val completedStrokes: Int = 0,
-        val isCompleted: Boolean = false,
-    ) : ActiveScreen
-    data class LessonComplete(val lessonId: Int, val pointsGained: Int, val perfectBonus: Int = 0) : ActiveScreen
-    /** WI-12: the browse-and-listen vocabulary list for one unit. */
-    data class UnitVocabulary(val unitId: Int) : ActiveScreen
-    /**
-     * The generated conjugation drill for one unit. A study surface, not a lesson: it
-     * is opened from the unit header beside the vocabulary list and closed back to the
-     * lesson map the same way.
-     */
-    data class GrammarDrills(val unitId: Int) : ActiveScreen
-    data object SpeakingPractice : ActiveScreen
-    data object WritingPractice : ActiveScreen
-    data object ListeningPractice : ActiveScreen
-    data object DialoguePractice : ActiveScreen
-    data object SkillCheck : ActiveScreen
-    data object LevelSkillCheck : ActiveScreen
-    data class CheckpointResult(
-        val level: String,
-        val correct: Int,
-        val total: Int,
-        /**
-         * Whether the run cleared the bar the unlock uses: 80/50 for a placement
-         * ([placementOutcome]), 70% for a level checkpoint. The screen reads this
-         * instead of re-deriving a threshold, so it cannot disagree with the unlock.
-         */
-        val passed: Boolean,
-        /**
-         * The tier a placement run earned, named the way the unlock grants it
-         * ("A2", "mid-A1", "A1", "N4", "mid-N5", "N5"). Null for a level
-         * checkpoint, which grants no tier.
-         */
-        val tierLabel: String? = null,
-    ) : ActiveScreen
-    data object Settings : ActiveScreen
-}
-
-/** A placement run's earned tier: the label the result screen shows and the units the unlock completes. */
-internal data class PlacementOutcome(val label: String, val units: List<Int>) {
-    /** True when the score earned a tier at all (50% or better). */
-    val passed: Boolean get() = units.isNotEmpty()
-}
-
-sealed interface FeedbackState {
-    data class Correct(val pointsGained: Int, val combo: Int = 0, val streakRepaired: Boolean = false) : FeedbackState
-    /**
-     * [ruleText] is carried for challenges that teach a rule (FILL_BLANK above
-     * all): the learner sees *why* the answer was wrong at the moment they got
-     * it wrong, not after a re-read of the unit.
-     *
-     * [hint] (WI-09) is the error-specific half of that, derived from the
-     * option the learner actually picked: which rule *their* answer broke, not
-     * just which rule the challenge teaches. Null when the picked option
-     * carries no errorTag, in which case [ruleText] alone explains the miss.
-     */
-    data class Incorrect(
-        val correctAnswer: String,
-        val ruleText: String? = null,
-        val hint: String? = null,
-    ) : FeedbackState
-    /** An ungraded INTRO card: CONTINUE with no success banner or XP count. */
-    data object Intro : FeedbackState
-}
-
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -145,85 +39,39 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private var resumeChecked = false
 
 
-    val userProgress: StateFlow<UserProgressEntity?> = repository.getUserProgress()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
-
-    val courses: StateFlow<List<CourseEntity>> = repository.getAllCourses()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    val unitsWithLessons: StateFlow<List<UnitWithLessons>> = userProgress
-        .flatMapLatest { progress ->
-            val courseId = progress?.activeCourseId ?: 1
-            repository.getUnitsWithLessonsForCourse(courseId)
-        }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    /**
-     * The active course's lesson-path challenges, loaded once and shared by every
-     * derivation below (rule texts, drill counts, unit vocabulary, unlocked words).
-     */
-    private val courseChallenges: StateFlow<List<ChallengeWithOptions>> = unitsWithLessons
-        .flatMapLatest { units ->
-            flow {
-                emit(
-                    if (units.isEmpty()) emptyList()
-                    else repository.getChallengesForUnits(units.map { it.unit.id })
-                )
-            }
-        }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    /**
-     * Rule text per unit id, derived from the unit's challenges (WI-01b) rather
-     * than stored on `units`, so a header and its lessons can never disagree
-     * about what they teach. Reuses the lesson-path challenge query, which
-     * already excludes held-out checkpoint items — a rule the learner has not
-     * been taught must not advertise itself on the unit header.
-     */
-    val unitRuleTexts: StateFlow<Map<Int, List<String>>> =
-        combine(unitsWithLessons, courseChallenges) { units, challenges ->
-            val unitIdByLesson = units.flatMap { u -> u.lessons.map { it.id to u.unit.id } }.toMap()
-            val rules = LinkedHashMap<Int, MutableList<String>>()
-            challenges.forEach { withOptions ->
-                val unitId = unitIdByLesson[withOptions.challenge.lessonId] ?: return@forEach
-                val rule = withOptions.challenge.ruleText?.trim().orEmpty()
-                if (rule.isNotEmpty()) {
-                    rules.getOrPut(unitId) { mutableListOf() }.let { if (rule !in it) it.add(rule) }
-                }
-            }
-            rules.mapValues { (_, value) -> value.toList() }
-        }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
-    val completedChallengeIds: StateFlow<List<Int>> = repository.getCompletedChallengeIds()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-    val completedLessonIds: StateFlow<Set<Int>> = repository.getCompletedLessonIds()
-        .map { it.toSet() }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
-
-    val courseComplete: StateFlow<Boolean> = combine(
-        unitsWithLessons,
-        completedLessonIds,
-    ) { units, completed ->
-        val allLessonIds = units.flatMap { it.lessons.map { l -> l.id } }
-        allLessonIds.isNotEmpty() && allLessonIds.all { completed.contains(it) }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
-
-
     private val _activeScreen = MutableStateFlow<ActiveScreen>(ActiveScreen.LessonMap)
     val activeScreen: StateFlow<ActiveScreen> = _activeScreen.asStateFlow()
 
-    /**
-     * The in-flight session start, if any. Starting a session (or leaving one)
-     * cancels the previous start: the launches load on IO and finish in arbitrary
-     * order, so without this a slow checkpoint load overwrote the lesson the
-     * learner had already opened — screen, challenge list and session flags.
-     */
-    private var sessionStartJob: Job? = null
+    private val learnerState = LearnerContentState(repository, viewModelScope, _activeScreen)
+    val userProgress get() = learnerState.userProgress
+    val courses get() = learnerState.courses
+    val unitsWithLessons get() = learnerState.unitsWithLessons
+    val unitRuleTexts get() = learnerState.unitRuleTexts
+    val completedChallengeIds get() = learnerState.completedChallengeIds
+    val completedLessonIds get() = learnerState.completedLessonIds
+    val courseComplete get() = learnerState.courseComplete
+    val completedLessonCount get() = learnerState.completedLessonCount
+    val masteredCharacters get() = learnerState.masteredCharacters
+    val mistakes get() = learnerState.mistakes
+    val exerciseTypeStats get() = learnerState.exerciseTypeStats
+    val dictionary get() = learnerState.dictionary
+    val grammarDrills get() = learnerState.grammarDrills
+    val unitVocabulary get() = learnerState.unitVocabulary
+    val unitVocabCounts get() = learnerState.unitVocabCounts
+    val unlockedWords get() = learnerState.unlockedWords
+    val dueVocab get() = learnerState.dueVocab
+    val dueVocabCount get() = learnerState.dueVocabCount
+    val allVocab get() = learnerState.allVocab
+    val unitDrillCounts get() = learnerState.unitDrillCounts
+    val skillBandScores get() = learnerState.skillBandScores
+    val dailyQuest get() = learnerState.dailyQuest
+    val checkpointStars get() = learnerState.checkpointStars
+    val skillCheckScore get() = learnerState.skillCheckScore
+
+    private val session = ExerciseSession()
 
     private val _currentTab = MutableStateFlow<MainTab>(MainTab.Learn)
     val currentTab: StateFlow<MainTab> = _currentTab.asStateFlow()
-    private val _completedLessonCount = MutableStateFlow(0)
-    val completedLessonCount: StateFlow<Int> = _completedLessonCount.asStateFlow()
 
     /**
      * Set when a placement run cannot start (no profile yet, or no challenges to
@@ -239,174 +87,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     /** Refreshes Profile aggregates (lesson completions) from local tables. */
     fun refreshProfileStats() {
-        viewModelScope.launch {
-            _completedLessonCount.value = repository.getCompletedLessonCount()
-        }
+        viewModelScope.launch { learnerState.refreshProfileStats() }
     }
-
-    val masteredCharacters: StateFlow<Set<String>> = repository.getCharacterMastery()
-        .map { list -> list.map { it.character }.toSet() }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
-
-    /**
-     * The active course's review queue, scoped the same way the lesson path is
-     * (see [unitsWithLessons]): switching course switches which misses show.
-     */
-    val mistakes: StateFlow<List<com.openlingo.app.data.local.entities.MistakeEntry>> = userProgress
-        .flatMapLatest { progress ->
-            repository.getMistakes(progress?.activeCourseId ?: 1)
-        }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    val exerciseTypeStats: StateFlow<List<com.openlingo.app.data.local.entities.ExerciseTypeStatsEntity>> =
-        repository.getExerciseTypeStats()
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    private val courseLanguage: StateFlow<String> = userProgress
-        .map { progress -> if (progress?.activeCourseId == 2) "ja" else "es" }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "es")
-
-    private val dueCards: StateFlow<List<com.openlingo.app.data.local.entities.VocabScheduleEntity>> =
-        courseLanguage
-            .flatMapLatest { language -> repository.getDueVocab(language) }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    private val allCards: StateFlow<List<com.openlingo.app.data.local.entities.VocabScheduleEntity>> =
-        courseLanguage
-            .flatMapLatest { language -> repository.getAllVocab(language) }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-
-    /**
-     * WI-11: the offline dictionary, built once from the tables already on the
-     * device. Empty until it loads, and an empty dictionary declines every
-     * lookup, so a sheet can never open on a half-built index.
-     */
-    val dictionary: StateFlow<com.openlingo.app.dictionary.Dictionary> = flow {
-        emit(repository.loadDictionary())
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), com.openlingo.app.dictionary.Dictionary.EMPTY)
-
-    /** The headwords each unit teaches, keyed by unit id. */
-    private val wordsByUnit: StateFlow<Map<Int, List<UnitWord>>> =
-        combine(unitsWithLessons, courseChallenges) { units, challenges ->
-            UnitVocabularyIndex.wordsByUnit(challenges, units)
-        }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
-
-    private val openUnitId: StateFlow<Int?> = _activeScreen
-        .map { (it as? ActiveScreen.UnitVocabulary)?.unitId }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
-
-    private val openDrillUnitId: StateFlow<Int?> = _activeScreen
-        .map { (it as? ActiveScreen.GrammarDrills)?.unitId }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
-
-    /**
-     * The conjugation paradigms the open unit's lessons generate.
-     *
-     * Read from the lesson-path query, so held-out checkpoint items are excluded twice
-     * over: the query filters them and [StructureDrill] refuses them again. Nothing here
-     * is written back — a drill is study, not a lesson, so it records no progress, no
-     * mistake and no exercise-type statistic.
-     */
-    val grammarDrills: StateFlow<List<com.openlingo.app.grammar.drills.Paradigm>> =
-        combine(openDrillUnitId, unitsWithLessons, courseChallenges) { unitId, units, challenges ->
-            if (unitId == null) {
-                emptyList()
-            } else {
-                val lessonIds = units.firstOrNull { it.unit.id == unitId }
-                    ?.lessons?.map { it.id }?.toSet().orEmpty()
-                StructureDrill.paradigms(challenges.filter { it.challenge.lessonId in lessonIds })
-            }
-        }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    /**
-     * Words the open unit teaches. See [UnitVocabularyIndex] for why the unit grouping
-     * is derived from the corpus rather than stored, and why the FSRS review schedule
-     * does not gate it; a unit that teaches no indexable term shows the empty state.
-     */
-    val unitVocabulary: StateFlow<List<UnitWord>> =
-        combine(openUnitId, wordsByUnit) { unitId, words ->
-            if (unitId == null) emptyList() else words[unitId].orEmpty()
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    /** Word count per unit, for the unit header affordance. */
-    val unitVocabCounts: StateFlow<Map<Int, Int>> =
-        wordsByUnit
-            .map { UnitVocabularyIndex.countsByUnit(it) }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
-
-    /**
-     * Words this learner has actually met, across the whole course.
-     *
-     * Drives the Practice tab's "words unlocked" count, which used to be a hardcoded
-     * 14-row list rendered before the learner had done anything. A fresh install has
-     * completed no challenge, so this is empty and the count is zero — the honest answer
-     * — and it grows one distinct headword at a time as challenges are completed. See
-     * [LearnerVocabulary]; reading progress to describe it writes nothing.
-     */
-    val unlockedWords: StateFlow<List<UnitWord>> =
-        combine(unitsWithLessons, courseChallenges, completedChallengeIds) { units, challenges, completed ->
-            LearnerVocabulary.wordsMet(units, challenges, completed.toSet())
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    /**
-     * The FSRS cards this learner has met, and the ones among them that are due.
-     *
-     * The schedule table ships fourteen authored cards with the app, so an
-     * untouched install had six Spanish rows sitting due. Counting them made the
-     * Practice tab read "6 cards due" directly above "0 words unlocked", and both
-     * were being computed for the same learner. Narrowing the deck to the words
-     * [unlockedWords] says the learner has met is what makes the two agree by
-     * construction: the due count is a subset of the unlocked words, so a
-     * learner who has answered nothing is owed nothing.
-     *
-     * The scheduler itself is untouched — the rows still carry their stability,
-     * reps, lapses and due dates, and a met card is still scheduled exactly as
-     * before. Nor does this touch what a unit lists: that is
-     * [UnitVocabularyIndex], derived from the corpus and reading none of this.
-     */
-    val dueVocab: StateFlow<List<com.openlingo.app.data.local.entities.VocabScheduleEntity>> =
-        combine(dueCards, unlockedWords) { cards, met -> LearnerReview.cardsMet(cards, met) }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    val dueVocabCount: StateFlow<Int> = dueVocab
-        .map { it.size }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
-
-    /** The whole review deck for this learner, not the whole schedule table. */
-    val allVocab: StateFlow<List<com.openlingo.app.data.local.entities.VocabScheduleEntity>> =
-        combine(allCards, unlockedWords) { cards, met -> LearnerReview.cardsMet(cards, met) }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    /**
-     * Drillable forms per unit, for the unit header chip. Derived the same way the drill
-     * itself is — from the lesson-path challenges — so the number on the chip and the
-     * table behind it cannot disagree. Units with nothing drillable are left out, so
-     * a caller can tell "no drill" from "not loaded yet".
-     *
-     * Grouping happens **per unit, before** paradigms are built, because that is the
-     * only order the two can agree in. `StructureDrill.paradigms` folds two rows for
-     * the same form of the same focus into one, and that fold is correct for a table
-     * — a form taught twice is one conjugation, not two. Run across every unit at
-     * once, though, the fold also collapses a form that unit 9 and unit 10 each teach
-     * under the same slug, and the survivor is attributed to whichever unit won, so
-     * the other unit silently lost a row. The chip then read "5 forms" above a table
-     * with six. Slicing per unit first makes this the same computation the screen
-     * performs, and the counts agree by construction rather than by coincidence.
-     */
-    val unitDrillCounts: StateFlow<Map<Int, Int>> =
-        combine(unitsWithLessons, courseChallenges) { units, challenges ->
-            val unitIdByLesson = units.flatMap { u -> u.lessons.map { it.id to u.unit.id } }.toMap()
-            challenges
-                .filter { it.challenge.lessonId in unitIdByLesson }
-                .groupBy { unitIdByLesson.getValue(it.challenge.lessonId) }
-                .mapValues { (_, unitChallenges) ->
-                    StructureDrill.paradigms(unitChallenges).sumOf { it.entries.size }
-                }
-        }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
 
     fun openUnitVocabulary(unitId: Int) {
         _activeScreen.value = ActiveScreen.UnitVocabulary(unitId)
@@ -472,11 +154,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _activeScreen.value = ActiveScreen.LessonMap
     }
 
-    /** Latest formal skills/mock scores for the active course, keyed like "B1:READING". */
-    val skillBandScores: StateFlow<Map<String, com.openlingo.app.data.local.entities.CheckpointScoreEntity>> = userProgress
-        .flatMapLatest { p -> repository.observeSkillBandScores(p?.userId ?: "guest_local", p?.activeCourseId ?: 1) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
-
     fun saveSkillSection(band: String, section: String, correct: Int, total: Int) {
         val p = userProgress.value
         viewModelScope.launch {
@@ -528,7 +205,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun setDailyQuestGoal(goal: Int) {
-        viewModelScope.launch { repository.setDailyQuestGoal(goal) }
+        viewModelScope.launch {
+            repository.setDailyQuestGoal(goal)
+            com.openlingo.app.widget.OpenLingoWidgetProvider.updateAll(getApplication())
+        }
     }
 
     fun completeOnboarding() {
@@ -545,6 +225,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             repository.resetAllProgress()
             _activeScreen.value = ActiveScreen.LessonMap
+            com.openlingo.app.widget.OpenLingoWidgetProvider.updateAll(getApplication())
         }
     }
 
@@ -572,32 +253,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             onResult(result.isSuccess)
         }
     }
-
-    // Exercise state
-    private var currentLessonChallenges: List<ChallengeWithOptions> = emptyList()
-    private var lessonPointsAccumulated: Int = 0
-    private var lessonMistakes: Int = 0
-    private var lessonCombo: Int = 0
-
-    /**
-     * Challenges missed during the current pass of the lesson, in the order they were
-     * missed. When the pass ends this is replayed as a "Review what you
-     * missed" round rather than finishing the lesson; a challenge is queued at most
-     * once however many times it is missed.
-     */
-    private val lessonRetryQueue = mutableListOf<ChallengeWithOptions>()
-
-    /**
-     * True while [lessonRetryQueue] is being replayed. A miss in this round is still
-     * recorded for the persistent review list and nothing else is charged for it, so recovery can
-     * never leave the learner worse off than the lesson already did.
-     */
-    private var isReviewingMistakes = false
-    val dailyQuest: StateFlow<DailyQuest> = repository.getDailyQuest()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), DailyQuest(0, 30))
-    private var gradingChallengeId = -1
-    private var gradingJob: Job? = null
-
 
     fun switchCourse(courseId: Int) {
         viewModelScope.launch {
@@ -665,27 +320,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    private var isInPracticeSession = false
-
-
-    private var isInCheckpoint = false
-    private var checkpointLevel: String = ""
-    private var checkpointCourseId: Int = 0
-    private var checkpointCorrect: Int = 0
-    private var checkpointMissedIds: List<Int> = emptyList()
-
-    /** Best-ever mastery stars per band of the active course, derived from stored attempts. */
-    val checkpointStars: StateFlow<Map<String, Int>> = userProgress
-        .flatMapLatest { p -> repository.observeLevelScores(p?.userId ?: "guest_local", p?.activeCourseId ?: 1) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
-
-    /** Latest persisted local skills-check snapshot for the active course. */
-    val skillCheckScore: StateFlow<com.openlingo.app.data.local.entities.CheckpointScoreEntity?> = userProgress
-        .flatMapLatest { p ->
-            repository.observeSkillCheckScore(p?.userId ?: "guest_local", p?.activeCourseId ?: 1)
-        }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
-
     fun saveSkillCheckResult(correct: Int, total: Int) {
         val p = userProgress.value
         viewModelScope.launch {
@@ -726,17 +360,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val resolvedCourseId = courseId ?: userProgress.value?.activeCourseId ?: 1
         val starMap = stars ?: checkpointStars.value
         if (!LevelStars.isBandUnlocked(level, LevelStars.levelsForCourse(resolvedCourseId), starMap)) return
-        isInCheckpoint = true
-        checkpointLevel = level
-        checkpointCourseId = resolvedCourseId
-        checkpointCorrect = 0
-        checkpointMissedIds = emptyList()
-        sessionStartJob?.cancel()
-        sessionStartJob = viewModelScope.launch {
+        session.isInCheckpoint = true
+        session.checkpointLevel = level
+        session.checkpointCourseId = resolvedCourseId
+        session.checkpointCorrect = 0
+        session.checkpointMissedIds = emptyList()
+        session.sessionStartJob?.cancel()
+        session.sessionStartJob = viewModelScope.launch {
             // Determine unit IDs for this level
             val unitIds = getUnitIdsForLevel(resolvedCourseId, level)
             if (unitIds.isEmpty()) {
-                isInCheckpoint = false
+                session.isInCheckpoint = false
                 _placementError.value = "No questions are available for this level right now"
                 return@launch
             }
@@ -746,18 +380,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 .filterNot { it.challenge.id in heldOutIds }
                 .shuffled()
             if (heldOut.isEmpty() && taught.isEmpty()) {
-                isInCheckpoint = false
+                session.isInCheckpoint = false
                 _placementError.value = "No questions are available for this level right now"
                 return@launch
             }
             // Every held-out item is included; taught items top the session up to the cap.
             val sample = (heldOut + taught.take((MAX_CHECKPOINT_CHALLENGES - heldOut.size).coerceAtLeast(0)))
                 .shuffled()
-            isInPracticeSession = true
-            currentLessonChallenges = sample
-            lessonPointsAccumulated = 0
-            lessonMistakes = 0
-            lessonCombo = 0
+            session.isInPracticeSession = true
+            session.challenges = sample
+            session.pointsAccumulated = 0
+            session.mistakes = 0
+            session.combo = 0
             val firstChallenge = sample[0]
             firstChallenge.challenge.audioSrc?.let { playVoiceIfEnabled(it) }
             _activeScreen.value = ActiveScreen.Exercise(
@@ -789,13 +423,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             _placementError.value = "Placement test is unavailable right now — try again in a moment"
             return
         }
-        checkpointCourseId = courseId
-        checkpointLevel = "Placement"
-        checkpointCorrect = 0
-        checkpointMissedIds = emptyList()
+        session.checkpointCourseId = courseId
+        session.checkpointLevel = "Placement"
+        session.checkpointCorrect = 0
+        session.checkpointMissedIds = emptyList()
 
-        sessionStartJob?.cancel()
-        sessionStartJob = viewModelScope.launch {
+        session.sessionStartJob?.cancel()
+        session.sessionStartJob = viewModelScope.launch {
             val sample = runCatching { samplePlacementChallenges(courseId) }.getOrElse {
                 // An unknown course — or a curriculum whose units no longer match
                 // the band map — has no pool. Say so instead of leaving the button
@@ -809,12 +443,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
             // Only a real run flips the session flags, so a start that fails
             // cannot corrupt the next lesson's scoring.
-            isInPracticeSession = true
-            isInCheckpoint = true
-            currentLessonChallenges = sample
-            lessonPointsAccumulated = 0
-            lessonMistakes = 0
-            lessonCombo = 0
+            session.isInPracticeSession = true
+            session.isInCheckpoint = true
+            session.challenges = sample
+            session.pointsAccumulated = 0
+            session.mistakes = 0
+            session.combo = 0
             val first = sample[0]
             first.challenge.audioSrc?.let { playVoiceIfEnabled(it) }
             _activeScreen.value = ActiveScreen.Exercise(
@@ -871,7 +505,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      * unlock and the screen can never disagree about what the score earned.
      */
     fun applyPlacementScore(correct: Int, total: Int) {
-        val courseId = checkpointCourseId
+        val courseId = session.checkpointCourseId
         // Leave the result screen before writing, so a second Done tap cannot apply twice.
         _activeScreen.value = ActiveScreen.LessonMap
         viewModelScope.launch {
@@ -923,22 +557,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun startLesson(lessonId: Int) {
-        isInPracticeSession = false
-        isInCheckpoint = false
-        isReviewingMistakes = false
-        lessonRetryQueue.clear()
-        sessionStartJob?.cancel()
-        sessionStartJob = viewModelScope.launch {
+        session.isInPracticeSession = false
+        session.isInCheckpoint = false
+        session.isReviewingMistakes = false
+        session.retryQueue.clear()
+        session.sessionStartJob?.cancel()
+        session.sessionStartJob = viewModelScope.launch {
             val challenges = repository.getChallengesForLesson(lessonId)
             if (challenges.isEmpty()) {
                 // The placement-error channel doubles as the generic session-start toast.
                 _placementError.value = "This lesson has no challenges yet"
                 return@launch
             }
-            currentLessonChallenges = challenges
-            lessonPointsAccumulated = 0
-            lessonMistakes = 0
-            lessonCombo = 0
+            session.challenges = challenges
+            session.pointsAccumulated = 0
+            session.mistakes = 0
+            session.combo = 0
             val firstChallenge = challenges[0]
             firstChallenge.challenge.audioSrc?.let { playVoiceIfEnabled(it) }
             _activeScreen.value = ActiveScreen.Exercise(
@@ -954,18 +588,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun startMistakePractice() {
         // Defensive: a practice session is not a checkpoint, however the learner
         // arrived here (an abandoned placement run used to leave the flag set).
-        isInCheckpoint = false
-        isReviewingMistakes = false
-        lessonRetryQueue.clear()
-        sessionStartJob?.cancel()
-        sessionStartJob = viewModelScope.launch {
+        session.isInCheckpoint = false
+        session.isReviewingMistakes = false
+        session.retryQueue.clear()
+        session.sessionStartJob?.cancel()
+        session.sessionStartJob = viewModelScope.launch {
             val challenges = repository.getMistakeChallenges(userProgress.value?.activeCourseId ?: 1)
             if (challenges.isNotEmpty()) {
-                isInPracticeSession = true
-                currentLessonChallenges = challenges
-                lessonPointsAccumulated = 0
-                lessonMistakes = 0
-                lessonCombo = 0
+                session.isInPracticeSession = true
+                session.challenges = challenges
+                session.pointsAccumulated = 0
+                session.mistakes = 0
+                session.combo = 0
                 val firstChallenge = challenges[0]
                 firstChallenge.challenge.audioSrc?.let { playVoiceIfEnabled(it) }
                 _activeScreen.value = ActiveScreen.Exercise(
@@ -1071,7 +705,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 // The board grades itself, so it tallies here too: the answer is
                 // already known to be correct, and the score must not wait on the
                 // write below — the learner can hit CONTINUE before it lands.
-                recordCheckpointAnswer(current.currentChallenge.challenge.id, isCorrect = true)
+                session.recordCheckpointAnswer(current.currentChallenge.challenge.id, isCorrect = true)
                 viewModelScope.launch {
                     // Placement is practice: isPractice keeps this write free of the
                     // completion / XP / quest / streak side effects, exactly as the
@@ -1079,12 +713,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     repository.submitAnswer(
                         current.currentChallenge.challenge.id,
                         isCorrect = true,
-                        isPractice = isInPracticeSession,
+                        isPractice = session.isInPracticeSession,
                     )
                 }
                 if (soundOn()) audioPlayer.playCorrectSound()
                 if (hapticsOn()) com.openlingo.app.feedback.Haptics.correct(getApplication())
-                lessonPointsAccumulated += 10
+                session.pointsAccumulated += 10
             }
         } else {
             if (hapticsOn()) com.openlingo.app.feedback.Haptics.incorrect(getApplication())
@@ -1096,21 +730,21 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             )
             // A board is one challenge: the first wrong pair books the miss once;
             // later mis-taps only clear the selection.
-            recordCheckpointAnswer(current.currentChallenge.challenge.id, isCorrect = false)
+            session.recordCheckpointAnswer(current.currentChallenge.challenge.id, isCorrect = false)
             if (firstBoardMiss) {
-                if (!isInPracticeSession && !isInCheckpoint) {
+                if (!session.isInPracticeSession && !session.isInCheckpoint) {
                     val missed = current.currentChallenge
-                    if (lessonRetryQueue.none { it.challenge.id == missed.challenge.id }) {
-                        lessonRetryQueue.add(missed)
+                    if (session.retryQueue.none { it.challenge.id == missed.challenge.id }) {
+                        session.retryQueue.add(missed)
                     }
-                    lessonMistakes += 1
-                    lessonCombo = 0
+                    session.mistakes += 1
+                    session.combo = 0
                 }
                 viewModelScope.launch {
                     repository.submitAnswer(
                         current.currentChallenge.challenge.id,
                         isCorrect = false,
-                        isPractice = isInPracticeSession,
+                        isPractice = session.isInPracticeSession,
                     )
                 }
             }
@@ -1128,15 +762,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      * still a miss: the bad pair already booked it, and counting it correct as
      * well would push `correct` above what the practice list shows.
      */
-    private fun recordCheckpointAnswer(challengeId: Int, isCorrect: Boolean) {
-        if (!isInCheckpoint) return
-        when {
-            challengeId in checkpointMissedIds -> Unit
-            isCorrect -> checkpointCorrect += 1
-            else -> checkpointMissedIds = checkpointMissedIds + challengeId
-        }
-    }
-
     /**
      * Takes a placed tile back off the sentence.
      *
@@ -1175,76 +800,31 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             )
             return
         }
-        if (gradingChallengeId == challenge.id) return
+        if (session.gradingChallengeId == challenge.id) return
 
-        val isCorrect: Boolean
-        val correctSolution: String
-        /** WI-09: the option(s) this attempt was built from, for the error hint. */
-        val chosenOptions: List<com.openlingo.app.data.local.entities.ChallengeOptionEntity>
-
-        when (challenge.type) {
-            ChallengeType.WORD_BANK -> {
-                if (current.selectedWordTileIds.isEmpty()) return
-                val correctOptions = current.currentChallenge.options
-                    .filter { it.correct }
-                    .sortedBy { it.id }
-                correctSolution = correctOptions.joinToString(" ") { it.text }
-                val chosenSentence = current.selectedWordTileIds.mapNotNull { id ->
-                    current.currentChallenge.options.find { it.id == id }?.text
-                }.joinToString(" ")
-
-                isCorrect = chosenSentence.trim().equals(correctSolution.trim(), ignoreCase = true)
-                chosenOptions = current.selectedWordTileIds.mapNotNull { id ->
-                    current.currentChallenge.options.find { it.id == id }
-                }
-            }
-            ChallengeType.FILL_BLANK -> {
-                if (current.typedAnswer.isBlank()) return
-                // The primary answer stays on the correct option; acceptedAnswers
-                // adds the legitimate variants ("soy|estoy"). Accents and
-                // full-width IME output are forgiven — see AnswerGrader.
-                val primary = current.currentChallenge.options.firstOrNull { it.correct }?.text
-                val accepted = listOfNotNull(primary) + AnswerGrader.acceptedVariants(challenge.acceptedAnswers)
-                correctSolution = primary.orEmpty()
-                isCorrect = AnswerGrader.matches(current.typedAnswer, accepted)
-                // Typed answers have no picked option, so there is no tag to
-                // read: the hint comes from the focus and the required form.
-                chosenOptions = emptyList()
-            }
-            else -> {
-                val selectedId = current.selectedOptionId ?: return
-                val chosenOption = current.currentChallenge.options.find { it.id == selectedId } ?: return
-                isCorrect = chosenOption.correct
-                correctSolution = current.currentChallenge.options.find { it.correct }?.text ?: ""
-                chosenOptions = listOf(chosenOption)
-            }
-        }
-
-        // Derived once, on the miss, so a correct answer pays nothing for it.
-        val hint = if (isCorrect) {
-            null
-        } else {
-            errorHint(challenge, correctSolution, chosenOptions, current.typedAnswer)
-        }
+        val attempt = ExerciseGrader.grade(current) ?: return
+        val isCorrect = attempt.isCorrect
+        val correctSolution = attempt.correctSolution
+        val hint = attempt.hint
 
         // Latch only now that grading will actually run: the branches above
         // return before launch, and latching there made every later check for
         // this challenge a silent no-op (feedback never arrived).
-        gradingChallengeId = challenge.id
-        gradingJob?.cancel()
-        gradingJob = viewModelScope.launch {
+        session.gradingChallengeId = challenge.id
+        session.gradingJob?.cancel()
+        session.gradingJob = viewModelScope.launch {
             try {
             // A recovery-round miss carries no further charge: it is still recorded
             // for the persistent review list, and that is the whole cost.
             // A recovery-round *correct* answer is graded normally, so the challenge it
             // recovers is marked complete and the lesson it belongs to can finish.
-            val isPracticeWrite = isInPracticeSession || (isReviewingMistakes && !isCorrect)
+            val isPracticeWrite = session.isInPracticeSession || (session.isReviewingMistakes && !isCorrect)
             when (val result = repository.submitAnswer(current.currentChallenge.challenge.id, isCorrect, isPractice = isPracticeWrite)) {
                 is AnswerResult.Correct -> {
-                    recordCheckpointAnswer(current.currentChallenge.challenge.id, isCorrect = true)
+                    session.recordCheckpointAnswer(current.currentChallenge.challenge.id, isCorrect = true)
                     if (soundOn()) audioPlayer.playCorrectSound()
-                    lessonPointsAccumulated += result.pointsGained
-                    lessonCombo += 1
+                    session.pointsAccumulated += result.pointsGained
+                    session.combo += 1
                     if (result.streakRepaired) {
                         android.widget.Toast.makeText(
                             getApplication(),
@@ -1254,25 +834,25 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     }
                     applyFeedback(
                         current,
-                        FeedbackState.Correct(result.pointsGained, lessonCombo, result.streakRepaired),
+                        FeedbackState.Correct(result.pointsGained, session.combo, result.streakRepaired),
                     )
                 }
                 is AnswerResult.Incorrect -> {
-                    recordCheckpointAnswer(current.currentChallenge.challenge.id, isCorrect = false)
+                    session.recordCheckpointAnswer(current.currentChallenge.challenge.id, isCorrect = false)
                     // A miss in a lesson is replayed before the lesson can finish, and a
                     // miss inside the recovery round is replayed again: the loop ends
                     // only when the learner clears it. Dedup keeps a challenge queued
                     // once however many times it is missed.
-                    if (!isInPracticeSession && !isInCheckpoint) {
+                    if (!session.isInPracticeSession && !session.isInCheckpoint) {
                         val missed = current.currentChallenge
-                        if (lessonRetryQueue.none { it.challenge.id == missed.challenge.id }) {
-                            lessonRetryQueue.add(missed)
+                        if (session.retryQueue.none { it.challenge.id == missed.challenge.id }) {
+                            session.retryQueue.add(missed)
                         }
                     }
                     if (soundOn()) audioPlayer.playIncorrectSound()
                     if (hapticsOn()) com.openlingo.app.feedback.Haptics.incorrect(getApplication())
-                    lessonMistakes += 1
-                    lessonCombo = 0
+                    session.mistakes += 1
+                    session.combo = 0
                     applyFeedback(
                         current,
                         FeedbackState.Incorrect(correctSolution, challenge.ruleText, hint),
@@ -1281,7 +861,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
             com.openlingo.app.widget.OpenLingoWidgetProvider.updateAll(getApplication())
             } finally {
-                if (gradingChallengeId == challenge.id) gradingChallengeId = -1
+                if (session.gradingChallengeId == challenge.id) session.gradingChallengeId = -1
             }
         }
     }
@@ -1296,40 +876,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _activeScreen.value = latest.copy(feedback = feedback)
     }
 
-    /**
-     * The error-specific explanation for a miss (WI-09).
-     *
-     * A picked option carries the reason it is wrong in its own `errorTag`, so
-     * the sentence names the rule *this* answer broke. On a WORD_BANK assembly
-     * several options are in play; a specific grammar tag is preferred over a
-     * plain "different word", because that is the one the learner can act on.
-     * With no option at all (FILL_BLANK / ASSIST) the explanation is derived
-     * from the focus and the form that fills the slot. Returns null when the
-     * data offers nothing to derive, leaving the challenge's `ruleText` to
-     * explain the miss on its own.
-     */
-    private fun errorHint(
-        challenge: com.openlingo.app.data.local.entities.ChallengeEntity,
-        correctSolution: String,
-        chosenOptions: List<com.openlingo.app.data.local.entities.ChallengeOptionEntity>,
-        typedAnswer: String,
-    ): String? {
-        if (chosenOptions.isEmpty()) {
-            return ErrorHint.forTypedAnswer(typedAnswer, correctSolution, challenge.grammaticalFocus)
-        }
-        val tagSource = chosenOptions.firstOrNull { !it.errorTag.isNullOrBlank() && it.errorTag != "UNRELATED" }
-            ?: chosenOptions.firstOrNull { !it.errorTag.isNullOrBlank() }
-        val chosen = tagSource?.text ?: chosenOptions.first().text
-        return ErrorHint.forChoice(chosen, correctSolution, tagSource?.errorTag, challenge.grammaticalFocus)
-    }
-
-    /** Skips a LISTEN challenge when the learner can't listen right now (0 XP, never a mistake). */
+        /** Skips a LISTEN challenge when the learner can't listen right now (0 XP, never a mistake). */
     fun skipListeningChallenge(expectedChallengeId: Int) {
         val current = _activeScreen.value as? ActiveScreen.Exercise ?: return
         val challenge = current.currentChallenge.challenge
         if (challenge.type != ChallengeType.LISTEN || current.feedback != null) return
         if (challenge.id != expectedChallengeId) return
-        if (!isInPracticeSession && !isInCheckpoint) {
+        if (!session.isInPracticeSession && !session.isInCheckpoint) {
             viewModelScope.launch { repository.skipChallenge(challenge.id) }
         }
         advanceFromExercise(current)
@@ -1346,25 +899,25 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private fun advanceFromExercise(current: ActiveScreen.Exercise) {
         val nextIndex = current.challengeIndex + 1
 
-        if (nextIndex < currentLessonChallenges.size) {
-            val nextChallenge = currentLessonChallenges[nextIndex]
+        if (nextIndex < session.challenges.size) {
+            val nextChallenge = session.challenges[nextIndex]
             nextChallenge.challenge.audioSrc?.let { playVoiceIfEnabled(it) }
             _activeScreen.value = ActiveScreen.Exercise(
                 lessonId = current.lessonId,
                 challengeIndex = nextIndex,
-                totalChallenges = currentLessonChallenges.size,
+                totalChallenges = session.challenges.size,
                 currentChallenge = nextChallenge,
             )
-        } else if (isInCheckpoint) {
+        } else if (session.isInCheckpoint) {
             // Checkpoint done — show results now so a second CONTINUE tap cannot
             // re-enter this flow, then persist in the background.
-            isInCheckpoint = false
-            isInPracticeSession = false
-            val total = currentLessonChallenges.size
-            val correct = checkpointCorrect
-            val missedIds = checkpointMissedIds
-            val level = checkpointLevel
-            val courseId = checkpointCourseId
+            session.isInCheckpoint = false
+            session.isInPracticeSession = false
+            val total = session.challenges.size
+            val correct = session.checkpointCorrect
+            val missedIds = session.checkpointMissedIds
+            val level = session.checkpointLevel
+            val courseId = session.checkpointCourseId
             // The screen reads the same outcome the unlock will apply, so a
             // 70-79% placement is not shown as a pass into a tier it did not reach.
             val placement = if (level == "Placement") placementOutcome(courseId, correct, total) else null
@@ -1395,9 +948,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
                 com.openlingo.app.widget.OpenLingoWidgetProvider.updateAll(getApplication())
             }
-        } else if (isInPracticeSession) {
+        } else if (session.isInPracticeSession) {
             // Practice session done — back to Practice tab, no lesson credit.
-            isInPracticeSession = false
+            session.isInPracticeSession = false
             audioPlayer.stopVoice()
             if (soundOn()) audioPlayer.playCorrectSound()
             if (hapticsOn()) com.openlingo.app.feedback.Haptics.correct(getApplication())
@@ -1405,16 +958,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             _activeScreen.value = ActiveScreen.LessonMap
             _currentTab.value = MainTab.Practice
             com.openlingo.app.widget.OpenLingoWidgetProvider.updateAll(getApplication())
-        } else if (lessonRetryQueue.isNotEmpty()) {
+        } else if (session.retryQueue.isNotEmpty()) {
             // The pass ended with misses: replay them as a "Review what you missed"
             // round instead of finishing. A miss in that round is queued again,
             // so this repeats until the learner clears the queue. Reached only for an
             // ordinary lesson — the checkpoint and practice branches above returned for
             // their own sessions.
-            val review = lessonRetryQueue.toList()
-            lessonRetryQueue.clear()
-            isReviewingMistakes = true
-            currentLessonChallenges = review
+            val review = session.retryQueue.toList()
+            session.retryQueue.clear()
+            session.isReviewingMistakes = true
+            session.challenges = review
             val first = review.first()
             first.challenge.audioSrc?.let { playVoiceIfEnabled(it) }
             _activeScreen.value = ActiveScreen.Exercise(
@@ -1426,17 +979,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         } else {
             // Regular lesson completed. Show the screen synchronously so a second
             // CONTINUE tap cannot award the perfect bonus twice.
-            isReviewingMistakes = false
+            session.isReviewingMistakes = false
             audioPlayer.stopVoice()
             if (soundOn()) audioPlayer.playFanfare()
             if (hapticsOn()) com.openlingo.app.feedback.Haptics.celebrate(getApplication())
             refreshProfileStats()
             // A finished lesson leaves nothing to resume; drop any pending ticket.
             resumeStore.clear()
-            val bonus = if (lessonMistakes == 0) LocalProgressRepository.PERFECT_BONUS else 0
+            val bonus = if (session.mistakes == 0) LocalProgressRepository.PERFECT_BONUS else 0
             _activeScreen.value = ActiveScreen.LessonComplete(
                 lessonId = current.lessonId,
-                pointsGained = lessonPointsAccumulated + bonus,
+                pointsGained = session.pointsAccumulated + bonus,
                 perfectBonus = bonus,
             )
             viewModelScope.launch {
@@ -1474,20 +1027,20 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     /**
      * Leaves the exercise screen. The session flags go with it: an abandoned
-     * placement run used to keep `isInCheckpoint` set, so the next ordinary lesson
+     * placement run used to keep `session.isInCheckpoint` set, so the next ordinary lesson
      * ended in the checkpoint branch and its CONTINUE granted a placement unlock
      * for a test the learner never finished.
      */
     fun exitExercise() {
         audioPlayer.stopVoice()
-        sessionStartJob?.cancel()
-        gradingJob?.cancel()
-        gradingJob = null
-        gradingChallengeId = -1
-        isInCheckpoint = false
-        isInPracticeSession = false
-        isReviewingMistakes = false
-        lessonRetryQueue.clear()
+        session.sessionStartJob?.cancel()
+        session.gradingJob?.cancel()
+        session.gradingJob = null
+        session.gradingChallengeId = -1
+        session.isInCheckpoint = false
+        session.isInPracticeSession = false
+        session.isReviewingMistakes = false
+        session.retryQueue.clear()
         // Deliberately leaving must not resurrect the session on next launch.
         resumeStore.clear()
         _activeScreen.value = ActiveScreen.LessonMap

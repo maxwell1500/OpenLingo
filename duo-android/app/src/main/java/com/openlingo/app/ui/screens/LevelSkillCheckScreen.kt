@@ -27,6 +27,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,11 +41,13 @@ import com.openlingo.app.ui.ExamResult
 import com.openlingo.app.ui.ExamSection
 import com.openlingo.app.ui.ExamSectionResult
 import com.openlingo.app.ui.LevelListeningQuestion
+import com.openlingo.app.ui.LevelReadingQuestion
 import com.openlingo.app.ui.LevelSkillCheck
 import com.openlingo.app.ui.LevelSkillCheckData
 import com.openlingo.app.ui.LevelSpeakingQuestion
 import com.openlingo.app.ui.SpeakingPractice
 import com.openlingo.app.ui.WritingGrade
+import com.openlingo.app.ui.WritingPractice
 import kotlinx.coroutines.delay
 
 /**
@@ -156,6 +159,181 @@ private fun SectionResult(band: String, section: String, correct: Int, total: In
     )
 }
 
+/** One typed-answer item used by band, mock and practice-exam sections. */
+private data class TypedSectionItem(
+    val prompt: String,
+    val audioSrc: String?,
+    val answer: String,
+    val accepted: Set<String>,
+)
+
+private fun listeningItem(q: LevelListeningQuestion): TypedSectionItem = TypedSectionItem(
+    prompt = "Listen and type the sentence.",
+    audioSrc = q.audioSrc,
+    answer = q.sentence,
+    accepted = setOf(WritingPractice.normalize(q.sentence)),
+)
+
+private fun writingItem(q: com.openlingo.app.ui.LevelWritingQuestion): TypedSectionItem = TypedSectionItem(
+    prompt = q.gloss,
+    audioSrc = q.audioSrc,
+    answer = q.term,
+    accepted = q.accepted,
+)
+
+/**
+ * One countdown loop shared by the timed mock and practice exam. State changes and
+ * auto-finish callbacks run in [LaunchedEffect], never in the composition pass, and
+ * [active] stops the timer as soon as a section ends early.
+ */
+@Composable
+private fun rememberCountdown(
+    limitSeconds: Int,
+    resetKey: Any?,
+    active: Boolean,
+    onTimeout: () -> Unit,
+    onTick: () -> Unit = {},
+): Int {
+    var remaining by remember(resetKey, limitSeconds) { mutableIntStateOf(limitSeconds) }
+    val timeout by rememberUpdatedState(onTimeout)
+    val tick by rememberUpdatedState(onTick)
+    LaunchedEffect(resetKey, limitSeconds, active) {
+        if (!active) return@LaunchedEffect
+        remaining = limitSeconds
+        while (remaining > 0) {
+            delay(1000)
+            remaining--
+            tick()
+        }
+        timeout()
+    }
+    return remaining
+}
+
+/** One reusable multiple-choice reading section; empty sections finish via an effect. */
+@Composable
+private fun ReadingSection(
+    questions: List<LevelReadingQuestion>,
+    showDialogueId: Boolean = false,
+    finishButtonLabel: String = "Finish reading",
+    onFinished: (Int) -> Unit,
+    onScoreChanged: (Int) -> Unit = {},
+) {
+    var index by remember(questions) { mutableIntStateOf(0) }
+    var pick by remember(questions) { mutableStateOf<Int?>(null) }
+    var correct by remember(questions) { mutableIntStateOf(0) }
+    var finished by remember(questions) { mutableStateOf(false) }
+    fun finish(count: Int) {
+        if (!finished) {
+            finished = true
+            onFinished(count)
+        }
+    }
+    if (questions.isEmpty()) {
+        LaunchedEffect(questions) { finish(0) }
+        return
+    }
+    val question = questions.getOrNull(index)
+    if (question == null) {
+        LaunchedEffect(questions) { finish(correct) }
+        return
+    }
+    Text(
+        text = if (showDialogueId) {
+            "Reading ${index + 1}/${questions.size} — Dialogue ${question.dialogueId}"
+        } else {
+            "Reading ${index + 1}/${questions.size}"
+        },
+        fontWeight = FontWeight.Bold,
+    )
+    Text(question.prompt, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+    question.options.forEachIndexed { i, option ->
+        val picked = pick == i
+        Surface(
+            modifier = Modifier.fillMaxWidth().clickable(enabled = pick == null) { pick = i },
+            shape = RoundedCornerShape(12.dp),
+            color = when {
+                pick != null && i == question.correctIndex -> Color(0xFFDDF4DD)
+                picked && i != question.correctIndex -> Color(0xFFFBE0E0)
+                picked -> Color(0xFFDDF4FF)
+                else -> MaterialTheme.colorScheme.surface
+            },
+        ) {
+            Text(option, modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp))
+        }
+    }
+    Button(
+        onClick = {
+            val finalCorrect = correct + if (pick == question.correctIndex) 1 else 0
+            correct = finalCorrect
+            onScoreChanged(finalCorrect)
+            val next = index + 1
+            pick = null
+            if (next < questions.size) index = next else finish(finalCorrect)
+        },
+        enabled = pick != null,
+        shape = RoundedCornerShape(14.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) { Text(if (index + 1 < questions.size) "Next" else finishButtonLabel) }
+}
+
+/** One reusable typed section; empty sections finish via an effect instead of mid-composition writes. */
+@Composable
+private fun TypedSection(
+    titlePrefix: String,
+    items: List<TypedSectionItem>,
+    onPlayVoice: (String, String?) -> Unit,
+    onFinished: (Int) -> Unit,
+    onScoreChanged: (Int) -> Unit = {},
+) {
+    var index by remember(items) { mutableIntStateOf(0) }
+    var input by remember(items) { mutableStateOf("") }
+    var grade by remember(items) { mutableStateOf<WritingGrade?>(null) }
+    var correct by remember(items) { mutableIntStateOf(0) }
+    var finished by remember(items) { mutableStateOf(false) }
+    fun finish(count: Int) {
+        if (!finished) {
+            finished = true
+            onFinished(count)
+        }
+    }
+    if (items.isEmpty()) {
+        LaunchedEffect(items) { finish(0) }
+        return
+    }
+    val item = items.getOrNull(index)
+    if (item == null) {
+        LaunchedEffect(items) { finish(correct) }
+        return
+    }
+    TypedStep(
+        title = "$titlePrefix ${index + 1}/${items.size}",
+        prompt = item.prompt,
+        input = input,
+        grade = grade,
+        onInput = { input = it; grade = null },
+        onCheck = {
+            val result = LevelSkillCheck.gradeTyped(item.accepted, input)
+            grade = result
+            if (result == WritingGrade.CORRECT) {
+                val nextCorrect = correct + 1
+                correct = nextCorrect
+                onScoreChanged(nextCorrect)
+            }
+        },
+        onSkip = { grade = WritingGrade.WRONG },
+        onPlay = { onPlayVoice(item.audioSrc ?: "", item.answer) },
+        answer = item.answer,
+        onNext = {
+            val next = index + 1
+            val finalCorrect = correct
+            input = ""
+            grade = null
+            if (next < items.size) index = next else finish(finalCorrect)
+        },
+    )
+}
+
 @Composable
 private fun BandCheck(
     check: LevelSkillCheckData,
@@ -164,16 +342,8 @@ private fun BandCheck(
     onDone: () -> Unit,
 ) {
     var step by remember { mutableIntStateOf(0) }
-    var readingIndex by remember { mutableIntStateOf(0) }
-    var readingPick by remember { mutableStateOf<Int?>(null) }
     var readingCorrect by remember { mutableIntStateOf(0) }
-    var listenIndex by remember { mutableIntStateOf(0) }
-    var listenInput by remember { mutableStateOf("") }
-    var listenGrade by remember { mutableStateOf<WritingGrade?>(null) }
     var listenCorrect by remember { mutableIntStateOf(0) }
-    var writeIndex by remember { mutableIntStateOf(0) }
-    var writeInput by remember { mutableStateOf("") }
-    var writeGrade by remember { mutableStateOf<WritingGrade?>(null) }
     var writeCorrect by remember { mutableIntStateOf(0) }
     var speakIndex by remember { mutableIntStateOf(0) }
     var speakCorrect by remember { mutableIntStateOf(0) }
@@ -214,155 +384,81 @@ private fun BandCheck(
     }
 
     when (step) {
-        0 -> {
-            val q = check.reading.getOrNull(readingIndex)
-            if (q == null) {
-                finishSection("READING", readingCorrect, check.reading.size)
+        0 -> ReadingSection(
+            questions = check.reading,
+            showDialogueId = true,
+            onFinished = { count ->
+                readingCorrect = count
+                finishSection("READING", count, check.reading.size)
                 step = 1
-                return
-            }
-            Text("Reading ${readingIndex + 1}/${check.reading.size} — Dialogue ${q.dialogueId}", fontWeight = FontWeight.Bold)
-            Text(q.prompt, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-            q.options.forEachIndexed { i, option ->
-                val picked = readingPick == i
-                Surface(
-                    modifier = Modifier.fillMaxWidth().clickable(enabled = readingPick == null) { readingPick = i },
-                    shape = RoundedCornerShape(12.dp),
-                    color = when {
-                        readingPick != null && i == q.correctIndex -> Color(0xFFDDF4DD)
-                        picked && i != q.correctIndex -> Color(0xFFFBE0E0)
-                        picked -> Color(0xFFDDF4FF)
-                        else -> MaterialTheme.colorScheme.surface
-                    },
-                ) {
-                    Text(option, modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp))
-                }
-            }
-            Button(
-                onClick = {
-                    val finalCorrect = readingCorrect + if (readingPick == q.correctIndex) 1 else 0
-                    readingCorrect = finalCorrect
-                    val next = readingIndex + 1
-                    readingPick = null
-                    if (next < check.reading.size) {
-                        readingIndex = next
-                    } else {
-                        finishSection("READING", finalCorrect, check.reading.size)
-                        step = 1
-                    }
-                },
-                enabled = readingPick != null,
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.fillMaxWidth(),
-            ) { Text(if (readingIndex + 1 < check.reading.size) "Next" else "Finish reading") }
-        }
-        1 -> {
-            val q = check.listening.getOrNull(listenIndex)
-            if (q == null) {
-                finishSection("LISTENING", listenCorrect, check.listening.size)
+            },
+        )
+        1 -> TypedSection(
+            titlePrefix = "Listening",
+            items = check.listening.map(::listeningItem),
+            onPlayVoice = onPlayVoice,
+            onFinished = { count ->
+                listenCorrect = count
+                finishSection("LISTENING", count, check.listening.size)
                 step = 2
-                return
-            }
-            TypedStep(
-                title = "Listening ${listenIndex + 1}/${check.listening.size}",
-                prompt = "Listen and type the sentence.",
-                input = listenInput,
-                grade = listenGrade,
-                onInput = { listenInput = it; listenGrade = null },
-                onCheck = {
-                    val g = LevelSkillCheck.gradeListening(q, listenInput)
-                    listenGrade = g
-                    if (g == WritingGrade.CORRECT) listenCorrect++
-                },
-                onSkip = { listenGrade = WritingGrade.WRONG },
-                onPlay = { onPlayVoice(q.audioSrc ?: "", q.sentence) },
-                answer = q.sentence,
-                onNext = {
-                    val next = listenIndex + 1
-                    listenInput = ""
-                    listenGrade = null
-                    if (next < check.listening.size) listenIndex = next else {
-                        finishSection("LISTENING", listenCorrect, check.listening.size)
-                        step = 2
-                    }
-                },
-            )
-        }
-        2 -> {
-            val q = check.writing.getOrNull(writeIndex)
-            if (q == null) {
-                finishSection("WRITING", writeCorrect, check.writing.size)
+            },
+        )
+        2 -> TypedSection(
+            titlePrefix = "Writing",
+            items = check.writing.map(::writingItem),
+            onPlayVoice = onPlayVoice,
+            onFinished = { count ->
+                writeCorrect = count
+                finishSection("WRITING", count, check.writing.size)
                 step = 3
-                return
-            }
-            TypedStep(
-                title = "Writing ${writeIndex + 1}/${check.writing.size}",
-                prompt = q.gloss,
-                input = writeInput,
-                grade = writeGrade,
-                onInput = { writeInput = it; writeGrade = null },
-                onCheck = {
-                    val g = LevelSkillCheck.gradeTyped(q.accepted, writeInput)
-                    writeGrade = g
-                    if (g == WritingGrade.CORRECT) writeCorrect++
-                },
-                onSkip = { writeGrade = WritingGrade.WRONG },
-                onPlay = { onPlayVoice(q.audioSrc ?: "", q.term) },
-                answer = q.term,
-                onNext = {
-                    val next = writeIndex + 1
-                    writeInput = ""
-                    writeGrade = null
-                    if (next < check.writing.size) writeIndex = next else {
-                        finishSection("WRITING", writeCorrect, check.writing.size)
-                        step = 3
-                    }
-                },
-            )
-        }
+            },
+        )
         else -> {
             val q = check.speaking.getOrNull(speakIndex)
             if (q == null) {
-                finishSection("SPEAKING", speakCorrect, check.speaking.size)
-                step = 4
-                return
-            }
-            Text("Speaking ${speakIndex + 1}/${check.speaking.size}", fontWeight = FontWeight.Bold)
-            Text(q.sentence, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-            Text(
-                text = "Play the model, shadow it aloud, then continue. This section is self-checked with the offline rubric:",
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 13.sp,
-            )
-            SpeakingPractice.rubric.forEach { criterion ->
+                LaunchedEffect(step) {
+                    finishSection("SPEAKING", speakCorrect, check.speaking.size)
+                    step = 4
+                }
+            } else {
+                Text("Speaking ${speakIndex + 1}/${check.speaking.size}", fontWeight = FontWeight.Bold)
+                Text(q.sentence, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                 Text(
-                    text = "• ${criterion.title}: ${criterion.detail}",
+                    text = "Play the model, shadow it aloud, then continue. This section is self-checked with the offline rubric:",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                 )
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Button(
-                    onClick = { onPlayVoice(q.audioSrc ?: "", q.sentence) },
-                    shape = RoundedCornerShape(14.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8C6B1F)),
-                    modifier = Modifier.weight(1f),
-                ) { Text("🔊 Play model") }
-                Button(
-                    onClick = {
-                        speakCorrect++
-                        val next = speakIndex + 1
-                        if (next < check.speaking.size) {
-                            speakIndex = next
-                        } else {
-                            finishSection("SPEAKING", speakCorrect, check.speaking.size)
-                            step = 4
-                        }
-                    },
-                    shape = RoundedCornerShape(14.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E9E6B)),
-                    modifier = Modifier.weight(1f),
-                ) { Text("I shadowed it ✓") }
+                SpeakingPractice.rubric.forEach { criterion ->
+                    Text(
+                        text = "• ${criterion.title}: ${criterion.detail}",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 12.sp,
+                    )
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Button(
+                        onClick = { onPlayVoice(q.audioSrc ?: "", q.sentence) },
+                        shape = RoundedCornerShape(14.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8C6B1F)),
+                        modifier = Modifier.weight(1f),
+                    ) { Text("🔊 Play model") }
+                    Button(
+                        onClick = {
+                            val nextCorrect = speakCorrect + 1
+                            speakCorrect = nextCorrect
+                            val next = speakIndex + 1
+                            if (next < check.speaking.size) {
+                                speakIndex = next
+                            } else {
+                                finishSection("SPEAKING", nextCorrect, check.speaking.size)
+                                step = 4
+                            }
+                        },
+                        shape = RoundedCornerShape(14.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E9E6B)),
+                        modifier = Modifier.weight(1f),
+                    ) { Text("I shadowed it ✓") }
+                }
             }
         }
     }
@@ -430,37 +526,42 @@ private fun MockCheck(
     onSaveMock: (band: String, correct: Int, total: Int) -> Unit,
     onDone: () -> Unit,
 ) {
-    // Mixed mock: reading MCQ first, then dictation, then writing, bounded by a band time limit.
     val limitSeconds = LevelSkillCheck.mockTimeLimitSeconds(check.band)
     val totalExpected = check.reading.size + check.listening.size + check.writing.size
-    var seconds by remember { mutableIntStateOf(0) }
     var finished by remember { mutableStateOf(false) }
     var saved by remember { mutableStateOf(false) }
-    var correct by remember { mutableIntStateOf(0) }
+    var completedCorrect by remember { mutableIntStateOf(0) }
+    var sectionCorrect by remember { mutableIntStateOf(0) }
+    var finishedCorrect by remember { mutableIntStateOf(0) }
+    var stage by remember { mutableIntStateOf(0) }
+
     fun finish(correctCount: Int) {
+        val safeCorrect = correctCount.coerceIn(0, totalExpected)
         if (!saved) {
             saved = true
-            onSaveMock(check.band, correctCount, totalExpected)
+            onSaveMock(check.band, safeCorrect, totalExpected)
         }
+        finishedCorrect = safeCorrect
         finished = true
     }
-    LaunchedEffect(finished) {
-        while (!finished) {
-            delay(1000)
-            seconds++
-            if (seconds >= limitSeconds && !finished) finish(correct)
-        }
-    }
+
+    val remaining = rememberCountdown(
+        limitSeconds = limitSeconds,
+        resetKey = check.band,
+        active = !finished,
+        onTimeout = { finish(completedCorrect + sectionCorrect) },
+    )
     if (finished) {
-        val pct = LevelSkillCheck.percent(correct, totalExpected)
-        val timedOut = seconds >= limitSeconds
+        val elapsed = (limitSeconds - remaining).coerceAtLeast(0)
+        val timedOut = remaining <= 0
+        val pct = LevelSkillCheck.percent(finishedCorrect, totalExpected)
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
-                "⏱ ${if (timedOut) "Time up" else "Mock complete"} in ${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}",
+                "⏱ ${if (timedOut) "Time up" else "Mock complete"} in ${elapsed / 60}:${(elapsed % 60).toString().padStart(2, '0')}",
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
             )
-            Text("$correct/$totalExpected (${pct}%) — ${LevelSkillCheck.canDo(check.band, pct)}", fontWeight = FontWeight.SemiBold)
+            Text("$finishedCorrect/$totalExpected (${pct}%) — ${LevelSkillCheck.canDo(check.band, pct)}", fontWeight = FontWeight.SemiBold)
             Button(
                 onClick = onDone,
                 shape = RoundedCornerShape(14.dp),
@@ -470,121 +571,44 @@ private fun MockCheck(
         }
         return
     }
-    val remaining = (limitSeconds - seconds).coerceAtLeast(0)
     Text(
         text = "⏱ ${remaining / 60}:${(remaining % 60).toString().padStart(2, '0')} remaining (limit ${limitSeconds / 60} min)",
         fontWeight = FontWeight.Bold,
         color = if (remaining <= 60) Color(0xFFC0392B) else Color(0xFF3D7EA6),
     )
-    // Stage 0 reading, 1 listening, 2 writing, 3 done — reuse BandCheck counters via local stages.
-    var stage by remember { mutableIntStateOf(0) }
     when (stage) {
-        0 -> MockReading(check, onAnswer = { c, _ ->
-            correct += c; stage = 1
-        })
-        1 -> MockTyped(
-            title = "Dictation",
-            items = check.listening.map { it.sentence to it.audioSrc },
-            onPlayVoice = onPlayVoice,
-            onDone = { c, _ -> correct += c; stage = 2 },
+        0 -> ReadingSection(
+            questions = check.reading,
+            finishButtonLabel = "Next",
+            onScoreChanged = { sectionCorrect = it },
+            onFinished = { count ->
+                completedCorrect += count
+                sectionCorrect = 0
+                stage = 1
+            },
         )
-        else -> MockTyped(
-            title = "Writing",
-            items = check.writing.map { it.term to it.audioSrc },
-            prompts = check.writing.map { it.gloss },
-            acceptedList = check.writing.map { it.accepted },
+        1 -> TypedSection(
+            titlePrefix = "Dictation",
+            items = check.listening.map(::listeningItem),
             onPlayVoice = onPlayVoice,
-            onDone = { c, _ ->
-                correct += c
-                finish(correct)
+            onScoreChanged = { sectionCorrect = it },
+            onFinished = { count ->
+                completedCorrect += count
+                sectionCorrect = 0
+                stage = 2
+            },
+        )
+        else -> TypedSection(
+            titlePrefix = "Writing",
+            items = check.writing.map(::writingItem),
+            onPlayVoice = onPlayVoice,
+            onScoreChanged = { sectionCorrect = it },
+            onFinished = { count ->
+                finish(completedCorrect + count)
             },
         )
     }
 }
-
-@Composable
-private fun MockReading(check: LevelSkillCheckData, onAnswer: (Int, Int) -> Unit) {
-    var idx by remember { mutableIntStateOf(0) }
-    var pick by remember { mutableStateOf<Int?>(null) }
-    var correct by remember { mutableIntStateOf(0) }
-    val q = check.reading.getOrNull(idx)
-    if (q == null) {
-        onAnswer(correct, check.reading.size)
-        return
-    }
-    Text("Reading ${idx + 1}/${check.reading.size}", fontWeight = FontWeight.Bold)
-    Text(q.prompt, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-    q.options.forEachIndexed { i, option ->
-        val picked = pick == i
-        Surface(
-            modifier = Modifier.fillMaxWidth().clickable(enabled = pick == null) { pick = i },
-            shape = RoundedCornerShape(12.dp),
-            color = when {
-                pick != null && i == q.correctIndex -> Color(0xFFDDF4DD)
-                picked && i != q.correctIndex -> Color(0xFFFBE0E0)
-                picked -> Color(0xFFDDF4FF)
-                else -> MaterialTheme.colorScheme.surface
-            },
-        ) {
-            Text(option, modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp))
-        }
-    }
-    Button(
-        onClick = {
-            if (pick == q.correctIndex) correct++
-            val next = idx + 1
-            pick = null
-            if (next < check.reading.size) idx = next else onAnswer(correct, check.reading.size)
-        },
-        enabled = pick != null,
-        shape = RoundedCornerShape(14.dp),
-        modifier = Modifier.fillMaxWidth(),
-    ) { Text("Next") }
-}
-
-@Composable
-private fun MockTyped(
-    title: String,
-    items: List<Pair<String, String?>>,
-    prompts: List<String>? = null,
-    acceptedList: List<Set<String>>? = null,
-    onPlayVoice: (String, String?) -> Unit,
-    onDone: (Int, Int) -> Unit,
-) {
-    var idx by remember { mutableIntStateOf(0) }
-    var input by remember { mutableStateOf("") }
-    var grade by remember { mutableStateOf<WritingGrade?>(null) }
-    var correct by remember { mutableIntStateOf(0) }
-    val item = items.getOrNull(idx)
-    if (item == null) {
-        onDone(correct, items.size)
-        return
-    }
-    val promptText = prompts?.getOrNull(idx) ?: "Listen and type the sentence."
-    val accepted = acceptedList?.getOrNull(idx) ?: setOf(com.openlingo.app.ui.WritingPractice.normalize(item.first))
-    TypedStep(
-        title = "$title ${idx + 1}/${items.size}",
-        prompt = promptText,
-        input = input,
-        grade = grade,
-        onInput = { input = it; grade = null },
-        onCheck = {
-            val g = LevelSkillCheck.gradeTyped(accepted, input)
-            grade = g
-            if (g == WritingGrade.CORRECT) correct++
-        },
-        onSkip = { grade = WritingGrade.WRONG },
-        onPlay = { onPlayVoice(item.second ?: "", item.first) },
-        answer = item.first,
-        onNext = {
-            val next = idx + 1
-            input = ""
-            grade = null
-            if (next < items.size) idx = next else onDone(correct, items.size)
-        },
-    )
-}
-
 
 @Composable
 private fun ExamBandChip(label: String, selected: Boolean, onClick: () -> Unit) {
@@ -698,29 +722,24 @@ private fun ExamRun(
     val sections = ExamSection.entries
     var sectionIndex by remember { mutableIntStateOf(0) }
     val currentSection = sections[sectionIndex.coerceIn(0, sections.lastIndex)]
-    var remaining by remember(paper.band, sectionIndex) {
-        mutableIntStateOf(ExamPractice.sectionTimeLimitSeconds(paper.band, currentSection))
-    }
     var elapsed by remember { mutableIntStateOf(0) }
     var savedSections by remember { mutableStateOf(setOf<ExamSection>()) }
     var results by remember { mutableStateOf(listOf<ExamSectionResult>()) }
 
-    var readingIndex by remember { mutableIntStateOf(0) }
-    var readingPick by remember { mutableStateOf<Int?>(null) }
     var readingCorrect by remember { mutableIntStateOf(0) }
-    var listenIndex by remember { mutableIntStateOf(0) }
-    var listenInput by remember { mutableStateOf("") }
-    var listenGrade by remember { mutableStateOf<WritingGrade?>(null) }
     var listenCorrect by remember { mutableIntStateOf(0) }
-    var writeIndex by remember { mutableIntStateOf(0) }
-    var writeInput by remember { mutableStateOf("") }
-    var writeGrade by remember { mutableStateOf<WritingGrade?>(null) }
     var writeCorrect by remember { mutableIntStateOf(0) }
 
     fun totalFor(section: ExamSection): Int = when (section) {
         ExamSection.READING -> paper.reading.size
         ExamSection.LISTENING -> paper.listening.size
         ExamSection.WRITING -> paper.writing.size
+    }
+
+    fun correctFor(section: ExamSection): Int = when (section) {
+        ExamSection.READING -> readingCorrect
+        ExamSection.LISTENING -> listenCorrect
+        ExamSection.WRITING -> writeCorrect
     }
 
     fun finishSection(section: ExamSection, correct: Int) {
@@ -741,24 +760,13 @@ private fun ExamRun(
         }
     }
 
-    LaunchedEffect(paper.band, sectionIndex) {
-        if (sectionIndex > sections.lastIndex) return@LaunchedEffect
-        val section = sections[sectionIndex]
-        remaining = ExamPractice.sectionTimeLimitSeconds(paper.band, section)
-        while (remaining > 0) {
-            delay(1000)
-            remaining--
-            elapsed++
-        }
-        if (section !in savedSections) {
-            val correct = when (section) {
-                ExamSection.READING -> readingCorrect
-                ExamSection.LISTENING -> listenCorrect
-                ExamSection.WRITING -> writeCorrect
-            }
-            finishSection(section, correct)
-        }
-    }
+    val remaining = rememberCountdown(
+        limitSeconds = ExamPractice.sectionTimeLimitSeconds(paper.band, currentSection),
+        resetKey = sectionIndex,
+        active = sectionIndex <= sections.lastIndex,
+        onTick = { elapsed++ },
+        onTimeout = { finishSection(currentSection, correctFor(currentSection)) },
+    )
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
@@ -782,101 +790,34 @@ private fun ExamRun(
             fontSize = 13.sp,
         )
         when (currentSection) {
-            ExamSection.READING -> {
-                val q = paper.reading.getOrNull(readingIndex)
-                if (q == null) {
-                    Text("No reading questions available.")
-                    LaunchedEffect(paper.band, sectionIndex) { finishSection(ExamSection.READING, 0) }
-                } else {
-                    Text("Reading ${readingIndex + 1}/${paper.reading.size}", fontWeight = FontWeight.Bold)
-                    Text(q.prompt, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    q.options.forEachIndexed { i, option ->
-                        val picked = readingPick == i
-                        Surface(
-                            modifier = Modifier.fillMaxWidth().clickable(enabled = readingPick == null) { readingPick = i },
-                            shape = RoundedCornerShape(12.dp),
-                            color = when {
-                                readingPick != null && i == q.correctIndex -> Color(0xFFDDF4DD)
-                                picked && i != q.correctIndex -> Color(0xFFFBE0E0)
-                                picked -> Color(0xFFDDF4FF)
-                                else -> MaterialTheme.colorScheme.surface
-                            },
-                        ) {
-                            Text(option, modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp))
-                        }
-                    }
-                    Button(
-                        onClick = {
-                            val finalCorrect = readingCorrect + if (readingPick == q.correctIndex) 1 else 0
-                            readingCorrect = finalCorrect
-                            val next = readingIndex + 1
-                            readingPick = null
-                            if (next < paper.reading.size) readingIndex = next else finishSection(ExamSection.READING, finalCorrect)
-                        },
-                        enabled = readingPick != null,
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier.fillMaxWidth(),
-                    ) { Text(if (readingIndex + 1 < paper.reading.size) "Next" else "Finish reading") }
-                }
-            }
-            ExamSection.LISTENING -> {
-                val q = paper.listening.getOrNull(listenIndex)
-                if (q == null) {
-                    Text("No listening questions available.")
-                    LaunchedEffect(paper.band, sectionIndex) { finishSection(ExamSection.LISTENING, 0) }
-                } else {
-                    TypedStep(
-                        title = "Listening ${listenIndex + 1}/${paper.listening.size}",
-                        prompt = "Listen and type the sentence.",
-                        input = listenInput,
-                        grade = listenGrade,
-                        onInput = { listenInput = it; listenGrade = null },
-                        onCheck = {
-                            val g = LevelSkillCheck.gradeListening(q, listenInput)
-                            listenGrade = g
-                            if (g == WritingGrade.CORRECT) listenCorrect++
-                        },
-                        onSkip = { listenGrade = WritingGrade.WRONG },
-                        onPlay = { onPlayVoice(q.audioSrc ?: "", q.sentence) },
-                        answer = q.sentence,
-                        onNext = {
-                            val next = listenIndex + 1
-                            listenInput = ""
-                            listenGrade = null
-                            if (next < paper.listening.size) listenIndex = next else finishSection(ExamSection.LISTENING, listenCorrect)
-                        },
-                    )
-                }
-            }
-            ExamSection.WRITING -> {
-                val q = paper.writing.getOrNull(writeIndex)
-                if (q == null) {
-                    Text("No writing questions available.")
-                    LaunchedEffect(paper.band, sectionIndex) { finishSection(ExamSection.WRITING, 0) }
-                } else {
-                    TypedStep(
-                        title = "Writing ${writeIndex + 1}/${paper.writing.size}",
-                        prompt = q.gloss,
-                        input = writeInput,
-                        grade = writeGrade,
-                        onInput = { writeInput = it; writeGrade = null },
-                        onCheck = {
-                            val g = LevelSkillCheck.gradeTyped(q.accepted, writeInput)
-                            writeGrade = g
-                            if (g == WritingGrade.CORRECT) writeCorrect++
-                        },
-                        onSkip = { writeGrade = WritingGrade.WRONG },
-                        onPlay = { onPlayVoice(q.audioSrc ?: "", q.term) },
-                        answer = q.term,
-                        onNext = {
-                            val next = writeIndex + 1
-                            writeInput = ""
-                            writeGrade = null
-                            if (next < paper.writing.size) writeIndex = next else finishSection(ExamSection.WRITING, writeCorrect)
-                        },
-                    )
-                }
-            }
+            ExamSection.READING -> ReadingSection(
+                questions = paper.reading,
+                onScoreChanged = { readingCorrect = it },
+                onFinished = { count ->
+                    readingCorrect = count
+                    finishSection(ExamSection.READING, count)
+                },
+            )
+            ExamSection.LISTENING -> TypedSection(
+                titlePrefix = "Listening",
+                items = paper.listening.map(::listeningItem),
+                onPlayVoice = onPlayVoice,
+                onScoreChanged = { listenCorrect = it },
+                onFinished = { count ->
+                    listenCorrect = count
+                    finishSection(ExamSection.LISTENING, count)
+                },
+            )
+            ExamSection.WRITING -> TypedSection(
+                titlePrefix = "Writing",
+                items = paper.writing.map(::writingItem),
+                onPlayVoice = onPlayVoice,
+                onScoreChanged = { writeCorrect = it },
+                onFinished = { count ->
+                    writeCorrect = count
+                    finishSection(ExamSection.WRITING, count)
+                },
+            )
         }
     }
 }

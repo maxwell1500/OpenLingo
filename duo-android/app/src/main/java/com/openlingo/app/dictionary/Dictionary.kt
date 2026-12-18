@@ -318,7 +318,10 @@ object DictionaryIndex {
             if (headword.isEmpty()) continue
             val entry = pending.getOrPut(key(term)) { Pending(headword) }
             if (!word.romaji.isNullOrBlank()) entry.romaji = word.romaji
-            if (!word.translation.isNullOrBlank()) entry.gloss = word.translation
+            val cardTranslation = word.translation.trim()
+            if (cardTranslation.isNotEmpty() && !isQuestionText(cardTranslation)) {
+                entry.gloss = cardTranslation
+            }
             if (!word.audioSrc.isNullOrBlank()) entry.audioSrc = word.audioSrc
             if (word.category.isNotBlank()) entry.category = word.category
         }
@@ -350,6 +353,16 @@ object DictionaryIndex {
      * case [resolveTap] already handles is untouched.
      */
     fun key(term: String): String = surface(term).lowercase(java.util.Locale.ROOT)
+
+    /** The English gloss quoted in a prompt such as "Which word means 'steel'?". */
+    fun questionGloss(question: String): String? = quotedGloss(question)
+
+    /** True when [text] is a quiz prompt, not an English definition. */
+    fun isQuestionText(text: String): Boolean =
+        text.isNotBlank() && (questionGloss(text) != null || text.trim().endsWith("?"))
+
+    /** Translation to store on a new review card: the quoted gloss when there is one. */
+    fun cardTranslation(question: String): String = questionGloss(question) ?: question.trim()
 
     /**
      * The term as it is worth showing: whitespace trimmed, edge punctuation off,

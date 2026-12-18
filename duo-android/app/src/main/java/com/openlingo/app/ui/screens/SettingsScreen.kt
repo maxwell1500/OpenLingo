@@ -7,6 +7,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 
 import com.openlingo.app.BuildConfig
+import com.openlingo.app.alarm.ReminderSettings
 import com.openlingo.app.alarm.StreakReminderScheduler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -80,19 +81,17 @@ internal fun SettingsScreen(
     var importJsonText by remember { androidx.compose.runtime.mutableStateOf("") }
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
-    val prefs = remember { context.getSharedPreferences("openlingo_settings", android.content.Context.MODE_PRIVATE) }
     val notificationsAllowed = remember { StreakReminderScheduler.notificationsAllowed(context) }
     var remindersEnabled by remember {
         androidx.compose.runtime.mutableStateOf(
-            notificationsAllowed && prefs.getBoolean("reminders_enabled", true)
+            notificationsAllowed && ReminderSettings.preferenceEnabled(context)
         )
     }
     val requestReminderPermission = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
     ) { granted ->
         remindersEnabled = granted
-        prefs.edit().putBoolean("reminders_enabled", granted).apply()
-        if (granted) StreakReminderScheduler.schedule(context)
+        ReminderSettings.applyPermissionResult(context, granted)
     }
     Column(
         modifier = Modifier
@@ -147,7 +146,7 @@ internal fun SettingsScreen(
             checked = remindersEnabled,
             onCheckedChange = { enabled ->
                 remindersEnabled = enabled
-                prefs.edit().putBoolean("reminders_enabled", enabled).apply()
+                ReminderSettings.setPreference(context, enabled)
                 if (!enabled) {
                     StreakReminderScheduler.cancel(context)
                 } else if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.TIRAMISU) {

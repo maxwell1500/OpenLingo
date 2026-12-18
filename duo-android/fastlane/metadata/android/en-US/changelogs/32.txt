@@ -1,0 +1,4 @@
+- Fixed auto-created review cards and the dictionary showing quiz prompts as English definitions; stored cards are repaired.
+- Backup import rejects overflowing streaks and invalid checkpoint courses; placement XP no longer counts ungraded INTRO cards.
+- Timed mock/exam timers keep partial section scores; empty sections no longer write during rendering.
+- Hardened reminder permissions/widget updates; split ViewModel/state helpers; no audio, permission or INTERNET changes.

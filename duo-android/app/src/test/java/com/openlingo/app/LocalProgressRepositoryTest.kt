@@ -807,6 +807,12 @@ class LocalProgressRepositoryTest {
         assertTrue(repository.importBackupJson(badDaily).isFailure)
         val badPoints = """{"version":2,"userProgress":{"points":999999999,"lastActiveDate":"2026-09-01"}}"""
         assertTrue(repository.importBackupJson(badPoints).isFailure)
+        val hugeStreak = """{"version":2,"userProgress":{"streak":2147483647,"lastActiveDate":"2026-09-01"}}"""
+        assertTrue("overflowing streak must be rejected", repository.importBackupJson(hugeStreak).isFailure)
+        val hugeBroken = """{"version":2,"userProgress":{"streak":1,"brokenStreak":2147483647,"lastActiveDate":"2026-09-01"}}"""
+        assertTrue("overflowing broken streak must be rejected", repository.importBackupJson(hugeBroken).isFailure)
+        val badCheckpointCourse = """{"version":2,"checkpointScores":[{"courseId":99,"level":"A1","correct":1,"total":2,"timestamp":1}]}"""
+        assertTrue("unknown checkpoint course must be rejected", repository.importBackupJson(badCheckpointCourse).isFailure)
     }
 
     @Test
@@ -939,8 +945,30 @@ class LocalProgressRepositoryTest {
             repository.submitAnswer(challengeId = id, isCorrect = true)
         }
 
-        assertNotNull(db.vocabScheduleDao().getVocabById("es:prueba"))
+        val card = db.vocabScheduleDao().getVocabById("es:prueba")
+        assertNotNull(card)
+        assertEquals("card translation must be the English gloss, not the question", "test", card!!.translation)
         assertEquals("one card per form, not per lesson", seeded + 1, db.vocabScheduleDao().getTotalCount())
+        val dictionary = repository.loadDictionary()
+        assertEquals("test", dictionary.lookup("Prueba")?.gloss)
+    }
+
+    @Test
+    fun `old review cards with quiz questions are repaired on initialization`() = runTest {
+        repository.initializeIfNeeded()
+        db.vocabScheduleDao().upsertAll(
+            listOf(
+                VocabScheduleEntity(
+                    id = "es:prueba",
+                    language = "es",
+                    foreign = "Prueba",
+                    translation = "Which word means 'test'?",
+                    category = "Test",
+                )
+            )
+        )
+        repository.initializeIfNeeded()
+        assertEquals("test", db.vocabScheduleDao().getVocabById("es:prueba")!!.translation)
     }
 
     @Test

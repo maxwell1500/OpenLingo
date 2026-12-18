@@ -117,7 +117,12 @@ internal class BackupManager(
             val backup = BackupJson.format.decodeFromString(OpenLingoBackup.serializer(), jsonString)
             val progress = backup.userProgress
             require((progress?.points ?: 0) in 0..10_000_000) { "backup points out of range" }
-            require((progress?.streak ?: 1) > 0) { "backup streak must be positive" }
+            require(progress == null || progress.streak in 1..1_000_000) {
+                "backup streak must be in 1..1000000"
+            }
+            require(progress == null || progress.brokenStreak in 0..1_000_000) {
+                "backup brokenStreak must be in 0..1000000"
+            }
             require(progress == null || progress.activeCourseId in 1..3) {
                 "backup activeCourseId must be 1, 2 or 3"
             }
@@ -138,7 +143,9 @@ internal class BackupManager(
             require(backup.exerciseTypeStats.all { it.attempts >= 0 && it.correct in 0..it.attempts }) {
                 "backup exercise stats are invalid"
             }
-            require(backup.checkpointScores.all { it.total >= 0 && it.correct in 0..it.total }) {
+            require(backup.checkpointScores.all {
+                it.courseId in 1..3 && it.level.isNotBlank() && it.total >= 0 && it.correct in 0..it.total
+            }) {
                 "backup checkpoint scores are invalid"
             }
             require(backup.dailyActivity.all { it.xp >= 0 }) { "backup daily XP cannot be negative" }
@@ -236,7 +243,7 @@ internal class BackupManager(
                     language = vs.language,
                     foreign = vs.foreign,
                     romaji = vs.romaji,
-                    translation = vs.translation,
+                    translation = com.openlingo.app.dictionary.DictionaryIndex.cardTranslation(vs.translation),
                     audioSrc = vs.audioSrc,
                     category = vs.category,
                     difficulty = vs.difficulty,
