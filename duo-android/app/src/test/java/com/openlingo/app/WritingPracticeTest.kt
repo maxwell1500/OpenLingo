@@ -7,6 +7,7 @@ import com.openlingo.app.dictionary.DictionaryIndex
 import com.openlingo.app.ui.UnitWord
 import com.openlingo.app.ui.WritingGrade
 import com.openlingo.app.ui.WritingPractice
+import com.openlingo.app.ui.WritingPrompt
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -71,5 +72,74 @@ class WritingPracticeTest {
         assertEquals(1, prompts.size)
         assertEquals("sun", prompts.single().gloss)
         assertEquals("asset:///audio/es/vocab_sol.ogg", prompts.single().audioSrc)
+    }
+
+    @Test
+    fun `prompts carry their level and unit and can be filtered`() {
+        val prompts = WritingPractice.prompts(
+            listOf(
+                UnitWord(
+                    term = "el sol",
+                    level = "A1",
+                    unitId = 10,
+                    unitTitle = "Unit 1: Basics",
+                    lessonTitle = "Lesson 1: Greetings",
+                ),
+                UnitWord(
+                    term = "las gafas",
+                    level = "B1",
+                    unitId = 30,
+                    unitTitle = "Unit 2: Stories",
+                    lessonTitle = "Lesson 2: Glasses",
+                ),
+            ),
+            dictionary,
+        )
+        assertEquals(2, prompts.size)
+        assertEquals("A1", prompts[0].level)
+        assertEquals("Unit 1: Basics", prompts[0].unitTitle)
+        assertEquals("Lesson 1: Greetings", prompts[0].lessonTitle)
+        assertEquals(listOf("el sol"), WritingPractice.filterPrompts(prompts, "A1", null).map { it.term })
+        assertEquals(listOf("las gafas"), WritingPractice.filterPrompts(prompts, "B1", "Unit 2: Stories").map { it.term })
+        assertTrue(WritingPractice.filterPrompts(prompts, null, "Unit missing").isEmpty())
+    }
+
+    @Test
+    fun `leading article on the input is tolerated`() {
+        val prompt = WritingPractice.prompts(
+            listOf(UnitWord(term = "el sol", lessonTitle = "L1")),
+            dictionary,
+        ).single()
+        assertEquals(WritingGrade.CORRECT, WritingPractice.grade(prompt, "un sol"))
+        assertEquals(WritingGrade.CORRECT, WritingPractice.grade(prompt, "la sol"))
+    }
+
+    @Test
+    fun `wrong answers get a specific hint`() {
+        val sun = WritingPractice.prompts(
+            listOf(UnitWord(term = "el sol", lessonTitle = "L1")),
+            dictionary,
+        ).single()
+        val english = WritingPractice.evaluate(sun, "sun")
+        assertEquals(WritingGrade.WRONG, english.grade)
+        assertTrue(english.hint.orEmpty().contains("English meaning"))
+        val ending = WritingPractice.evaluate(sun, "so")
+        assertTrue(ending.hint.orEmpty().contains("Almost"))
+        val close = WritingPractice.evaluate(sun, "sox")
+        assertTrue(close.hint.orEmpty().contains("Very close"))
+
+        val japanese = WritingPrompt(
+            term = "学校",
+            gloss = "school",
+            audioSrc = null,
+            accepted = WritingPractice.acceptedForms("学校", "がっこう"),
+        )
+        val dakuten = WritingPractice.evaluate(japanese, "かっこう")
+        assertEquals(WritingGrade.WRONG, dakuten.grade)
+        assertTrue(dakuten.hint.orEmpty().contains("dakuten"))
+        val kanaHint = WritingPractice.evaluate(japanese, "がっこ")
+        assertTrue(kanaHint.hint.orEmpty().contains("Almost"))
+        val latinHint = WritingPractice.evaluate(japanese, "gakkou")
+        assertTrue(latinHint.hint.orEmpty().contains("English meaning") || latinHint.hint.orEmpty().contains("Japanese"))
     }
 }

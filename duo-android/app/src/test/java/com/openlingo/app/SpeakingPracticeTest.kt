@@ -85,4 +85,12 @@ class SpeakingPracticeTest {
         assertTrue(SpeakingPractice.prompts(emptyList(), dictionary).isEmpty())
         assertNull(dictionary.lookup("casa")?.example)
     }
+
+    @Test
+    fun `speaking practice ships an offline self-check rubric`() {
+        val rubric = SpeakingPractice.rubric
+        assertTrue(rubric.size >= 3)
+        assertTrue(rubric.all { it.title.isNotBlank() && it.detail.isNotBlank() })
+        assertTrue(rubric.any { it.title.contains("dakuten", ignoreCase = true) || it.detail.contains("particles", ignoreCase = true) })
+    }
 }

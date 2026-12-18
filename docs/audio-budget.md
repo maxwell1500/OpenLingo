@@ -1,6 +1,6 @@
 # Bundled audio budget and distribution decision
 
-Status: **v1.14.0 (versionCode 29)**; signed APK `OpenLingo-1.14.0.apk` is 146,800,759 bytes (~140.0 MiB), SHA-256 `3ea150993b193384679594711b6b49df09e9b141837222b899fed7af6ac7278a`.
+Status: **v1.15.0 (versionCode 30)**; signed APK `OpenLingo-1.15.0.apk` is 146,817,143 bytes (~140.0 MiB), SHA-256 `32f9f9c8bc47bcf4ddf90e28bf541a8cf56346059c46c73453f21fc8325d90c3`.
 
 ## Current bundle
 
@@ -12,7 +12,7 @@ Status: **v1.14.0 (versionCode 29)**; signed APK `OpenLingo-1.14.0.apk` is 146,8
 | Manifest rows (`tools/audio/audio_manifest.tsv`) | 20,025 |
 | Japanese example clips (`ja_example_*.ogg`) | 2,607 clips (24 kbps Opus) for 3,300 example sentences |
 | Manifest hashes | SHA-256 per clip; checked by `CurriculumAudioTest` |
-| Signed release APK | 146,800,759 bytes (~140.0 MiB), certificate `CN=OpenLingo, O=OpenLingo FOSS` |
+| Signed release APK | 146,817,143 bytes (~140.0 MiB), certificate `CN=OpenLingo, O=OpenLingo FOSS` |
 
 Core speech is pre-rendered Kokoro-82M audio encoded as 24 kbps mono Opus for
 every clip family (vocabulary, passages, examples, dialogues). The app has no
@@ -22,7 +22,7 @@ absent.
 
 ## Decision
 
-Accept the offline bundle at roughly 134 MiB of audio for v1.14.0; APK 140.0 MiB
+Accept the offline bundle at roughly 134 MiB of audio for v1.15.0; APK 140.0 MiB
 is under the 145 MiB Phase 3 gate and the ~150 MB soft cap. The release APK
 remains a single signed APK with bundled assets. Do not add a network download
 path. If the APK grows beyond about 150 MB, reduce encode bitrate or tier
@@ -102,6 +102,8 @@ QA accepts shared clips only when the sentence text matches exactly. Spanish
 example duplicates (~1.4 MiB) remain a future optional dedupe.
 
 Final bundle: **20,420 clips / 140,341,292 bytes (~133.8 MiB)**, manifest
-**20,025** rows; release APK **146,800,759 bytes (~140.0 MiB)**. `check_spanish_content.py`
+**20,025** rows; v1.14.0 release APK **146,800,759 bytes (~140.0 MiB)**.
+Phase 4 (v1.15.0) adds no audio: signed APK **146,817,143 bytes (~140.0 MiB)**,
+SHA-256 `32f9f9c8bc47bcf4ddf90e28bf541a8cf56346059c46c73453f21fc8325d90c3`. `check_spanish_content.py`
 runs on 102 passages with 0 LanguageTool/dialect issues; `check_japanese_content.py`
-passes; full unit suite 343 tests / 43 classes.
+passes; full unit suite at v1.15.0 is 351 tests / 44 classes.

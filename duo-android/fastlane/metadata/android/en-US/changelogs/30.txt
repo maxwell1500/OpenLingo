@@ -1,0 +1,4 @@
+- Optional practice-exam mode: choose any level and sit reading, listening and writing sections with per-section timers and a score breakdown; practice only, not an official DELE/JLPT score.
+- Writing practice prompts now link to levels and units with filters and specific wrong-answer hints.
+- Speaking practice adds a three-point offline self-check rubric; no speech-recognition model or new permission.
+- Still no INTERNET permission.

@@ -380,7 +380,7 @@ fun PracticeTabScreen(
 
         item(key = "level_skill_check") {
             val band = com.openlingo.app.ui.LevelSkillCheck.currentBand(courseId, checkpointStars)
-            val latest = listOf("READING", "LISTENING", "WRITING", "SPEAKING", "MOCK")
+            val latest = listOf("READING", "LISTENING", "WRITING", "SPEAKING", "MOCK", "EXAM")
                 .mapNotNull { section -> skillBandScores["$band:$section"]?.let { "$section ${it.correct}/${it.total}" } }
                 .joinToString(" • ")
             Card(
@@ -413,7 +413,7 @@ fun PracticeTabScreen(
                             fontWeight = FontWeight.Bold,
                         )
                         Text(
-                            text = latest.ifBlank { "Reading • listening • writing • speaking + timed mock" },
+                            text = latest.ifBlank { "Reading • listening • writing • speaking + timed mock + optional practice exam" },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

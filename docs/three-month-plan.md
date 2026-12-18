@@ -10,8 +10,8 @@ code review and an audit.
 
 | Item | Value at 2026-12-17 |
 |---|---|
-| Latest release (after Phase 3) | `v1.14.0` (versionCode 29), signed APK 146,800,759 bytes (~140.0 MiB), SHA-256 `3ea150993b193384679594711b6b49df09e9b141837222b899fed7af6ac7278a` |
-| Tests / lint | 343 tests / 43 classes / 0 failures; `:app:lintDebug` 0 errors |
+| Latest release (after Phase 4) | `v1.15.0` (versionCode 30), signed APK 146,817,143 bytes (~140.0 MiB), SHA-256 `32f9f9c8bc47bcf4ddf90e28bf541a8cf56346059c46c73453f21fc8325d90c3` |
+| Tests / lint | 351 tests / 44 classes / 0 failures; `:app:lintDebug` 0 errors |
 | Corpus | 81 units (including the 28-unit Mexican mirror) / 1,846 lessons / 26,894 challenges (26,794 on lesson paths) / 267 passages |
 | Spanish | A1–B2 contract met; B2 4,503 / 4,500 lemmas, 18 / 18 passages; scope lists A1 803 / A2 2,353 / B1 2,974 / B2 4,504; 4,483 example sentences (4,475 Tatoeba + 8 original) |
 | Japanese | N5–N2 contract met; N3 3,200 / 3,200 cumulative lemmas, 16 / 16 passages, 935 taught kanji (scope 1,047); N2 3,300 / 3,300 lemmas, 2 / 2 passages, 136 taught kanji (scope 1,047); scope lists N5 826 / N4 1,972 / N3 3,200 / N2 3,300; 3,300 example sentences (3,215 Tatoeba + 85 original) on 2,607 shared clips |
@@ -230,9 +230,15 @@ triaged and scheduled.
 
 | ID | Task | Exit criteria |
 |---|---|---|
-| M4-EXAM | Official-style exam mode: DELE A1–B2 / JLPT N5–N3-style papers with sections, timers, score breakdown, clearly labelled as practice | Unit tests for scoring/timing; screen on emulator; no certification claims in copy |
+| M4-EXAM | Official-style exam mode: DELE A1–B2 / JLPT N5–N2-style practice papers with sections, timers, score breakdown, clearly labelled as practice and optional for the learner | Unit tests for scoring/timing; screen on emulator; no certification claims in copy |
 | M4-SPEAK | Speaking scoring spike: evaluate offline `SpeechRecognizer` or a small bundled model; decide build vs improve self-assessment | Decision recorded in `docs/language-quality-plan.md`; if built, offline-only, no new permissions without privacy update; if not, rubric ships |
 | M4-WRITE | Writing prompts per unit/level with tolerant grading and error hints | Tests for accent/alternative tolerance; prompts linked to units |
+
+**Phase 4 progress (2026-12-17):**
+
+- **M4-EXAM done:** optional practice-exam mode in the Level skills check menu. Pick any band of the active course (Spanish A1–B2 / Japanese N5–N2), sit Reading, Listening and Writing sections with per-section countdowns, and get a section-by-section score breakdown plus a clearly-worded "Practice only — not an official DELE or JLPT exam, score or certificate" disclaimer. No gates on lessons, XP, streaks or checkpoints. Section scores persist as `<BAND>:EXAM_*` and overall as `<BAND>:EXAM`; pure `ExamPractice` tests cover band papers, monotonic timers, clock formatting, score aggregation and copy/storage keys; screen verified on emulator.
+- **M4-SPEAK done — decision recorded** in `docs/language-quality-plan.md`: the offline `SpeechRecognizer`/bundled-model spike found device-dependent recognizer services, no `INTERNET` permission and only 5.2 MB APK headroom under the 145 MiB gate; decision is **no speech-recognition scoring**, and the three-point self-check rubric ships in Speaking practice. No new permissions or privacy changes.
+- **M4-WRITE done:** writing prompts now carry level, unit and lesson links from `UnitWord`, the screen offers level/unit filters, leading-article input tolerance is broader, and wrong answers receive specific hints (English meaning typed, missing dakuten, check ending/spelling, type Japanese in kana/kanji). Tests cover unit/level links, filtering, article tolerance and each hint class.
 
 **Review**: `/ponytail-review` per feature. **Audit**: targeted audit of scoring,
 permissions, privacy copy.

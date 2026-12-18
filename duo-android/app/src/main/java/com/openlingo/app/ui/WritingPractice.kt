@@ -10,9 +10,16 @@ data class WritingPrompt(
     val gloss: String,
     val audioSrc: String?,
     val accepted: Set<String>,
+    val level: String? = null,
+    val unitId: Int? = null,
+    val unitTitle: String? = null,
+    val lessonTitle: String? = null,
 )
 
 enum class WritingGrade { CORRECT, EMPTY, WRONG }
+
+/** Grade plus one plain-English hint for a wrong answer (null when there is nothing to add). */
+data class WritingFeedback(val grade: WritingGrade, val hint: String?)
 
 /**
  * Typed production practice from the words the learner has already met.
@@ -22,6 +29,19 @@ enum class WritingGrade { CORRECT, EMPTY, WRONG }
 object WritingPractice {
 
     private val leadingArticles = listOf("el ", "la ", "los ", "las ", "un ", "una ")
+    private val leadingArticleRegex = Regex("^(el|la|los|las|un|una)\\s+")
+    private val dakutenFold = mapOf(
+        'が' to 'か', 'ぎ' to 'き', 'ぐ' to 'く', 'げ' to 'け', 'ご' to 'こ',
+        'ざ' to 'さ', 'じ' to 'し', 'ず' to 'す', 'ぜ' to 'せ', 'ぞ' to 'そ',
+        'だ' to 'た', 'ぢ' to 'ち', 'づ' to 'つ', 'で' to 'て', 'ど' to 'と',
+        'ば' to 'は', 'び' to 'ひ', 'ぶ' to 'ふ', 'べ' to 'へ', 'ぼ' to 'ほ',
+        'ぱ' to 'は', 'ぴ' to 'ひ', 'ぷ' to 'ふ', 'ぺ' to 'へ', 'ぽ' to 'ほ',
+        'ガ' to 'カ', 'ギ' to 'キ', 'グ' to 'ク', 'ゲ' to 'ケ', 'ゴ' to 'コ',
+        'ザ' to 'サ', 'ジ' to 'シ', 'ズ' to 'ス', 'ゼ' to 'セ', 'ゾ' to 'ソ',
+        'ダ' to 'タ', 'ヂ' to 'チ', 'ヅ' to 'ツ', 'デ' to 'テ', 'ド' to 'ト',
+        'バ' to 'ハ', 'ビ' to 'ヒ', 'ブ' to 'フ', 'ベ' to 'ヘ', 'ボ' to 'ホ',
+        'パ' to 'ハ', 'ピ' to 'ヒ', 'プ' to 'フ', 'ペ' to 'ヘ', 'ポ' to 'ホ',
+    )
 
     fun normalize(text: String): String {
         val decomposed = Normalizer.normalize(text.lowercase(Locale.ROOT), Normalizer.Form.NFD)
@@ -73,12 +93,81 @@ object WritingPractice {
                 gloss = gloss,
                 audioSrc = word.audioSrc ?: word.exampleAudioSrc,
                 accepted = acceptedForms(word.term, word.romaji),
+                level = word.level,
+                unitId = word.unitId,
+                unitTitle = word.unitTitle,
+                lessonTitle = word.lessonTitle,
             )
         }.distinctBy { it.term.trim().lowercase(Locale.ROOT) }
 
-    fun grade(prompt: WritingPrompt, input: String): WritingGrade {
-        val normalized = normalize(input)
-        if (normalized.isEmpty()) return WritingGrade.EMPTY
-        return if (normalized in prompt.accepted) WritingGrade.CORRECT else WritingGrade.WRONG
+    /** Keeps prompts for one level and/or one unit, so practice can follow the lesson map. */
+    fun filterPrompts(prompts: List<WritingPrompt>, level: String?, unit: String?): List<WritingPrompt> =
+        prompts.filter { prompt ->
+            (level == null || prompt.level == level) &&
+                (unit == null || (prompt.unitTitle ?: prompt.lessonTitle) == unit)
+        }
+
+    private fun stripArticle(text: String): String = text.replace(leadingArticleRegex, "")
+
+    private fun stripDakuten(text: String): String =
+        buildString {
+            text.forEach { ch ->
+                when (ch) {
+                    '\u3099', '\u309A' -> Unit // combining dakuten/handakuten after NFD normalisation
+                    else -> append(dakutenFold[ch] ?: ch)
+                }
+            }
+        }
+
+    private fun sharedPrefixLength(a: String, b: String): Int {
+        var i = 0
+        while (i < a.length && i < b.length && a[i] == b[i]) i++
+        return i
     }
+
+    fun evaluate(prompt: WritingPrompt, input: String): WritingFeedback {
+        val normalized = normalize(input)
+        if (normalized.isEmpty()) return WritingFeedback(WritingGrade.EMPTY, "Type an answer first.")
+        val stripped = stripArticle(normalized)
+        if (normalized in prompt.accepted || stripped in prompt.accepted) {
+            return WritingFeedback(WritingGrade.CORRECT, null)
+        }
+        // English meaning typed instead of the target-language word.
+        val gloss = normalize(prompt.gloss)
+        if (normalized == gloss || stripped == gloss) {
+            return WritingFeedback(WritingGrade.WRONG, "That is the English meaning — type the answer in the target language.")
+        }
+        // A missing dakuten/handakuten changes the Japanese word rather than being an accent.
+        val folded = stripDakuten(stripped)
+        if (prompt.accepted.any { value ->
+                val accepted = stripArticle(value)
+                stripDakuten(accepted) == folded && stripDakuten(accepted) != accepted
+            }
+        ) {
+            return WritingFeedback(
+                WritingGrade.WRONG,
+                "Check the dakuten: が/か, ざ/さ, だ/た, ば/は and ぱ/は are different words.",
+            )
+        }
+        val accepted = prompt.accepted.map { stripArticle(it) }.filter { it.isNotEmpty() }
+        if (accepted.any { target ->
+                stripped.length >= 2 &&
+                    (target.startsWith(stripped) || stripped.startsWith(target)) &&
+                    kotlin.math.abs(target.length - stripped.length) <= 2
+            }
+        ) {
+            return WritingFeedback(WritingGrade.WRONG, "Almost — check the ending of the word.")
+        }
+        if (accepted.any { sharedPrefixLength(it, stripped) >= minOf(2, it.length) }) {
+            return WritingFeedback(WritingGrade.WRONG, "Very close — check the spelling.")
+        }
+        if (normalized.all { it.code < 0x80 } && accepted.any { value -> value.any { it.code > 0x3040 } }) {
+            return WritingFeedback(WritingGrade.WRONG, "Type the answer in Japanese using kana or kanji.")
+        }
+        return WritingFeedback(WritingGrade.WRONG, "Not quite — check the spelling and try again.")
+    }
+
+    fun grade(prompt: WritingPrompt, input: String): WritingGrade = evaluate(prompt, input).grade
+
+    fun hint(prompt: WritingPrompt, input: String): String? = evaluate(prompt, input).hint
 }

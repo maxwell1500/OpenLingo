@@ -41,6 +41,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import com.openlingo.app.ui.SpeakingPractice
 import com.openlingo.app.ui.SpeakingPrompt
 import java.io.File
 
@@ -282,6 +283,32 @@ fun SpeakingPracticeScreen(
                     color = Color(0xFFC0392B),
                     fontSize = 13.sp,
                 )
+            }
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            ) {
+                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        text = "Self-check rubric (offline)",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp,
+                    )
+                    SpeakingPractice.rubric.forEach { criterion ->
+                        Text(
+                            text = "• ${criterion.title}: ${criterion.detail}",
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Text(
+                        text = "No speech-recognition scoring is bundled — compare your recording with the model.",
+                        fontSize = 11.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
 
             Row(

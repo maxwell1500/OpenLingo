@@ -368,13 +368,24 @@ class MainActivity : ComponentActivity() {
                             }
                             is ActiveScreen.LevelSkillCheck -> {
                                 val activeCourseId = userProgress?.activeCourseId ?: 1
+                                val currentBand = com.openlingo.app.ui.LevelSkillCheck.currentBand(
+                                    activeCourseId,
+                                    checkpointStars,
+                                )
+                                val checksByBand = remember(activeCourseId, unlockedWords, dictionary) {
+                                    com.openlingo.app.domain.LevelStars.levelsForCourse(activeCourseId).map { band ->
+                                        com.openlingo.app.ui.LevelSkillCheck.build(
+                                            unlockedWords,
+                                            dictionary,
+                                            activeCourseId,
+                                            band,
+                                        )
+                                    }
+                                }
                                 LevelSkillCheckScreen(
-                                    check = com.openlingo.app.ui.LevelSkillCheck.build(
-                                        unlockedWords,
-                                        dictionary,
-                                        activeCourseId,
-                                        com.openlingo.app.ui.LevelSkillCheck.currentBand(activeCourseId, checkpointStars),
-                                    ),
+                                    check = checksByBand.firstOrNull { it.band == currentBand }
+                                        ?: checksByBand.first(),
+                                    checksByBand = checksByBand,
                                     onPlayVoice = { src, fallback ->
                                         viewModel.playVoice(src, fallbackText = fallback)
                                     },

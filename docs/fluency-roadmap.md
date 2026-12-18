@@ -1,6 +1,6 @@
 # Fluency roadmap — what OpenLingo still needs
 
-Status snapshot: **v1.14.0 (versionCode 29)**, 343 tests / 43 classes passing, `:app:lintDebug` 0 errors; Phase 3 content targets met.
+Status snapshot: **v1.15.0 (versionCode 30)**, 351 tests / 44 classes passing, `:app:lintDebug` 0 errors; Phase 3 content targets and Phase 4 assessment/skills items met.
 
 This document is the working backlog for turning OpenLingo from a solid recognition and
 grammar trainer into an app that can actually help someone reach conversational fluency.
@@ -32,13 +32,13 @@ N3 3,200 / N2 3,300 cumulative lemmas and 125 / 360 / 1,047 / 1,047 cumulative k
 - Reading passages are first-class content for all three courses (title → body → comprehension questions).
 - Spanish vocabulary has example sentences across all 4,483 taught forms; Japanese has 3,300 examples (3,215 Tatoeba + 85 original) with bundled audio on 2,607 shared clips.
 - FSRS review includes typed recall, sentence cloze, context and audio reveal.
-- Practice provides shadowing/recording, typed writing, dictation, dialogues, skills checks and timed per-band mock sections; speaking scoring remains self-assessed.
+- Practice provides shadowing/recording with a self-check rubric, level/unit-filtered typed writing with hints, dictation, dialogues, skills checks, timed per-band mock sections and optional practice-exam papers for every band (reading/listening/writing with section timers and score breakdown, practice only); speaking scoring remains self-assessed by decision.
 
 ### 1.3 Remaining gaps
 
 - Beyond-contract breadth (Spanish C1 / Japanese N1) is not planned or claimed; A1–B2 and N5–N2 contracts are met as of Phase 3.
-- Official-style exam papers are not simulated; timed mocks are local practice, not certified scores.
-- Pronunciation scoring is not available; speaking remains self-shadowed/self-assessed.
+- Optional practice-exam papers are practice only (not official DELE/JLPT papers, scores or certificates); timed mocks are local practice, not certified scores.
+- Pronunciation scoring is not available: Phase 4 decided against bundling a speech-recognition model and ships a self-check rubric instead (`docs/language-quality-plan.md`).
 - Native-speaker review is not a release gate by design; automated QA plus user reports are the quality loop.
 - A physical-device and TalkBack pass remain release-quality work.
 - No in-app auto-update: the app stays fully offline (no `INTERNET` permission). Settings shows the installed version and a browser hand-off "Check for updates on GitHub" link; users install new APKs via GitHub Releases (or Obtainium).

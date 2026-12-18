@@ -10,7 +10,26 @@ data class SpeakingPrompt(
     val translation: String?,
 )
 
+/** One self-check criterion shown under the offline speaking practice. */
+data class SpeakingRubricCriterion(val title: String, val detail: String)
+
 object SpeakingPractice {
+    /** Offline self-assessment rubric; no speech-recognition model or network is bundled. */
+    val rubric: List<SpeakingRubricCriterion> = listOf(
+        SpeakingRubricCriterion(
+            "Words understood",
+            "A patient listener can catch every word. Repeat any word you stumbled over.",
+        ),
+        SpeakingRubricCriterion(
+            "Rhythm and endings",
+            "Read the whole sentence without long pauses; watch word endings and Japanese particles.",
+        ),
+        SpeakingRubricCriterion(
+            "Meaning kept",
+            "Say the complete idea, not just the first word; compare your recording with the model.",
+        ),
+    )
+
     /**
      * Turns met vocabulary into speaking prompts. Spanish words carry a real
      * example sentence; Japanese/missing ones fall back to the headword itself.

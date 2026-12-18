@@ -58,9 +58,12 @@ class UnitVocabularyIndexTest {
             UnitWithLessons(unit = unit, lessons = db.courseDao().getLessonsForUnit(unit.id).first())
         }
 
-    private suspend fun challengesOf(unit: UnitWithLessons) =
-        db.lessonDao().getChallengesForUnits(listOf(unit.unit.id))
-            .flatMap { db.lessonDao().getOptionsForChallenge(it.id) }
+    private suspend fun challengesOf(unit: UnitWithLessons): List<com.openlingo.app.data.local.entities.ChallengeOptionEntity> {
+        val challenges = db.lessonDao().getChallengesForUnits(listOf(unit.unit.id))
+        val optionsByChallenge = db.lessonDao().getOptionsForChallenges(challenges.map { it.id })
+            .groupBy { it.challengeId }
+        return challenges.flatMap { optionsByChallenge[it.id].orEmpty() }
+    }
 
     /** Marks a challenge complete the way an answered lesson does. */
     private suspend fun complete(challengeId: Int) =
@@ -76,7 +79,12 @@ class UnitVocabularyIndexTest {
             for (unit in units) {
                 val taught = challengesOf(unit).filter { it.correct }
                     .mapTo(mutableSetOf()) { UnitVocabularyIndex.key(it.text) }
-                val actual = byUnit[unit.unit.id].orEmpty()
+                val actualWords = byUnit[unit.unit.id].orEmpty()
+                actualWords.forEach { word ->
+                    assertEquals("unit id for ${word.term}", unit.unit.id, word.unitId)
+                    assertEquals("unit title for ${word.term}", unit.unit.title, word.unitTitle)
+                }
+                val actual = actualWords
                     .mapTo(mutableSetOf()) { UnitVocabularyIndex.key(it.term) }
                 assertEquals(
                     "unit ${unit.unit.id} lists the wrong words",

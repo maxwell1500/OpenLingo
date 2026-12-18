@@ -2,6 +2,8 @@ package com.openlingo.app.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,6 +19,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -50,13 +53,32 @@ fun WritingPracticeScreen(
     var index by remember { mutableIntStateOf(0) }
     var input by remember { mutableStateOf("") }
     var grade by remember { mutableStateOf<WritingGrade?>(null) }
+    var hint by remember { mutableStateOf<String?>(null) }
     var revealed by remember { mutableStateOf(false) }
-    val current = prompts.getOrNull(index.coerceIn(0, (prompts.size - 1).coerceAtLeast(0)))
+    var selectedLevel by remember { mutableStateOf<String?>(null) }
+    var selectedUnit by remember { mutableStateOf<String?>(null) }
+    val levels = prompts.mapNotNull { it.level }.distinct()
+    val units = prompts
+        .filter { selectedLevel == null || it.level == selectedLevel }
+        .mapNotNull { it.unitTitle ?: it.lessonTitle }
+        .filter { it.isNotBlank() }
+        .distinct()
+    val visiblePrompts = WritingPractice.filterPrompts(prompts, selectedLevel, selectedUnit)
+    val current = visiblePrompts.getOrNull(index.coerceIn(0, (visiblePrompts.size - 1).coerceAtLeast(0)))
 
-    fun next() {
-        if (index < prompts.size - 1) index++
+    fun resetProgress() {
+        index = 0
         input = ""
         grade = null
+        hint = null
+        revealed = false
+    }
+
+    fun next() {
+        if (index < visiblePrompts.size - 1) index++
+        input = ""
+        grade = null
+        hint = null
         revealed = false
     }
 
@@ -88,6 +110,45 @@ fun WritingPracticeScreen(
             )
         }
 
+        if (prompts.isNotEmpty()) {
+            if (levels.isNotEmpty()) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    WritingFilterChip("All levels", selectedLevel == null) {
+                        selectedLevel = null
+                        selectedUnit = null
+                        resetProgress()
+                    }
+                    levels.forEach { level ->
+                        WritingFilterChip(level, selectedLevel == level) {
+                            selectedLevel = level
+                            selectedUnit = null
+                            resetProgress()
+                        }
+                    }
+                }
+            }
+            if (units.size > 1) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    WritingFilterChip("All units", selectedUnit == null) {
+                        selectedUnit = null
+                        resetProgress()
+                    }
+                    units.forEach { unit ->
+                        WritingFilterChip(unit, selectedUnit == unit) {
+                            selectedUnit = unit
+                            resetProgress()
+                        }
+                    }
+                }
+            }
+        }
+
         if (current == null) {
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -95,9 +156,13 @@ fun WritingPracticeScreen(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             ) {
                 Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("No words unlocked yet", fontWeight = FontWeight.Bold)
+                    Text(if (prompts.isEmpty()) "No words unlocked yet" else "No matching prompts", fontWeight = FontWeight.Bold)
                     Text(
-                        "Finish a lesson to unlock words for typed production practice.",
+                        if (prompts.isEmpty()) {
+                            "Finish a lesson to unlock words for typed production practice."
+                        } else {
+                            "Choose another level or unit."
+                        },
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -121,6 +186,17 @@ fun WritingPracticeScreen(
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF3D7EA6),
                     )
+                    val link = listOfNotNull(
+                        current.level,
+                        current.unitTitle ?: current.lessonTitle,
+                    ).joinToString(" • ")
+                    if (link.isNotBlank()) {
+                        Text(
+                            text = link,
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                     Text(
                         text = current.gloss,
                         style = MaterialTheme.typography.titleLarge,
@@ -144,6 +220,7 @@ fun WritingPracticeScreen(
                 onValueChange = {
                     input = it
                     if (grade != null) grade = null
+                    hint = null
                 },
                 label = { Text("Type your answer") },
                 singleLine = true,
@@ -151,7 +228,9 @@ fun WritingPracticeScreen(
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(
                     onDone = {
-                        grade = WritingPractice.grade(current, input)
+                        val feedback = WritingPractice.evaluate(current, input)
+                        grade = feedback.grade
+                        hint = feedback.hint
                     },
                 ),
                 modifier = Modifier.fillMaxWidth(),
@@ -162,7 +241,11 @@ fun WritingPracticeScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Button(
-                    onClick = { grade = WritingPractice.grade(current, input) },
+                    onClick = {
+                        val feedback = WritingPractice.evaluate(current, input)
+                        grade = feedback.grade
+                        hint = feedback.hint
+                    },
                     enabled = grade != WritingGrade.CORRECT,
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(14.dp),
@@ -170,7 +253,7 @@ fun WritingPracticeScreen(
                     Text("Check")
                 }
                 Button(
-                    onClick = { revealed = true; grade = WritingGrade.WRONG },
+                    onClick = { revealed = true; grade = WritingGrade.WRONG; hint = null },
                     enabled = grade != WritingGrade.CORRECT,
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(14.dp),
@@ -195,7 +278,7 @@ fun WritingPracticeScreen(
                     text = if (revealed) {
                         "Answer: ${current.term}"
                     } else {
-                        "Not quite — check spelling and accents, then try again."
+                        hint ?: "Not quite — check spelling and accents, then try again."
                     },
                     color = Color(0xFFC0392B),
                     fontSize = 14.sp,
@@ -220,7 +303,7 @@ fun WritingPracticeScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "${index + 1} / ${prompts.size}",
+                    text = "${index + 1} / ${visiblePrompts.size}",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 13.sp,
                 )
@@ -231,5 +314,23 @@ fun WritingPracticeScreen(
                 )
             }
         }
+    }
+}
+
+
+@Composable
+private fun WritingFilterChip(label: String, selected: Boolean, onClick: () -> Unit) {
+    Surface(
+        modifier = Modifier.clickable { onClick() },
+        shape = RoundedCornerShape(12.dp),
+        color = if (selected) Color(0xFF3D7EA6) else MaterialTheme.colorScheme.surface,
+    ) {
+        Text(
+            text = label,
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            color = if (selected) Color.White else MaterialTheme.colorScheme.onSurface,
+            fontSize = 13.sp,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+        )
     }
 }

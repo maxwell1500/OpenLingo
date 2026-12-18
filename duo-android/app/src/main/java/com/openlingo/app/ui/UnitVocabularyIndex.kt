@@ -35,6 +35,10 @@ data class UnitWord(
     val lessonTitle: String,
     /** CEFR/JLPT band inferred from the owning unit; null for synthetic test prompts. */
     val level: String? = null,
+    /** The unit that teaches the word; null for synthetic prompts. */
+    val unitId: Int? = null,
+    /** The unit title shown on the map; null for synthetic prompts. */
+    val unitTitle: String? = null,
 )
 
 /**
@@ -248,6 +252,7 @@ private fun bucketByUnit(
     val unitIdByLesson = units.flatMap { u -> u.lessons.map { it.id to u.unit.id } }.toMap()
     val lessonTitleById = units.flatMap { u -> u.lessons }.associate { it.id to it.title }
     val levelByLesson = units.flatMap { u -> u.lessons.map { it.id to courseLevel(u.unit.courseId, u.unit.id) } }.toMap()
+    val unitTitleById = units.associate { it.unit.id to it.unit.title }
     val byUnit = LinkedHashMap<Int, LinkedHashMap<String, UnitWord>>()
     for (withOptions in challenges) {
         val lessonId = withOptions.challenge.lessonId
@@ -279,6 +284,8 @@ private fun bucketByUnit(
                 exampleAudioSrc = withOptions.challenge.exampleAudioSrc,
                 lessonTitle = lessonTitle,
                 level = levelByLesson[lessonId],
+                unitId = unitId,
+                unitTitle = unitTitleById[unitId],
             )
         }
     }
