@@ -99,6 +99,36 @@ jobs:
 
       - name: Run Japanese content QA
         working-directory: duo-android
-        # Scope TSVs, N5/N4/N3 kanji, UniDic readings, examples and passages.
-        # Spanish QA and the Kokoro G2P test need the heavy ML/TTS stack locally.
+        # Scope TSVs, N5/N4/N3/N2 kanji, UniDic readings, examples and passages.
+        # Spanish QA runs in its own job below; the Kokoro G2P test needs the
+        # heavy local TTS/ML stack and stays a local pre-release check.
         run: python tools/curriculum/check_japanese_content.py
+
+  spanish-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Spanish QA dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install language-tool-python spacy sentence-transformers
+          python3 -m spacy download es_core_news_md
+
+      - name: Run Spanish content QA
+        working-directory: duo-android
+        # Fails on LanguageTool or Castilian dialect issues; scope coverage and
+        # embedding-question flags are printed as triage signals, not gates.
+        run: python tools/curriculum/check_spanish_content.py

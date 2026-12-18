@@ -1,6 +1,6 @@
 # Bundled audio budget and distribution decision
 
-Status: **v1.15.0 (versionCode 30)**; signed APK `OpenLingo-1.15.0.apk` is 146,817,143 bytes (~140.0 MiB), SHA-256 `32f9f9c8bc47bcf4ddf90e28bf541a8cf56346059c46c73453f21fc8325d90c3`.
+Status: **v1.15.1 (versionCode 31)**; signed APK `OpenLingo-1.15.1.apk` is 146,817,115 bytes (~140.0 MiB), SHA-256 `1a43e66789f4f5efbd39133073ae622821c06cac0d2db1400196f6230409e7cb`.
 
 ## Current bundle
 
@@ -12,7 +12,7 @@ Status: **v1.15.0 (versionCode 30)**; signed APK `OpenLingo-1.15.0.apk` is 146,8
 | Manifest rows (`tools/audio/audio_manifest.tsv`) | 20,025 |
 | Japanese example clips (`ja_example_*.ogg`) | 2,607 clips (24 kbps Opus) for 3,300 example sentences |
 | Manifest hashes | SHA-256 per clip; checked by `CurriculumAudioTest` |
-| Signed release APK | 146,817,143 bytes (~140.0 MiB), certificate `CN=OpenLingo, O=OpenLingo FOSS` |
+| Signed release APK | 146,817,115 bytes (~140.0 MiB), certificate `CN=OpenLingo, O=OpenLingo FOSS` |
 
 Core speech is pre-rendered Kokoro-82M audio encoded as 24 kbps mono Opus for
 every clip family (vocabulary, passages, examples, dialogues). The app has no
@@ -22,7 +22,7 @@ absent.
 
 ## Decision
 
-Accept the offline bundle at roughly 134 MiB of audio for v1.15.0; APK 140.0 MiB
+Accept the offline bundle at roughly 134 MiB of audio for v1.15.1; APK 140.0 MiB
 is under the 145 MiB Phase 3 gate and the ~150 MB soft cap. The release APK
 remains a single signed APK with bundled assets. Do not add a network download
 path. If the APK grows beyond about 150 MB, reduce encode bitrate or tier
@@ -103,7 +103,9 @@ example duplicates (~1.4 MiB) remain a future optional dedupe.
 
 Final bundle: **20,420 clips / 140,341,292 bytes (~133.8 MiB)**, manifest
 **20,025** rows; v1.14.0 release APK **146,800,759 bytes (~140.0 MiB)**.
-Phase 4 (v1.15.0) adds no audio: signed APK **146,817,143 bytes (~140.0 MiB)**,
-SHA-256 `32f9f9c8bc47bcf4ddf90e28bf541a8cf56346059c46c73453f21fc8325d90c3`. `check_spanish_content.py`
-runs on 102 passages with 0 LanguageTool/dialect issues; `check_japanese_content.py`
-passes; full unit suite at v1.15.0 is 351 tests / 44 classes.
+Phase 4 (v1.15.0) adds no audio: signed APK **146,817,143 bytes (~140.0 MiB)**.
+Phase 5 (v1.15.1) removes the unused Media3 `WAKE_LOCK` permission and adds no audio:
+signed APK **146,817,115 bytes (~140.0 MiB)**, SHA-256 `1a43e66789f4f5efbd39133073ae622821c06cac0d2db1400196f6230409e7cb`.
+`check_spanish_content.py` runs on 102 passages with 0 LanguageTool/dialect issues and now
+fails CI on hard issues; `check_japanese_content.py` passes; full unit suite at v1.15.1 is
+351 tests / 44 classes.

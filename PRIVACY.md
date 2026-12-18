@@ -1,9 +1,9 @@
 # Privacy Policy — OpenLingo
 
-**Last updated: 16 December 2026**
-**Applies to: OpenLingo for Android (`com.openlingo.app`), version 1.13.1 and later**
+**Last updated: 18 December 2026**
+**Applies to: OpenLingo for Android (`com.openlingo.app`), version 1.15.1 and later**
 
-OpenLingo is a free, open-source (MIT) language-learning app for Castilian Spanish (Spain; CEFR A1–B2 foundation), Latin American Spanish (Mexico) and Japanese (standard Tokyo; JLPT N5–N3 foundation). Its mascot is a capybara named OpenLingo, who is chill, offline, and does not phone home.
+OpenLingo is a free, open-source (MIT) language-learning app for Castilian Spanish (Spain; CEFR A1–B2 foundation), Latin American Spanish (Mexico) and Japanese (standard Tokyo; JLPT N5–N2 foundation). Its mascot is a capybara named OpenLingo, who is chill, offline, and does not phone home.
 
 The short version: **OpenLingo has no account, backend, analytics or tracking, and the app itself has no network permission.** Your learning history stays on your phone unless you export it. If you tap **Report a content issue**, OpenLingo opens your browser on a prefilled public GitHub URL; the browser sends that URL (course, exercise prompt, your selected answer, and the displayed answer) to GitHub when it loads. No issue is submitted until you choose to submit it there. Tapping **Check for updates on GitHub** likewise opens the public releases page in your browser.
 
@@ -48,7 +48,7 @@ Depending on how you use the app, that local data includes:
 - Your daily quest goal and daily activity history
 - Mistake entries and the spaced-repetition review schedule (FSRS) for vocabulary
 - Kana (Hiragana / Katakana) mastery records
-- Checkpoint assessment scores
+- Checkpoint, optional practice-exam and skills-check scores
 - Preferences: theme mode, accent colour, sound and haptics toggles, whether the daily reminder is on
 
 There is no user ID, no email address, no phone number, no device identifier, and no advertising ID. The app uses a single built-in local profile — sometimes displayed internally as a "Guest Learner" — and does not ask you to create or sign in to anything.
@@ -57,7 +57,7 @@ There is no user ID, no email address, no phone number, no device identifier, an
 
 ## 4. Permissions, and why each one is there
 
-OpenLingo's merged manifest declares exactly five permissions. All of them are optional in practice; the app is usable if you decline all of them.
+OpenLingo's merged manifest requests five app permissions (listed below). It also carries one app-local **signature permission** added by AndroidX Core, `com.openlingo.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. That permission only guards the app's own dynamically registered broadcast receivers; it has no user-facing prompt, cannot be granted to other apps, and does not expose any data. The five app permissions are optional in practice; the app is usable if you decline all of them.
 
 | Permission | Why OpenLingo needs it |
 |---|---|

@@ -184,7 +184,7 @@ DIALECT_RE = re.compile(r"\b(" + "|".join(re.escape(w) for w in DIALECT_MARKERS)
 VOSEO_RE = re.compile(r"\b(vos|tenés|podés|querés|sabés|hacés|decís|venís|andá|mirá|escuchá|hablá|comé|viví)\b", re.IGNORECASE)
 
 
-def main():
+def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     import language_tool_python
@@ -436,9 +436,17 @@ def main():
                 )
     print(f"B1/B2 questions checked: {total_q}; flagged (correct not most similar): {flagged}; min margin {min_margin:.3f}")
 
+    hard_issues = lt_total + g_total + len(dialect_hits)
     tool_es.close()
+    if hard_issues:
+        print(
+            f"\nFAILED: {hard_issues} hard Spanish QA issue(s): "
+            f"passage LanguageTool={lt_total}, grammar LanguageTool={g_total}, dialect={len(dialect_hits)}"
+        )
+        return 1
     print("\nDone. Automated signals are triage aids, not a substitute for human review.")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

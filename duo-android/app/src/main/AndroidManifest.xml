@@ -11,6 +11,9 @@
     <!-- Media3 ExoPlayer declares ACCESS_NETWORK_STATE for streaming; the app
          only plays bundled local assets, so strip the merged permission. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+    <!-- Media3 ExoPlayer also declares WAKE_LOCK for background playback; the
+         app plays short foreground clips and never enables wake mode, so strip it. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" tools:node="remove" />
     <application
         android:name=".OpenLingoApplication"
         android:label="OpenLingo"

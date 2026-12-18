@@ -325,6 +325,7 @@ fun SpeakingPracticeScreen(
                     Surface(
                         modifier = Modifier.clickable {
                             if (index > 0) {
+                                if (isRecording) stopRecording()
                                 index--
                                 recordedFile = null
                                 errorMessage = null
@@ -339,6 +340,7 @@ fun SpeakingPracticeScreen(
                     Surface(
                         modifier = Modifier.clickable {
                             if (index < prompts.size - 1) {
+                                if (isRecording) stopRecording()
                                 index++
                                 recordedFile = null
                                 errorMessage = null

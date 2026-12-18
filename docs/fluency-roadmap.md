@@ -1,6 +1,6 @@
 # Fluency roadmap — what OpenLingo still needs
 
-Status snapshot: **v1.15.0 (versionCode 30)**, 351 tests / 44 classes passing, `:app:lintDebug` 0 errors; Phase 3 content targets and Phase 4 assessment/skills items met.
+Status snapshot: **v1.15.1 (versionCode 31)**, 351 tests / 44 classes passing, `:app:lintDebug` 0 errors; Phases 1–5 done (F-Droid resubmission deferred by date/request).
 
 This document is the working backlog for turning OpenLingo from a solid recognition and
 grammar trainer into an app that can actually help someone reach conversational fluency.
@@ -40,7 +40,9 @@ N3 3,200 / N2 3,300 cumulative lemmas and 125 / 360 / 1,047 / 1,047 cumulative k
 - Optional practice-exam papers are practice only (not official DELE/JLPT papers, scores or certificates); timed mocks are local practice, not certified scores.
 - Pronunciation scoring is not available: Phase 4 decided against bundling a speech-recognition model and ships a self-check rubric instead (`docs/language-quality-plan.md`).
 - Native-speaker review is not a release gate by design; automated QA plus user reports are the quality loop.
-- A physical-device and TalkBack pass remain release-quality work.
+- A physical-device and full spoken TalkBack pass remain release-quality work (emulator TalkBack smoke done on v1.15.1).
+- Documented deferrals: F16 `MainViewModel` split (still 1,496 lines), ~1.4 MiB Spanish duplicate example-clip dedupe, 29 multilingual-embedding question flags for manual triage, and Kokoro G2P as a local pre-release check (not CI). See `docs/audit-final-2026-12-18.md`.
+- F-Droid resubmission is deferred until on/after 2027-03-15 (MR !62695 was closed on the six-month policy); recipe is at 1.15.1 / code 31.
 - No in-app auto-update: the app stays fully offline (no `INTERNET` permission). Settings shows the installed version and a browser hand-off "Check for updates on GitHub" link; users install new APKs via GitHub Releases (or Obtainium).
 
 ### 1.4 Vocabulary/audio numbers checked for this roadmap

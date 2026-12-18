@@ -1,0 +1,4 @@
+- Removed unused Media3 WAKE_LOCK permission; OpenLingo still has no INTERNET permission and only the existing five app permissions.
+- Settings reset confirmation now correctly lists lesson completions, review schedule and practice scores as reset.
+- Speaking practice stops the microphone when moving prompts; the level speaking section shows the offline self-check rubric.
+- CI now runs Spanish content QA; no audio or curriculum content changes.

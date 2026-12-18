@@ -43,6 +43,7 @@ import com.openlingo.app.ui.LevelListeningQuestion
 import com.openlingo.app.ui.LevelSkillCheck
 import com.openlingo.app.ui.LevelSkillCheckData
 import com.openlingo.app.ui.LevelSpeakingQuestion
+import com.openlingo.app.ui.SpeakingPractice
 import com.openlingo.app.ui.WritingGrade
 import kotlinx.coroutines.delay
 
@@ -329,10 +330,17 @@ private fun BandCheck(
             Text("Speaking ${speakIndex + 1}/${check.speaking.size}", fontWeight = FontWeight.Bold)
             Text(q.sentence, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Text(
-                text = "Play the model, shadow it aloud, then continue. This section is self-checked.",
+                text = "Play the model, shadow it aloud, then continue. This section is self-checked with the offline rubric:",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 13.sp,
             )
+            SpeakingPractice.rubric.forEach { criterion ->
+                Text(
+                    text = "• ${criterion.title}: ${criterion.detail}",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 12.sp,
+                )
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Button(
                     onClick = { onPlayVoice(q.audioSrc ?: "", q.sentence) },

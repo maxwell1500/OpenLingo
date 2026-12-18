@@ -8,9 +8,9 @@ code review and an audit.
 
 ## 1. Starting point
 
-| Item | Value at 2026-12-17 |
+| Item | Value after Phase 5 (2026-12-18) |
 |---|---|
-| Latest release (after Phase 4) | `v1.15.0` (versionCode 30), signed APK 146,817,143 bytes (~140.0 MiB), SHA-256 `32f9f9c8bc47bcf4ddf90e28bf541a8cf56346059c46c73453f21fc8325d90c3` |
+| Latest release (after Phase 5) | `v1.15.1` (versionCode 31), signed APK 146,817,115 bytes (~140.0 MiB), SHA-256 `1a43e66789f4f5efbd39133073ae622821c06cac0d2db1400196f6230409e7cb` |
 | Tests / lint | 351 tests / 44 classes / 0 failures; `:app:lintDebug` 0 errors |
 | Corpus | 81 units (including the 28-unit Mexican mirror) / 1,846 lessons / 26,894 challenges (26,794 on lesson paths) / 267 passages |
 | Spanish | A1–B2 contract met; B2 4,503 / 4,500 lemmas, 18 / 18 passages; scope lists A1 803 / A2 2,353 / B1 2,974 / B2 4,504; 4,483 example sentences (4,475 Tatoeba + 8 original) |
@@ -247,10 +247,17 @@ permissions, privacy copy.
 
 | ID | Task | Exit criteria |
 |---|---|---|
-| M5-RELEASE | Final release (`v1.12.0` or latest): full suite, lint, QA scripts, signed APK, emulator install-over check | 327+ tests / 0 failures; APK size recorded; SHA-256 recorded |
+| M5-RELEASE | Final release (`v1.15.1` or latest): full suite, lint, QA scripts, signed APK, emulator install-over check | 351+ tests / 0 failures; APK size recorded; SHA-256 recorded |
 | M5-FDROID | Resubmit/open MR after 2027-03-15 (or earlier if the appeal succeeds): update recipe `commit`, `CurrentVersion`, `CurrentVersionCode`, changelog `<versionCode>.txt`, run `fdroid readmeta`/`rewritemeta`/`lint` | MR open against `fdroid/fdroiddata`; CI request in description |
 | M5-DOCS | Sync README, `docs/language-quality-plan.md`, `docs/fluency-roadmap.md`, store copy | Claims match shipped content; no native-review claim |
 | M5-FINAL | Final `/ponytail-audit` + `/ponytail-review` of the full 3-month diff; remediation or documented deferrals | Audit report filed; deferred items listed as known issues |
+
+**Phase 5 progress (2026-12-18):**
+
+- **M5-RELEASE done:** `v1.15.1` (code 31) — 351 tests / 44 classes / 0 failures, `:app:lintDebug` 0 errors, Japanese and Spanish content QA green (0 LanguageTool/dialect issues; triage flags documented), signed APK **146,817,115 bytes (~140.0 MiB)**, SHA-256 `1a43e66789f4f5efbd39133073ae622821c06cac0d2db1400196f6230409e7cb`; installed over v1.15.0 on `emulator-5556` and launched. Signed APK permissions verified: five app permissions + app-local AndroidX signature permission; no `INTERNET`, `ACCESS_NETWORK_STATE` or `WAKE_LOCK`.
+- **M5-DOCS done:** README, `PRIVACY.md`, `docs/language-quality-plan.md`, `docs/fluency-roadmap.md`, `docs/audio-budget.md`, `docs/android-architecture.md`, `docs/index.html` and store copy synced with v1.15.1; privacy copy now distinguishes the five app permissions from AndroidX's app-local signature permission, and the reset dialog matches actual wipe behaviour.
+- **M5-FINAL done:** final audit and code review filed in `docs/audit-final-2026-12-18.md`. Must-fix/should-fix findings were fixed in v1.15.1 (manifest/privacy mismatch, reset copy, microphone on prompt change, speaking rubric surface, Spanish QA CI gate, test N+1 timeout); deferred items are listed in `docs/fluency-roadmap.md`.
+- **M5-FDROID deferred by request/date:** no MR resubmission, no appeal sent. Recipe is updated to 1.15.1 / code 31 and stays lint-clean; resubmit on/after 2027-03-15.
 
 ## 4. Code review and audit cadence
 
@@ -281,8 +288,8 @@ permissions, privacy copy.
 | 3 | Phase 1 lean/refactor (`F14`–`F16`) + quick wins; `v1.11.1` | a11y, deps, CI; Phase 1 close-out audit |
 | 4–5 | Phase 2 + `v1.11.2` | audio budget result |
 | 6–9 | Phase 3 content releases (2–3 tags) | B2/N3/N2 + examples |
-| 10–12 | Phase 4 + `v1.12.0` | exam mode, speaking decision, writing |
-| 13 | Phase 5 + F-Droid MR | hardening; resubmission on/after 2027-03-15 |
+| 10–12 | Phase 4 + `v1.15.0` | exam mode, speaking decision, writing |
+| 13 | Phase 5 + `v1.15.1` (F-Droid MR deferred) | hardening; resubmission on/after 2027-03-15 |
 
 Each tag: bump `versionCode`/`versionName`, changelog `<500` chars, signed APK,
 GitHub release, update `duo-android/dist/fdroid/com.openlingo.app.yml` commit
@@ -306,10 +313,10 @@ and versions, sync README/audio-budget numbers.
   `docs/fluency-roadmap.md`.
 - All 16 baseline audit findings (`docs/audit-2026-12-17.md`) fixed with their
   regression tests or explicitly deferred with a reason.
-- Latest release installed over the previous one on emulator; signed APK,
-  SHA-256 and size recorded; APK ≤ 145 MiB.
-- Full test suite, lint, content QA scripts green in CI.
-- F-Droid MR open (or merged) once the six-month requirement is met; recipe
-  and changelogs valid.
-- Final audit and review reports filed; README, store copy and docs consistent
-  with shipped content.
+- Latest release (`v1.15.1`, code 31) installed over the previous one on emulator; signed APK,
+  SHA-256 and size recorded (146,817,115 bytes, ~140.0 MiB); APK ≤ 145 MiB.
+- Full test suite (351 tests / 44 classes), lint (0 errors), Japanese and Spanish content QA green in CI;
+  Kokoro G2P stays a local pre-release check (documented deferral).
+- F-Droid MR open (or merged) once the six-month requirement is met; **deferred in Phase 5 by request/date** — recipe at 1.15.1 / code 31 and changelogs valid.
+- Final audit and review reports filed (`docs/audit-final-2026-12-18.md`); README, store copy and docs consistent
+  with shipped content. F16 `MainViewModel` split remains a documented known issue.
