@@ -26,7 +26,7 @@ internal object JapaneseExampleSentences {
             val audioFile = fields[5]
             val isTatoeba = sentenceId.all(Char::isDigit) && contributor != "\\N"
             val isOriginal = sentenceId == "original" && contributor == "OpenLingo"
-            require(level in setOf("N5", "N4", "N3") && (isTatoeba || isOriginal)) { "Bad Japanese example provenance: $line" }
+            require(level in setOf("N5", "N4", "N3", "N2") && (isTatoeba || isOriginal)) { "Bad Japanese example provenance: $line" }
             require(audioFile.matches(Regex("ja_example_[0-9]+\\.ogg"))) { "Bad Japanese example attribution/audio: $line" }
             require(examples.put(lemma, Example(sentence, audioFile)) == null) { "Duplicate Japanese example for $lemma" }
         }

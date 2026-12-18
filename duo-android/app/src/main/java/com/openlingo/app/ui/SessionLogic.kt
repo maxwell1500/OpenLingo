@@ -42,10 +42,11 @@ internal object SessionLogic {
             "A1" -> if (spanish) listOf(10, 11, 12, 13, 14, 15, 16, 17).map { it + offset } else emptyList()
             "A2" -> if (spanish) listOf(18, 19).map { it + offset } else emptyList()
             "B1" -> if (spanish) listOf(30, 31, 32, 33, 34, 35, 36, 37).map { it + offset } else emptyList()
-            "B2" -> if (spanish) listOf(50, 51, 54, 55).map { it + offset } else emptyList()
+            "B2" -> if (spanish) listOf(50, 51, 54, 55, 60, 61, 62, 63, 64, 65).map { it + offset } else emptyList()
             "N5" -> if (courseId == 2) listOf(20, 21, 22, 23, 24, 25, 26, 27) else emptyList()
             "N4" -> if (courseId == 2) listOf(28, 29, 40, 41, 42, 43, 44, 45, 46, 47) else emptyList()
-            "N3" -> if (courseId == 2) listOf(48, 49, 52, 53) else emptyList()
+            "N3" -> if (courseId == 2) listOf(48, 49, 52, 53, 56, 57) else emptyList()
+            "N2" -> if (courseId == 2) listOf(58) else emptyList()
             else -> emptyList()
         }
     }

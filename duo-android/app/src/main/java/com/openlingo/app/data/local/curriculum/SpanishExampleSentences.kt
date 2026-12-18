@@ -2963,6 +2963,7 @@ empinado|El camino a través del cañón parece empinado.
 
     fun forLemma(lemma: String): String? =
         BY_LEMMA[lemma] ?: SpanishB2ExtensionExampleSentences.forLemma(lemma)
+            ?: SpanishB2StretchExampleSentences.forLemma(lemma)
 
     fun audioSrcFor(lemma: String): String? =
         if (forLemma(lemma) != null) {
@@ -2971,5 +2972,5 @@ empinado|El camino a través del cañón parece empinado.
             null
         }
 
-    val size: Int get() = BY_LEMMA.size + SpanishB2ExtensionExampleSentences.size
+    val size: Int get() = BY_LEMMA.size + SpanishB2ExtensionExampleSentences.size + SpanishB2StretchExampleSentences.size
 }

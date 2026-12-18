@@ -181,7 +181,8 @@ def main() -> int:
     new_rows: dict[tuple[str, str], dict[str, str]] = {}
     total_bytes = 0
 
-    for idx, row in enumerate(rows, start=1):
+    try:
+      for idx, row in enumerate(rows, start=1):
         lang, voice, text, file = row["lang"], row["voice"], row["text"], row["file"]
         out_path = assets_dir / lang / file
         key = (lang, file)
@@ -209,10 +210,14 @@ def main() -> int:
 
         audio = synthesise(pipe, text, voice)
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory() as tmp:
-            wav_path = Path(tmp) / "clip.wav"
-            sf.write(str(wav_path), np.clip(audio, -1.0, 1.0), 24000, subtype="PCM_16")
-            encode_opus(wav_path, out_path, args.bitrate)
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                wav_path = Path(tmp) / "clip.wav"
+                sf.write(str(wav_path), np.clip(audio, -1.0, 1.0), 24000, subtype="PCM_16")
+                encode_opus(wav_path, out_path, args.bitrate)
+        except BaseException:
+            out_path.unlink(missing_ok=True)
+            raise
 
         digest = sha256(out_path)
         entry = {"lang": lang, "voice": voice, "text": text, "file": file, "sha256": digest}
@@ -221,6 +226,12 @@ def main() -> int:
         size = out_path.stat().st_size
         total_bytes += size
         print(f"[{idx}/{len(rows)}] {lang}/{file} {size} bytes  {text}")
+    except BaseException:
+        # Persist completed clips so a transient synthesis/encoder failure never orphans work.
+        for key, entry in new_rows.items():
+            manifest[key] = entry
+        write_manifest(manifest_path, manifest)
+        raise
 
     # Merge rows produced by this plan into the manifest, preserving other batches.
     for key, entry in new_rows.items():

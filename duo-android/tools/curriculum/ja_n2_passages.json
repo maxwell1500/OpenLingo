@@ -1,0 +1,72 @@
+[
+  {
+    "id": 34000001,
+    "unitId": 58,
+    "title": "都市の交通と暮らし",
+    "body": "都市の交通をどのように改善するかは、住民の暮らしに直接関わる重要な課題です。自動車の利用が増えると移動は便利になりますが、渋滞や大気の汚れ、騒音といった問題も深刻になります。そこで多くの都市では、電車やバスなどの公共交通を充実させるとともに、歩行者や自転車が安全に移動できる道を整備しています。さらに、駅の近くに住宅や店を集め、車を使わなくても生活できる街づくりを進めている例もあります。一方で、新しい路線を作るには多額の費用と時間がかかるため、住民の意見を丁寧に聞きながら計画を進める必要があります。便利さだけでなく、高齢者や子育て中の家族にとって使いやすいかどうかという視点も欠かせません。交通の仕組みを考えることは、未来の都市の姿を選ぶことにつながっているのです。",
+    "questions": [
+      [
+        "What problems grow when car use increases?",
+        [
+          "Traffic jams, air pollution and noise",
+          "Cheaper public transport",
+          "Fewer pedestrians and cyclists"
+        ],
+        0
+      ],
+      [
+        "Why must new train lines be planned carefully?",
+        [
+          "They cost a lot of money and time",
+          "They make buses disappear",
+          "They need no public discussion"
+        ],
+        0
+      ],
+      [
+        "What perspective does the passage say is essential?",
+        [
+          "Whether older people and families with children can use it easily",
+          "Whether drivers have newer cars",
+          "Whether streets are empty at night"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": 34000002,
+    "unitId": 58,
+    "title": "異文化コミュニケーション",
+    "body": "異なる文化を持つ人々が一緒に働く場面では、言葉の意味だけでなく、相手の習慣や考え方を理解しようとする姿勢が大切です。たとえば、会議で意見をはっきり述べることを重視する文化もあれば、相手に遠慮して間接的に伝えることを好む文化もあります。自分の常識だけで相手を判断すると、誤解が生まれやすくなります。コミュニケーションを円滑にするには、分からないことを素直に質問し、相手の説明を最後まで聞くことが役立ちます。また、決めた内容は口頭だけで済ませず、文書に残して確認し合うと、後で認識の違いが起きたときにも役に立ちます。失敗を責めるのではなく、どうすれば次にうまく伝えられるかを話し合える職場では、外国人も含めたチーム全体の力が高まっていくでしょう。",
+    "questions": [
+      [
+        "What is important when working with people from other cultures?",
+        [
+          "Trying to understand the other person's habits and views",
+          "Judging them by your own common sense",
+          "Avoiding direct questions"
+        ],
+        0
+      ],
+      [
+        "How can teams reduce differences in understanding?",
+        [
+          "Confirming decisions in writing",
+          "Relying only on speech",
+          "Blaming mistakes on foreigners"
+        ],
+        0
+      ],
+      [
+        "What happens in a workplace that discusses how to communicate better?",
+        [
+          "The whole team becomes stronger",
+          "Foreign workers leave the team",
+          "Mistakes are always punished"
+        ],
+        0
+      ]
+    ]
+  }
+]

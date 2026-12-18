@@ -42,7 +42,9 @@ import com.openlingo.app.data.local.curriculum.B1CurriculumData
 import com.openlingo.app.data.local.curriculum.BaseCurriculumData
 import com.openlingo.app.data.local.curriculum.ExpandedCurriculumData
 import com.openlingo.app.data.local.curriculum.JapaneseExampleSentences
+import com.openlingo.app.data.local.curriculum.JapaneseN2VocabData
 import com.openlingo.app.data.local.curriculum.JapaneseN3ExtensionVocabData
+import com.openlingo.app.data.local.curriculum.JapaneseN3GrowthVocabData
 import com.openlingo.app.data.local.curriculum.JapaneseN3VocabData
 import com.openlingo.app.data.local.curriculum.JapaneseN4CurriculumData
 import com.openlingo.app.data.local.curriculum.JapaneseN4ReadingData
@@ -57,6 +59,7 @@ import com.openlingo.app.data.local.curriculum.SpanishB1GrammarData
 import com.openlingo.app.data.local.curriculum.SpanishB1ReadingData
 import com.openlingo.app.data.local.curriculum.SpanishB1VocabData
 import com.openlingo.app.data.local.curriculum.SpanishB2ExtensionVocabData
+import com.openlingo.app.data.local.curriculum.SpanishB2StretchVocabData
 import com.openlingo.app.data.local.curriculum.SpanishB2VocabData
 import com.openlingo.app.data.local.curriculum.SpanishReadingA1A2Data
 import com.openlingo.app.data.local.curriculum.SpanishReadingA1A2MoreData
@@ -656,11 +659,12 @@ class LocalProgressRepository(
             JapaneseN4CurriculumData.japaneseN4ExtensionUnits +
             SpanishB2VocabData.spanishB2Units +
             SpanishB2ExtensionVocabData.spanishB2ExtensionUnits +
+            SpanishB2StretchVocabData.spanishB2StretchUnits +
             LatinAmericanSpanishData.payloads
         for (payload in unitPayloads) {
             insertUnitPayload(payload)
         }
-        for (payload in JapaneseN3VocabData.japaneseN3Units + JapaneseN3ExtensionVocabData.japaneseN3ExtensionUnits) {
+        for (payload in JapaneseN3VocabData.japaneseN3Units + JapaneseN3ExtensionVocabData.japaneseN3ExtensionUnits + JapaneseN3GrowthVocabData.japaneseN3GrowthUnits + JapaneseN2VocabData.japaneseN2Units) {
             insertUnitPayload(JapaneseExampleSentences.attach(payload, japaneseExamples))
         }
         val japaneseLessonPayloads: List<ReadingUnitPayload> =

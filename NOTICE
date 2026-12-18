@@ -126,9 +126,9 @@ grapheme-to-phoneme front-ends and the verification passes are recorded in
 
 The Spanish and Japanese curriculum shipped in the application is original
 content written for this project, except for the Tatoeba example sentences,
-the 400 Spanish B2 extension glosses adapted from the Kaikki Spanish Wiktionary
-extract, and Japanese N3 glosses from JMdict / the Open Anki JLPT deck sources
-described below. No Common Voice material or recorded human audio is bundled.
+the Spanish B2 glosses (400-word extension plus 1,130-word stretch) adapted
+from the Kaikki Spanish Wiktionary extract, and Japanese N3/N2 glosses from
+JMdict / the Open Anki JLPT deck sources described below. No Common Voice material or recorded human audio is bundled.
 [`docs/content-sourcing.md`](docs/content-sourcing.md) describes the wider
 research/design pipeline; only the documented slices below were adopted.
 
@@ -136,13 +136,15 @@ Example sentences (Tatoeba)
 --------------------------
 
 The Spanish vocabulary example sentences in `docs/curriculum-scope/spanish-examples.tsv`
-include 3,345 sentences from Tatoeba (https://tatoeba.org), licensed under
+include 4,475 sentences from Tatoeba (https://tatoeba.org), licensed under
 Creative Commons Attribution 2.0 France (CC BY 2.0 FR). The Japanese vocabulary
 example sentences in `docs/curriculum-scope/japanese-examples.tsv` (bundled at
 `duo-android/app/src/main/assets/curriculum/japanese-examples.tsv` and read aloud by
-generated Kokoro-82M clips) include 2,733 sentences from Tatoeba under the same
-licence, plus 79 original OpenLingo-authored sentences (sentence id `original`,
+generated Kokoro-82M clips) include 3,215 sentences from Tatoeba under the same
+licence, plus 85 original OpenLingo-authored sentences (sentence id `original`,
 contributor `OpenLingo`; see `docs/curriculum-scope/japanese-original-examples.tsv`).
+Identical Japanese sentences share one bundled clip (3,300 examples map to 2,607
+`ja_example_*.ogg` clips).
 Each Tatoeba row in both files records the Tatoeba sentence id and contributor
 username; the eight remaining Spanish sentences are original to OpenLingo.
 Tatoeba attribution and licence: https://tatoeba.org/eng/terms_of_use
@@ -150,10 +152,13 @@ Tatoeba attribution and licence: https://tatoeba.org/eng/terms_of_use
 Spanish B2 vocabulary glosses
 -----------------------------
 
-The 400 additional Spanish B2 extension glosses in `docs/curriculum-scope/es-b2.tsv`
-were selected and lightly shortened from the Spanish machine-readable Wiktionary
-extract published by Kaikki.org (snapshot extracted 2026-10-30 from the
-2026-10-01 English Wiktionary dump using Wiktextract):
+The 1,530 additional Spanish B2 glosses in `docs/curriculum-scope/es-b2.tsv` (the
+400-word extension plus the 1,130-word stretch slice in units 60–65) were selected
+and lightly shortened from the Spanish machine-readable Wiktionary extract
+published by Kaikki.org (snapshot extracted 2026-10-30 from the 2026-10-01
+English Wiktionary dump using Wiktextract). Two regional-only items (`computador`,
+`frutilla`) were later replaced by `tesis` and `campeonato` with fresh Tatoeba
+examples:
 
     https://kaikki.org/dictionary/Spanish/index.html
     https://kaikki.org/dictionary/rawdata.html
@@ -174,8 +179,10 @@ Group (EDRDG), under the EDRDG dictionary licence (CC BY-SA compatible):
     https://www.edrdg.org/
     https://www.edrdg.org/licence.html
 
-The additional 500-word N3 slice was selected and adapted from `src/n3.csv` in
-Open Anki JLPT Decks by Jamie Sinclair:
+The additional 500-word N3 slice and the 388-word N3 growth slice (units 56–57)
+were selected and adapted from `src/n3.csv`; the 100-word N2 foundation (unit 58)
+was selected and adapted from `src/n2.csv` in Open Anki JLPT Decks by Jamie
+Sinclair:
 
     https://github.com/jamsinclair/open-anki-jlpt-decks
 

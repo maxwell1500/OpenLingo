@@ -226,13 +226,14 @@ private fun courseLevel(courseId: Int, unitId: Int): String? = when (courseId) {
         in 10..17 -> "A1"
         in 18..19 -> "A2"
         in 30..37 -> "B1"
-        in 50..51, in 54..55 -> "B2"
+        in 50..51, in 54..55, in 60..65 -> "B2"
         else -> null
     }
     2 -> when (unitId) {
         in 20..27 -> "N5"
         in 28..29, in 40..47 -> "N4"
-        in 48..49, in 52..53 -> "N3"
+        in 48..49, in 52..53, in 56..57 -> "N3"
+        58 -> "N2"
         else -> null
     }
     3 -> courseLevel(1, unitId - 1000)

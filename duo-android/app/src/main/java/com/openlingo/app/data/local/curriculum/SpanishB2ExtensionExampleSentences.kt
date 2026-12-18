@@ -90,7 +90,7 @@ meta|Ella fue a Italia con la meta de estudiar literatura.
 disculpa|Me gustaría decir unas cuantas palabras en modo de disculpa.
 conversación|La conversación plomiza del pedante de Donato me estaba amodorrando.
 cansar|Uno de estos días me vas a cansar y no respondo.
-computador|¿Estás pensando seriamente en comprar un computador de esa tienda?
+tesis|La defensa de la tesis tuvo lugar por la mañana.
 inteligencia|La inteligencia artificial no puede vencer a la estupidez natural.
 despedir|Pensaba que tengo el derecho de despedir a quien quiero.
 altura|Ella tiene más o menos la misma altura que tú.

@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 REPO = ROOT.parent
 SCOPE = REPO / "docs/curriculum-scope"
-SCOPE_FILES = (("N5", "ja-n5.tsv"), ("N4", "ja-n4.tsv"), ("N3", "ja-n3.tsv"))
+SCOPE_FILES = (("N5", "ja-n5.tsv"), ("N4", "ja-n4.tsv"), ("N3", "ja-n3.tsv"), ("N2", "ja-n2.tsv"))
 ALIASES = SCOPE / "ja-kanji-aliases.tsv"
 ORIGINAL = SCOPE / "japanese-original-examples.tsv"
 CURRICULUM = ROOT / "app/src/main/java/com/openlingo/app/data/local/curriculum"
@@ -347,8 +347,23 @@ def main() -> int:
         authored += 1
     remaining = [lemma for lemma in remaining if lemma not in originals]
     selected.sort(key=lambda row: scope_index[row["lemma"]])
+    # Identical sentences share one bundled clip so APK size does not grow with repeated audio.
+    canonical_by_sentence: dict[str, str] = {}
+    for row in selected:
+        first = canonical_by_sentence.get(row["sentence"])
+        if first is None:
+            canonical_by_sentence[row["sentence"]] = row["audio_file"]
+        else:
+            row["audio_file"] = first
+    plan_rows = []
+    seen_files: set[str] = set()
+    for row in selected:
+        if row["audio_file"] in seen_files:
+            continue
+        seen_files.add(row["audio_file"])
+        plan_rows.append(["ja", "jf_alpha", row["sentence"], row["audio_file"]])
     write_tsv(args.output, HEADER, [[row[key] for key in HEADER] for row in selected], args.force)
-    write_tsv(args.plan, PLAN_HEADER, [["ja", "jf_alpha", row["sentence"], row["audio_file"]] for row in selected], args.force)
+    write_tsv(args.plan, PLAN_HEADER, plan_rows, args.force)
     print(f"Selected {len(selected):,}/{len(words):,} examples ({len(remaining):,} unmatched; {len(filled):,} alias-matched; {authored:,} original)")
     print(f"Scope file: {args.output}\nAudio plan: {args.plan}")
     if remaining:

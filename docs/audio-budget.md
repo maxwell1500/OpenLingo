@@ -1,30 +1,32 @@
 # Bundled audio budget and distribution decision
 
-Status: **v1.13.1 (versionCode 28)**; signed APK `OpenLingo-1.13.1.apk` is 123,666,074 bytes (~117.9 MiB), SHA-256 `1591bb95f288738d20c54e58fcf45b6e67113f0d5f5908ff9ca83087cad9ac2d`.
+Status: **v1.14.0 (versionCode 29)**; signed APK `OpenLingo-1.14.0.apk` is 146,800,759 bytes (~140.0 MiB), SHA-256 `3ea150993b193384679594711b6b49df09e9b141837222b899fed7af6ac7278a`.
 
 ## Current bundle
 
 | Metric | Value |
 |---|---:|
-| Audio clips on disk | 16,678 |
-| Audio asset bytes | 118,061,544 (~112.6 MiB) |
-| Clip directories | `es` 7,316 · `es_mx` 3,445 · `ja` 5,625 |
-| Manifest rows (`tools/audio/audio_manifest.tsv`) | 16,283 |
-| Japanese example clips (`ja_example_*.ogg`) | 2,812 (24 kbps Opus) |
+| Audio clips on disk | 20,420 |
+| Audio asset bytes | 140,341,292 (~133.8 MiB) |
+| Clip directories | `es` 9,608 · `es_mx` 4,582 · `ja` 6,230 |
+| Manifest rows (`tools/audio/audio_manifest.tsv`) | 20,025 |
+| Japanese example clips (`ja_example_*.ogg`) | 2,607 clips (24 kbps Opus) for 3,300 example sentences |
 | Manifest hashes | SHA-256 per clip; checked by `CurriculumAudioTest` |
-| Signed release APK | 123,666,074 bytes (~117.9 MiB) |
+| Signed release APK | 146,800,759 bytes (~140.0 MiB), certificate `CN=OpenLingo, O=OpenLingo FOSS` |
 
-Core speech is pre-rendered Kokoro-82M audio encoded as mono Opus (32 kbps for
-vocabulary/passages, 24 kbps for example sentences). The app has no `INTERNET`
-permission, so optional on-demand downloading is impossible without changing
-the privacy contract; device TTS is only a fallback for clips that are absent.
+Core speech is pre-rendered Kokoro-82M audio encoded as 24 kbps mono Opus for
+every clip family (vocabulary, passages, examples, dialogues). The app has no
+`INTERNET` permission, so optional on-demand downloading is impossible without
+changing the privacy contract; device TTS is only a fallback for clips that are
+absent.
 
 ## Decision
 
-Accept the offline bundle at roughly 113 MiB of audio for v1.13.1. The release
-APK remains a single signed APK with bundled assets. Do not add a network
-download path. If the APK grows beyond about 150 MB, reduce encode bitrate or
-tier optional/extra content rather than silently dropping required coverage.
+Accept the offline bundle at roughly 134 MiB of audio for v1.14.0; APK 140.0 MiB
+is under the 145 MiB Phase 3 gate and the ~150 MB soft cap. The release APK
+remains a single signed APK with bundled assets. Do not add a network download
+path. If the APK grows beyond about 150 MB, reduce encode bitrate or tier
+optional/extra content rather than silently dropping required coverage.
 Unchanged Mexican example items reuse the Castilian example clip; changed
 Mexican examples use device `es-MX` TTS, and unreferenced Mexican example clips
 were pruned (the mirror no longer points at missing files).
@@ -72,5 +74,34 @@ rows were refreshed, and `tools/audio/generate_audio.py` now defaults to
 `CurriculumAudioTest` passes on the refreshed manifest. Duplicate-text dedupe
 (472 groups, ~5.9 MiB) was **not** executed; it needs reference aliasing in the
 curriculum/audio plans and can be revisited if size becomes tight. After the
-Phase 3 Japanese example fill (+292 clips): 16,678 clips / 118,061,544 bytes,
-manifest 16,283 rows.
+v1.13 Japanese example fill (+292 clips; pre-Phase-3 snapshot): 16,678 clips /
+118,061,544 bytes, manifest 16,283 rows; see the Phase 3 section below for the
+v1.14.0 totals.
+
+## Phase 3 content audio (2026-12-17)
+
+Phase 3 added 4,435 new clips (new vocabulary, example, passage and
+dialogue clips) while keeping 24 kbps mono Opus:
+
+- Spanish B2 stretch (units 60–65): 1,130 Castilian + 1,129 Mexican word clips
+  (one unchanged Mexican clip was already bundled), 1,130 example clips, 8
+  Castilian + 8 Mexican passage clips.
+- Japanese N3 growth (units 56–57): 388 word clips + 4 passage clips; Japanese N2
+  (unit 58): 100 word clips + 2 passage clips; 488 new Japanese example rows.
+- 8 new dialogues (48 lines).
+
+Two B2 words that violated the Castilian dialect standard were replaced with
+`tesis` (was `computador`) and `campeonato` (was `frutilla`), regenerating six
+clips; no net clip count change.
+
+**Deduplication:** identical Japanese example sentences now share the first
+row's `ja_example_*.ogg` clip. 693 duplicate clips were deleted and removed from
+the manifest, saving ~6.8 MiB; 3,300 examples map to 2,607 distinct clips.
+`gen_japanese_examples.py` performs the same canonicalisation and the Japanese
+QA accepts shared clips only when the sentence text matches exactly. Spanish
+example duplicates (~1.4 MiB) remain a future optional dedupe.
+
+Final bundle: **20,420 clips / 140,341,292 bytes (~133.8 MiB)**, manifest
+**20,025** rows; release APK **146,800,759 bytes (~140.0 MiB)**. `check_spanish_content.py`
+runs on 102 passages with 0 LanguageTool/dialect issues; `check_japanese_content.py`
+passes; full unit suite 343 tests / 43 classes.

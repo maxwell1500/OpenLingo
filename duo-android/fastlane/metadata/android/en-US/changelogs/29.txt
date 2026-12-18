@@ -1,0 +1,4 @@
+- Spanish B2 stretch: +1,130 lemmas (4,503 / 4,500 cumulative), 6 units and 8 graded passages (18 / 18), mirrored to Latin American Spanish.
+- Japanese N3 reaches 3,200 / 3,200 lemmas and 16 passages; new N2 foundation reaches 3,300 / 3,300 lemmas and 2 passages; examples now cover all 3,300 words.
+- 8 new dialogue practices (B1/B2, N4/N3/N2).
+- Identical Japanese example sentences share one clip to keep the APK under budget; no permission changes and still no INTERNET permission.

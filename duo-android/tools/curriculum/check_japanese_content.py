@@ -65,10 +65,12 @@ def check_scope() -> list[str]:
     n5_kanji = read_kanji("ja-n5-kanji.txt")
     n4_kanji = read_kanji("ja-n4-kanji.txt")
     n3_kanji = read_kanji("ja-n3-kanji.txt")
+    n2_kanji = read_kanji("ja-n2-kanji.txt")
     for name, rows, target, kanji, kanji_name in [
         ("ja-n5.tsv", read_scope("ja-n5.tsv"), 800, n5_kanji, "N5"),
         ("ja-n4.tsv", read_scope("ja-n4.tsv"), 1600, n4_kanji, "N4"),
-        ("ja-n3.tsv", read_scope("ja-n3.tsv"), 2800, n3_kanji, "N3"),
+        ("ja-n3.tsv", read_scope("ja-n3.tsv"), 3200, n3_kanji, "N3"),
+        ("ja-n2.tsv", read_scope("ja-n2.tsv"), 3300, n2_kanji, "N2"),
     ]:
         lemmas = [r[0] for r in rows]
         if len(rows) < target:
@@ -96,10 +98,13 @@ def check_scope() -> list[str]:
     n5 = {r[0] for r in read_scope("ja-n5.tsv")}
     n4 = {r[0] for r in read_scope("ja-n4.tsv")}
     n3 = {r[0] for r in read_scope("ja-n3.tsv")}
+    n2 = {r[0] for r in read_scope("ja-n2.tsv")}
     if not n5 <= n4:
         failures.append("ja-n4.tsv is not cumulative over ja-n5.tsv")
     if not n4 <= n3:
         failures.append("ja-n3.tsv is not cumulative over ja-n4.tsv")
+    if not n3 <= n2:
+        failures.append("ja-n2.tsv is not cumulative over ja-n3.tsv")
     return failures
 
 
@@ -147,14 +152,16 @@ def check_examples() -> list[str]:
         rows = list(csv.DictReader(stream, delimiter="\t"))
     with plan_path.open(encoding="utf-8", newline="") as stream:
         plan = list(csv.DictReader(stream, delimiter="\t"))
-    if len(rows) != len(plan):
-        failures.append(f"Japanese examples: plan has {len(plan)} clips for {len(rows)} examples")
+    if len(plan) != len({row.get("audio_file", "") for row in rows}):
+        failures.append(f"Japanese examples: plan has {len(plan)} clips for {len({row.get('audio_file', '') for row in rows})} distinct example clips")
+    plan_by_file = {clip.get("file", ""): clip for clip in plan}
     scopes = {"N5": set(r[0] for r in read_scope("ja-n5.tsv")),
               "N4": set(r[0] for r in read_scope("ja-n4.tsv")),
-              "N3": set(r[0] for r in read_scope("ja-n3.tsv"))}
-    counts = {"N5": 0, "N4": 0, "N3": 0}
+              "N3": set(r[0] for r in read_scope("ja-n3.tsv")),
+              "N2": set(r[0] for r in read_scope("ja-n2.tsv"))}
+    counts = {"N5": 0, "N4": 0, "N3": 0, "N2": 0}
     seen_lemmas: set[str] = set()
-    seen_files: set[str] = set()
+    seen_files: dict[str, str] = {}
     for i, row in enumerate(rows):
         level, lemma = row.get("level", ""), row.get("lemma", "")
         sentence, sid, contributor, filename = (row.get(k, "") for k in ("sentence", "sentence_id", "contributor", "audio_file"))
@@ -170,14 +177,18 @@ def check_examples() -> list[str]:
             failures.append(f"Japanese example {lemma}: missing Tatoeba or OpenLingo attribution")
         if not 8 <= len(sentence) <= 48 or not JP_RE.search(sentence) or "\t" in sentence:
             failures.append(f"Japanese example {lemma}: invalid Japanese sentence shape")
-        if not re.fullmatch(r"ja_example_\d+\.ogg", filename) or filename in seen_files:
-            failures.append(f"Japanese example {lemma}: invalid or duplicate audio file {filename!r}")
-        seen_files.add(filename)
-        if i < len(plan):
-            clip = plan[i]
-            if (clip.get("lang"), clip.get("voice"), clip.get("text"), clip.get("file")) != ("ja", "jf_alpha", sentence, filename):
-                failures.append(f"Japanese example {lemma}: audio plan row does not match the attributed source")
-    for level, floor in (("N5", 700), ("N4", 900), ("N3", 330)):
+        if not re.fullmatch(r"ja_example_\d+\.ogg", filename):
+            failures.append(f"Japanese example {lemma}: invalid audio file {filename!r}")
+        prior_sentence = seen_files.get(filename)
+        if prior_sentence is not None and prior_sentence != sentence:
+            failures.append(f"Japanese example {lemma}: audio file {filename} is shared by different sentences")
+        seen_files[filename] = sentence
+        clip = plan_by_file.get(filename)
+        if clip is None or (clip.get("lang"), clip.get("voice"), clip.get("text"), clip.get("file")) != ("ja", "jf_alpha", sentence, filename):
+            failures.append(f"Japanese example {lemma}: audio plan row does not match the attributed source")
+    if set(plan_by_file) != set(seen_files):
+        failures.append(f"Japanese examples: audio plan files do not match referenced clips ({len(plan_by_file)} vs {len(seen_files)})")
+    for level, floor in (("N5", 700), ("N4", 900), ("N3", 600), ("N2", 100)):
         if counts[level] < floor:
             failures.append(f"Japanese examples: {level} has {counts[level]} examples, below coverage floor {floor}")
     return failures
@@ -193,13 +204,14 @@ def main() -> int:
         "ja_n4_passages.json", 25, 120, 300,
         {28, 29, 40, 41, 42, 43, 44, 45, 46, 47},
     )
-    failures += check_passages("ja_n3_passages.json", 12, 150, 250, {48, 49, 52, 53})
+    failures += check_passages("ja_n3_passages.json", 16, 150, 250, {48, 49, 52, 53, 56, 57})
+    failures += check_passages("ja_n2_passages.json", 2, 250, 450, {58})
     if failures:
         print(f"FAILED: {len(failures)} issue(s)")
         for f in failures:
             print(" -", f)
         return 1
-    print("Japanese QA passed: N5/N4/N3 scope, readings, kanji, examples and passages clean.")
+    print("Japanese QA passed: N5/N4/N3/N2 scope, readings, kanji, examples and passages clean.")
     return 0
 
 

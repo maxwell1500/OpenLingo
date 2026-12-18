@@ -418,5 +418,145 @@
         0
       ]
     ]
+  },
+  {
+    "id": 33000005,
+    "unitId": 56,
+    "title": "日本語の勉強",
+    "body": "日本語を勉強している留学生の中には、毎日新しい単語を覚えるよりも、好きな本や記事を読むことを大切にしている人が多いそうです。知らない言葉が出てきても、すぐに辞書を引かず、前後の文から意味を想像してみると記憶に残りやすくなります。また、覚えた表現を友達との会話で使うと、間違いを直してもらえるだけでなく、自分の言葉で伝える自信にもつながります。先生は、間違いを恐れずに話し続けることが上達への近道だと話しています。",
+    "questions": [
+      [
+        "What do some students value more than memorising new words every day?",
+        [
+          "Reading books and articles they like",
+          "Using a dictionary for every word",
+          "Avoiding conversation with friends"
+        ],
+        0
+      ],
+      [
+        "What helps a new word stay in memory?",
+        [
+          "Guessing its meaning from the context",
+          "Looking it up immediately",
+          "Skipping the sentence around it"
+        ],
+        0
+      ],
+      [
+        "What does the teacher say is a shortcut to improvement?",
+        [
+          "Continuing to speak without fearing mistakes",
+          "Staying silent until perfect",
+          "Memorising only grammar rules"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": 33000006,
+    "unitId": 56,
+    "title": "地域の祭り",
+    "body": "地域の祭りは、古い伝統を次の世代に伝える大切な機会です。祭りの準備は数か月前から始まり、大人も子どもも一緒に飾りを作ったり、食べ物を用意したりします。最近では、外国から来た住民もボランティアとして参加し、自分の国の料理を屋台で売ることも増えました。祭りの当日は、道が人でいっぱいになりますが、ゴミを減らすためにマイボトルを持ってくる人も増えています。こうした交流を通して、住民同士のつながりが強くなっていくのです。",
+    "questions": [
+      [
+        "What is an important role of local festivals?",
+        [
+          "Passing old traditions to the next generation",
+          "Replacing neighbourhood shops",
+          "Making roads quieter"
+        ],
+        0
+      ],
+      [
+        "How do some foreign residents take part?",
+        [
+          "They volunteer and sell food from their countries",
+          "They stay away from the festival",
+          "They repair the streets"
+        ],
+        0
+      ],
+      [
+        "Why do more people bring their own bottles?",
+        [
+          "To reduce waste at the festival",
+          "To carry more souvenirs",
+          "To avoid drinking water"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": 33000007,
+    "unitId": 57,
+    "title": "仕事と休み",
+    "body": "働きすぎると、集中力が落ちるだけでなく、体調を崩しやすくなります。最近の調査によると、短い休憩を意識的に取る人のほうが、長時間続けて作業する人よりも間違いが少ないという結果が出ました。会社によっては、昼休みに散歩をする時間を設けたり、週に一度早く帰る日を決めたりしています。また、仕事の内容を同僚と相談して優先順位を決めることも、無理な負担を減らす方法の一つです。休むことは怠けることではなく、よい仕事を続けるための準備だと考えられています。",
+    "questions": [
+      [
+        "What happens when people work too much?",
+        [
+          "They lose concentration and may become ill",
+          "They become faster at everything",
+          "They never make mistakes"
+        ],
+        0
+      ],
+      [
+        "What did the recent survey find?",
+        [
+          "People who take short breaks make fewer mistakes",
+          "Long working hours improve accuracy",
+          "Breaks should be avoided"
+        ],
+        0
+      ],
+      [
+        "How do some companies reduce stress?",
+        [
+          "Walking time at lunch or one early-leave day a week",
+          "Longer meetings every evening",
+          "Fewer holidays"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": 33000008,
+    "unitId": 57,
+    "title": "本を選ぶ楽しさ",
+    "body": "書店に入ると、たくさんの本の中から何を読むか迷ってしまいます。そんなときは、表紙や題名だけで決めず、最初の数ページを読んでみるとよいでしょう。文章の調子が自分に合うかどうかは、短い部分でも意外に分かります。友達にすすめられた本を読むのも楽しいですが、時には普段選ばない分野に挑戦すると、新しい考え方に出会えます。読んだ感想をノートに少し書いておくと、後で内容を思い出しやすくなり、次の本を選ぶときの参考にもなります。",
+    "questions": [
+      [
+        "What does the passage suggest doing in a bookshop?",
+        [
+          "Reading the first few pages before choosing",
+          "Choosing only by the cover",
+          "Buying the longest book"
+        ],
+        0
+      ],
+      [
+        "What is an advantage of trying an unfamiliar field?",
+        [
+          "Meeting new ways of thinking",
+          "Finishing books faster",
+          "Avoiding recommendations"
+        ],
+        0
+      ],
+      [
+        "Why write down impressions after reading?",
+        [
+          "To remember the content and choose the next book better",
+          "To avoid reading again",
+          "To sell the notes later"
+        ],
+        0
+      ]
+    ]
   }
 ]

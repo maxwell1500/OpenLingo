@@ -6,9 +6,12 @@ import com.openlingo.app.data.local.entities.ChallengeEntity
 import com.openlingo.app.data.local.entities.ChallengeOptionEntity
 import com.openlingo.app.data.local.entities.CourseEntity
 import com.openlingo.app.data.local.entities.LessonEntity
+import com.openlingo.app.data.local.curriculum.JapaneseN2VocabData
 import com.openlingo.app.data.local.curriculum.JapaneseN3ExtensionVocabData
+import com.openlingo.app.data.local.curriculum.JapaneseN3GrowthVocabData
 import com.openlingo.app.data.local.curriculum.JapaneseN3VocabData
 import com.openlingo.app.data.local.curriculum.SpanishB2ExtensionVocabData
+import com.openlingo.app.data.local.curriculum.SpanishB2StretchVocabData
 import com.openlingo.app.data.local.curriculum.SpanishB2VocabData
 import com.openlingo.app.data.local.entities.UnitEntity
 import com.openlingo.app.data.local.models.ChallengeType
@@ -450,13 +453,14 @@ class PlacementFlowTest {
 
     @Test
     fun `checkpoint band unit map covers extension units`() {
-        val b2 = (SpanishB2VocabData.spanishB2Units + SpanishB2ExtensionVocabData.spanishB2ExtensionUnits)
+        val b2 = (SpanishB2VocabData.spanishB2Units + SpanishB2ExtensionVocabData.spanishB2ExtensionUnits + SpanishB2StretchVocabData.spanishB2StretchUnits)
             .map { it.unit.id }.toSet()
         assertEquals(b2, SessionLogic.getUnitIdsForLevel(1, "B2").toSet())
         assertEquals(b2.map { it + 1000 }.toSet(), SessionLogic.getUnitIdsForLevel(3, "B2").toSet())
-        val n3 = (JapaneseN3VocabData.japaneseN3Units + JapaneseN3ExtensionVocabData.japaneseN3ExtensionUnits)
+        val n3 = (JapaneseN3VocabData.japaneseN3Units + JapaneseN3ExtensionVocabData.japaneseN3ExtensionUnits + JapaneseN3GrowthVocabData.japaneseN3GrowthUnits)
             .map { it.unit.id }.toSet()
         assertEquals(n3, SessionLogic.getUnitIdsForLevel(2, "N3").toSet())
+        assertEquals(JapaneseN2VocabData.japaneseN2Units.map { it.unit.id }.toSet(), SessionLogic.getUnitIdsForLevel(2, "N2").toSet())
     }
 
     @Test

@@ -77,6 +77,35 @@ def parse_passages():
                 qs.append((unescape(qm.group(1)), unescape(qm.group(2)), opts))
             level = default_level if default_level else ("A1" if unit <= 17 else "A2")
             out.append(dict(level=level, file=fname, pid=pid, title=title, body=body, questions=qs))
+
+    # B2 graded reading: original + extension + stretch batches, questions are STORY challenges.
+    for fname in ["SpanishB2VocabData.kt", "SpanishB2ExtensionVocabData.kt", "SpanishB2StretchVocabData.kt"]:
+        text = (CURRICULUM / fname).read_text(encoding="utf-8")
+        by_pid = {}
+        for m in re.finditer(
+            r'challenge\(id = \d+, lessonId = \d+, type = ChallengeType\.STORY, question = "((?:[^"\\]|\\.)*)",[^\n]*passageId = (\d+)\) \{(.*?)\n            \}',
+            text,
+            re.S,
+        ):
+            prompt = unescape(m.group(1))
+            pid = int(m.group(2))
+            opts = []
+            correct_index = 0
+            for om in re.finditer(r'option\(id = \d+, text = "((?:[^"\\]|\\.)*)", correct = (true|false)', m.group(3)):
+                if om.group(2) == "true":
+                    correct_index = len(opts)
+                opts.append(unescape(om.group(1)))
+            by_pid.setdefault(pid, []).append((prompt, opts, correct_index))
+        for m in re.finditer(
+            r'passage\(id = (\d+), title = "((?:[^"\\]|\\.)*)", body = "((?:[^"\\]|\\.)*)"',
+            text,
+        ):
+            pid = int(m.group(1))
+            qs = []
+            for prompt, opts, correct_index in by_pid.get(pid, []):
+                if opts and 0 <= correct_index < len(opts):
+                    qs.append((prompt, opts[correct_index], [o for i, o in enumerate(opts) if i != correct_index]))
+            out.append(dict(level="B2", file=fname, pid=pid, title=unescape(m.group(2)), body=unescape(m.group(3)), questions=qs))
     return out
 
 
@@ -105,7 +134,7 @@ def parse_b1_grammar():
 
 def load_scope():
     scope = {}
-    for level, name in [("A1", "es-a1.tsv"), ("A2", "es-a2.tsv"), ("B1", "es-b1.tsv")]:
+    for level, name in [("A1", "es-a1.tsv"), ("A2", "es-a2.tsv"), ("B1", "es-b1.tsv"), ("B2", "es-b2.tsv")]:
         rows = []
         with open(SCOPE / name, encoding="utf-8") as f:
             next(f)
@@ -156,6 +185,8 @@ VOSEO_RE = re.compile(r"\b(vos|tenés|podés|querés|sabés|hacés|decís|venís
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     import language_tool_python
     import spacy
     from sentence_transformers import SentenceTransformer
@@ -172,6 +203,7 @@ def main():
         "A1": scope["A1"],
         "A2": scope["A2"],
         "B1": scope["B1"],
+        "B2": scope["B2"],
     }
     folded = {lvl: {fold(w) for w in words} for lvl, words in cumulative.items()}
 
@@ -182,7 +214,12 @@ def main():
     #  MONOSILABOS: "rió" (preterite of reír) is two syllables and takes the accent.
     #  PORQUE: causal "porque" is correct here; the rule misreads the clause.
     #  AGREEMENT_POSTPONED_ADJ: "llegamos cansados" agrees with the plural subject.
-    ignored_rules = {"LAS_NUMBER_MALE", "MONOSILABOS", "PORQUE", "AGREEMENT_POSTPONED_ADJ"}
+    #  CAPITALIZATION_AFTER_QUESTION_MARK: quoted question mid-sentence (preguntar «¿...?» puede).
+    #  COMMA_MARCADOR_DISCURSIVO: "En los últimos años ha crecido" is a time phrase, not a discourse marker.
+    ignored_rules = {
+        "LAS_NUMBER_MALE", "MONOSILABOS", "PORQUE", "AGREEMENT_POSTPONED_ADJ",
+        "CAPITALIZATION_AFTER_QUESTION_MARK", "COMMA_MARCADOR_DISCURSIVO",
+    }
     lt_total = 0
     lt_ignored = 0
     for p in passages:
@@ -224,6 +261,9 @@ def main():
     dialect_hits = []
     for p in passages:
         for m in DIALECT_RE.finditer(p["body"]):
+            # "efecto colectivo" is standard Castilian (adjective), not the Latin American bus noun.
+            if m.group(0).lower() == "colectivo" and "efecto colectivo" in p["body"].lower():
+                continue
             dialect_hits.append(f"passage {p['pid']} {p['title']}: '{m.group(0)}' -> {DIALECT_MARKERS[m.group(0).lower()]}")
         for m in VOSEO_RE.finditer(p["body"]):
             dialect_hits.append(f"passage {p['pid']} {p['title']}: voseo '{m.group(0)}'")
@@ -233,7 +273,7 @@ def main():
             dialect_hits.append(f"B1 grammar[{idx}]: '{m.group(0)}' -> {DIALECT_MARKERS[m.group(0).lower()]}")
         for m in VOSEO_RE.finditer(blob):
             dialect_hits.append(f"B1 grammar[{idx}]: voseo '{m.group(0)}'")
-    for lvl, name in [("A1", "es-a1.tsv"), ("A2", "es-a2.tsv"), ("B1", "es-b1.tsv")]:
+    for lvl, name in [("A1", "es-a1.tsv"), ("A2", "es-a2.tsv"), ("B1", "es-b1.tsv"), ("B2", "es-b2.tsv")]:
         with open(SCOPE / name, encoding="utf-8") as f:
             next(f)
             for line in f:
@@ -371,7 +411,7 @@ def main():
     total_q = 0
     min_margin = 99.0
     for p in passages:
-        if p["level"] != "B1" or not p["questions"]:
+        if p["level"] not in ("B1", "B2") or not p["questions"]:
             continue
         doc = nlp(p["body"])
         sents = [s.text.strip() for s in doc.sents if s.text.strip()]
@@ -394,7 +434,7 @@ def main():
                     f"  [{p['pid']} {p['title']}] Q: {prompt}\n"
                     f"      correct='{correct}' ({correct_best:.3f}) distractors={[(d, round(s, 3)) for d, s in zip(distractors, best_each[1:])]} margin={margin:.3f}"
                 )
-    print(f"B1 questions checked: {total_q}; flagged (correct not most similar): {flagged}; min margin {min_margin:.3f}")
+    print(f"B1/B2 questions checked: {total_q}; flagged (correct not most similar): {flagged}; min margin {min_margin:.3f}")
 
     tool_es.close()
     print("\nDone. Automated signals are triage aids, not a substitute for human review.")

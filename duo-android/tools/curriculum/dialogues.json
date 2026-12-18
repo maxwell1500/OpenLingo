@@ -991,5 +991,569 @@
         0
       ]
     ]
+  },
+  {
+    "id": 16,
+    "courses": [
+      1,
+      3
+    ],
+    "level": "B1",
+    "lang": "es",
+    "title": "Una entrevista de trabajo",
+    "lines": [
+      [
+        "Entrevistadora",
+        "Buenos días, siéntese, por favor. ¿Por qué quiere trabajar en nuestra empresa?",
+        "Good morning, please sit down. Why do you want to work at our company?"
+      ],
+      [
+        "Candidato",
+        "Porque me interesa el sector y creo que puedo aprender mucho con su equipo.",
+        "Because I am interested in the sector and I think I can learn a lot with your team."
+      ],
+      [
+        "Entrevistadora",
+        "¿Qué experiencia tiene en atención al cliente?",
+        "What experience do you have in customer service?"
+      ],
+      [
+        "Candidato",
+        "Trabajé dos años en una tienda y aprendí a resolver problemas con calma.",
+        "I worked for two years in a shop and learned to solve problems calmly."
+      ],
+      [
+        "Entrevistadora",
+        "¿Cuándo podría empezar?",
+        "When could you start?"
+      ],
+      [
+        "Candidato",
+        "La semana que viene, si les viene bien.",
+        "Next week, if that suits you."
+      ]
+    ],
+    "questions": [
+      [
+        "Why does the candidate want the job?",
+        [
+          "Because the pay is higher",
+          "Because they are interested in the sector and can learn",
+          "Because the office is near home"
+        ],
+        1
+      ],
+      [
+        "What experience does the candidate have?",
+        [
+          "Two years in a shop",
+          "Three years in a bank",
+          "No experience"
+        ],
+        0
+      ],
+      [
+        "When could the candidate start?",
+        [
+          "Next week",
+          "Tomorrow",
+          "Next month"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": 17,
+    "courses": [
+      1,
+      3
+    ],
+    "level": "B2",
+    "lang": "es",
+    "title": "Problemas con el vecino",
+    "lines": [
+      [
+        "Vecino",
+        "Hola, ¿puedo hablar con usted un momento? El ruido de anoche no me dejó dormir.",
+        "Hello, can I talk to you for a moment? Last night's noise kept me awake."
+      ],
+      [
+        "Ana",
+        "Lo siento mucho. Estuvimos celebrando un cumpleaños y no nos dimos cuenta de la hora.",
+        "I am very sorry. We were celebrating a birthday and did not notice the time."
+      ],
+      [
+        "Vecino",
+        "Entiendo, pero vivo justo debajo y la música se oía bastante.",
+        "I understand, but I live right below and the music could be heard quite clearly."
+      ],
+      [
+        "Ana",
+        "Tiene razón. La próxima vez avisaré a los invitados y bajaré el volumen después de las diez.",
+        "You are right. Next time I will tell the guests and turn the volume down after ten."
+      ],
+      [
+        "Vecino",
+        "Se lo agradecería. Si me avisa con tiempo, tampoco me importa que hagan una fiesta.",
+        "I would appreciate that. If you tell me in advance, I do not mind you having a party either."
+      ],
+      [
+        "Ana",
+        "Perfecto, hablaremos antes de organizar otra reunión.",
+        "Perfect, we will talk before organising another gathering."
+      ]
+    ],
+    "questions": [
+      [
+        "Why is the neighbour complaining?",
+        [
+          "The music could be heard from his flat",
+          "Ana parked badly",
+          "The lift was broken"
+        ],
+        0
+      ],
+      [
+        "What does Ana promise?",
+        [
+          "To turn the volume down after ten and warn the guests",
+          "To cancel the party",
+          "To move house"
+        ],
+        0
+      ],
+      [
+        "What does the neighbour say about future parties?",
+        [
+          "He does not mind if she tells him in advance",
+          "He will call the police",
+          "He wants to join"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": 18,
+    "courses": [
+      1,
+      3
+    ],
+    "level": "B2",
+    "lang": "es",
+    "title": "Movilidad en la ciudad",
+    "lines": [
+      [
+        "Laura",
+        "Cada vez más gente deja el coche en casa y usa la bicicleta para trayectos cortos.",
+        "More and more people leave the car at home and use the bicycle for short trips."
+      ],
+      [
+        "Tomás",
+        "Es cierto, pero echo de menos más carriles seguros y aparcamientos cerca del centro.",
+        "That is true, but I miss more safe lanes and parking near the centre."
+      ],
+      [
+        "Laura",
+        "El ayuntamiento ha propuesto ampliar los carriles y poner bonos para el transporte público.",
+        "The council has proposed widening the lanes and offering vouchers for public transport."
+      ],
+      [
+        "Tomás",
+        "Ojalá se cumpla, porque las horas punta siguen siendo un caos.",
+        "I hope they follow through, because rush hours are still chaos."
+      ],
+      [
+        "Laura",
+        "Mientras tanto, muchas empresas ya permiten teletrabajar algunos días.",
+        "Meanwhile, many companies already allow working from home some days."
+      ],
+      [
+        "Tomás",
+        "Eso ayuda, aunque no todo el mundo tiene esa opción.",
+        "That helps, although not everyone has that option."
+      ]
+    ],
+    "questions": [
+      [
+        "What change does Laura mention?",
+        [
+          "More people use bikes for short trips",
+          "More people buy cars",
+          "Buses stopped running"
+        ],
+        0
+      ],
+      [
+        "What does Tomás miss?",
+        [
+          "Safe cycle lanes and parking",
+          "Cheaper petrol",
+          "More taxis"
+        ],
+        0
+      ],
+      [
+        "What help does teleworking provide?",
+        [
+          "It reduces rush-hour traffic for some",
+          "It replaces public transport",
+          "It makes cars cheaper"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": 19,
+    "courses": [
+      1,
+      3
+    ],
+    "level": "B2",
+    "lang": "es",
+    "title": "Una charla sobre energía",
+    "lines": [
+      [
+        "Ponente",
+        "La ciudad quiere reducir sus emisiones y para ello impulsa la energía solar en edificios públicos.",
+        "The city wants to cut its emissions and is therefore promoting solar energy in public buildings."
+      ],
+      [
+        "Asistente",
+        "¿Y qué pasará con los días sin sol?",
+        "And what will happen on days without sun?"
+      ],
+      [
+        "Ponente",
+        "La red eléctrica seguirá conectada a otras fuentes, así que el suministro está garantizado.",
+        "The grid will remain connected to other sources, so supply is guaranteed."
+      ],
+      [
+        "Asistente",
+        "¿Cuánto se ahorrará en facturas?",
+        "How much will be saved on bills?"
+      ],
+      [
+        "Ponente",
+        "Calculamos una reducción de entre el quince y el veinte por ciento en los próximos cinco años.",
+        "We estimate a reduction of between fifteen and twenty per cent over the next five years."
+      ],
+      [
+        "Asistente",
+        "Me parece un paso importante, sobre todo si se informa bien a los vecinos.",
+        "I think it is an important step, especially if residents are well informed."
+      ]
+    ],
+    "questions": [
+      [
+        "What does the city promote?",
+        [
+          "Solar energy in public buildings",
+          "Building new motorways",
+          "Closing parks"
+        ],
+        0
+      ],
+      [
+        "What happens on days without sun?",
+        [
+          "The grid uses other sources",
+          "Buildings close",
+          "Energy is cut off"
+        ],
+        0
+      ],
+      [
+        "What reduction is expected?",
+        [
+          "Between 15 and 20% in five years",
+          "Five per cent next year",
+          "Fifty per cent immediately"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": 20,
+    "courses": [
+      2
+    ],
+    "level": "N4",
+    "lang": "ja",
+    "title": "アルバイトの面接",
+    "lines": [
+      [
+        "店長",
+        "面接に 来てくれて ありがとうございます。週に 何日 働けますか。",
+        "Thank you for coming to the interview. How many days a week can you work?"
+      ],
+      [
+        "学生",
+        "週に 三日、午後から 働けます。",
+        "Three days a week, from the afternoon."
+      ],
+      [
+        "店長",
+        "土曜日と 日曜日は 忙しいですが、大丈夫ですか。",
+        "Saturdays and Sundays are busy, but is that okay?"
+      ],
+      [
+        "学生",
+        "はい、大丈夫です。前に カフェで 少し 働いたことが あります。",
+        "Yes, that is fine. I have worked at a café a little before."
+      ],
+      [
+        "店長",
+        "それなら よかったです。来週の 月曜日から お願いできますか。",
+        "Then that is good. Could you start next Monday?"
+      ],
+      [
+        "学生",
+        "はい、ぜひ お願いします。",
+        "Yes, I would be happy to."
+      ]
+    ],
+    "questions": [
+      [
+        "How many days a week can the student work?",
+        [
+          "Three",
+          "Two",
+          "Five"
+        ],
+        0
+      ],
+      [
+        "What experience does the student have?",
+        [
+          "Working at a café",
+          "Working at a bank",
+          "Teaching"
+        ],
+        0
+      ],
+      [
+        "When can the student start?",
+        [
+          "Next Monday",
+          "Next Sunday",
+          "Tomorrow"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": 21,
+    "courses": [
+      2
+    ],
+    "level": "N3",
+    "lang": "ja",
+    "title": "環境を守る取り組み",
+    "lines": [
+      [
+        "A",
+        "この町では、去年から ゴミの 分別の ルールが 変わりました。",
+        "In this town, the waste sorting rules have changed since last year."
+      ],
+      [
+        "B",
+        "知っています。分け方が 複雑で、最初は 少し 大変でした。",
+        "I know. The sorting is complicated and at first it was a little hard."
+      ],
+      [
+        "A",
+        "でも、リサイクルできる量は 確かに 増えました。",
+        "But the amount that can be recycled has certainly increased."
+      ],
+      [
+        "B",
+        "そうですね。説明の チラシを 分かりやすく してくれたら もっと いいのですが。",
+        "That is true. It would be even better if they made the explanatory leaflet easier to understand."
+      ],
+      [
+        "A",
+        "市の ホームページに 動画が ありますよ。見てみませんか。",
+        "There is a video on the city website. Would you like to watch it?"
+      ],
+      [
+        "B",
+        "ぜひ 見てみます。家族にも 教えます。",
+        "I will definitely watch it. I will tell my family too."
+      ]
+    ],
+    "questions": [
+      [
+        "What changed since last year?",
+        [
+          "Waste sorting rules",
+          "Bus routes",
+          "School hours"
+        ],
+        0
+      ],
+      [
+        "What does B suggest?",
+        [
+          "A clearer leaflet",
+          "More rubbish bins",
+          "Shorter rules"
+        ],
+        0
+      ],
+      [
+        "Where can they find a video?",
+        [
+          "On the city website",
+          "At the library",
+          "On TV"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": 22,
+    "courses": [
+      2
+    ],
+    "level": "N3",
+    "lang": "ja",
+    "title": "大学の研究発表",
+    "lines": [
+      [
+        "A",
+        "私の 研究は、日本語を 勉強する 人が 漢字を どう 覚えるかに ついてです。",
+        "My research is about how people studying Japanese memorise kanji."
+      ],
+      [
+        "B",
+        "おもしろそうですね。調査には 何人 参加しましたか。",
+        "That sounds interesting. How many people took part in the survey?"
+      ],
+      [
+        "A",
+        "大学生 六十人に、一か月間 アプリを 使ってもらいました。",
+        "We had sixty university students use an app for one month."
+      ],
+      [
+        "B",
+        "その結果、何か 分かりましたか。",
+        "And what did you find out?"
+      ],
+      [
+        "A",
+        "毎日 少しずつ 練習した人ほど、テストの 点数が 高い傾向が ありました。",
+        "Those who practised a little every day tended to score higher on the test."
+      ],
+      [
+        "B",
+        "時間が 短くても、続けることが 大切なんですね。",
+        "So even if the time is short, continuing is important."
+      ]
+    ],
+    "questions": [
+      [
+        "What is the research about?",
+        [
+          "How learners memorise kanji",
+          "How teachers train",
+          "How apps are sold"
+        ],
+        0
+      ],
+      [
+        "How many people took part?",
+        [
+          "Sixty university students",
+          "Sixteen students",
+          "Six hundred students"
+        ],
+        0
+      ],
+      [
+        "What was the result?",
+        [
+          "Those who practised daily scored higher",
+          "Using the app had no effect",
+          "The tests were easier"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": 23,
+    "courses": [
+      2
+    ],
+    "level": "N2",
+    "lang": "ja",
+    "title": "地域の防災計画",
+    "lines": [
+      [
+        "A",
+        "市は、来年度から 地区ごとに 防災訓練の 内容を 見直す方針です。",
+        "From next year, the city plans to review the content of disaster drills district by district."
+      ],
+      [
+        "B",
+        "なぜ 今 見直すのですか。",
+        "Why review it now?"
+      ],
+      [
+        "A",
+        "高齢の住民が 増えたため、避難に 時間が かかる 地域が 増えたからです。",
+        "Because the number of elderly residents has grown, more districts take longer to evacuate."
+      ],
+      [
+        "B",
+        "それなら、訓練の 知らせを 分かりやすい 言葉で 出すべきですね。",
+        "In that case, notices about the drills should be written in easy-to-understand language."
+      ],
+      [
+        "A",
+        "ええ。また、近所で 助け合えるよう、町内会とも 協力する予定です。",
+        "Yes. We also plan to cooperate with neighbourhood associations so neighbours can help each other."
+      ],
+      [
+        "B",
+        "災害が 起きた時に すぐ 動けるよう、私も 参加します。",
+        "I will take part too, so I can act quickly when a disaster happens."
+      ]
+    ],
+    "questions": [
+      [
+        "Why is the city reviewing the plans now?",
+        [
+          "More elderly residents take longer to evacuate",
+          "The city has no budget",
+          "There are fewer disasters"
+        ],
+        0
+      ],
+      [
+        "What does B think the announcements need?",
+        [
+          "Easy-to-understand language",
+          "More maps",
+          "Fewer drills"
+        ],
+        0
+      ],
+      [
+        "Who will the city cooperate with?",
+        [
+          "Local neighbourhood associations",
+          "Foreign companies",
+          "Schools only"
+        ],
+        0
+      ]
+    ]
   }
 ]

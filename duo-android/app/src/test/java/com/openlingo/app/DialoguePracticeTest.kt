@@ -9,11 +9,11 @@ class DialoguePracticeTest {
 
     @Test
     fun `dialogue catalog covers all three courses with unique ids`() {
-        assertEquals(15, DialogueCatalog.all.size)
-        assertEquals(15, DialogueCatalog.all.map { it.id }.toSet().size)
-        assertEquals(8, DialogueCatalog.forCourse(1).size)
-        assertEquals(8, DialogueCatalog.forCourse(3).size)
-        assertEquals(7, DialogueCatalog.forCourse(2).size)
+        assertEquals(23, DialogueCatalog.all.size)
+        assertEquals(23, DialogueCatalog.all.map { it.id }.toSet().size)
+        assertEquals(12, DialogueCatalog.forCourse(1).size)
+        assertEquals(12, DialogueCatalog.forCourse(3).size)
+        assertEquals(11, DialogueCatalog.forCourse(2).size)
         assertTrue("unknown course should have no dialogues", DialogueCatalog.forCourse(99).isEmpty())
     }
 

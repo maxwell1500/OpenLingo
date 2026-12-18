@@ -9,7 +9,9 @@ import com.openlingo.app.data.local.curriculum.JapaneseN4ReadingData
 import com.openlingo.app.data.local.curriculum.JapaneseN4VocabData
 import com.openlingo.app.data.local.curriculum.JapaneseN5ReadingData
 import com.openlingo.app.data.local.curriculum.JapaneseExampleSentences
+import com.openlingo.app.data.local.curriculum.JapaneseN2VocabData
 import com.openlingo.app.data.local.curriculum.JapaneseN3ExtensionVocabData
+import com.openlingo.app.data.local.curriculum.JapaneseN3GrowthVocabData
 import com.openlingo.app.data.local.curriculum.JapaneseN3VocabData
 import com.openlingo.app.data.local.curriculum.JapaneseN5VocabData
 import com.openlingo.app.data.local.curriculum.LatinAmericanSpanishData
@@ -19,6 +21,7 @@ import com.openlingo.app.data.local.curriculum.SpanishB1GrammarData
 import com.openlingo.app.data.local.curriculum.SpanishB1ReadingData
 import com.openlingo.app.data.local.curriculum.SpanishB1VocabData
 import com.openlingo.app.data.local.curriculum.SpanishB2ExtensionVocabData
+import com.openlingo.app.data.local.curriculum.SpanishB2StretchVocabData
 import com.openlingo.app.data.local.curriculum.SpanishB2VocabData
 import com.openlingo.app.data.local.curriculum.SpanishReadingA1A2Data
 import com.openlingo.app.data.local.curriculum.SpanishReadingA1A2MoreData
@@ -61,8 +64,11 @@ object Corpus {
             JapaneseN4CurriculumData.japaneseN4ExtensionUnits +
             SpanishB2VocabData.spanishB2Units +
             SpanishB2ExtensionVocabData.spanishB2ExtensionUnits +
+            SpanishB2StretchVocabData.spanishB2StretchUnits +
             JapaneseN3VocabData.japaneseN3Units.map { JapaneseExampleSentences.attach(it, japaneseExamples) } +
-            JapaneseN3ExtensionVocabData.japaneseN3ExtensionUnits.map { JapaneseExampleSentences.attach(it, japaneseExamples) }
+            JapaneseN3ExtensionVocabData.japaneseN3ExtensionUnits.map { JapaneseExampleSentences.attach(it, japaneseExamples) } +
+            JapaneseN3GrowthVocabData.japaneseN3GrowthUnits.map { JapaneseExampleSentences.attach(it, japaneseExamples) } +
+            JapaneseN2VocabData.japaneseN2Units.map { JapaneseExampleSentences.attach(it, japaneseExamples) }
 
     /** The live corpus tests validate: the base payloads plus supplemental reading content. */
     val allPayloads: List<UnitPayload> by lazy {

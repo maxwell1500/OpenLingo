@@ -67,11 +67,11 @@ class LocalProgressRepositoryTest {
 
         val spanishUnits = db.courseDao().getUnitsForCourseDirect(1)
         val japaneseUnits = db.courseDao().getUnitsForCourseDirect(2)
-        // 22 units per course after the B2/N3 extension units.
-        assertEquals(22, spanishUnits.size)
-        assertEquals(22, japaneseUnits.size)
-        assertEquals((0 until 22).toList(), spanishUnits.map { it.orderIndex })
-        assertEquals((0 until 22).toList(), japaneseUnits.map { it.orderIndex })
+        // Spanish has 28 units and Japanese 25 after the B2/N3/N2 additions.
+        assertEquals(28, spanishUnits.size)
+        assertEquals(25, japaneseUnits.size)
+        assertEquals((0 until 28).toList(), spanishUnits.map { it.orderIndex })
+        assertEquals((0 until 25).toList(), japaneseUnits.map { it.orderIndex })
 
         val seededIds = mutableSetOf<Int>()
         val seededOptionIds = mutableSetOf<Int>()
@@ -105,8 +105,8 @@ class LocalProgressRepositoryTest {
 
         // Re-running the seed must not duplicate or drop rows.
         repository.initializeIfNeeded()
-        assertEquals(22, db.courseDao().getUnitsForCourseDirect(1).size)
-        assertEquals(22, db.courseDao().getUnitsForCourseDirect(2).size)
+        assertEquals(28, db.courseDao().getUnitsForCourseDirect(1).size)
+        assertEquals(25, db.courseDao().getUnitsForCourseDirect(2).size)
     }
 
     @Test
@@ -119,9 +119,9 @@ class LocalProgressRepositoryTest {
             listOf("Castilian Spanish (Spain)", "Japanese", "Latin American Spanish"),
             courses.map { it.title },
         )
-        assertEquals(22, db.courseDao().getUnitsForCourseDirect(3).size)
+        assertEquals(28, db.courseDao().getUnitsForCourseDirect(3).size)
         val course3Units = db.courseDao().getUnitsForCourseDirect(3).map { it.id }
-        assertEquals((1010..1019).toList() + (1030..1037).toList() + listOf(1050, 1051, 1054, 1055), course3Units)
+        assertEquals((1010..1019).toList() + (1030..1037).toList() + listOf(1050, 1051, 1054, 1055) + (1060..1065), course3Units)
 
         val mirrorChallenge = repository.getChallengesForUnits(listOf(1010)).first().challenge.id
         repository.submitAnswer(mirrorChallenge, isCorrect = true)
@@ -358,7 +358,7 @@ class LocalProgressRepositoryTest {
             assertFalse(quest.isComplete)
         }
         // Curriculum seeds survive the wipe.
-        assertEquals(22, db.courseDao().getUnitsForCourseDirect(1).size)
+        assertEquals(28, db.courseDao().getUnitsForCourseDirect(1).size)
     }
 
     @Test

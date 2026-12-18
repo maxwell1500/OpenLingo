@@ -41,5 +41,5 @@ internal object LevelStars {
 
     /** Ordered checkpoint bands per course, matching each course's level structure. */
     fun levelsForCourse(courseId: Int): List<String> =
-        if (courseId == 2) listOf("N5", "N4", "N3") else listOf("A1", "A2", "B1", "B2")
+        if (courseId == 2) listOf("N5", "N4", "N3", "N2") else listOf("A1", "A2", "B1", "B2")
 }

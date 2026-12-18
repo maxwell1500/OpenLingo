@@ -52,7 +52,8 @@ object LatinAmericanSpanishData {
             B1CurriculumData.spanishA2Units +
             B1CurriculumData.spanishB1Units +
             SpanishB2VocabData.spanishB2Units +
-            SpanishB2ExtensionVocabData.spanishB2ExtensionUnits
+            SpanishB2ExtensionVocabData.spanishB2ExtensionUnits +
+            SpanishB2StretchVocabData.spanishB2StretchUnits
         val supplementalByUnit = (
             SpanishReadingA1A2Data.payloads +
                 SpanishA1A2VocabData.payloads +

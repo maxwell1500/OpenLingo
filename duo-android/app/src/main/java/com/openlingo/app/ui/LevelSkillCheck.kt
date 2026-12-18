@@ -115,6 +115,7 @@ object LevelSkillCheck {
         "A2", "N4" -> 12 * 60
         "B1", "N3" -> 18 * 60
         "B2" -> 25 * 60
+        "N2" -> 30 * 60
         else -> 12 * 60
     }
 
@@ -126,6 +127,7 @@ object LevelSkillCheck {
         "N5" -> if (sectionPercent >= 70) "You can understand basic Japanese for daily life and introduce yourself." else "Keep practising basic daily Japanese and self-introduction."
         "N4" -> if (sectionPercent >= 70) "You can handle everyday conversation and slow connected speech." else "Keep practising everyday conversation and connected speech."
         "N3" -> if (sectionPercent >= 70) "You can follow news-level speech and discuss familiar topics." else "Keep practising news-level speech and familiar topics."
+        "N2" -> if (sectionPercent >= 70) "You can follow extended discussions and explain complex ideas." else "Keep practising extended discussion and complex ideas."
         else -> if (sectionPercent >= 70) "Good progress at this level." else "Keep practising — you are getting there."
     }
 }

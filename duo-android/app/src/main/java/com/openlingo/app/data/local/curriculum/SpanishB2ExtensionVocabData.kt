@@ -19,7 +19,7 @@ object SpanishB2ExtensionVocabData {
             lesson(id = 12507, title = "Vocabulary: coma - requerir", orderIndex = 7)
             lesson(id = 12508, title = "Vocabulary: sonido - botón", orderIndex = 8)
             lesson(id = 12509, title = "Vocabulary: cárcel - fantasma", orderIndex = 9)
-            lesson(id = 12510, title = "Vocabulary: matrimonio - computador", orderIndex = 10)
+            lesson(id = 12510, title = "Vocabulary: matrimonio - tesis", orderIndex = 10)
             lesson(id = 12511, title = "Vocabulary: inteligencia - conejo", orderIndex = 11)
             lesson(id = 12512, title = "Vocabulary: araña - apartamento", orderIndex = 12)
             lesson(id = 12513, title = "Vocabulary: gallina - cargo", orderIndex = 13)
@@ -696,8 +696,8 @@ object SpanishB2ExtensionVocabData {
             challenge(id = 581000166, lessonId = 12510, type = ChallengeType.INTRO, question = "to tire", orderIndex = 6, exampleSentence = SpanishExampleSentences.forLemma("cansar"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("cansar")) {
                 option(id = 1450000326, text = "cansar", correct = true, audioSrc = "asset:///audio/es/vocab_cansar.ogg")
             }
-            challenge(id = 581000167, lessonId = 12510, type = ChallengeType.INTRO, question = "computer", orderIndex = 7, exampleSentence = SpanishExampleSentences.forLemma("computador"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("computador")) {
-                option(id = 1450000327, text = "computador", correct = true, audioSrc = "asset:///audio/es/vocab_computador.ogg")
+            challenge(id = 581000167, lessonId = 12510, type = ChallengeType.INTRO, question = "thesis", orderIndex = 7, exampleSentence = SpanishExampleSentences.forLemma("tesis"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("tesis")) {
+                option(id = 1450000327, text = "tesis", correct = true, audioSrc = "asset:///audio/es/vocab_tesis.ogg")
             }
             challenge(id = 581000168, lessonId = 12510, type = ChallengeType.SELECT, question = "Which word means 'matrimony'?", orderIndex = 8) {
                 option(id = 1450000328, text = "matrimonio", correct = true, audioSrc = "asset:///audio/es/vocab_matrimonio.ogg")
@@ -734,8 +734,8 @@ object SpanishB2ExtensionVocabData {
                 option(id = 1450000347, text = "matrimonio", correct = false, audioSrc = "asset:///audio/es/vocab_matrimonio.ogg")
                 option(id = 1450000348, text = "religión", correct = false, audioSrc = "asset:///audio/es/vocab_religioon.ogg")
             }
-            challenge(id = 581000175, lessonId = 12510, type = ChallengeType.SELECT, question = "Which word means 'computer'?", orderIndex = 15) {
-                option(id = 1450000349, text = "computador", correct = true, audioSrc = "asset:///audio/es/vocab_computador.ogg")
+            challenge(id = 581000175, lessonId = 12510, type = ChallengeType.SELECT, question = "Which word means 'thesis'?", orderIndex = 15) {
+                option(id = 1450000349, text = "tesis", correct = true, audioSrc = "asset:///audio/es/vocab_tesis.ogg")
                 option(id = 1450000350, text = "matrimonio", correct = false, audioSrc = "asset:///audio/es/vocab_matrimonio.ogg")
                 option(id = 1450000351, text = "religión", correct = false, audioSrc = "asset:///audio/es/vocab_religioon.ogg")
             }

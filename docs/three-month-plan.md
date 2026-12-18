@@ -10,12 +10,12 @@ code review and an audit.
 
 | Item | Value at 2026-12-17 |
 |---|---|
-| Latest release | `v1.13.1` (versionCode 28), signed APK 123,666,074 bytes (~117.9 MiB), SHA-256 `1591bb95f288738d20c54e58fcf45b6e67113f0d5f5908ff9ca83087cad9ac2d` |
+| Latest release (after Phase 3) | `v1.14.0` (versionCode 29), signed APK 146,800,759 bytes (~140.0 MiB), SHA-256 `3ea150993b193384679594711b6b49df09e9b141837222b899fed7af6ac7278a` |
 | Tests / lint | 343 tests / 43 classes / 0 failures; `:app:lintDebug` 0 errors |
-| Corpus | 66 units / 1,487 lessons / 21,332 challenges (21,232 on lesson paths) / 245 passages |
-| Spanish | A1–B1 contract met; B2 3,373 / 3,350 lemmas, 10 / 10 passages; scope lists A1 803 / A2 2,353 / B1 2,974 / B2 3,374; 3,353 example sentences |
-| Japanese | N5–N4 contract met; N3 2,812 / 2,800 cumulative lemmas, 12 / 12 passages, 723 kanji; scope lists N5 826 / N4 1,972 / N3 2,812; 2,812 example sentences (2,733 Tatoeba + 79 original; 100% coverage) |
-| Audio | 16,678 clips, 118,061,544 bytes (~112.6 MiB), manifest 16,283 rows; soft APK cap ~150 MB |
+| Corpus | 81 units (including the 28-unit Mexican mirror) / 1,846 lessons / 26,894 challenges (26,794 on lesson paths) / 267 passages |
+| Spanish | A1–B2 contract met; B2 4,503 / 4,500 lemmas, 18 / 18 passages; scope lists A1 803 / A2 2,353 / B1 2,974 / B2 4,504; 4,483 example sentences (4,475 Tatoeba + 8 original) |
+| Japanese | N5–N2 contract met; N3 3,200 / 3,200 cumulative lemmas, 16 / 16 passages, 935 taught kanji (scope 1,047); N2 3,300 / 3,300 lemmas, 2 / 2 passages, 136 taught kanji (scope 1,047); scope lists N5 826 / N4 1,972 / N3 3,200 / N2 3,300; 3,300 example sentences (3,215 Tatoeba + 85 original) on 2,607 shared clips |
+| Audio | 20,420 clips, 140,341,292 bytes (~133.8 MiB), manifest 20,025 rows; soft APK cap ~150 MB |
 | Permissions | `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`, `POST_NOTIFICATIONS`, `VIBRATE`, `RECORD_AUDIO`; **no `INTERNET`** |
 | F-Droid | Recipe lint-clean; MR [!62695](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/62695) opened 2026-12-17, closed same day on the six-month public-maintenance policy (source public since 2026-09-15). Fork `maxwell1500-group/open-lingo`, branch `com.openlingo.app` kept. Appeal draft at `../fdroiddata/APPEAL.md`; policy lists a "proven to have some users" exception. |
 | User evidence | 17 tagged releases, 187 APK downloads, 5 stars, 0 issues/forks, 172 commits since 2026-09-15 |
@@ -189,17 +189,37 @@ of audio pipeline and storage.
 |---|---|---|
 | M3-ES-B2 | Spanish B2 stretch: scope lists to ~4,500–5,000 cumulative lemmas; new units/passages; `targets.tsv` update | Census gates pass; `check_spanish_content.py` clean; examples + audio generated; docs updated |
 | M3-JA-EX | Fill the 292 Japanese words without example sentences (to 100% coverage) with Tatoeba attribution + audio | `JapaneseExampleSentenceTest` green; audio manifest covers new clips |
-
-**Phase 3 progress (2026-12-17):** `M3-JA-EX` complete — **2,812 / 2,812**
-example sentences. 2,520 original → 2,733 via recovered kanji aliases
-(`ja-kanji-aliases.tsv`) + exact-surface matching, then the last 79 words were
-written as original OpenLingo examples (`japanese-original-examples.tsv`,
-sentence id `original`). 292 new 24 kbps clips generated in total (manifest
-16,283 rows, audio 118,061,544 bytes ~112.6 MiB). Remaining Phase 3: Spanish B2
-stretch, N3 growth/N2 scope, more dialogues.
 | M3-JA-N3 | Grow N3 toward ~3,200–3,500 lemmas with passages and kanji-scope audit | `check_japanese_content.py` clean; 0 out-of-scope kanji; passages count met |
 | M3-JA-N2 | Scope N2 foundation: new `targets.tsv` row, baseline list, first passages/units | Contract documented and enforced by census (targets may be staged) |
 | M3-DIALOG | More graded dialogues and listening items at B1/B2 and N4/N3 | Playback tests; dialogues covered by existing screens; QA clean |
+
+**Phase 3 progress (2026-12-17) — all five items complete:**
+
+- **M3-JA-EX:** 2,812 / 2,812 examples (2,733 Tatoeba + 79 original); then
+  Phase 3 growth took examples to **3,300 / 3,300** (3,215 Tatoeba + 85 original;
+  N5 826 / N4 1,146 / N3 1,228 / N2 100).
+- **M3-ES-B2:** +1,130 lemmas in units 60–65 (6 units) and 8 passages; B2 now
+  **4,503 / 4,500** cumulative taught lemmas and **18 / 18** passages
+  (scope 4,504; 102 passages per Spanish course, mirrored 1:1 in course 3).
+- **M3-JA-N3:** +388 lemmas (units 56–57) and 4 passages; N3 now
+  **3,200 / 3,200** cumulative lemmas, **16 / 16** passages, 935 taught kanji
+  (scope 1,047; 0 out-of-scope).
+- **M3-JA-N2:** new `targets.tsv`/`baseline.tsv` row, `ja-n2.tsv` (3,300
+  cumulative) and `ja-n2-kanji.txt` (1,047); unit 58 adds 100 lemmas, 2 passages
+  and 136 taught kanji; census enforces the row; `check_japanese_content.py`
+  covers N5/N4/N3/N2 cumulative scope.
+- **M3-DIALOG:** 8 new dialogues (Spanish B1 + 3×B2, Japanese N4 + 2×N3 + N2)
+  with audio/translations/questions; catalogue now 23 dialogues (12 Spanish,
+  11 Japanese; 125 line clips).
+- **Audio/dedupe:** all new clips generated at 24 kbps mono Opus (4,435 new
+  clips; Japanese example duplicate sentences share one clip, removing 693
+  duplicates/~6.8 MiB). Two Castilian dialect leaks were replaced
+  (`computador` → `tesis`, `frutilla` → `campeonato`).
+- **Gates:** 343 tests / 43 classes / 0 failures; `:app:lintDebug` 0 errors;
+  `check_japanese_content.py` clean; `check_spanish_content.py` 0 LanguageTool
+  and 0 dialect issues on 102 passages (96.6% scope coverage; 29/152 B1/B2
+  embedding-triage flags for manual review); APK **146,800,759 bytes
+  (~140.0 MiB)**, under the 145 MiB gate and ~150 MB cap.
 
 Gate: every gate from `docs/fluency-roadmap.md` §5; APK remains ≤ 145 MiB.
 **Review**: `/ponytail-review` per content PR. **Audit**: full `/ponytail-audit`

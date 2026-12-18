@@ -180,8 +180,8 @@ class CurriculumAudioTest {
         assertTrue("audio manifest has no entries", rows.isNotEmpty())
         assertTrue("manifest should cover vocabulary, passages, Mexican, example, Japanese example and dialogue audio: ${rows.size}", rows.size >= 15991)
         assertTrue(
-            "every attributed Japanese example must have a bundled clip",
-            rows.count { it.lang == "ja" && it.file.startsWith("ja_example_") } >= 2812,
+            "attributed Japanese examples must have bundled clips (3,300 examples share 2,607 distinct sentence clips)",
+            rows.count { it.lang == "ja" && it.file.startsWith("ja_example_") } >= 2600,
         )
         assertEquals(
             "duplicate manifest entries",
@@ -280,7 +280,7 @@ class CurriculumAudioTest {
     fun `every castilian reading passage carries a bundled clip`() {
         val manifestByRef = readAudioManifest().associateBy { "${it.lang}/${it.file}" }
         val passages = allPayloads.filter { it.unit.courseId == 1 }.flatMap { it.passages }
-        assertEquals("Castilian graded passage count", 94, passages.size)
+        assertEquals("Castilian graded passage count", 102, passages.size)
         val failures = passages.mapNotNull { passage ->
             val src = passage.audioSrc
             if (src == null || !src.startsWith("asset:///audio/") || !src.endsWith(".ogg")) {
