@@ -194,3 +194,16 @@ filtered for N3 tags, unique scope terms and the declared kanji set; readings
 and glosses were normalized for the app. No Anki templates, scripts or
 binaries are included.
 
+### Kana stroke paths — KanjiVG
+
+The stroke geometry for the 92 basic kana in
+`duo-android/app/src/main/java/com/openlingo/app/data/local/character/KanaStrokeData.kt`
+is derived from **KanjiVG** (http://kanjivg.tagaini.net), Copyright (C)
+2009-2011 Ulrich Apel and contributors, and flattened from its SVG path data
+into normalized 0..1 points. KanjiVG is licensed under the **Creative Commons
+Attribution-ShareAlike 3.0 Unported** licence (CC BY-SA 3.0), and this derived
+stroke data is made available under the same licence. The full licence text is
+included in `licenses/CC-BY-SA-3.0.txt` and at
+<https://creativecommons.org/licenses/by-sa/3.0/>. This applies to the kana
+stroke data only, not to the repository's own application code.
+

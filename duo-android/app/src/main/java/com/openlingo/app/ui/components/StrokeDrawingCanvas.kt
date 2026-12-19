@@ -25,7 +25,18 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import com.openlingo.app.data.local.character.JapaneseCharacter
+import com.openlingo.app.data.local.character.StrokePoint
 import kotlin.math.hypot
+
+private fun strokePath(points: List<StrokePoint>, w: Float, h: Float): Path =
+    Path().apply {
+        if (points.isNotEmpty()) {
+            moveTo(points[0].x * w, points[0].y * h)
+            for (i in 1 until points.size) {
+                lineTo(points[i].x * w, points[i].y * h)
+            }
+        }
+    }
 
 @Composable
 fun StrokeDrawingCanvas(
@@ -53,18 +64,23 @@ fun StrokeDrawingCanvas(
         Canvas(modifier = Modifier.fillMaxSize()) {
             val w = size.width
             val h = size.height
+            val unit = minOf(w, h)
+            val completedWidth = unit * 0.058f
+            val futureWidth = unit * 0.048f
+            val guideWidth = unit * 0.062f
+            val userWidth = unit * 0.058f
 
             // Cross dashed lines
             val dashEffect = PathEffect.dashPathEffect(floatArrayOf(12f, 8f), 0f)
             drawLine(
-                color = Color(0xFFECECEC),
+                color = Color(0xFFE6E6E6),
                 start = Offset(w / 2f, 0f),
                 end = Offset(w / 2f, h),
                 strokeWidth = 2f,
                 pathEffect = dashEffect,
             )
             drawLine(
-                color = Color(0xFFECECEC),
+                color = Color(0xFFE6E6E6),
                 start = Offset(0f, h / 2f),
                 end = Offset(w, h / 2f),
                 strokeWidth = 2f,
@@ -75,17 +91,11 @@ fun StrokeDrawingCanvas(
             for (i in 0 until minOf(completedStrokes, character.strokes.size)) {
                 val stroke = character.strokes[i]
                 if (stroke.points.size >= 2) {
-                    val path = Path().apply {
-                        moveTo(stroke.points[0].x * w, stroke.points[0].y * h)
-                        for (p in 1 until stroke.points.size) {
-                            lineTo(stroke.points[p].x * w, stroke.points[p].y * h)
-                        }
-                    }
                     drawPath(
-                        path = path,
+                        path = strokePath(stroke.points, w, h),
                         color = Color(0xFF2B2B2B),
                         style = Stroke(
-                            width = 28f,
+                            width = completedWidth,
                             cap = StrokeCap.Round,
                             join = StrokeJoin.Round,
                         ),
@@ -97,17 +107,11 @@ fun StrokeDrawingCanvas(
             for (i in (completedStrokes + 1) until character.strokes.size) {
                 val stroke = character.strokes[i]
                 if (stroke.points.size >= 2) {
-                    val path = Path().apply {
-                        moveTo(stroke.points[0].x * w, stroke.points[0].y * h)
-                        for (p in 1 until stroke.points.size) {
-                            lineTo(stroke.points[p].x * w, stroke.points[p].y * h)
-                        }
-                    }
                     drawPath(
-                        path = path,
-                        color = Color(0xFFEEEEEE),
+                        path = strokePath(stroke.points, w, h),
+                        color = Color(0xFFDCDCDC),
                         style = Stroke(
-                            width = 22f,
+                            width = futureWidth,
                             cap = StrokeCap.Round,
                             join = StrokeJoin.Round,
                         ),
@@ -117,19 +121,14 @@ fun StrokeDrawingCanvas(
 
             // 3. Draw active stroke guide (cyan/blue glowing path with directional numbered circle)
             if (currentStroke != null && currentStroke.points.size >= 2) {
-                val guidePath = Path().apply {
-                    moveTo(currentStroke.points[0].x * w, currentStroke.points[0].y * h)
-                    for (p in 1 until currentStroke.points.size) {
-                        lineTo(currentStroke.points[p].x * w, currentStroke.points[p].y * h)
-                    }
-                }
+                val guidePath = strokePath(currentStroke.points, w, h)
 
                 // Guide faint track
                 drawPath(
                     path = guidePath,
-                    color = Color(0xFFDDF4FF),
+                    color = Color(0xFFCBE9FF),
                     style = Stroke(
-                        width = 26f,
+                        width = guideWidth,
                         cap = StrokeCap.Round,
                         join = StrokeJoin.Round,
                     ),
@@ -139,12 +138,12 @@ fun StrokeDrawingCanvas(
                 val startPos = Offset(currentStroke.points[0].x * w, currentStroke.points[0].y * h)
                 drawCircle(
                     color = Color(0xFF3D7EA6),
-                    radius = 20f,
+                    radius = unit * 0.045f,
                     center = startPos,
                 )
                 drawCircle(
                     color = Color.White,
-                    radius = 8f,
+                    radius = unit * 0.018f,
                     center = startPos,
                 )
 
@@ -153,9 +152,9 @@ fun StrokeDrawingCanvas(
                 val endPos = Offset(endPoint.x * w, endPoint.y * h)
                 drawCircle(
                     color = Color(0xFF3D7EA6),
-                    radius = 12f,
+                    radius = unit * 0.028f,
                     center = endPos,
-                    style = Stroke(width = 4f),
+                    style = Stroke(width = unit * 0.009f),
                 )
             }
 
@@ -171,7 +170,7 @@ fun StrokeDrawingCanvas(
                     path = userPath,
                     color = Color(0xFF2E9E6B),
                     style = Stroke(
-                        width = 28f,
+                        width = userWidth,
                         cap = StrokeCap.Round,
                         join = StrokeJoin.Round,
                     ),

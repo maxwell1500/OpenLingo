@@ -1,6 +1,6 @@
 # Bundled audio budget and distribution decision
 
-Status: **v1.15.3 (versionCode 33)**; signed APK `OpenLingo-1.15.3.apk` is 146,833,499 bytes (~140.0 MiB), SHA-256 `86de87393383c8993e837049a72f69c418b943827cb3b5e4ab6aec38bfd68da9`.
+Status: **v1.15.4 (versionCode 34)**; signed APK `OpenLingo-1.15.4.apk` is 146,866,267 bytes (~140.0 MiB), SHA-256 `3acc9375eb7d1bc27e09ee810560cc5a41930993a9b3d02b58eef26140164d70`.
 
 ## Current bundle
 
@@ -12,7 +12,7 @@ Status: **v1.15.3 (versionCode 33)**; signed APK `OpenLingo-1.15.3.apk` is 146,8
 | Manifest rows (`tools/audio/audio_manifest.tsv`) | 20,025 |
 | Japanese example clips (`ja_example_*.ogg`) | 2,607 clips (24 kbps Opus) for 3,300 example sentences |
 | Manifest hashes | SHA-256 per clip; checked by `CurriculumAudioTest` |
-| Signed release APK | 146,833,499 bytes (~140.0 MiB), certificate `CN=OpenLingo, O=OpenLingo FOSS` |
+| Signed release APK | 146,866,267 bytes (~140.0 MiB), certificate `CN=OpenLingo, O=OpenLingo FOSS` |
 
 Core speech is pre-rendered Kokoro-82M audio encoded as 24 kbps mono Opus for
 every clip family (vocabulary, passages, examples, dialogues). The app has no
@@ -22,7 +22,7 @@ absent.
 
 ## Decision
 
-Accept the offline bundle at roughly 134 MiB of audio for v1.15.3; APK 140.0 MiB
+Accept the offline bundle at roughly 134 MiB of audio for v1.15.4; APK 140.0 MiB
 is under the 145 MiB Phase 3 gate and the ~150 MB soft cap. The release APK
 remains a single signed APK with bundled assets. Do not add a network download
 path. If the APK grows beyond about 150 MB, reduce encode bitrate or tier
@@ -108,6 +108,7 @@ Phase 5 (v1.15.1/v1.15.2) removes the unused Media3 `WAKE_LOCK` permission and a
 signed APK **146,817,115 bytes (~140.0 MiB)**, SHA-256 `1a43e66789f4f5efbd39133073ae622821c06cac0d2db1400196f6230409e7cb`.
 UX remediation (v1.15.3) adds 33 dialogue comprehension questions only (no audio) and keeps the
 same bundle: signed APK **146,833,499 bytes (~140.0 MiB)**, SHA-256 `86de87393383c8993e837049a72f69c418b943827cb3b5e4ab6aec38bfd68da9`.
+Kana stroke refresh (v1.15.4) adds no audio: signed APK **146,866,267 bytes (~140.0 MiB)**, SHA-256 `3acc9375eb7d1bc27e09ee810560cc5a41930993a9b3d02b58eef26140164d70`.
 `check_spanish_content.py` runs on 102 passages with 0 LanguageTool/dialect issues and now
-fails CI on hard issues; `check_japanese_content.py` passes; full unit suite at v1.15.3 is
-370 tests / 48 classes.
+fails CI on hard issues; `check_japanese_content.py` passes; full unit suite at v1.15.4 is
+372 tests / 49 classes.

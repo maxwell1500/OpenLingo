@@ -1,0 +1,3 @@
+- Replaced the rough straight-line kana guides with smooth stroke paths sourced from KanjiVG (CC BY-SA 3.0); all 46 hiragana and 46 katakana now render real curves.
+- Stroke widths, guide dots and future-stroke contrast scale with screen size, so tracing looks consistent across devices.
+- Added attribution and licence text for the derived stroke data; no audio, permissions or INTERNET changes.
