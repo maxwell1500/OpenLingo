@@ -1,0 +1,5 @@
+- Removed the false "+10 XP" kana claim and changed the Katakana heading to All 46.
+- Blank typed Check now asks for an answer; timed mock/exam typed questions no longer reveal answers or correctness.
+- Kana Blitz now uses the shared lifecycle-aware countdown and pauses in the background.
+- Kana tracing validates the whole path; fresh profiles no longer show 100% accuracy.
+- Added timer, exit-confirm, typed-feedback and stroke-validation tests; synced architecture docs to Room v19.

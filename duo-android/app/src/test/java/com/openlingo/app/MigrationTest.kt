@@ -330,7 +330,7 @@ class MigrationTest {
      * it were dropped from `addMigrations`, or if its column name drifted.
      */
     @Test
-    fun `a real v14 database upgrades to v18 and keeps the learner's data`() = runTest {
+    fun `a real v14 database upgrades to v19 and keeps the learner's data`() = runTest {
         createV14Database()
 
         val db = Room.databaseBuilder(
@@ -525,7 +525,7 @@ class MigrationTest {
     }
 
     @Test
-    fun `a real v12 database upgrades to v18 and keeps the learner's data`() = runTest {
+    fun `a real v12 database upgrades to v19 and keeps the learner's data`() = runTest {
         createV12Database()
 
         // Opening runs MIGRATION_12_13, MIGRATION_13_14 then MIGRATION_14_15,

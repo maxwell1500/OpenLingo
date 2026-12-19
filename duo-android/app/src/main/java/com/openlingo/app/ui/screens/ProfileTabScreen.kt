@@ -42,7 +42,7 @@ fun ProfileTabScreen(
     completedLessons: Int,
     kanaCount: Int,
     isJapanese: Boolean,
-    accuracyPercent: Int,
+    accuracyPercent: Int?,
     achievements: List<Pair<Achievement, Boolean>>,
     typeStats: List<com.openlingo.app.data.local.entities.ExerciseTypeStatsEntity> = emptyList(),
     modifier: Modifier = Modifier,
@@ -110,14 +110,14 @@ fun ProfileTabScreen(
                 ) {
                     Text(text = "🎯 Answer accuracy", fontWeight = FontWeight.Bold)
                     Text(
-                        text = "$accuracyPercent%",
+                        text = accuracyPercent?.let { "$it%" } ?: "—",
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF2E9E6B),
                     )
                 }
                 Spacer(modifier = Modifier.height(8.dp))
                 LinearProgressIndicator(
-                    progress = { accuracyPercent / 100f },
+                    progress = { (accuracyPercent ?: 0) / 100f },
                     modifier = Modifier.fillMaxWidth().height(10.dp),
                     color = Color(0xFF2E9E6B),
                     trackColor = Color(0xFFE5E5E5),

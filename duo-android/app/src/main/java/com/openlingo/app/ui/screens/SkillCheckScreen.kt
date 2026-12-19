@@ -52,6 +52,7 @@ fun SkillCheckScreen(
     var index by remember { mutableIntStateOf(0) }
     var input by remember { mutableStateOf("") }
     var grade by remember { mutableStateOf<WritingGrade?>(null) }
+    var emptyWarning by remember { mutableStateOf(false) }
     var correctCount by remember { mutableIntStateOf(0) }
     var answered by remember { mutableStateOf(false) }
     var finished by remember { mutableStateOf(false) }
@@ -161,7 +162,10 @@ fun SkillCheckScreen(
                 value = input,
                 onValueChange = {
                     input = it
-                    if (!answered) grade = null
+                    if (!answered) {
+                        grade = null
+                        emptyWarning = false
+                    }
                 },
                 label = { Text(if (current.kind == SkillCheckKind.WRITING) "Type the target word" else "Type what you heard") },
                 enabled = !answered,
@@ -171,9 +175,14 @@ fun SkillCheckScreen(
                     onDone = {
                         if (!answered) {
                             val g = SkillCheck.grade(current, input)
-                            grade = g
-                            answered = true
-                            if (g == WritingGrade.CORRECT) correctCount++
+                            if (g == WritingGrade.EMPTY) {
+                                emptyWarning = true
+                            } else {
+                                emptyWarning = false
+                                grade = g
+                                answered = true
+                                if (g == WritingGrade.CORRECT) correctCount++
+                            }
                         }
                     },
                 ),
@@ -181,6 +190,13 @@ fun SkillCheckScreen(
             )
 
             if (!answered) {
+                if (emptyWarning) {
+                    Text(
+                        text = "Type an answer first.",
+                        color = Color(0xFF8C6B1F),
+                        fontSize = 13.sp,
+                    )
+                }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -188,9 +204,14 @@ fun SkillCheckScreen(
                     Button(
                         onClick = {
                             val g = SkillCheck.grade(current, input)
-                            grade = g
-                            answered = true
-                            if (g == WritingGrade.CORRECT) correctCount++
+                            if (g == WritingGrade.EMPTY) {
+                                emptyWarning = true
+                            } else {
+                                emptyWarning = false
+                                grade = g
+                                answered = true
+                                if (g == WritingGrade.CORRECT) correctCount++
+                            }
                         },
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(14.dp),
@@ -199,6 +220,7 @@ fun SkillCheckScreen(
                     }
                     Button(
                         onClick = {
+                            emptyWarning = false
                             grade = WritingGrade.WRONG
                             answered = true
                         },
@@ -237,6 +259,7 @@ fun SkillCheckScreen(
                                 index++
                                 input = ""
                                 grade = null
+                                emptyWarning = false
                                 answered = false
                             } else {
                                 onFinish(correctCount, questions.size)

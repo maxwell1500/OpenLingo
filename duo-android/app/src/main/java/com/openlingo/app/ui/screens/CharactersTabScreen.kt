@@ -29,7 +29,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -46,6 +45,7 @@ import com.openlingo.app.data.local.character.JapaneseCharacter
 import com.openlingo.app.data.local.character.KanaRepository
 import com.openlingo.app.data.local.character.ScriptType
 import com.openlingo.app.ui.components.StrokeDrawingCanvas
+import com.openlingo.app.ui.components.rememberLifecycleCountdown
 
 @Composable
 fun CharactersTabScreen(
@@ -160,7 +160,7 @@ fun CharactersTabScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = if (selectedScript == ScriptType.HIRAGANA) "All 46 Hiragana" else "Foundational Katakana",
+                text = if (selectedScript == ScriptType.HIRAGANA) "All 46 Hiragana" else "All 46 Katakana",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -204,10 +204,15 @@ private fun KanaBlitzDialog(
     characterList: List<JapaneseCharacter>,
     onDismiss: () -> Unit,
 ) {
-    var timeLeft by remember { mutableIntStateOf(60) }
     var score by remember { mutableIntStateOf(0) }
     var questionCount by remember { mutableIntStateOf(0) }
     var round by remember { mutableIntStateOf(0) }
+    val timeLeft = rememberLifecycleCountdown(
+        limitSeconds = 60,
+        resetKey = round,
+        active = true,
+        onTimeout = {},
+    )
 
     val currentTarget = remember(questionCount) {
         characterList.random(kotlin.random.Random(System.currentTimeMillis() + questionCount))
@@ -219,13 +224,6 @@ private fun KanaBlitzDialog(
             .take(3)
             .map { it.romaji }
         (distractors + currentTarget.romaji).shuffled()
-    }
-
-    LaunchedEffect(round) {
-        while (timeLeft > 0) {
-            kotlinx.coroutines.delay(1000)
-            timeLeft--
-        }
     }
 
     androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
@@ -350,7 +348,6 @@ private fun KanaBlitzDialog(
                             onClick = {
                                 score = 0
                                 questionCount = 0
-                                timeLeft = 60
                                 round++
                             },
                             modifier = Modifier.weight(1f).height(48.dp),
@@ -586,7 +583,7 @@ fun CharacterDrawingScreen(
                     ) + androidx.compose.animation.fadeIn(),
                 ) {
                     Text(
-                        text = "🎉 Character mastered! +10 XP",
+                        text = "🎉 Character mastered!",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF2E9E6B),

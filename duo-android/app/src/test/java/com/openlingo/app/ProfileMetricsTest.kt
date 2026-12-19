@@ -3,14 +3,15 @@ package com.openlingo.app
 import com.openlingo.app.data.local.entities.ExerciseTypeStatsEntity
 import com.openlingo.app.ui.overallAccuracyPercent
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class ProfileMetricsTest {
 
     @Test
-    fun `no attempts reports the empty-profile default`() {
-        assertEquals(100, overallAccuracyPercent(emptyList()))
-        assertEquals(100, overallAccuracyPercent(listOf(ExerciseTypeStatsEntity("SELECT", attempts = 0, correct = 0))))
+    fun `no attempts has no accuracy to show`() {
+        assertNull(overallAccuracyPercent(emptyList()))
+        assertNull(overallAccuracyPercent(listOf(ExerciseTypeStatsEntity("SELECT", attempts = 0, correct = 0))))
     }
 
     @Test

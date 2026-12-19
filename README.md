@@ -4,7 +4,7 @@
 
 OpenLingo is a 100% free, open-source, native Android app for learning Castilian Spanish (Spain; CEFR A1–B2 foundation), Latin American Spanish (Mexico; CEFR A1–B2 foundation) and Japanese (standard Tokyo; JLPT N5–N2 foundation) — an offline-first, privacy-respecting Duolingo alternative with FSRS-4.5 spaced repetition and bundled Kokoro-82M speech audio. There is no account, no ads, no billing, no tracking, and no `INTERNET` permission at all. Your progress lives entirely on your device — and a chill capybara keeps you company along the way.
 
-**Website:** [maxwell1500.github.io/OpenLingo](https://maxwell1500.github.io/OpenLingo/) · **Download APK:** [Latest GitHub Release](https://github.com/maxwell1500/OpenLingo/releases/latest) · **Current release:** `v1.15.4` (`versionName 1.15.4`, `versionCode 34`) — [GitHub release](https://github.com/maxwell1500/OpenLingo/releases/tag/v1.15.4), signed APK 146,866,267 bytes (~140.0 MiB), SHA-256 `3acc9375eb7d1bc27e09ee810560cc5a41930993a9b3d02b58eef26140164d70`. Latest full suite: **372 tests / 49 classes / 0 failures**, `:app:lintDebug` **0 errors**.
+**Website:** [maxwell1500.github.io/OpenLingo](https://maxwell1500.github.io/OpenLingo/) · **Download APK:** [Latest GitHub Release](https://github.com/maxwell1500/OpenLingo/releases/latest) · **Current release:** `v1.15.5` (`versionName 1.15.5`, `versionCode 35`) — [GitHub release](https://github.com/maxwell1500/OpenLingo/releases/tag/v1.15.5), signed APK 146,866,267 bytes (~140.0 MiB), SHA-256 `7d4591c606d310f2cd98b9157518ccd34c9bbc9635081c69eb05dd094010ee43`. Latest full suite: **378 tests / 51 classes / 0 failures**, `:app:lintDebug` **0 errors**.
 
 <p align="center">
   <img src="duo-android/fastlane/metadata/android/en-US/images/phoneScreenshots/1_map.png" width="22%" alt="Lesson map" />
@@ -82,11 +82,11 @@ Every lesson mixes exercise types: multiple choice, verb conjugation, word bank 
 ## Tech stack
 
 - Kotlin + Jetpack Compose (Material 3)
-- Room (v15, with data-preserving migrations MIGRATION_4_5 through MIGRATION_14_15)
+- Room (v19, with data-preserving migrations MIGRATION_4_5 through MIGRATION_18_19)
 - Media3 ExoPlayer for audio playback
 - KotlinX Serialization for progress backups
 - AlarmManager for the midnight reset and 7 PM reminder
-- Pure-JVM test suite (Robolectric, in-memory Room, plus real on-disk migration upgrades: 12 → 17 through the whole chain, 14 → 17, 15 → 16 alone, 16 → 17 alone, and 12 → 13 alone)
+- Pure-JVM test suite (Robolectric, in-memory Room, plus real on-disk migration upgrades: 12 → 19 through the whole chain, 14 → 19, 17 → 18 alone, 16 → 17 alone, 15 → 16 alone, and 12 → 13 alone)
 
 There is no network stack at all — the app does not request the `INTERNET` permission.
 
@@ -186,8 +186,8 @@ This is the portability mechanism that replaces any server-side sync.
 | `PRIVACY.md` | Permissions, local storage, system-backup disclosure | **Current** |
 | `../ROADMAP.md` (workspace root) | Overhaul and audit ledger; §8 is the handoff state | **Current** |
 | `../AUDIT_FOLLOWUP_PLAN.md` (workspace root) | 12-finding audit plan, results and post-plan fixes | **Current** |
-| `duo-android/fastlane/metadata/android/en-US/` | Store copy, screenshots and changelogs (versionCodes 1, 2, 6–34) | **Current** at v1.15.4 |
-| `duo-android/dist/fdroid/com.openlingo.app.yml` | F-Droid build recipe | **Current** at 1.15.4 / code 34; `fdroid lint` clean; MR !62695 closed on the six-month policy, resubmit after 2027-03-15 (not resubmitted in Phase 5) |
+| `duo-android/fastlane/metadata/android/en-US/` | Store copy, screenshots and changelogs (versionCodes 1, 2, 6–35) | **Current** at v1.15.5 |
+| `duo-android/dist/fdroid/com.openlingo.app.yml` | F-Droid build recipe | **Current** at 1.15.5 / code 35; `fdroid lint` clean; MR !62695 closed on the six-month policy, resubmit after 2027-03-15 (not resubmitted in Phase 5) |
 | `duo-android/docs/GRAMMAR_TEACHING_SPEC.md`, `duo-android/docs/AUDIT_*.md`, `duo-android/docs/CURRICULUM_B1_N4_ROADMAP.md` | Historical workstream and audit snapshots | **Historical** — numbers frozen at their dates |
 | `../OverHaul.md`, `../.scratch/audit_*.md` | Pre-overhaul source audits | **Historical** |
 | `docs/content-sourcing.md`, `docs/kokoro-tts.md` | Attribution record and TTS evaluation | **Historical by design** |
@@ -196,16 +196,17 @@ This is the portability mechanism that replaces any server-side sync.
 | `docs/remediation-2026-12-18.md` | Follow-up 9-finding audit remediation ledger | **Current** (v1.15.2) |
 | `docs/ux-remediation-2026-12-18.md` | User-experience audit (7 findings) remediation ledger | **Current** (v1.15.3) |
 | `licenses/CC-BY-SA-3.0.txt` | Licence for KanjiVG-derived kana stroke geometry | **Current** (v1.15.4) |
+| `docs/audit-followup-2026-12-19.md` | Follow-up 8-phase audit remediation ledger | **Current** (v1.15.5) |
 | `docs/fluency-roadmap.md` | Gap analysis toward fluency, words/audio plan, tickets and release gates | **Active roadmap** |
 | `docs/three-month-plan.md` | Dec 2026 – Mar 2027 multiphase plan with code-review and audit checkpoints | **Phases 1–5 done** (F-Droid resubmission deferred by date/request) |
 | `docs/audit-2026-12-17.md` | Baseline whole-repo audit, findings `F1`–`F16` and ticket map | **Baseline audit** |
 
 ### Handoff checklist
 
-- Release tag `v1.15.4`, versionCode 34; signed APK asset `OpenLingo-1.15.4.apk` (146,866,267 bytes, SHA-256 `3acc9375eb7d1bc27e09ee810560cc5a41930993a9b3d02b58eef26140164d70`), cert `CN=OpenLingo, O=OpenLingo FOSS`. Documentation may have later doc-only commits.
-- From `duo-android/`, run `cmd.exe /c gradlew.bat :app:testDebugUnitTest --rerun-tasks`; expect 372 tests, 49 classes, 0 failures/errors/skipped. Read totals from `app/build/test-results/testDebugUnitTest/`, not the console. CI runs `:app:lintDebug` (0 errors), Japanese content QA and Spanish content QA; the Kokoro G2P test stays a local check.
+- Release tag `v1.15.5`, versionCode 35; signed APK asset `OpenLingo-1.15.5.apk` (146,866,267 bytes, SHA-256 `7d4591c606d310f2cd98b9157518ccd34c9bbc9635081c69eb05dd094010ee43`), cert `CN=OpenLingo, O=OpenLingo FOSS`. Documentation may have later doc-only commits.
+- From `duo-android/`, run `cmd.exe /c gradlew.bat :app:testDebugUnitTest --rerun-tasks`; expect 378 tests, 51 classes, 0 failures/errors/skipped. Read totals from `app/build/test-results/testDebugUnitTest/`, not the console. CI runs `:app:lintDebug` (0 errors), Japanese content QA and Spanish content QA; the Kokoro G2P test stays a local check.
 - From `duo-android/`, `cmd.exe /c gradlew.bat :app:assembleRelease` requires the gitignored `keystore.properties`; a debug-signed release is only possible with explicit `-PallowDebugSigning`.
-- Corpus contract: 81 units / 1,846 lessons / 26,894 challenges / 267 passages; Spanish A1–B2 through 4,503 taught lemmas / 18 B2 passages, and Japanese N5–N2 through 3,300 cumulative lemmas / 2 N2 passages (N3 16 passages; N2 2 passages), with 372 tests / 49 classes.
+- Corpus contract: 81 units / 1,846 lessons / 26,894 challenges / 267 passages; Spanish A1–B2 through 4,503 taught lemmas / 18 B2 passages, and Japanese N5–N2 through 3,300 cumulative lemmas / 2 N2 passages (N3 16 passages; N2 2 passages), with 378 tests / 51 classes.
 - Still open / deferred: F-Droid resubmission after 2027-03-15 (not sent in this pass), physical-device smoke and spoken TalkBack walkthrough, Kokoro G2P in CI, optional Spanish duplicate-clip dedupe (~1.4 MiB), and manual triage of 29 embedding-flag questions. See `docs/audit-final-2026-12-18.md`, `docs/remediation-2026-12-18.md`, `docs/ux-remediation-2026-12-18.md` and `docs/fluency-roadmap.md`.
 
 ## Privacy

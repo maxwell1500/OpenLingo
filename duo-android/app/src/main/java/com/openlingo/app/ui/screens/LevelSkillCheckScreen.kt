@@ -25,13 +25,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,9 +38,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.openlingo.app.ui.ExamPaper
 import com.openlingo.app.ui.ExamPractice
 import com.openlingo.app.ui.ExamResult
@@ -53,6 +48,10 @@ import com.openlingo.app.ui.LevelReadingQuestion
 import com.openlingo.app.ui.LevelSkillCheck
 import com.openlingo.app.ui.LevelSkillCheckData
 import com.openlingo.app.ui.LevelSpeakingQuestion
+import com.openlingo.app.ui.TestExitAction
+import com.openlingo.app.ui.components.rememberLifecycleCountdown
+import com.openlingo.app.ui.testExitAction
+import com.openlingo.app.ui.typedFeedbackText
 import com.openlingo.app.ui.SpeakingPractice
 import com.openlingo.app.ui.WritingGrade
 import com.openlingo.app.ui.WritingPractice
@@ -228,51 +227,6 @@ private fun writingItem(q: com.openlingo.app.ui.LevelWritingQuestion): TypedSect
     accepted = q.accepted,
 )
 
-/**
- * One countdown loop shared by the timed mock and practice exam. State changes and
- * auto-finish callbacks run in [LaunchedEffect], never in the composition pass, and
- * [active] stops the timer as soon as a section ends early.
- */
-@Composable
-private fun rememberCountdown(
-    limitSeconds: Int,
-    resetKey: Any?,
-    active: Boolean,
-    onTimeout: () -> Unit,
-    onTick: () -> Unit = {},
-): Int {
-    var remaining by remember(resetKey, limitSeconds) { mutableIntStateOf(limitSeconds) }
-    val timeout by rememberUpdatedState(onTimeout)
-    val tick by rememberUpdatedState(onTick)
-    val lifecycleOwner = LocalLifecycleOwner.current
-    var foreground by remember {
-        mutableStateOf(lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED))
-    }
-    DisposableEffect(lifecycleOwner) {
-        val observer = LifecycleEventObserver { _, event ->
-            when (event) {
-                Lifecycle.Event.ON_START, Lifecycle.Event.ON_RESUME -> foreground = true
-                Lifecycle.Event.ON_STOP -> foreground = false
-                else -> Unit
-            }
-        }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
-    }
-    val ticking = active && foreground
-    LaunchedEffect(resetKey, limitSeconds, ticking) {
-        if (!ticking) return@LaunchedEffect
-        // Pausing (exit dialog, backgrounding) keeps the remaining time; resuming continues from it.
-        while (remaining > 0) {
-            delay(1000)
-            remaining--
-            tick()
-        }
-        if (remaining <= 0) timeout()
-    }
-    return remaining
-}
-
 /** One reusable multiple-choice reading section; empty sections finish via an effect. */
 @Composable
 private fun ReadingSection(
@@ -383,10 +337,12 @@ private fun TypedSection(
     onPlayVoice: (String, String?) -> Unit,
     onFinished: (Int) -> Unit,
     onScoreChanged: (Int) -> Unit = {},
+    revealAnswer: Boolean = true,
 ) {
     var index by remember(items) { mutableIntStateOf(0) }
     var input by remember(items) { mutableStateOf("") }
     var grade by remember(items) { mutableStateOf<WritingGrade?>(null) }
+    var emptyWarning by remember(items) { mutableStateOf(false) }
     var correct by remember(items) { mutableIntStateOf(0) }
     var finished by remember(items) { mutableStateOf(false) }
     fun finish(count: Int) {
@@ -409,17 +365,24 @@ private fun TypedSection(
         prompt = item.prompt,
         input = input,
         grade = grade,
-        onInput = { input = it; grade = null },
+        emptyWarning = emptyWarning,
+        revealAnswer = revealAnswer,
+        onInput = { input = it; grade = null; emptyWarning = false },
         onCheck = {
             val result = LevelSkillCheck.gradeTyped(item.accepted, input)
-            grade = result
-            if (result == WritingGrade.CORRECT) {
-                val nextCorrect = correct + 1
-                correct = nextCorrect
-                onScoreChanged(nextCorrect)
+            if (result == WritingGrade.EMPTY) {
+                emptyWarning = true
+            } else {
+                emptyWarning = false
+                grade = result
+                if (result == WritingGrade.CORRECT) {
+                    val nextCorrect = correct + 1
+                    correct = nextCorrect
+                    onScoreChanged(nextCorrect)
+                }
             }
         },
-        onSkip = { grade = WritingGrade.WRONG },
+        onSkip = { emptyWarning = false; grade = WritingGrade.WRONG },
         onPlay = { onPlayVoice(item.audioSrc ?: "", item.answer) },
         answer = item.answer,
         onNext = {
@@ -427,6 +390,7 @@ private fun TypedSection(
             val finalCorrect = correct
             input = ""
             grade = null
+            emptyWarning = false
             if (next < items.size) index = next else finish(finalCorrect)
         },
     )
@@ -569,6 +533,8 @@ private fun TypedStep(
     prompt: String,
     input: String,
     grade: WritingGrade?,
+    emptyWarning: Boolean,
+    revealAnswer: Boolean,
     onInput: (String) -> Unit,
     onCheck: () -> Unit,
     onSkip: () -> Unit,
@@ -593,6 +559,13 @@ private fun TypedStep(
         keyboardActions = KeyboardActions(onDone = { if (grade == null) onCheck() }),
         modifier = Modifier.fillMaxWidth(),
     )
+    if (grade == null && emptyWarning) {
+        Text(
+            text = "Type an answer first.",
+            color = Color(0xFF8C6B1F),
+            fontSize = 13.sp,
+        )
+    }
     if (grade == null) {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Button(onClick = onCheck, modifier = Modifier.weight(1f), shape = RoundedCornerShape(14.dp)) { Text("Check") }
@@ -605,8 +578,12 @@ private fun TypedStep(
         }
     } else {
         Text(
-            text = if (grade == WritingGrade.CORRECT) "✓ Correct!" else "Answer: $answer",
-            color = if (grade == WritingGrade.CORRECT) Color(0xFF2E9E6B) else Color(0xFFC0392B),
+            text = typedFeedbackText(grade, answer, revealAnswer),
+            color = when {
+                !revealAnswer -> MaterialTheme.colorScheme.onSurfaceVariant
+                grade == WritingGrade.CORRECT -> Color(0xFF2E9E6B)
+                else -> Color(0xFFC0392B)
+            },
             fontWeight = FontWeight.SemiBold,
         )
         Button(
@@ -638,10 +615,10 @@ private fun MockCheck(
     var showExitConfirm by remember { mutableStateOf(false) }
 
     fun requestExit() {
-        when {
-            showExitConfirm -> showExitConfirm = false
-            !readiness.canStart || finished -> onDone()
-            else -> showExitConfirm = true
+        when (testExitAction(showExitConfirm, running = readiness.canStart && !finished)) {
+            TestExitAction.SHOW_CONFIRM -> showExitConfirm = true
+            TestExitAction.DISMISS_CONFIRM -> showExitConfirm = false
+            TestExitAction.EXIT -> onDone()
         }
     }
 
@@ -656,7 +633,7 @@ private fun MockCheck(
     }
 
     BackHandler { requestExit() }
-    val remaining = rememberCountdown(
+    val remaining = rememberLifecycleCountdown(
         limitSeconds = limitSeconds,
         resetKey = check.band,
         active = readiness.canStart && !finished && !showExitConfirm,
@@ -719,6 +696,7 @@ private fun MockCheck(
                         sectionCorrect = 0
                         stage = 2
                     },
+                    revealAnswer = false,
                 )
                 else -> TypedSection(
                     titlePrefix = "Writing",
@@ -728,6 +706,7 @@ private fun MockCheck(
                     onFinished = { count ->
                         finish(completedCorrect + count)
                     },
+                    revealAnswer = false,
                 )
             }
         }
@@ -788,10 +767,10 @@ private fun ExamCheck(
     val readiness = paper?.let { ExamPractice.readiness(it) }
 
     fun requestExit() {
-        when {
-            showExitConfirm -> showExitConfirm = false
-            runningPaper != null && result == null -> showExitConfirm = true
-            else -> onDone()
+        when (testExitAction(showExitConfirm, running = runningPaper != null && result == null)) {
+            TestExitAction.SHOW_CONFIRM -> showExitConfirm = true
+            TestExitAction.DISMISS_CONFIRM -> showExitConfirm = false
+            TestExitAction.EXIT -> onDone()
         }
     }
 
@@ -942,7 +921,7 @@ private fun ExamRun(
         }
     }
 
-    val remaining = rememberCountdown(
+    val remaining = rememberLifecycleCountdown(
         limitSeconds = ExamPractice.sectionTimeLimitSeconds(paper.band, currentSection),
         resetKey = sectionIndex,
         active = sectionIndex <= sections.lastIndex && !paused,
@@ -990,6 +969,7 @@ private fun ExamRun(
                     listenCorrect = count
                     finishSection(ExamSection.LISTENING, count)
                 },
+                revealAnswer = false,
             )
             ExamSection.WRITING -> TypedSection(
                 titlePrefix = "Writing",
@@ -1000,6 +980,7 @@ private fun ExamRun(
                     writeCorrect = count
                     finishSection(ExamSection.WRITING, count)
                 },
+                revealAnswer = false,
             )
         }
     }

@@ -38,6 +38,48 @@ private fun strokePath(points: List<StrokePoint>, w: Float, h: Float): Path =
         }
     }
 
+private fun distanceToSegment(p: Offset, a: Offset, b: Offset): Float {
+    val dx = b.x - a.x
+    val dy = b.y - a.y
+    val lengthSquared = dx * dx + dy * dy
+    if (lengthSquared == 0f) return hypot(p.x - a.x, p.y - a.y)
+    val t = (((p.x - a.x) * dx + (p.y - a.y) * dy) / lengthSquared).coerceIn(0f, 1f)
+    return hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy))
+}
+
+private fun distanceToPolyline(p: Offset, points: List<Offset>): Float {
+    if (points.size == 1) return hypot(p.x - points[0].x, p.y - points[0].y)
+    var best = Float.MAX_VALUE
+    for (i in 0 until points.size - 1) {
+        best = minOf(best, distanceToSegment(p, points[i], points[i + 1]))
+    }
+    return best
+}
+
+/**
+ * A stroke is valid only when it starts/ends at the guide ends, stays near the
+ * guide along its length, and covers most of the guide. Endpoint-only checks let
+ * a straight scribble complete a curved stroke.
+ */
+internal fun isStrokeTraceValid(
+    userPoints: List<Offset>,
+    guidePoints: List<StrokePoint>,
+    width: Float,
+    height: Float,
+): Boolean {
+    if (userPoints.size < 4 || guidePoints.size < 2) return false
+    val guide = guidePoints.map { Offset(it.x * width, it.y * height) }
+    val unit = minOf(width, height)
+    val endTolerance = 0.15f * unit
+    if (hypot(userPoints.first().x - guide.first().x, userPoints.first().y - guide.first().y) >= endTolerance) return false
+    if (hypot(userPoints.last().x - guide.last().x, userPoints.last().y - guide.last().y) >= endTolerance) return false
+
+    val corridor = 0.18f * unit
+    if (userPoints.any { distanceToPolyline(it, guide) > corridor }) return false
+    val covered = guide.count { guidePoint -> distanceToPolyline(guidePoint, userPoints) <= corridor }
+    return covered.toFloat() / guide.size >= 0.75f
+}
+
 @Composable
 fun StrokeDrawingCanvas(
     character: JapaneseCharacter,
@@ -198,27 +240,7 @@ fun StrokeDrawingCanvas(
                             if (userPoints.isNotEmpty()) {
                                 val w = size.width.toFloat()
                                 val h = size.height.toFloat()
-
-                                val startGuide = Offset(
-                                    currentStroke.points.first().x * w,
-                                    currentStroke.points.first().y * h
-                                )
-                                val endGuide = Offset(
-                                    currentStroke.points.last().x * w,
-                                    currentStroke.points.last().y * h
-                                )
-
-                                val userStart = userPoints.first()
-                                val userEnd = userPoints.last()
-
-                                val startDist = hypot(userStart.x - startGuide.x, userStart.y - startGuide.y)
-                                val endDist = hypot(userEnd.x - endGuide.x, userEnd.y - endGuide.y)
-
-                                val tolerance = 0.15f * minOf(size.width, size.height)
-                                val isStartClose = startDist < tolerance
-                                val isEndClose = endDist < tolerance
-
-                                if (isStartClose && isEndClose && userPoints.size >= 4) {
+                                if (isStrokeTraceValid(userPoints.toList(), currentStroke.points, w, h)) {
                                     onStrokeCompleted(currentStrokeIndex)
                                 }
                             }

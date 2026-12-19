@@ -1,6 +1,6 @@
 # Fluency roadmap — what OpenLingo still needs
 
-Status snapshot: **v1.15.4 (versionCode 34)**, 372 tests / 49 classes passing, `:app:lintDebug` 0 errors; Phases 1–5, all 9 follow-up audit findings, all 7 UX audit findings and the KanjiVG kana-stroke refresh done (F-Droid resubmission deferred by date/request).
+Status snapshot: **v1.15.5 (versionCode 35)**, 378 tests / 51 classes passing, `:app:lintDebug` 0 errors; Phases 1–5, all 9 follow-up audit findings, all 7 UX audit findings, the KanjiVG kana-stroke refresh and the 8-phase audit follow-up done (F-Droid resubmission deferred by date/request).
 
 This document is the working backlog for turning OpenLingo from a solid recognition and
 grammar trainer into an app that can actually help someone reach conversational fluency.
