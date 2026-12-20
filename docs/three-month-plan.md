@@ -10,12 +10,12 @@ code review and an audit.
 
 | Item | Value after Phase 5 (2026-12-18) |
 |---|---|
-| Latest release (after 8-phase audit follow-up) | `v1.15.5` (versionCode 35), signed APK 146,866,267 bytes (~140.0 MiB), SHA-256 `7d4591c606d310f2cd98b9157518ccd34c9bbc9635081c69eb05dd094010ee43` |
+| Latest release (after Spanish QA/audio fix) | `v1.15.6` (versionCode 36), signed APK 146,865,783 bytes (~140.0 MiB), SHA-256 `2684ed72c6abce8af5b559e657dcc1d58d993c6d753a2e2f77b178a6fbc30e1f` |
 | Tests / lint | 378 tests / 51 classes / 0 failures; `:app:lintDebug` 0 errors |
 | Corpus | 81 units (including the 28-unit Mexican mirror) / 1,846 lessons / 26,894 challenges (26,794 on lesson paths) / 267 passages |
 | Spanish | A1–B2 contract met; B2 4,503 / 4,500 lemmas, 18 / 18 passages; scope lists A1 803 / A2 2,353 / B1 2,974 / B2 4,504; 4,483 example sentences (4,475 Tatoeba + 8 original) |
 | Japanese | N5–N2 contract met; N3 3,200 / 3,200 cumulative lemmas, 16 / 16 passages, 935 taught kanji (scope 1,047); N2 3,300 / 3,300 lemmas, 2 / 2 passages, 136 taught kanji (scope 1,047); scope lists N5 826 / N4 1,972 / N3 3,200 / N2 3,300; 3,300 example sentences (3,215 Tatoeba + 85 original) on 2,607 shared clips |
-| Audio | 20,420 clips, 140,341,292 bytes (~133.8 MiB), manifest 20,025 rows; soft APK cap ~150 MB |
+| Audio | 20,420 clips, 140,340,811 bytes (~133.8 MiB), manifest 20,025 rows; soft APK cap ~150 MB |
 | Permissions | `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`, `POST_NOTIFICATIONS`, `VIBRATE`, `RECORD_AUDIO`; **no `INTERNET`** |
 | F-Droid | Recipe lint-clean; MR [!62695](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/62695) opened 2026-12-17, closed same day on the six-month public-maintenance policy (source public since 2026-09-15). Fork `maxwell1500-group/open-lingo`, branch `com.openlingo.app` kept. Appeal draft at `../fdroiddata/APPEAL.md`; policy lists a "proven to have some users" exception. |
 | User evidence | 17 tagged releases, 187 APK downloads, 5 stars, 0 issues/forks, 172 commits since 2026-09-15 |
@@ -247,7 +247,7 @@ permissions, privacy copy.
 
 | ID | Task | Exit criteria |
 |---|---|---|
-| M5-RELEASE | Final release (`v1.15.5` or latest): full suite, lint, QA scripts, signed APK, emulator install-over check | 378+ tests / 0 failures; APK size recorded; SHA-256 recorded |
+| M5-RELEASE | Final release (`v1.15.6` or latest): full suite, lint, QA scripts, signed APK, emulator install-over check | 378+ tests / 0 failures; APK size recorded; SHA-256 recorded |
 | M5-FDROID | Resubmit/open MR after 2027-03-15 (or earlier if the appeal succeeds): update recipe `commit`, `CurrentVersion`, `CurrentVersionCode`, changelog `<versionCode>.txt`, run `fdroid readmeta`/`rewritemeta`/`lint` | MR open against `fdroid/fdroiddata`; CI request in description |
 | M5-DOCS | Sync README, `docs/language-quality-plan.md`, `docs/fluency-roadmap.md`, store copy | Claims match shipped content; no native-review claim |
 | M5-FINAL | Final `/ponytail-audit` + `/ponytail-review` of the full 3-month diff; remediation or documented deferrals | Audit report filed; deferred items listed as known issues |
@@ -263,6 +263,7 @@ permissions, privacy copy.
 - **Kana stroke rendering (`v1.15.4`, code 34):** replaced the hand-guessed polyline kana guides with curved stroke geometry derived from KanjiVG (CC BY-SA 3.0; attribution in `NOTICE` and `licenses/CC-BY-SA-3.0.txt`); 212 strokes / 9,690 normalized points for all 46 hiragana + 46 katakana; guide/completed/user widths and start/end nodes now scale with canvas size. Tests **372 / 49 classes / 0 failures**; `:app:lintDebug` 0 errors; signed APK **146,866,267 bytes (~140.0 MiB)**, SHA-256 `3acc9375eb7d1bc27e09ee810560cc5a41930993a9b3d02b58eef26140164d70`; installed on `emulator-5554` and the あ tracing screen visually checked. No audio, permissions or `PRIVACY.md` change.
 
 - **8-phase audit follow-up (`v1.15.5`, code 35):** kana XP copy, typed blank/timed feedback, shared lifecycle countdown for Kana Blitz, whole-path stroke validation, stale Room v19/corpus docs, test coverage for timers/exit/typed/stroke logic, honest fresh-profile accuracy, and Katakana heading. Tests **378 / 51 classes / 0 failures**; signed APK **146,866,267 bytes (~140.0 MiB)**, SHA-256 `7d4591c606d310f2cd98b9157518ccd34c9bbc9635081c69eb05dd094010ee43`. Ledger: `docs/audit-followup-2026-12-19.md`.
+- **Spanish passage 910049 QA fix (`v1.15.6`, code 36):** added missing comma after sentence-initial `Normalmente` in A2 passage 910049 (“Un día diferente”) and re-recorded both `es` and `es_mx` clips plus manifest hashes; Spanish QA returns 0 passage LanguageTool matches / 0 grammar / 0 dialect issues, Japanese QA clean. Tests **378 / 51 classes / 0 failures**; `:app:lintDebug` 0 errors; signed APK **146,865,783 bytes (~140.0 MiB)**, SHA-256 `2684ed72c6abce8af5b559e657dcc1d58d993c6d753a2e2f77b178a6fbc30e1f`.
 
 ## 4. Code review and audit cadence
 
@@ -318,8 +319,8 @@ and versions, sync README/audio-budget numbers.
   `docs/fluency-roadmap.md`.
 - All 16 baseline audit findings (`docs/audit-2026-12-17.md`) fixed with their
   regression tests or explicitly deferred with a reason.
-- Latest release (`v1.15.5`, code 35) signed; signed APK,
-  SHA-256 and size recorded (146,866,267 bytes, ~140.0 MiB); APK ≤ 145 MiB.
+- Latest release (`v1.15.6`, code 36) signed; signed APK,
+  SHA-256 and size recorded (146,865,783 bytes, ~140.0 MiB); APK ≤ 145 MiB.
 - Full test suite (378 tests / 51 classes), lint (0 errors), Japanese and Spanish content QA green in CI;
   Kokoro G2P stays a local pre-release check (documented deferral).
 - F-Droid MR open (or merged) once the six-month requirement is met; **deferred in Phase 5 by request/date** — recipe at 1.15.1 / code 31 and changelogs valid.

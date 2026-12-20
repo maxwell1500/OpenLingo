@@ -1,18 +1,18 @@
 # Bundled audio budget and distribution decision
 
-Status: **v1.15.5 (versionCode 35)**; signed APK `OpenLingo-1.15.5.apk` is 146,866,267 bytes (~140.0 MiB), SHA-256 `7d4591c606d310f2cd98b9157518ccd34c9bbc9635081c69eb05dd094010ee43`.
+Status: **v1.15.6 (versionCode 36)**; signed APK `OpenLingo-1.15.6.apk` is 146,865,783 bytes (~140.0 MiB), SHA-256 `2684ed72c6abce8af5b559e657dcc1d58d993c6d753a2e2f77b178a6fbc30e1f`.
 
 ## Current bundle
 
 | Metric | Value |
 |---|---:|
 | Audio clips on disk | 20,420 |
-| Audio asset bytes | 140,341,292 (~133.8 MiB) |
+| Audio asset bytes | 140,340,811 (~133.8 MiB) |
 | Clip directories | `es` 9,608 · `es_mx` 4,582 · `ja` 6,230 |
 | Manifest rows (`tools/audio/audio_manifest.tsv`) | 20,025 |
 | Japanese example clips (`ja_example_*.ogg`) | 2,607 clips (24 kbps Opus) for 3,300 example sentences |
 | Manifest hashes | SHA-256 per clip; checked by `CurriculumAudioTest` |
-| Signed release APK | 146,866,267 bytes (~140.0 MiB), certificate `CN=OpenLingo, O=OpenLingo FOSS` |
+| Signed release APK | 146,865,783 bytes (~140.0 MiB), certificate `CN=OpenLingo, O=OpenLingo FOSS` |
 
 Core speech is pre-rendered Kokoro-82M audio encoded as 24 kbps mono Opus for
 every clip family (vocabulary, passages, examples, dialogues). The app has no
@@ -22,7 +22,7 @@ absent.
 
 ## Decision
 
-Accept the offline bundle at roughly 134 MiB of audio for v1.15.5; APK 140.0 MiB
+Accept the offline bundle at roughly 134 MiB of audio for v1.15.6; APK 140.0 MiB
 is under the 145 MiB Phase 3 gate and the ~150 MB soft cap. The release APK
 remains a single signed APK with bundled assets. Do not add a network download
 path. If the APK grows beyond about 150 MB, reduce encode bitrate or tier
@@ -109,6 +109,7 @@ signed APK **146,817,115 bytes (~140.0 MiB)**, SHA-256 `1a43e66789f4f5efbd391330
 UX remediation (v1.15.3) adds 33 dialogue comprehension questions only (no audio) and keeps the
 same bundle: signed APK **146,833,499 bytes (~140.0 MiB)**, SHA-256 `86de87393383c8993e837049a72f69c418b943827cb3b5e4ab6aec38bfd68da9`.
 Kana stroke refresh (v1.15.4) and 8-phase follow-up (v1.15.5) add no audio: signed APK **146,866,267 bytes (~140.0 MiB)**, SHA-256 `7d4591c606d310f2cd98b9157518ccd34c9bbc9635081c69eb05dd094010ee43`.
+Spanish passage 910049 punctuation/audio fix (v1.15.6) re-records two clips (-481 bytes): signed APK **146,865,783 bytes (~140.0 MiB)**, SHA-256 `2684ed72c6abce8af5b559e657dcc1d58d993c6d753a2e2f77b178a6fbc30e1f`.
 `check_spanish_content.py` runs on 102 passages with 0 LanguageTool/dialect issues and now
-fails CI on hard issues; `check_japanese_content.py` passes; full unit suite at v1.15.5 is
+fails CI on hard issues; `check_japanese_content.py` passes; full unit suite at v1.15.5/v1.15.6 is
 378 tests / 51 classes.
