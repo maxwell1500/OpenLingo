@@ -332,7 +332,7 @@ object SpanishReadingA1A2MoreData {
             ),
         ),
         Spec(19, 910049, "Un día diferente",
-            "Hoy es un día diferente para Sofía. Normalmente se levanta a las ocho y desayuna en casa, pero esta mañana se levantó a las seis y desayunó en el café de la esquina. No fue en autobús al trabajo porque decidió caminar. Aunque hacía un poco de frío, el paseo le gustó mucho. Por la tarde saldrá antes de la oficina y visitará a su amiga. Mañana todo volverá a ser como siempre. Cuando llegó a la oficina, se tomó un café con mucho tiempo y habló con sus compañeros.",
+            "Hoy es un día diferente para Sofía. Normalmente, se levanta a las ocho y desayuna en casa, pero esta mañana se levantó a las seis y desayunó en el café de la esquina. No fue en autobús al trabajo porque decidió caminar. Aunque hacía un poco de frío, el paseo le gustó mucho. Por la tarde saldrá antes de la oficina y visitará a su amiga. Mañana todo volverá a ser como siempre. Cuando llegó a la oficina, se tomó un café con mucho tiempo y habló con sus compañeros.",
             listOf(
                 q("What time does Sofía usually get up?", "At eight", "At six", "At seven"),
                 q("How did Sofía get to work today?", "She walked", "She took the bus", "She drove"),
