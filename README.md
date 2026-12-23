@@ -6,6 +6,8 @@ OpenLingo is a 100% free, open-source, native Android app for learning Castilian
 
 **Website:** [maxwell1500.github.io/OpenLingo](https://maxwell1500.github.io/OpenLingo/) · **Download APK:** [Latest GitHub Release](https://github.com/maxwell1500/OpenLingo/releases/latest) · **Current release:** `v1.15.6` (`versionName 1.15.6`, `versionCode 36`) — [GitHub release](https://github.com/maxwell1500/OpenLingo/releases/tag/v1.15.6), signed APK 146,865,783 bytes (~140.0 MiB), SHA-256 `2684ed72c6abce8af5b559e657dcc1d58d993c6d753a2e2f77b178a6fbc30e1f`. Latest full suite: **378 tests / 51 classes / 0 failures**, `:app:lintDebug` **0 errors**.
 
+[Watch the 8 second promo](assets/promo.mp4)
+
 <p align="center">
   <img src="duo-android/fastlane/metadata/android/en-US/images/phoneScreenshots/1_map.png" width="22%" alt="Lesson map" />
   <img src="duo-android/fastlane/metadata/android/en-US/images/phoneScreenshots/2_exercise.png" width="22%" alt="Grammar exercise with rule card" />
