@@ -10,7 +10,7 @@ This project follows the [OpenLingo Code of Conduct](CODE_OF_CONDUCT.md). By par
 
 - JDK 17, Android SDK 36, and nothing else: the Gradle wrapper is committed and pinned to **Gradle 9.6.0**, so always invoke `./gradlew` from `duo-android/` rather than a system `gradle`.
 - Build: `./gradlew :app:assembleDebug`
-- Tests: `./gradlew :app:testDebugUnitTest --rerun-tasks` (pure JVM — Robolectric + in-memory Room, no device needed; current suite is 327 tests across 41 classes)
+- Tests: `./gradlew :app:testDebugUnitTest --rerun-tasks` (pure JVM — Robolectric + in-memory Room, no device needed; current suite is 378 tests across 51 classes)
 
 `--rerun-tasks` is not optional: a warm build cache makes Gradle report the test task `UP-TO-DATE`, run **zero** tests and still print `BUILD SUCCESSFUL`, which is indistinguishable from a real green run. Read the actual totals from the JUnit XML in `app/build/test-results/testDebugUnitTest/` rather than the console summary. Note that this directory retains a result file for any test class that existed at the last run, so a class deleted or merged since then lingers in it — cross-check the class count against `app/src/test/` rather than trusting the number of XML files.
 
@@ -18,9 +18,9 @@ Run the test suite before pushing. The curriculum integrity tests in particular 
 
 ## Adding curriculum content
 
-- Lesson content lives in compiled Kotlin data under `duo-android/app/src/main/java/com/openlingo/app/data/local/curriculum/` (`BaseCurriculumData.kt`, `ExpandedCurriculumData.kt`, `AdvancedCurriculumData.kt`, `B1CurriculumData.kt`, `SpanishVocabularyCurriculumData.kt`, `JapaneseN4CurriculumData.kt`). All six payloads use `CurriculumDsl.kt`; `LocalProgressRepository` seeds them (the basic A1 units come from `BaseCurriculumData`).
+- Lesson content lives in compiled Kotlin data under `duo-android/app/src/main/java/com/openlingo/app/data/local/curriculum/` (35 files as of `v1.15.6`). All payloads use `CurriculumDsl.kt` and are seeded by `LocalProgressRepository.seedAllCurricula()`.
 - Keep entity IDs globally unique and `orderIndex` contiguous within each unit and lesson.
-- Audio: generated Kokoro-82M Ogg files go in `duo-android/app/src/main/assets/audio/{es,ja}/` and are referenced as `asset:///audio/{lang}/{name}.ogg`.
+- Audio: generated Kokoro-82M Ogg files go in `duo-android/app/src/main/assets/audio/{es,es_mx,ja}/` and are referenced as `asset:///audio/{lang}/{name}.ogg`.
 - New content is seeded on first launch and re-seeded once per app version (a SharedPreferences marker keyed on `versionCode` skips the REPLACE sweep on ordinary launches), so ship content changes with a version bump — no database migration needed.
 
 ## Creating a release keystore (local only)

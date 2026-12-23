@@ -72,8 +72,8 @@ Thanks to Sanidhya for building the project this started from, and for licensing
 
 Each course is organized into sequential units that unlock in sequence along the S-curve map:
 
-- **Spanish** — CEFR A1 → A2 → B1: greetings and everyday phrases, food and routines, city and travel, shopping and money, health, past tenses and narrative, the irregular and stem-changing preterite, the past perfect, the conditional with its connectives, the subjunctive, the imperative, direct and indirect object pronouns, `gustar`, reflexive verbs including impersonal `se`, the subjunctive perfect and the unreal past, reported speech with and without backshift, `por` against `para`, and two themed everyday-vocabulary units (the body, the home, food and shopping; travel, the city and the workplace)
-- **Japanese** — JLPT N5 → N4: kana, greetings, loanwords and katakana, daily verbs, counters and kanji basics, te-forms, potential/ability, politeness, the past tense, plain vs polite register, い/な adjectives, ability, opinion, the giving/receiving trio, the passive (受身), the causative (使役), relative clauses (修飾節), the three conditionals (〜たら / 〜なら / 〜ば), the polite volitional (〜ましょう), 尊敬語 and 謙譲語, the three readings of られる, necessity (〜なければなりません), permission (〜てもいい) and experience (〜たことがあります), and two themed everyday-vocabulary units (the shop, prices and the home; the train, work, the week and the weather)
+- **Spanish** — CEFR A1 → A2 → B1 → B2 (Castilian Spain + 1:1 mirrored Latin American Mexico): greetings and everyday phrases, food and routines, city and travel, shopping and money, health, past tenses and narrative, the irregular and stem-changing preterite, the past perfect, the conditional with its connectives, the subjunctive, the imperative, direct and indirect object pronouns, `gustar`, reflexive verbs including impersonal `se`, the subjunctive perfect and the unreal past, reported speech with and without backshift, `por` against `para`, everyday vocabulary, and B2 extension/stretch units (units 50–51, 54–55, 60–65)
+- **Japanese** — JLPT N5 → N4 → N3 → N2: kana, greetings, loanwords and katakana, daily verbs, counters and kanji basics, te-forms, potential/ability, politeness, the past tense, plain vs polite register, い/な adjectives, ability, opinion, the giving/receiving trio, the passive (受身), the causative (使役), relative clauses (修飾節), the three conditionals (〜たら / 〜なら / 〜ば), the polite volitional (〜ましょう), 尊敬語 and 謙譲語, the three readings of られる, necessity (〜なければなりません), permission (〜てもいい) and experience (〜たことがあります), plus N3/N2 vocabulary and reading units (units 48–49, 52–53, 56–58)
 
 **Level status.** Spanish **A1, A2, B1 and B2 meet their scope contract** in both Castilian Spanish (Spain) and Latin American Spanish (Mexico): 771 A1, 1,221 cumulative A2, 2,521 cumulative B1 and 4,503 cumulative B2 taught lemmas (scope lists 803 A1 / 2,353 cumulative A2 / 2,974 cumulative B1 / 4,504 cumulative B2 after clearing the legacy 41 A1/A2 INTRO forms); 25 A1, 25 A2, 30 visible B1 + 4 held-out B1 and 18 B2 graded reading passages (180–350 words at B1/B2) per Spanish course — 102 passages per course. B2 now includes 1,130 stretch lemmas across units 60–65 and 8 passages on top of the 400-lemma extension in units 54–55, all mirrored 1:1 into Latin American Spanish. Japanese **N5, N4, N3 and N2 meet their lemma, passage and kanji scope targets**: N5 826/800 lemmas, 20/20 passages, 124 taught kanji; N4 1,972/1,600 cumulative lemmas, 25/25 passages, 320 kanji; N3 3,200/3,200 cumulative lemmas, 16/16 passages, 935 kanji; N2 3,300/3,300 cumulative lemmas, 2/2 passages, 136 kanji; 0 out-of-scope kanji at every level. `tools/curriculum/check_japanese_content.py` validates N5/N4/N3/N2 scope, readings, kanji, example sentences and passages (and runs in CI). Spanish example sentences cover all 4,483 taught lemmas (4,475 Tatoeba + 8 original); Japanese example sentences cover all 3,300 words (3,215 Tatoeba + 85 original) with bundled audio on 2,607 shared clips. See `docs/fluency-roadmap.md` for the gap analysis and `docs/language-quality-plan.md` for release status.
 
@@ -94,8 +94,12 @@ There is no network stack at all — the app does not request the `INTERNET` per
 
 | Path | What it is |
 |------|------------|
+| `HANDOFF.md` | Single zero-context handoff guide for resuming work on the repo |
 | `duo-android/` | The Android app (Gradle project `:app`) |
-| `docs/` | Architecture, content-sourcing, and Kokoro TTS docs |
+| `duo-android/tools/` | Audio generation, Japanese/Spanish content QA scripts, and pronunciation review UI |
+| `docs/` | Architecture, curriculum scope contract, audit logs, roadmaps, and GitHub Pages site |
+| `docs/curriculum-scope/` | Level targets (`targets.tsv`), baseline ratchet, kanji/word scope lists, and example TSVs |
+| `licenses/` | Third-party licences (KanjiVG `CC-BY-SA-3.0.txt`) |
 | `duo-android/docs/CURRICULUM_B1_N4_ROADMAP.md` | Roadmap toward full CEFR B1 / JLPT N4 coverage |
 | `duo-android/docs/GRAMMAR_TEACHING_SPEC.md` | Spec for the grammar-teaching workstream: rule cards, `CONJUGATE`/`FILL_BLANK`, the held-out checkpoint pool, and per-item status |
 | `duo-android/docs/AUDIT_grammar_gap.md` | Audit of what the app never taught grammatically, and what the spec grew out of |
@@ -181,11 +185,13 @@ This is the portability mechanism that replaces any server-side sync.
 
 | Document | Role | Status |
 |---|---|---|
+| `HANDOFF.md` | Zero-context handoff guide (architecture, commands, invariants, open work) | **Current** (start here) |
 | `README.md` | Product facts, build/release commands, current corpus census | **Current** |
-| `docs/android-architecture.md` | Tables, state flow, tests, build and signing | **Current** |
+| `CONTRIBUTING.md` | Build, test, curriculum-authoring, and keystore guide | **Current** |
+| `docs/android-architecture.md` | Tables, state flow, seeding, audio, tests, build and signing | **Current** |
 | `PRIVACY.md` | Permissions, local storage, system-backup disclosure | **Current** |
-| `../ROADMAP.md` (workspace root) | Overhaul and audit ledger; §8 is the handoff state | **Current** |
-| `../AUDIT_FOLLOWUP_PLAN.md` (workspace root) | 12-finding audit plan, results and post-plan fixes | **Current** |
+| `../ROADMAP.md` (workspace root) | Earlier overhaul and audit ledger (last updated 2026-12-11) | **Historical** — superseded by `HANDOFF.md` and `docs/audit-*.md` |
+| `../AUDIT_FOLLOWUP_PLAN.md` (workspace root) | Earlier 12-finding audit plan (last updated 2026-12-11) | **Historical** — superseded by `HANDOFF.md` and `docs/audit-*.md` |
 | `duo-android/fastlane/metadata/android/en-US/` | Store copy, screenshots and changelogs (versionCodes 1, 2, 6–36) | **Current** at v1.15.6 |
 | `duo-android/dist/fdroid/com.openlingo.app.yml` | F-Droid build recipe | **Current** at 1.15.6 / code 36; `fdroid lint` clean; MR !62695 closed on the six-month policy, resubmit after 2027-03-15 (not resubmitted in Phase 5) |
 | `duo-android/docs/GRAMMAR_TEACHING_SPEC.md`, `duo-android/docs/AUDIT_*.md`, `duo-android/docs/CURRICULUM_B1_N4_ROADMAP.md` | Historical workstream and audit snapshots | **Historical** — numbers frozen at their dates |
@@ -202,6 +208,8 @@ This is the portability mechanism that replaces any server-side sync.
 | `docs/audit-2026-12-17.md` | Baseline whole-repo audit, findings `F1`–`F16` and ticket map | **Baseline audit** |
 
 ### Handoff checklist
+
+Start with [HANDOFF.md](HANDOFF.md) for the full zero-context summary. Key facts:
 
 - Release tag `v1.15.6`, versionCode 36; signed APK asset `OpenLingo-1.15.6.apk` (146,865,783 bytes, SHA-256 `2684ed72c6abce8af5b559e657dcc1d58d993c6d753a2e2f77b178a6fbc30e1f`), cert `CN=OpenLingo, O=OpenLingo FOSS`. Documentation may have later doc-only commits.
 - From `duo-android/`, run `cmd.exe /c gradlew.bat :app:testDebugUnitTest --rerun-tasks`; expect 378 tests, 51 classes, 0 failures/errors/skipped. Read totals from `app/build/test-results/testDebugUnitTest/`, not the console. CI runs `:app:lintDebug` (0 errors), Japanese content QA and Spanish content QA; the Kokoro G2P test stays a local check.

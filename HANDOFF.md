@@ -1,0 +1,151 @@
+# OpenLingo — Zero-Context Handoff
+
+> **Start here.** This document gives a fresh agent or contributor everything needed to resume work on OpenLingo with no prior conversation context.
+> Verified against repository HEAD **`c28d80a8d`** (branch `main`), release tag **`v1.15.6`** (`6177c8cb7`, `versionCode 36`), on **2026-12-23**.
+
+## 1. Project snapshot
+
+- **What it is:** 100% free, offline-first, open-source (MIT) native Android app (Kotlin + Jetpack Compose + Material 3) for learning:
+  1. **Castilian Spanish (Spain)** — `courseId = 1`, CEFR A1–B2 foundation (28 units, 102 graded passages)
+  2. **Japanese (standard Tokyo)** — `courseId = 2`, JLPT N5–N2 foundation (25 units, 63 graded passages)
+  3. **Latin American Spanish (Mexico)** — `courseId = 3`, 1:1 mirror of Castilian with regional tweaks & `es_mx` audio (28 units, 102 graded passages)
+- **Privacy / offline contract:** No account, no backend, no analytics, no `INTERNET` permission, no `WAKE_LOCK`, no `ACCESS_NETWORK_STATE`. Explicit browser hand-offs only (content-issue report & GitHub releases link). See [PRIVACY.md](PRIVACY.md).
+- **Repository:** `https://github.com/maxwell1500/OpenLingo.git` (local path `H:\Projects\DuoLingo\duolingo-clone`, branch `main`).
+- **Website (GitHub Pages from `/docs`):** `https://maxwell1500.github.io/OpenLingo/`
+- **Latest release:** `v1.15.6` (`versionName = "1.15.6"`, `versionCode = 36`, tag on `6177c8cb7`).
+  - Signed APK (local build output, gitignored): `duo-android/build/OpenLingo-1.15.6.apk`
+  - Size: `146,865,783` bytes (~140.0 MiB)
+  - SHA-256: `2684ed72c6abce8af5b559e657dcc1d58d993c6d753a2e2f77b178a6fbc30e1f`
+  - F-Droid recipe: `duo-android/dist/fdroid/com.openlingo.app.yml` (updated to `1.15.6` / `36` in `c28d80a8d`).
+
+## 2. Corpus & test totals (at `v1.15.6`)
+
+| Metric | Value |
+|---|---|
+| Units | **81** (28 Castilian + 28 Latin American mirror + 25 Japanese) |
+| Lessons | **1,846** |
+| Seeded challenges | **26,894** (26,794 on lesson paths + 100 held-out checkpoint items) |
+| Graded reading passages | **267** (`reading_passages` table) |
+| Bundled audio clips | **20,420** (`9,608` `es`, `4,582` `es_mx`, `6,230` `ja`; `140,340,811` bytes) |
+| Audio manifest rows | **20,025** (`duo-android/tools/audio/audio_manifest.tsv`) |
+| Room DB version | **v19** (`openlingo_local.db`, 14 tables, `exportSchema = true`, migrations `4→5` through `18→19`) |
+| Pure-JVM test suite | **378 tests / 51 classes / 0 failures** (last documented release run in `v1.15.5` / `v1.15.6`) |
+| Android Lint | `:app:lintDebug` **0 errors** |
+
+## 3. Repository layout
+
+```text
+duolingo-clone/
+├── HANDOFF.md                          ← You are here
+├── README.md                           ← Product overview, release & F-Droid guide
+├── CONTRIBUTING.md                     ← Build, keystore, PR conventions
+├── PRIVACY.md                          ← Permissions & local-storage policy
+├── NOTICE                              ← Origin & third-party attributions (Tatoeba, KanjiVG, Kokoro)
+├── licenses/CC-BY-SA-3.0.txt           ← KanjiVG kana stroke licence
+├── .github/workflows/android.yml       ← CI: build/test/lint + content-qa (ja) + spanish-qa (es)
+├── docs/
+│   ├── android-architecture.md         ← Tables, seeding, migrations, audio, alarms, tests
+│   ├── curriculum-scope/               ← Active contract: targets.tsv, baseline.tsv, scope lists
+│   ├── audit-final-2026-12-18.md       ← Final v1.15.1 audit & review
+│   ├── remediation-2026-12-18.md       ← 9 audit fixes (v1.15.2) + MainViewModel split
+│   ├── ux-remediation-2026-12-18.md    ← 7 UX audit fixes (v1.15.3)
+│   ├── audit-followup-2026-12-19.md    ← 8-phase follow-up fixes (v1.15.5)
+│   ├── fluency-roadmap.md              ← Active backlog & gap analysis
+│   ├── language-quality-plan.md        ← Release gates & QA policy (no native-speaker audit)
+│   ├── three-month-plan.md             ← Phases 1–5 plan (done; F-Droid deferred by date)
+│   ├── audio-budget.md                 ← APK size / offline audio budget
+│   └── index.html / sitemap.xml / robots.txt ← GitHub Pages site
+└── duo-android/
+    ├── app/src/main/java/com/openlingo/app/
+    │   ├── alarm/                      ← DailyResetReceiver, StreakReminderReceiver, BootRescheduleReceiver
+    │   ├── audio/                      ← AudioPlayer (Media3 ExoPlayer + offline TTS fallback)
+    │   ├── data/local/                 ← OpenLingoDatabase (v19), DAOs, entities, migrations
+    │   │   └── curriculum/             ← 35 compiled Kotlin curriculum/audio/example payload files
+    │   ├── data/repository/            ← LocalProgressRepository.kt (seeding, streaks, backups, FSRS)
+    │   ├── ui/                         ← MainViewModel (1,049 lines) + split helpers: MainUiModels,
+    │   │                                  LearnerContentState, ExerciseSession, ExerciseGrader
+    │   └── widget/                     ← OpenLingoWidgetProvider
+    ├── app/src/main/assets/audio/      ← es/, es_mx/, ja/ (24 kbps mono Opus)
+    ├── app/src/test/                   ← 51 pure-JVM Robolectric test classes
+    ├── dist/fdroid/com.openlingo.app.yml ← F-Droid recipe (copied into fdroiddata)
+    ├── fastlane/metadata/android/en-US/  ← Play/F-Droid copy, screenshots, changelogs/
+    └── tools/                          ← Audio gen, Japanese/Spanish QA scripts, review UI
+```
+
+Outside git in the parent workspace (`H:\Projects\DuoLingo\`): `ROADMAP.md`, `AUDIT_FOLLOWUP_PLAN.md`, and `OverHaul.md` are **historical** snapshots from 2026-12-11 (pre-`v1.15.x`). Do not treat them as current state.
+
+## 4. Architecture highlights
+
+- **Single-Activity Jetpack Compose app** (`MainActivity`), `minSdk 26`, `compileSdk 36`, `targetSdk 36`, Gradle **9.6.0**, JDK **17**.
+- **State flow:** Compose UI collects `StateFlow` from `MainViewModel` (delegates to `MainUiModels`, `LearnerContentState`, `ExerciseSession`, `ExerciseGrader`), backed by `LocalProgressRepository` and Room v19.
+- **No hearts:** Removed in `MIGRATION_16_17`. Wrong answers queue in `mistakes`.
+- **Streaks (`v1.15.3`):** Fresh/reset profiles start at `streak = 0`. First correct lesson answer earns day 1; a missed full day stashes `brokenStreak` and resets active `streak` to 0.
+- **Seeding:** `LocalProgressRepository.initializeIfNeeded()` runs `seedAllCurricula()` and `seedInitialVocabSchedule()` on fresh install **or whenever `BuildConfig.VERSION_CODE` changes** (`KEY_SEED_VERSION` in SharedPreferences). Inserts use REPLACE-on-conflict — content updates do not need a DB migration, **just a `versionCode` bump**.
+- **Audio:** `AudioPlayer` plays `asset:///audio/{es,es_mx,ja}/...` via Media3 ExoPlayer (0.5x / 0.75x / 1.0x speed selector) with platform `TextToSpeech` fallback (including `es-MX`). `ExerciseScreen` provides "Can't listen right now? Skip" for `LISTEN` and suppresses romaji hints when appropriate (`shouldSuppressOptionRomaji`).
+- **Backups:** JSON export/import v2 (`OpenLingoBackup`) with transactional restore and range validation. No cloud sync.
+- **Alarms:** `DailyResetReceiver` (midnight), `StreakReminderReceiver` (7 PM optional), `BootRescheduleReceiver` (`BOOT_COMPLETED`, `MY_PACKAGE_REPLACED`, `TIMEZONE_CHANGED`, `TIME_SET`).
+
+## 5. Essential commands
+
+Run Gradle commands from `duo-android/`.
+
+**Windows PowerShell 5.1** (note: no `&&`/`||`, no POSIX `head`/`tail`/`grep`):
+
+```powershell
+# Unit tests (ALWAYS use --rerun-tasks; see gotchas below)
+cmd.exe /c "gradlew.bat :app:testDebugUnitTest --rerun-tasks"
+
+# Android Lint
+cmd.exe /c "gradlew.bat :app:lintDebug"
+
+# Signed release APK (requires gitignored duo-android/keystore.properties)
+cmd.exe /c "gradlew.bat :app:assembleRelease"
+
+# Throwaway local debug-signed release (NEVER distribute)
+cmd.exe /c "gradlew.bat :app:assembleRelease -PallowDebugSigning"
+
+# Single test class (example: curriculum census)
+cmd.exe /c "gradlew.bat :app:testDebugUnitTest --tests com.openlingo.app.CurriculumCensusTest --rerun-tasks"
+```
+
+**Content QA (also runs in GitHub Actions):**
+
+```powershell
+# Japanese QA (requires: fugashi, unidic-lite)
+python tools/curriculum/check_japanese_content.py
+
+# Spanish QA (requires: JDK 17, language-tool-python, spacy, es_core_news_md, sentence-transformers)
+python tools/curriculum/check_spanish_content.py
+```
+
+## 6. Critical invariants & gotchas
+
+1. **Always pass `--rerun-tasks` to Gradle tests.** A warm build cache makes Gradle report `UP-TO-DATE`, run **zero** tests, and print `BUILD SUCCESSFUL`. Always verify real totals from `duo-android/app/build/test-results/testDebugUnitTest/` (cross-checking the class count against `duo-android/app/src/test/` because stale XML files linger).
+2. **Never commit secrets or local build outputs.** Keep `duo-android/keystore.properties`, `duo-android/keystore/*.jks`, `duo-android/*.log`, and built APKs out of git.
+3. **Bump `versionCode` for any curriculum change.** `LocalProgressRepository` skips `seedAllCurricula()` unless `BuildConfig.VERSION_CODE` changed.
+4. **JVM 64 KB `<clinit>` limit.** Large curriculum objects must be split into separate Kotlin files (e.g., `SpanishVocabularyCurriculumData.kt` was split out of `B1CurriculumData.kt` for this reason).
+5. **1:1 mirror contract.** `LatinAmericanSpanishMirrorTest` enforces exact parity between Castilian Spanish (`courseId = 1`) and Latin American Spanish (`courseId = 3`), offset IDs, no surviving Castilian-only markers, and unique options.
+6. **F-Droid build contract.** `duo-android/dist/fdroid/com.openlingo.app.yml` uses `gradle: yes` and `gradleprops: [allowDebugSigning]` — do not call `./gradlew` in a custom `build:` block. Every release needs a `changelogs/<versionCode>.txt` (< 500 chars), updated `CurrentVersion`/`CurrentVersionCode`, and the full 40-char commit SHA.
+7. **Keep the app 100% offline.** Do not add `INTERNET`, `ACCESS_NETWORK_STATE`, `WAKE_LOCK`, analytics, or crash SDKs. Update `PRIVACY.md` if manifest permissions ever change.
+8. **CI parity.** `.github/workflows/android.yml` runs three jobs: `build` (`:app:test`, `:app:lintDebug`, `:app:assembleRelease -PallowDebugSigning`, `:app:assembleDebug`), `content-qa` (Japanese), and `spanish-qa` (Spanish). Kokoro G2P tests (`duo-android/tools/test_g2p_fixes.py`) stay local-only because they need the heavy TTS/ML stack.
+
+## 7. Open / deferred work (pick up here)
+
+From [docs/audit-final-2026-12-18.md](docs/audit-final-2026-12-18.md), [docs/remediation-2026-12-18.md](docs/remediation-2026-12-18.md), [docs/ux-remediation-2026-12-18.md](docs/ux-remediation-2026-12-18.md), and [docs/audit-followup-2026-12-19.md](docs/audit-followup-2026-12-19.md):
+
+1. **F-Droid MR !62695 resubmission (after 2027-03-15).** Closed on 2026-12-17 under the 6-month public-maintenance rule (first public commit 2026-09-15). Keep the fork/branch and resubmit on or after 2027-03-15 at the latest release tag.
+2. **Physical-device smoke & full spoken TalkBack walkthrough.** Most recent verification used `emulator-5556`; hardware audio output and spoken TalkBack UX remain unverified.
+3. **Spanish duplicate-clip dedupe (optional, ~1.4 MiB savings).** ~142 duplicate text/voice Spanish example clips could be aliased like Japanese; APK has ~5 MiB headroom under the 145 MiB budget.
+4. **Manual triage of 29 B1/B2 comprehension questions.** Flagged by the noisy multilingual-embedding heuristic in `check_spanish_content.py` (triage queue, not a CI failure gate).
+5. **Kokoro G2P test in CI (optional).** Currently a local pre-release check due to heavy TTS/ML dependencies.
+6. **Future UX/curriculum growth.** See [docs/fluency-roadmap.md](docs/fluency-roadmap.md) and [docs/curriculum-scope/README.md](docs/curriculum-scope/README.md).
+7. **Emulator/UI test gap noted in `v1.15.3`.** The timed mock/exam exit-confirmation dialog ("End test?") and cold-start lesson-map scroll with saved progress have unit tests but no Compose UI test (project has no UI-test dependency).
+
+## 8. Recent release history (`v1.15.1` → `v1.15.6`)
+
+- **`v1.15.6` (`versionCode 36`)** — Fix comma in Spanish A2 passage 910049 and refresh clips; update F-Droid recipe (`c28d80a8d`).
+- **`v1.15.5` (`versionCode 35`)** — 8-phase audit follow-up: kana XP copy, typed check feedback, shared `Countdown.kt` pause/resume, KanjiVG corridor tracing validation, doc sync, `TestSessionLogicTest`/`StrokeValidationTest`, honest "—" accuracy, "All 46 Katakana" copy.
+- **`v1.15.4` (`versionCode 34`)** — Replace kana stroke guides with KanjiVG-derived curved paths (CC BY-SA 3.0).
+- **`v1.15.3` (`versionCode 33`)** — 7 UX audit fixes: shuffled reading options + 33 dialogue questions, mock/exam readiness gating, explicit Check/Next, fixed mock/exam sizes, `streak = 0` fresh profiles, exit-confirm dialog, reliable map auto-scroll.
+- **`v1.15.2` (`versionCode 32`)** — 9 audit fixes + `MainViewModel` split (`MainUiModels`, `LearnerContentState`, `ExerciseSession`, `ExerciseGrader`).
+- **`v1.15.1` (`versionCode 31`)** — Phase 5 hardening: removed `WAKE_LOCK`, fixed reset dialog copy, stop mic on prompt change, speaking rubric in level check, Spanish QA CI gate, fixed N+1 in `UnitVocabularyIndexTest`.
