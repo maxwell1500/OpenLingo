@@ -1,7 +1,7 @@
 # OpenLingo — Zero-Context Handoff
 
 > **Start here.** This document gives a fresh agent or contributor everything needed to resume work on OpenLingo with no prior conversation context.
-> Verified against repository HEAD **`c28d80a8d`** (branch `main`), release tag **`v1.15.6`** (`6177c8cb7`, `versionCode 36`), on **2026-12-23**.
+> Verified at release **`v1.15.7`** (`versionCode 37`, branch `main`) on **2026-12-23**.
 
 ## 1. Project snapshot
 
@@ -12,13 +12,13 @@
 - **Privacy / offline contract:** No account, no backend, no analytics, no `INTERNET` permission, no `WAKE_LOCK`, no `ACCESS_NETWORK_STATE`. Explicit browser hand-offs only (content-issue report & GitHub releases link). See [PRIVACY.md](PRIVACY.md).
 - **Repository:** `https://github.com/maxwell1500/OpenLingo.git` (local path `H:\Projects\DuoLingo\duolingo-clone`, branch `main`).
 - **Website (GitHub Pages from `/docs`):** `https://maxwell1500.github.io/OpenLingo/`
-- **Latest release:** `v1.15.6` (`versionName = "1.15.6"`, `versionCode = 36`, tag on `6177c8cb7`).
-  - Signed APK (local build output, gitignored): `duo-android/build/OpenLingo-1.15.6.apk`
-  - Size: `146,865,783` bytes (~140.0 MiB)
-  - SHA-256: `2684ed72c6abce8af5b559e657dcc1d58d993c6d753a2e2f77b178a6fbc30e1f`
-  - F-Droid recipe: `duo-android/dist/fdroid/com.openlingo.app.yml` (updated to `1.15.6` / `36` in `c28d80a8d`).
+- **Latest release:** `v1.15.7` (`versionName = "1.15.7"`, `versionCode = 37`).
+  - Signed APK (local build output, gitignored): `duo-android/build/OpenLingo-1.15.7.apk`
+  - Size: `146,865,787` bytes (~140.1 MiB)
+  - SHA-256: `afb289daa8f8c526d753bccfe055e26b5c62136038857339cd3b2c81622f3170`
+  - F-Droid recipe: `duo-android/dist/fdroid/com.openlingo.app.yml` (updated to `1.15.7` / `37`).
 
-## 2. Corpus & test totals (at `v1.15.6`)
+## 2. Corpus & test totals (at `v1.15.7`)
 
 | Metric | Value |
 |---|---|
@@ -29,7 +29,7 @@
 | Bundled audio clips | **20,420** (`9,608` `es`, `4,582` `es_mx`, `6,230` `ja`; `140,340,811` bytes) |
 | Audio manifest rows | **20,025** (`duo-android/tools/audio/audio_manifest.tsv`) |
 | Room DB version | **v19** (`openlingo_local.db`, 14 tables, `exportSchema = true`, migrations `4→5` through `18→19`) |
-| Pure-JVM test suite | **378 tests / 51 classes / 0 failures** (last documented release run in `v1.15.5` / `v1.15.6`) |
+| Pure-JVM test suite | **379 tests / 52 classes / 0 failures** (`testDebugUnitTest --rerun-tasks`, XML verified) |
 | Android Lint | `:app:lintDebug` **0 errors** |
 
 ## 3. Repository layout
@@ -66,7 +66,7 @@ duolingo-clone/
     │   │                                  LearnerContentState, ExerciseSession, ExerciseGrader
     │   └── widget/                     ← OpenLingoWidgetProvider
     ├── app/src/main/assets/audio/      ← es/, es_mx/, ja/ (24 kbps mono Opus)
-    ├── app/src/test/                   ← 51 pure-JVM Robolectric test classes
+    ├── app/src/test/                   ← 52 pure-JVM Robolectric test classes
     ├── dist/fdroid/com.openlingo.app.yml ← F-Droid recipe (copied into fdroiddata)
     ├── fastlane/metadata/android/en-US/  ← Play/F-Droid copy, screenshots, changelogs/
     └── tools/                          ← Audio gen, Japanese/Spanish QA scripts, review UI
@@ -141,8 +141,9 @@ From [docs/audit-final-2026-12-18.md](docs/audit-final-2026-12-18.md), [docs/rem
 6. **Future UX/curriculum growth.** See [docs/fluency-roadmap.md](docs/fluency-roadmap.md) and [docs/curriculum-scope/README.md](docs/curriculum-scope/README.md).
 7. **Emulator/UI test gap noted in `v1.15.3`.** The timed mock/exam exit-confirmation dialog ("End test?") and cold-start lesson-map scroll with saved progress have unit tests but no Compose UI test (project has no UI-test dependency).
 
-## 8. Recent release history (`v1.15.1` → `v1.15.6`)
+## 8. Recent release history (`v1.15.1` → `v1.15.7`)
 
+- **`v1.15.7` (`versionCode 37`)** — Reusable button-based `RomajiToggle` (`あ/a`) across Japanese exercise, unit vocabulary, unlocked words, and flashcard screens; intro cards and vocabulary readings follow `showRomaji`; added `RomajiVisibilityTest`.
 - **`v1.15.6` (`versionCode 36`)** — Fix comma in Spanish A2 passage 910049 and refresh clips; update F-Droid recipe (`c28d80a8d`).
 - **`v1.15.5` (`versionCode 35`)** — 8-phase audit follow-up: kana XP copy, typed check feedback, shared `Countdown.kt` pause/resume, KanjiVG corridor tracing validation, doc sync, `TestSessionLogicTest`/`StrokeValidationTest`, honest "—" accuracy, "All 46 Katakana" copy.
 - **`v1.15.4` (`versionCode 34`)** — Replace kana stroke guides with KanjiVG-derived curved paths (CC BY-SA 3.0).

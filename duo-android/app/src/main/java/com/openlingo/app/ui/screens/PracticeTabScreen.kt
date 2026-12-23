@@ -68,6 +68,8 @@ fun PracticeTabScreen(
     skillBandScores: Map<String, com.openlingo.app.data.local.entities.CheckpointScoreEntity> = emptyMap(),
     courseId: Int = 1,
     onStartLevelSkillCheck: () -> Unit = {},
+    showRomaji: Boolean = true,
+    onToggleRomaji: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     var showFlashcards by remember { mutableStateOf(false) }
@@ -511,12 +513,23 @@ fun PracticeTabScreen(
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
-                Text(
-                    text = "${unlockedWords.size} ${if (unlockedWords.size == 1) "word" else "words"} unlocked",
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFF2E9E6B),
-                )
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = "${unlockedWords.size} ${if (unlockedWords.size == 1) "word" else "words"} unlocked",
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color(0xFF2E9E6B),
+                    )
+                    if (courseId == 2) {
+                        RomajiToggle(
+                            showRomaji = showRomaji,
+                            onToggle = onToggleRomaji,
+                        )
+                    }
+                }
             }
         }
 
@@ -556,6 +569,7 @@ fun PracticeTabScreen(
                     word = word,
                     dictionary = dictionary,
                     onPlayVoice = onPlayVoice,
+                    showRomaji = showRomaji,
                 )
             }
         }
@@ -567,6 +581,9 @@ fun PracticeTabScreen(
             onPlayVoice = onPlayVoice,
             onReviewVocab = onReviewVocab,
             onDismiss = { showFlashcards = false },
+            showRomaji = showRomaji,
+            showRomajiToggle = courseId == 2,
+            onToggleRomaji = onToggleRomaji,
         )
     }
 }
@@ -627,6 +644,9 @@ private fun VocabFlashcardsDialog(
     onPlayVoice: (String) -> Unit,
     onReviewVocab: (com.openlingo.app.data.local.entities.VocabScheduleEntity, Int) -> Unit,
     onDismiss: () -> Unit,
+    showRomaji: Boolean = true,
+    showRomajiToggle: Boolean = false,
+    onToggleRomaji: () -> Unit = {},
 ) {
     var currentIndex by remember { mutableIntStateOf(0) }
     var isFlipped by remember { mutableStateOf(false) }
@@ -664,6 +684,13 @@ private fun VocabFlashcardsDialog(
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
                     )
+                    Spacer(modifier = Modifier.weight(1f))
+                    if (showRomajiToggle) {
+                        RomajiToggle(
+                            showRomaji = showRomaji,
+                            onToggle = onToggleRomaji,
+                        )
+                    }
                     Text(
                         text = "✕",
                         fontSize = 18.sp,
@@ -744,9 +771,9 @@ private fun VocabFlashcardsDialog(
                                         fontWeight = FontWeight.Bold,
                                         color = Color(0xFFB45309),
                                     )
-                                    if (!currentWord.romaji.isNullOrBlank()) {
+                                    if (shouldShowRomaji(showRomaji, currentWord.romaji)) {
                                         Text(
-                                            text = currentWord.romaji,
+                                            text = currentWord.romaji.orEmpty(),
                                             style = MaterialTheme.typography.bodyMedium,
                                             color = Color(0xFFD97706),
                                             fontWeight = FontWeight.SemiBold,
@@ -918,6 +945,7 @@ private fun UnlockedWordCard(
     word: com.openlingo.app.ui.UnitWord,
     dictionary: com.openlingo.app.dictionary.Dictionary,
     onPlayVoice: (String) -> Unit,
+    showRomaji: Boolean = true,
 ) {
     val entry = remember(word, dictionary) { dictionary.lookup(word.term) }
     Card(
@@ -941,9 +969,9 @@ private fun UnlockedWordCard(
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 val romaji = word.romaji ?: entry?.romaji
-                if (!romaji.isNullOrBlank()) {
+                if (shouldShowRomaji(showRomaji, romaji)) {
                     Text(
-                        text = romaji,
+                        text = romaji.orEmpty(),
                         style = MaterialTheme.typography.bodySmall,
                         fontSize = 12.sp,
                         color = Color(0xFF3D7EA6),

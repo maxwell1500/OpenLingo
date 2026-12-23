@@ -248,6 +248,8 @@ class MainActivity : ComponentActivity() {
                                             skillBandScores = skillBandScores,
                                             courseId = userProgress?.activeCourseId ?: 1,
                                             onStartLevelSkillCheck = viewModel::openLevelSkillCheck,
+                                            showRomaji = showRomaji,
+                                            onToggleRomaji = viewModel::toggleRomaji,
                                         )
                                     }
                                     is MainTab.Profile -> {
@@ -340,6 +342,9 @@ class MainActivity : ComponentActivity() {
                                     onLookup = { entry -> lookupEntry = entry },
                                     onPlayVoice = { src -> viewModel.playVoice(src) },
                                     onBack = viewModel::closeUnitVocabulary,
+                                    showRomaji = showRomaji,
+                                    onToggleRomaji = viewModel::toggleRomaji,
+                                    isJapanese = isJapanese,
                                 )
                             }
                             is ActiveScreen.GrammarDrills -> {

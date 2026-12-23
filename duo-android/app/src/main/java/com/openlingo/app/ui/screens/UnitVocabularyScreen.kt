@@ -54,6 +54,9 @@ internal fun UnitVocabularyScreen(
     onLookup: (com.openlingo.app.dictionary.DictionaryEntry) -> Unit,
     onPlayVoice: (String) -> Unit,
     onBack: () -> Unit,
+    showRomaji: Boolean = true,
+    onToggleRomaji: () -> Unit = {},
+    isJapanese: Boolean = false,
 ) {
     val grouped = remember(words) { words.groupBy { it.lessonTitle } }
     Column(
@@ -81,6 +84,13 @@ internal fun UnitVocabularyScreen(
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
             )
+            Spacer(modifier = Modifier.weight(1f))
+            if (isJapanese) {
+                RomajiToggle(
+                    showRomaji = showRomaji,
+                    onToggle = onToggleRomaji,
+                )
+            }
         }
 
         if (words.isEmpty()) {
@@ -124,6 +134,7 @@ internal fun UnitVocabularyScreen(
                         dictionary = dictionary,
                         onLookup = onLookup,
                         onPlayVoice = onPlayVoice,
+                        showRomaji = showRomaji,
                     )
                 }
             }
@@ -138,6 +149,7 @@ private fun UnitVocabularyRow(
     dictionary: com.openlingo.app.dictionary.Dictionary,
     onLookup: (com.openlingo.app.dictionary.DictionaryEntry) -> Unit,
     onPlayVoice: (String) -> Unit,
+    showRomaji: Boolean = true,
 ) {
     val entry = remember(word, dictionary) { dictionary.lookup(word.term) }
     Card(
@@ -163,9 +175,9 @@ private fun UnitVocabularyRow(
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 val romaji = word.romaji ?: entry?.romaji
-                if (!romaji.isNullOrBlank()) {
+                if (shouldShowRomaji(showRomaji, romaji)) {
                     Text(
-                        text = romaji,
+                        text = romaji.orEmpty(),
                         style = MaterialTheme.typography.bodySmall,
                         fontSize = 12.sp,
                         color = Color(0xFF3D7EA6),

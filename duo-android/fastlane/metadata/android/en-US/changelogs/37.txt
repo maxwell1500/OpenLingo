@@ -1,0 +1,1 @@
+Added a reusable button-based romaji reveal toggle (あ/a) across Japanese exercise, unit vocabulary, unlocked words, and flashcard screens, wired to the existing pronunciation-hint preference. Intro cards and vocabulary readings now follow the same toggle.

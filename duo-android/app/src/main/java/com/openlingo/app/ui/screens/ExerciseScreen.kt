@@ -231,29 +231,13 @@ internal fun ExerciseScreen(
                         trackColor = Color(0xFFE5E5E5),
                     )
 
-                    // Romaji / Furigana Toggle Button (Japanese-course UI).
                     // Japanese-course chrome only: a Spanish lesson has no romaji
                     // to switch, so the toggle must not render there.
                     if (isJapanese) {
-                        Surface(
-                            modifier = Modifier
-                                .clickable(onClick = onToggleRomaji)
-                                .semantics { contentDescription = "Toggle pronunciation hints" },
-                            shape = RoundedCornerShape(8.dp),
-                            color = if (showRomaji) Color(0xFFE5F5FF) else Color(0xFFF5F5F5),
-                            border = androidx.compose.foundation.BorderStroke(
-                                width = 1.dp,
-                                color = if (showRomaji) Color(0xFF3D7EA6) else Color(0xFFD5D5D5),
-                            ),
-                        ) {
-                            Text(
-                                text = if (showRomaji) "あ/a" else "あ",
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = if (showRomaji) Color(0xFF1899D6) else MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
+                        RomajiToggle(
+                            showRomaji = showRomaji,
+                            onToggle = onToggleRomaji,
+                        )
                     }
                 }
             }
@@ -296,6 +280,7 @@ internal fun ExerciseScreen(
                 IntroChallengeCard(
                     glyph = introGlyph,
                     reading = introOption?.romaji,
+                    showReading = showRomaji,
                     meaning = introMeaning,
                     exampleSentence = challenge.exampleSentence,
                     ruleText = ruleText,
@@ -636,6 +621,7 @@ internal fun ExerciseScreen(
 private fun IntroChallengeCard(
     glyph: String,
     reading: String?,
+    showReading: Boolean = true,
     meaning: String?,
     exampleSentence: String?,
     ruleText: String?,
@@ -683,10 +669,11 @@ private fun IntroChallengeCard(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                if (FuriganaParser.containsKanji(glyph) && !reading.isNullOrBlank()) {
+                val readingVisible = shouldShowRomaji(showReading, reading)
+                if (FuriganaParser.containsKanji(glyph) && readingVisible) {
                     FuriganaText(
                         text = glyph,
-                        reading = reading,
+                        reading = reading.orEmpty(),
                         showRuby = true,
                         style = MaterialTheme.typography.titleLarge.copy(
                             fontSize = if (isKana) 48.sp else 32.sp,
@@ -704,9 +691,9 @@ private fun IntroChallengeCard(
                         color = Color(0xFF2C2C2C),
                         textAlign = TextAlign.Center,
                     )
-                    if (!reading.isNullOrBlank()) {
+                    if (readingVisible) {
                         Text(
-                            text = reading,
+                            text = reading.orEmpty(),
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Medium,
                             color = Color(0xFF666666),
