@@ -17,12 +17,12 @@ risks.
 |---|---|---:|---:|---|
 | Castilian Spanish (Spain) | A1–B2 foundation | 4,503 cumulative by B2 | 102 (84 A1–B1 + 18 B2) | Meets the scope contract in `docs/curriculum-scope/targets.tsv` (4,500 lemmas / 18 B2 passages). Grammar gaps closed through imperfect subjunctive, reporting verbs and reported commands. |
 | Latin American Spanish (Mexico) | A1–B2 foundation | Mirrors course 1 | 102 mirrored | Derived 1:1 from Castilian with offset IDs, regional lexicon and `ustedes` grammar tweaks. Separate progress/checkpoints. |
-| Japanese | N5–N2 foundation | N5: 826; N4: 1,972; N3: 3,200; N2: 3,300 cumulative | N5: 20; N4: 25; N3: 16; N2: 2 | Scope lists and passages in place (N3 3,200 / N2 3,300 targets); 0 out-of-scope kanji; Japanese QA passes. |
+| Japanese | N5–N2 foundation | N5: 825; N4: 1,970; N3: 3,198; N2: 3,298 cumulative | N5: 20; N4: 25; N3: 16; N2: 2 | Scope lists and passages in place (N3 3,198 / N2 3,298 targets); 0 out-of-scope kanji; Japanese QA passes. |
 
-Corpus totals: **81 units / 1,846 lessons / 26,894 seeded challenges** (26,794 on lesson paths,
+Corpus totals: **81 units / 1,844 lessons / 26,890 seeded challenges** (26,790 on lesson paths,
 100 held-out) and **267 graded passages**. Spanish scope lists hold A1 803 / A2 2,353 cumulative /
-B1 2,974 cumulative / B2 4,504 cumulative lemmas. Japanese scope lists hold N5 826 / N4 1,972 /
-N3 3,200 / N2 3,300 cumulative lemmas and 125 / 360 / 1,047 / 1,047 cumulative kanji.
+B1 2,974 cumulative / B2 4,504 cumulative lemmas. Japanese scope lists hold N5 825 / N4 1,970 /
+N3 3,198 / N2 3,298 cumulative lemmas and 125 / 360 / 1,047 / 1,047 cumulative kanji.
 
 ### 1.2 What the learner can practise today
 
@@ -30,7 +30,7 @@ N3 3,200 / N2 3,300 cumulative lemmas and 125 / 360 / 1,047 / 1,047 cumulative k
 - Constrained production (`WORD_BANK`, `FILL_BLANK`).
 - Ungraded `INTRO` cards.
 - Reading passages are first-class content for all three courses (title → body → comprehension questions).
-- Spanish vocabulary has example sentences across all 4,483 taught forms; Japanese has 3,300 examples (3,215 Tatoeba + 85 original) with bundled audio on 2,607 shared clips.
+- Spanish vocabulary has example sentences across all 4,483 taught forms; Japanese has 3,298 examples (3,213 Tatoeba + 85 original) with bundled audio on 2,607 shared clips.
 - FSRS review includes typed recall, sentence cloze, context and audio reveal.
 - Practice provides shadowing/recording with a self-check rubric, level/unit-filtered typed writing with hints, dictation, dialogues, skills checks, timed per-band mock sections and optional practice-exam papers for every band (reading/listening/writing with section timers and score breakdown, practice only); speaking scoring remains self-assessed by decision.
 
@@ -41,7 +41,7 @@ N3 3,200 / N2 3,300 cumulative lemmas and 125 / 360 / 1,047 / 1,047 cumulative k
 - Pronunciation scoring is not available: Phase 4 decided against bundling a speech-recognition model and ships a self-check rubric instead (`docs/language-quality-plan.md`).
 - Native-speaker review is not a release gate by design; automated QA plus user reports are the quality loop.
 - A physical-device and full spoken TalkBack pass remain release-quality work (emulator TalkBack smoke done on v1.15.1).
-- F16 `MainViewModel` split is done in v1.15.2 (`MainUiModels`, `LearnerContentState`, `ExerciseSession`, `ExerciseGrader`); remaining documented deferrals are ~1.4 MiB Spanish duplicate example-clip dedupe, 29 multilingual-embedding question flags for manual triage, and Kokoro G2P as a local pre-release check (not CI). See `docs/audit-final-2026-12-18.md`, `docs/remediation-2026-12-18.md` and `docs/ux-remediation-2026-12-18.md`.
+- F16 `MainViewModel` split is done in v1.15.2 (`MainUiModels`, `LearnerContentState`, `ExerciseSession`, `ExerciseGrader`); remaining documented deferrals are ~1.4 MiB Spanish duplicate example-clip dedupe and Kokoro G2P as a local pre-release check (not CI). All 29 multilingual-embedding question flags were manually triaged as passage-supported with no answer-key changes; the heuristic remains non-gating. See `docs/audit-final-2026-12-18.md`, `docs/remediation-2026-12-18.md` and `docs/ux-remediation-2026-12-18.md`.
 - F-Droid resubmission is deferred until on/after 2027-03-15 (MR !62695 was closed on the six-month policy); recipe is at 1.15.1 / code 31.
 - No in-app auto-update: the app stays fully offline (no `INTERNET` permission). Settings shows the installed version and a browser hand-off "Check for updates on GitHub" link; users install new APKs via GitHub Releases (or Obtainium).
 
@@ -49,12 +49,12 @@ N3 3,200 / N2 3,300 cumulative lemmas and 125 / 360 / 1,047 / 1,047 cumulative k
 
 | Metric | Current value |
 |---|---:|
-| Bundled audio clips | 20,420 (9,608 `es`, 4,582 `es_mx`, 6,230 `ja`) |
-| Audio bundle size | 140,341,292 bytes (`~133.8 MiB`) |
-| Audio manifest | 20,025 clips (Spanish/Mexican/Japanese words + passages + legacy INTRO + 4,483 Spanish example sentences + 3,300 Japanese examples on 2,607 shared clips + 125 dialogue lines) |
+| Bundled audio clips | 20,418 (9,608 `es`, 4,582 `es_mx`, 6,228 `ja`) |
+| Audio bundle size | 140,334,010 bytes (`~133.8 MiB`) |
+| Audio manifest | 20,023 clips (Spanish/Mexican/Japanese words + passages + legacy INTRO + 4,483 Spanish example sentences + 3,298 Japanese examples on 2,607 shared clips + 125 dialogue lines) |
 | `audioSrc` declarations in curriculum source | Auto-generated across 81 units (vocabulary options, passages, examples, dialogues) |
 | `LISTEN` challenge definitions in curriculum source | 102 |
-| Seeded challenges | 26,894 |
+| Seeded challenges | 26,890 |
 | Reading passages | 267 (102 per Spanish course; 20 Japanese N5; 25 N4; 16 N3; 2 N2) |
 | Spanish legacy INTRO surface forms outside scope | 0 (cleared in v1.9.0) |
 
@@ -67,10 +67,10 @@ bundled word clips in Castilian Spanish and a separate Mexican Spanish set; all 
 passages per course** have read-along clips (including Mexican replacements where text changed).
 All audio was generated on CUDA through `tools/g2p_fixes.make_pipeline()` and encoded at 24 kbps
 mono Opus by `duo-android/tools/audio/generate_audio.py`. Mexican audio uses `em_alex` with a
-seseo + yeísmo G2P path (`mx_g2p`, covered by `tools/test_g2p_fixes.py`). Current bundle: 20,420
-clips / 133.8 MiB; manifest `audio_manifest.tsv` has 20,025 rows. Japanese example sentences add
-3,300 rows (3,215 Tatoeba + 85 original) mapped to 2,607 shared `ja_example_*.ogg` clips (N5 826,
-N4 1,146, N3 1,228, N2 100). `CurriculumAudioTest` validates manifest existence, SHA-256, declared
+seseo + yeísmo G2P path (`mx_g2p`, covered by `tools/test_g2p_fixes.py`). Current bundle: 20,418
+clips / 133.8 MiB; manifest `audio_manifest.tsv` has 20,023 rows. Japanese example sentences add
+3,298 rows (3,213 Tatoeba + 85 original) mapped to 2,607 shared `ja_example_*.ogg` clips (N5 825,
+N4 1,145, N3 1,228, N2 100). `CurriculumAudioTest` validates manifest existence, SHA-256, declared
 text, generated vocabulary and passage coverage; `LatinAmericanSpanishMirrorTest` asserts mirrored
 vocabulary/passages use `es_mx`. The 24 legacy/manual INTRO cards missing audio were
 also covered (`spanish_legacy_intro.tsv`, `legacy_<id>_<slug>.ogg`, attached via `LegacyIntroAudio.kt`).
@@ -158,7 +158,7 @@ and sizes, grammar focuses, held-out reading) and Japanese QA runs in CI with 0 
 
 ### Gap 2 — Vocabulary is recognition-only
 
-**Current:** every taught Spanish word has an example sentence + audio (4,483), all 3,300 Japanese words have examples with audio (3,215 Tatoeba + 85 original; 2,607 shared clips), and typed production paths exist (Writing practice, skills check, contextual FSRS with typed recall + sentence cloze). The 41 legacy A1/A2 INTRO surface forms were moved into the scope lists (`introOutOfScope=0`).
+**Current:** every taught Spanish word has an example sentence + audio (4,483), all 3,298 Japanese words have examples with audio (3,213 Tatoeba + 85 original; 2,607 shared clips), and typed production paths exist (Writing practice, skills check, contextual FSRS with typed recall + sentence cloze). The 41 legacy A1/A2 INTRO surface forms were moved into the scope lists (`introOutOfScope=0`).
 
 **Why it matters:** Recognising *la manzana* among four options does not let a learner
 produce *Quiero una manzana* in conversation. Word count alone does not fix this.
@@ -177,8 +177,8 @@ exercise; a census/QA check verifies sentence coverage; no legacy out-of-scope I
 
 ### Gap 3 — Audio coverage is tiny and sentence-poor
 
-**Current:** 20,420 clips / 133.8 MiB across 26,894 challenges (Spanish/Mexican/Japanese
-words, 267 passages, legacy/manual vocabulary, 4,483 Spanish examples, 3,300 Japanese
+**Current:** 20,418 clips / 133.8 MiB across 26,890 challenges (Spanish/Mexican/Japanese
+words, 267 passages, legacy/manual vocabulary, 4,483 Spanish examples, 3,298 Japanese
 examples on 2,607 shared clips, 125 dialogue lines and B2/N3/N2 content all carry audio);
 102 `LISTEN` definitions in the source curriculum. Most audio depends on device TTS only as
 a fallback; the Mexican course uses device `es-MX` TTS wherever changed text lacks a clip.

@@ -15,17 +15,17 @@ lemma	gloss	part_of_speech
 かぞく	family	noun
 父	father	noun
 母	mother	noun
-りょーしん	parents	noun
+りょうしん	parents	noun
 あに	older brother	noun
 あね	older sister	noun
-おとーと	younger brother	noun
-いもーと	younger sister	noun
+おとうと	younger brother	noun
+いもうと	younger sister	noun
 お父さん	father	noun
 お母さん	mother	noun
 おあにさん	older brother	noun
-おねーさん	older sister	noun
-おとーとさん	younger brother	noun
-いもーとさん	younger sister	noun
+おねえさん	older sister	noun
+おとうとさん	younger brother	noun
+いもうとさん	younger sister	noun
 おじいさん	grandfather	noun
 おばあさん	grandmother	noun
 おじさん	uncle	noun
@@ -35,15 +35,15 @@ lemma	gloss	part_of_speech
 赤ちゃん	baby	noun
 先生	teacher	noun
 学生	student	noun
-りゅーがくせー	international student	noun
+りゅうがくせい	international student	noun
 いしゃ	doctor	noun
 かんごし	nurse	noun
 かいしゃいん	company employee	noun
-ぎんこーいん	bank employee	noun
-けーさつ	police officer	noun
+ぎんこういん	bank employee	noun
+けいさつ	police officer	noun
 てんいん	shop assistant	noun
 うんてんしゅ	driver	noun
-りょーりにん	cook	noun
+りょうりにん	cook	noun
 この	this	det
 その	that	det
 あの	that over there	det
@@ -89,7 +89,7 @@ lemma	gloss	part_of_speech
 ただいま	I am home	phrase
 おかえりなさい	welcome back	phrase
 名前	name	noun
-せー	surname	noun
+せい	surname	noun
 年	year	noun
 とし	years old	noun
 月	month	noun
@@ -99,11 +99,11 @@ lemma	gloss	part_of_speech
 あす	tomorrow	noun
 昨日	yesterday	noun
 一昨日	the day before yesterday	noun
-みょーごにち	the day after tomorrow	noun
+みょうごにち	the day after tomorrow	noun
 まいにち	every day	noun
 まいあさ	every morning	noun
 まいばん	every night	noun
-まいしゅー	every week	noun
+まいしゅう	every week	noun
 まいつき	every month	noun
 まいとし	every year	noun
 今	now	noun
@@ -121,7 +121,7 @@ lemma	gloss	part_of_speech
 今晩	this evening	noun
 来週	next week	noun
 先週	last week	noun
-さらいしゅー	week after next	noun
+さらいしゅう	week after next	noun
 来月	next month	noun
 先月	last month	noun
 来年	next year	noun
@@ -131,11 +131,11 @@ lemma	gloss	part_of_speech
 火曜日	Tuesday	noun
 水曜日	Wednesday	noun
 木曜日	Thursday	noun
-きんよーひ	Friday	noun
-どよーひ	Saturday	noun
+きんようひ	Friday	noun
+どようひ	Saturday	noun
 日曜日	Sunday	noun
-しゅーまつ	weekend	noun
-たんじょーひ	birthday	noun
+しゅうまつ	weekend	noun
+たんじょうひ	birthday	noun
 休み	holiday	noun
 なつやすみ	summer holiday	noun
 はるやすみ	spring holiday	noun
@@ -156,7 +156,7 @@ lemma	gloss	part_of_speech
 百	hundred	num
 千	thousand	num
 万	ten thousand	num
-れー	zero	num
+れい	zero	num
 いちばん	number one	num
 にばん	number two	num
 一つ	one thing	num
@@ -223,9 +223,9 @@ lemma	gloss	part_of_speech
 こめ	rice	noun
 パン	bread	noun
 にく	meat	noun
-ぎゅーにく	beef	noun
+ぎゅうにく	beef	noun
 ぶたにく	pork	noun
-けーにく	chicken	noun
+けいにく	chicken	noun
 さかな	fish	noun
 たまご	egg	noun
 やさい	vegetables	noun
@@ -253,15 +253,15 @@ lemma	gloss	part_of_speech
 ケーキ	cake	noun
 チョコレート	chocolate	noun
 アイスクリーム	ice cream	noun
-さとー	sugar	noun
+さとう	sugar	noun
 しお	salt	noun
 しょうゆ	soy sauce	noun
 こしょう	pepper	noun
 バター	butter	noun
-ぎゅーにゅー	milk	noun
+ぎゅうにゅう	milk	noun
 ミルク	milk	noun
 お茶	Green Tea	noun
-こーちゃ	black tea	noun
+こうちゃ	black tea	noun
 コーヒー	Coffee	noun
 コーラ	cola	noun
 ジュース	juice	noun
@@ -270,7 +270,7 @@ lemma	gloss	part_of_speech
 水	water	noun
 おゆ	hot water	noun
 ゆ	hot water	noun
-こーり	ice	noun
+こおり	ice	noun
 おさら	plate	noun
 さら	plate	noun
 ちゃわん	rice bowl	noun
@@ -284,11 +284,11 @@ lemma	gloss	part_of_speech
 なべ	pot	noun
 フライパン	frying pan	noun
 やかん	kettle	noun
-れーぞーこ	refrigerator	noun
+れいぞうこ	refrigerator	noun
 電子レンジ	microwave	noun
 だいどころ	kitchen	noun
 キッチン	kitchen	noun
-しょくどー	dining hall	noun
+しょくどう	dining hall	noun
 レストラン	Restaurant	noun
 きっさてん	coffee shop	noun
 カフェ	cafe	noun
@@ -305,25 +305,25 @@ lemma	gloss	part_of_speech
 スーパー	supermarket	noun
 コンビニ	a convenience store	noun
 デパート	department store	noun
-ぎんこー	bank	noun
-ゆーびんきょく	post office	noun
-びょーいん	hospital	noun
+ぎんこう	bank	noun
+ゆうびんきょく	post office	noun
+びょういん	hospital	noun
 はいしゃ	dentist	noun
 学校	school	noun
 小学校	elementary school	noun
 中学校	junior high school	noun
 高校	high school	noun
 大学	university	noun
-きょーしつ	classroom	noun
+きょうしつ	classroom	noun
 としょかん	library	noun
-こーえん	park	noun
-どーぶつえん	zoo	noun
-ゆーえんち	amusement park	noun
+こうえん	park	noun
+どうぶつえん	zoo	noun
+ゆうえんち	amusement park	noun
 はくぶつかん	museum	noun
 びじゅつかん	art museum	noun
-えーがかん	cinema	noun
-げきじょー	theatre	noun
-かいじょー	venue	noun
+えいがかん	cinema	noun
+げきじょう	theatre	noun
+かいじょう	venue	noun
 ホテル	Hotel	noun
 りょかん	Japanese inn	noun
 いえ	house	noun
@@ -340,10 +340,10 @@ lemma	gloss	part_of_speech
 ど	door	noun
 かべ	wall	noun
 ゆか	floor	noun
-てんじょー	ceiling	noun
+てんじょう	ceiling	noun
 やね	roof	noun
 にわ	garden	noun
-ちゅーしゃじょー	parking lot	noun
+ちゅうしゃじょう	parking lot	noun
 かいだん	stairs	noun
 エレベーター	elevator	noun
 エスカレーター	escalator	noun
@@ -354,14 +354,14 @@ lemma	gloss	part_of_speech
 駅	Station	noun
 空港	airport	noun
 港	port	noun
-しじょー	market	noun
+しじょう	market	noun
 道	road	noun
-とーり	street	noun
-こーさてん	Crossroads	noun
+とおり	street	noun
+こうさてん	Crossroads	noun
 かど	A corner	noun
-しんごー	A signal	noun
+しんごう	A signal	noun
 車	car	noun
-じどーしゃ	car	noun
+じどうしゃ	car	noun
 電車	train	noun
 ちかてつ	subway	noun
 しんかんせん	bullet train	noun
@@ -370,16 +370,16 @@ lemma	gloss	part_of_speech
 じてんしゃ	bicycle	noun
 バイク	motorcycle	noun
 ふね	ship	noun
-ひこーき	airplane	noun
+ひこうき	airplane	noun
 のりもの	vehicle	noun
 きっぷ	ticket	noun
-てーきけん	a season ticket	noun
+ていきけん	a season ticket	noun
 ちず	map	noun
 にもつ	baggage	noun
 かばん	bag	noun
 スーツケース	suitcase	noun
-りょこー	trip	noun
-かんこー	sightseeing	noun
+りょこう	trip	noun
+かんこう	sightseeing	noun
 みちじゅん	route	noun
 右	right	noun
 左	left	noun
@@ -390,7 +390,7 @@ lemma	gloss	part_of_speech
 外	outside	noun
 となり	next to	noun
 ちかく	nearby	noun
-むこー	beyond	noun
+むこう	beyond	noun
 東	east	noun
 西	west	noun
 南	south	noun
@@ -413,13 +413,13 @@ lemma	gloss	part_of_speech
 くも	cloud	noun
 晴れ	clear weather	noun
 くもり	cloudy weather	noun
-たいふー	typhoon	noun
+たいふう	typhoon	noun
 はる	spring	noun
 なつ	summer	noun
 あき	autumn	noun
 ふゆ	winter	noun
 きせつ	season	noun
-たいよー	sun	noun
+たいよう	sun	noun
 ほし	star	noun
 いぬ	dog	noun
 ねこ	cat	noun
@@ -428,15 +428,15 @@ lemma	gloss	part_of_speech
 うし	cow	noun
 ぶた	pig	noun
 ひつじ	sheep	noun
-ぞー	elephant	noun
+ぞう	elephant	noun
 くま	bear	noun
 うさぎ	rabbit	noun
 むし	insect	noun
-どーぶつ	animal	noun
+どうぶつ	animal	noun
 ペット	pet	noun
 ふく	clothes	noun
 きもの	kimono	noun
-よーふく	Western clothes	noun
+ようふく	Western clothes	noun
 シャツ	shirt	noun
 Tシャツ	T-shirt	noun
 ワイシャツ	white shirt	noun
@@ -446,33 +446,33 @@ Tシャツ	T-shirt	noun
 ズボン	trousers	noun
 スカート	skirt	noun
 ワンピース	one-piece dress	noun
-ぼーし	hat	noun
+ぼうし	hat	noun
 くつ	shoes	noun
 くつした	socks	noun
 ネクタイ	necktie	noun
 てぶくろ	gloves	noun
 めがね	glasses	noun
 さいふ	wallet	noun
-とけー	watch	noun
+とけい	watch	noun
 かさ	umbrella	noun
 かぎ	key	noun
 はこ	box	noun
 かみ	paper	noun
 ノート	notebook	noun
-てちょー	notebook	noun
+てちょう	notebook	noun
 えんぴつ	pencil	noun
 ペン	pen	noun
 ボールペン	ballpoint pen	noun
 まんねんひつ	fountain pen	noun
 けしごむ	eraser	noun
-じょーぎ	ruler	noun
+じょうぎ	ruler	noun
 本	book	noun
 じしょ	dictionary	noun
 ざっし	magazine	noun
 新聞	newspaper	noun
 てがみ	letter	noun
 はがき	postcard	noun
-ふーとー	envelope	noun
+ふうとう	envelope	noun
 きって	stamp	noun
 しゃしん	photograph	noun
 え	picture	noun
@@ -484,17 +484,17 @@ Tシャツ	T-shirt	noun
 テレビ	Television	noun
 カメラ	Camera	noun
 電話	telephone	noun
-けーたいでんわ	mobile phone	noun
+けいたいでんわ	mobile phone	noun
 パソコン	personal computer	noun
 コンピューター	computer	noun
-でんとー	electric light	noun
+でんとう	electric light	noun
 電気	electricity	noun
 あかり	light	noun
 ストーブ	heater	noun
 エアコン	air conditioner	noun
-せんぷーき	electric fan	noun
+せんぷうき	electric fan	noun
 せんたくき	a washing machine	noun
-そーじき	vacuum cleaner	noun
+そうじき	vacuum cleaner	noun
 プール	pool	noun
 シャワー	shower	noun
 せっけん	soap	noun
@@ -504,7 +504,7 @@ Tシャツ	T-shirt	noun
 はぶらし	toothbrush	noun
 かがみ	mirror	noun
 くし	comb	noun
-どーぐ	tool	noun
+どうぐ	tool	noun
 ゴミ	trash	noun
 ごみ	trash	noun
 もの	thing	noun
@@ -513,7 +513,7 @@ Tシャツ	T-shirt	noun
 かね	money	noun
 円	Yen (currency)	noun
 おふだ	banknote	noun
-こーか	coin	noun
+こうか	coin	noun
 ねだん	price	noun
 安い円	cheap yen	phrase
 エーティーエム	ATM	noun
@@ -550,16 +550,16 @@ Tシャツ	T-shirt	noun
 かぶる	to put on headwear	verb
 かける	to put on glasses	verb
 あらう	to wash	verb
-そーじする	to clean	verb
-りょーりする	to cook	verb
-べんきょーする	to study	verb
+そうじする	to clean	verb
+りょうりする	to cook	verb
+べんきょうする	to study	verb
 はたらく	to work	verb
 休む	to rest	verb
 あそぶ	to play	verb
-うんどーする	to exercise	verb
+うんどうする	to exercise	verb
 さんぽする	to take a walk	verb
 かいものする	to shop	verb
-りょこーする	to travel	verb
+りょこうする	to travel	verb
 電話する	to call	verb
 あう	to meet	verb
 分かる	to understand	verb
@@ -603,7 +603,7 @@ Tシャツ	T-shirt	noun
 とまる	to stop	verb
 まがる	to turn	verb
 わたる	to cross	verb
-とーる	to pass through	verb
+とおる	to pass through	verb
 入れる	to put in	verb
 出す	to take out	verb
 つける	to turn on	verb
@@ -627,26 +627,26 @@ Tシャツ	T-shirt	noun
 まにあう	to be in time	verb
 おくれる	to be late	verb
 よやくする	to reserve	verb
-よてーする	to plan	verb
-よーいする	to prepare	verb
+よていする	to plan	verb
+よういする	to prepare	verb
 じゅんびする	to prepare	verb
 かたずける	to tidy up	verb
 おもいつく	to think of	verb
 しらべる	to investigate	verb
 しつもんする	to ask a question	verb
 こたえる	to answer	verb
-せつめーする	to explain	verb
-れんしゅーする	to practice	verb
-ふくしゅーする	to review	verb
-よしゅーする	to prepare for class	verb
-はっぴょーする	to present	verb
+せつめいする	to explain	verb
+れんしゅうする	to practice	verb
+ふくしゅうする	to review	verb
+よしゅうする	to prepare for class	verb
+はっぴょうする	to present	verb
 さんかする	to participate	verb
-しょーたいする	to invite	verb
-しょーかいする	to introduce	verb
+しょうたいする	to invite	verb
+しょうかいする	to introduce	verb
 あんないする	to guide	verb
 うんてんする	to drive	verb
-りよーする	to use	verb
-ちゅーいする	to be careful	verb
+りようする	to use	verb
+ちゅういする	to be careful	verb
 しんぱいする	to worry	verb
 あんしんする	to feel relieved	verb
 よろこぶ	to rejoice	verb
@@ -654,12 +654,12 @@ Tシャツ	T-shirt	noun
 わらう	to laugh	verb
 おこる	to get angry	verb
 つかれる	to get tired	verb
-ねぼーする	to oversleep	verb
+ねぼうする	to oversleep	verb
 かぜおひく	to catch a cold	verb
 ねつがある	to have a fever	phrase
 いたい	to hurt	adj
 けがする	to get injured	verb
-にゅーいんする	to be hospitalized	verb
+にゅういんする	to be hospitalized	verb
 たいいんする	to leave hospital	verb
 しぬ	to die	verb
 生きる	to live	verb
@@ -694,7 +694,6 @@ Tシャツ	T-shirt	noun
 しんじる	to believe	verb
 うたがう	to doubt	verb
 のぞむ	to wish	verb
-ほしー	to want	adj
 ほしい	to want	adj
 すき	to like	adj
 きらい	to dislike	adj
@@ -707,25 +706,25 @@ Tシャツ	T-shirt	noun
 げんき	healthy	adj
 しずか	quiet	adj
 にぎやか	lively	adj
-ゆーめー	famous	adj
+ゆうめい	famous	adj
 しんせつ	kind	adj
 べんり	convenient	adj
 ふべん	inconvenient	adj
 あんぜん	safe	adj
 あぶない	dangerous	adj
 かんたん	easy	adj
-むずかしー	difficult	adj
-やさしー	kind	adj
-きびしー	strict	adj
+むずかしい	difficult	adj
+やさしい	kind	adj
+きびしい	strict	adj
 おもしろい	interesting	adj
 つまらない	boring	adj
-たのしー	fun	adj
-うれしー	happy	adj
-かなしー	sad	adj
-さびしー	lonely	adj
+たのしい	fun	adj
+うれしい	happy	adj
+かなしい	sad	adj
+さびしい	lonely	adj
 こわい	scary	adj
-かわいー	cute	adj
-うつくしー	beautiful	adj
+かわいい	cute	adj
+うつくしい	beautiful	adj
 きれい	beautiful	adj
 きたない	dirty	adj
 新しい	new	adj
@@ -753,7 +752,7 @@ Tシャツ	T-shirt	noun
 あたたかい	warm	adj
 さむい	cold	adj
 つめたい	cold	adj
-すずしー	cool	adj
+すずしい	cool	adj
 はやい	fast	adj
 早い	early	adj
 おそい	slow or late	adj
@@ -774,14 +773,14 @@ Tシャツ	T-shirt	noun
 おなじ	same	adj
 とくべつ	special	adj
 たいせつ	important	adj
-ひつよー	necessary	adj
+ひつよう	necessary	adj
 十分	enough	adj
 ぜんぶ	all	noun
 半分	half	noun
 少し	a little	adv
 ちょっと	a little	adv
 たくさん	many	adv
-おーぜー	many people	adv
+おおぜい	many people	adv
 みんな	everyone	pron
 みなさん	everyone	noun
 だいたい	mostly	adv
@@ -802,13 +801,13 @@ Tシャツ	T-shirt	noun
 べつに	separately	adv
 一人で	alone	adv
 じぶんで	by oneself	adv
-もーいちど	once more	phrase
+もういちど	once more	phrase
 はじめて	for the first time	adv
 もちろん	of course	adv
 たぶん	probably	adv
 やはり	as expected	adv
 とつぜん	suddenly	adv
-きゅーに	suddenly	adv
+きゅうに	suddenly	adv
 だんだん	gradually	adv
 そろそろ	soon	adv
 ちょうど	just	adv

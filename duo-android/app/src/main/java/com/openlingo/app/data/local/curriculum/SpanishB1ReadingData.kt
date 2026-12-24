@@ -123,7 +123,7 @@ object SpanishB1ReadingData {
             false,
             listOf(
                 q("Who received a letter from the university?", "The speaker's sister", "The speaker's mother", "The speaker's cousin"),
-                q("What did the sister have to do before the fifteenth?", "Answer the university", "Buy a plane ticket", "Send a letter to her parents"),
+                q("What did the sister have to do before the fifteenth?", "Reply to the university", "Buy a plane ticket", "Send a letter to her parents"),
                 q("Where will the sister study?", "In Madrid", "In Germany", "In London"),
             ),
         ),

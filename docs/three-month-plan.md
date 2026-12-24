@@ -12,10 +12,10 @@ code review and an audit.
 |---|---|
 | Latest release (after Spanish QA/audio fix) | `v1.15.6` (versionCode 36), signed APK 146,865,783 bytes (~140.0 MiB), SHA-256 `2684ed72c6abce8af5b559e657dcc1d58d993c6d753a2e2f77b178a6fbc30e1f` |
 | Tests / lint | 378 tests / 51 classes / 0 failures; `:app:lintDebug` 0 errors |
-| Corpus | 81 units (including the 28-unit Mexican mirror) / 1,846 lessons / 26,894 challenges (26,794 on lesson paths) / 267 passages |
+| Corpus | 81 units (including the 28-unit Mexican mirror) / 1,844 lessons / 26,890 challenges (26,790 on lesson paths) / 267 passages |
 | Spanish | A1–B2 contract met; B2 4,503 / 4,500 lemmas, 18 / 18 passages; scope lists A1 803 / A2 2,353 / B1 2,974 / B2 4,504; 4,483 example sentences (4,475 Tatoeba + 8 original) |
-| Japanese | N5–N2 contract met; N3 3,200 / 3,200 cumulative lemmas, 16 / 16 passages, 935 taught kanji (scope 1,047); N2 3,300 / 3,300 lemmas, 2 / 2 passages, 136 taught kanji (scope 1,047); scope lists N5 826 / N4 1,972 / N3 3,200 / N2 3,300; 3,300 example sentences (3,215 Tatoeba + 85 original) on 2,607 shared clips |
-| Audio | 20,420 clips, 140,340,811 bytes (~133.8 MiB), manifest 20,025 rows; soft APK cap ~150 MB |
+| Japanese | N5–N2 contract met; N3 3,198 / 3,198 cumulative lemmas, 16 / 16 passages, 935 taught kanji (scope 1,047); N2 3,298 / 3,298 lemmas, 2 / 2 passages, 136 taught kanji (scope 1,047); scope lists N5 825 / N4 1,970 / N3 3,198 / N2 3,298; 3,298 example sentences (3,213 Tatoeba + 85 original) on 2,607 shared clips |
+| Audio | 20,418 clips, 140,334,010 bytes (~133.8 MiB), manifest 20,023 rows; soft APK cap ~150 MB |
 | Permissions | `RECEIVE_BOOT_COMPLETED`, `SCHEDULE_EXACT_ALARM`, `POST_NOTIFICATIONS`, `VIBRATE`, `RECORD_AUDIO`; **no `INTERNET`** |
 | F-Droid | Recipe lint-clean; MR [!62695](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/62695) opened 2026-12-17, closed same day on the six-month public-maintenance policy (source public since 2026-09-15). Fork `maxwell1500-group/open-lingo`, branch `com.openlingo.app` kept. Appeal draft at `../fdroiddata/APPEAL.md`; policy lists a "proven to have some users" exception. |
 | User evidence | 17 tagged releases, 187 APK downloads, 5 stars, 0 issues/forks, 172 commits since 2026-09-15 |

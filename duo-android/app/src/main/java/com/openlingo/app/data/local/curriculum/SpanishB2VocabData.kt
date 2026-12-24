@@ -1856,7 +1856,7 @@ object SpanishB2VocabData {
                 option(id = 1400000907, text = "romántico", correct = true, audioSrc = "asset:///audio/es/vocab_romaantico.ogg")
             }
             challenge(id = 520000454, lessonId = 12029, type = ChallengeType.STORY, question = "What advantage of working from home is mentioned?", orderIndex = 0, passageId = 930001) {
-                option(id = 1400000908, text = "Saving time", correct = true)
+                option(id = 1400000908, text = "Saves time", correct = true)
                 option(id = 1400000909, text = "Earning more money", correct = false)
                 option(id = 1400000910, text = "Meeting more people", correct = false)
             }

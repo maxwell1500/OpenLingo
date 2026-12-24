@@ -1,0 +1,1 @@
+Fixed Japanese N5/N4 hiragana orthography across 540 entries (replaced phonetic chōonpu spellings like ほどー with standard ほどう while preserving loanwords), removed two duplicate lemmas (ほしー, よーするに) and their retired clips, polished two Spanish comprehension answers, and added a QA regression guard.

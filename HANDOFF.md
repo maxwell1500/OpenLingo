@@ -1,7 +1,7 @@
 # OpenLingo — Zero-Context Handoff
 
 > **Start here.** This document gives a fresh agent or contributor everything needed to resume work on OpenLingo with no prior conversation context.
-> Verified at release **`v1.15.7`** (`versionCode 37`, branch `main`) on **2026-12-23**.
+> Verified at release **`v1.15.8`** (`versionCode 38`, branch `main`) on **2026-12-24**.
 
 ## 1. Project snapshot
 
@@ -12,22 +12,22 @@
 - **Privacy / offline contract:** No account, no backend, no analytics, no `INTERNET` permission, no `WAKE_LOCK`, no `ACCESS_NETWORK_STATE`. Explicit browser hand-offs only (content-issue report & GitHub releases link). See [PRIVACY.md](PRIVACY.md).
 - **Repository:** `https://github.com/maxwell1500/OpenLingo.git` (local path `H:\Projects\DuoLingo\duolingo-clone`, branch `main`).
 - **Website (GitHub Pages from `/docs`):** `https://maxwell1500.github.io/OpenLingo/`
-- **Latest release:** `v1.15.7` (`versionName = "1.15.7"`, `versionCode = 37`).
-  - Signed APK (local build output, gitignored): `duo-android/build/OpenLingo-1.15.7.apk`
-  - Size: `146,865,787` bytes (~140.1 MiB)
-  - SHA-256: `afb289daa8f8c526d753bccfe055e26b5c62136038857339cd3b2c81622f3170`
-  - F-Droid recipe: `duo-android/dist/fdroid/com.openlingo.app.yml` (updated to `1.15.7` / `37`).
+- **Latest release:** `v1.15.8` (`versionName = "1.15.8"`, `versionCode = 38`).
+  - Signed APK (local build output, gitignored): `duo-android/build/OpenLingo-1.15.8.apk`
+  - Size: `146,858,615` bytes (~140.1 MiB)
+  - SHA-256: `7ffc8d43ae162407298eb3f59626d52c0af1775798708f11f529379221994988`
+  - F-Droid recipe: `duo-android/dist/fdroid/com.openlingo.app.yml` (updated to `1.15.8` / `38`).
 
-## 2. Corpus & test totals (at `v1.15.7`)
+## 2. Corpus & test totals (at `v1.15.8`)
 
 | Metric | Value |
 |---|---|
 | Units | **81** (28 Castilian + 28 Latin American mirror + 25 Japanese) |
-| Lessons | **1,846** |
-| Seeded challenges | **26,894** (26,794 on lesson paths + 100 held-out checkpoint items) |
+| Lessons | **1,844** |
+| Seeded challenges | **26,890** (26,790 on lesson paths + 100 held-out checkpoint items) |
 | Graded reading passages | **267** (`reading_passages` table) |
-| Bundled audio clips | **20,420** (`9,608` `es`, `4,582` `es_mx`, `6,230` `ja`; `140,340,811` bytes) |
-| Audio manifest rows | **20,025** (`duo-android/tools/audio/audio_manifest.tsv`) |
+| Bundled audio clips | **20,418** (`9,608` `es`, `4,582` `es_mx`, `6,228` `ja`; `140,334,010` bytes) |
+| Audio manifest rows | **20,023** (`duo-android/tools/audio/audio_manifest.tsv`) |
 | Room DB version | **v19** (`openlingo_local.db`, 14 tables, `exportSchema = true`, migrations `4→5` through `18→19`) |
 | Pure-JVM test suite | **379 tests / 52 classes / 0 failures** (`testDebugUnitTest --rerun-tasks`, XML verified) |
 | Android Lint | `:app:lintDebug` **0 errors** |
@@ -136,13 +136,15 @@ From [docs/audit-final-2026-12-18.md](docs/audit-final-2026-12-18.md), [docs/rem
 1. **F-Droid MR !62695 resubmission (after 2027-03-15).** Closed on 2026-12-17 under the 6-month public-maintenance rule (first public commit 2026-09-15). Keep the fork/branch and resubmit on or after 2027-03-15 at the latest release tag.
 2. **Physical-device smoke & full spoken TalkBack walkthrough.** Most recent verification used `emulator-5556`; hardware audio output and spoken TalkBack UX remain unverified.
 3. **Spanish duplicate-clip dedupe (optional, ~1.4 MiB savings).** ~142 duplicate text/voice Spanish example clips could be aliased like Japanese; APK has ~5 MiB headroom under the 145 MiB budget.
-4. **Manual triage of 29 B1/B2 comprehension questions.** Flagged by the noisy multilingual-embedding heuristic in `check_spanish_content.py` (triage queue, not a CI failure gate).
-5. **Kokoro G2P test in CI (optional).** Currently a local pre-release check due to heavy TTS/ML dependencies.
-6. **Future UX/curriculum growth.** See [docs/fluency-roadmap.md](docs/fluency-roadmap.md) and [docs/curriculum-scope/README.md](docs/curriculum-scope/README.md).
-7. **Emulator/UI test gap noted in `v1.15.3`.** The timed mock/exam exit-confirmation dialog ("End test?") and cold-start lesson-map scroll with saved progress have unit tests but no Compose UI test (project has no UI-test dependency).
+4. **Kokoro G2P test in CI (optional).** Currently a local pre-release check due to heavy TTS/ML dependencies.
+5. **Future UX/curriculum growth.** See [docs/fluency-roadmap.md](docs/fluency-roadmap.md) and [docs/curriculum-scope/README.md](docs/curriculum-scope/README.md).
+6. **Emulator/UI test gap noted in `v1.15.3`.** The timed mock/exam exit-confirmation dialog ("End test?") and cold-start lesson-map scroll with saved progress have unit tests but no Compose UI test (project has no UI-test dependency).
 
-## 8. Recent release history (`v1.15.1` → `v1.15.7`)
+The 29 B1/B2 embedding flags from `check_spanish_content.py` were manually triaged on 2026-12-23: every correct answer is supported by its passage, no answer-key changes are needed, and the heuristic remains a non-gating triage signal.
 
+## 8. Recent release history (`v1.15.1` → `v1.15.8`)
+
+- **`v1.15.8` (`versionCode 38`)** — Fix systemic Japanese N5/N4 hiragana chōonpu orthography (540 Kotlin rows converted via UniDic `feature.kana`, 59 loanwords + 2 colloquial sentences preserved), dedupe `ほしー`/`よーするに` and retire their 2 OGG clips, update scope counts (N5 825 / N4 1,970 / N3 3,198 / N2 3,298), polish 2 Spanish comprehension answers, document all 29 Spanish embedding flags as manually triaged, and add QA regression guard in `check_japanese_content.py`.
 - **`v1.15.7` (`versionCode 37`)** — Reusable button-based `RomajiToggle` (`あ/a`) across Japanese exercise, unit vocabulary, unlocked words, and flashcard screens; intro cards and vocabulary readings follow `showRomaji`; added `RomajiVisibilityTest`.
 - **`v1.15.6` (`versionCode 36`)** — Fix comma in Spanish A2 passage 910049 and refresh clips; update F-Droid recipe (`c28d80a8d`).
 - **`v1.15.5` (`versionCode 35`)** — 8-phase audit follow-up: kana XP copy, typed check feedback, shared `Countdown.kt` pause/resume, KanjiVG corridor tracing validation, doc sync, `TestSessionLogicTest`/`StrokeValidationTest`, honest "—" accuracy, "All 46 Katakana" copy.

@@ -6,11 +6,11 @@ Status: **v1.15.6 (versionCode 36)**; signed APK `OpenLingo-1.15.6.apk` is 146,8
 
 | Metric | Value |
 |---|---:|
-| Audio clips on disk | 20,420 |
-| Audio asset bytes | 140,340,811 (~133.8 MiB) |
-| Clip directories | `es` 9,608 · `es_mx` 4,582 · `ja` 6,230 |
-| Manifest rows (`tools/audio/audio_manifest.tsv`) | 20,025 |
-| Japanese example clips (`ja_example_*.ogg`) | 2,607 clips (24 kbps Opus) for 3,300 example sentences |
+| Audio clips on disk | 20,418 |
+| Audio asset bytes | 140,334,010 (~133.8 MiB) |
+| Clip directories | `es` 9,608 · `es_mx` 4,582 · `ja` 6,228 |
+| Manifest rows (`tools/audio/audio_manifest.tsv`) | 20,023 |
+| Japanese example clips (`ja_example_*.ogg`) | 2,607 clips (24 kbps Opus) for 3,298 example sentences |
 | Manifest hashes | SHA-256 per clip; checked by `CurriculumAudioTest` |
 | Signed release APK | 146,865,783 bytes (~140.0 MiB), certificate `CN=OpenLingo, O=OpenLingo FOSS` |
 

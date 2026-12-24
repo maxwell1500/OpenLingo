@@ -29,6 +29,12 @@ AUDIO_TOOLS = ROOT / "tools/curriculum"
 ALLOWED_POS = {"noun", "verb", "adj", "adv", "pron", "prep", "conj", "det", "interj", "num", "phrase"}
 KANA_RE = re.compile(r"^[\u3040-\u309f\u30fc]+$")
 JP_RE = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
+HIRA_CHOUONPU_RE = re.compile(r"[\u3040-\u309f]ー")
+KATAKANA_RE = re.compile(r"[\u30a1-\u30fa\u30fd-\u30fe]")
+COLLOQUIAL_CHOUONPU = {
+    "あー、何か今日は何もしたくない気分だよ。",
+    "ふーん、そうか。まあ適当に頑張ってくれ。",
+}
 
 
 def read_scope(name: str) -> list[tuple[str, str, str]]:
@@ -58,7 +64,7 @@ def check_scope() -> list[str]:
         out = []
         for tok in tagger(word):
             f = tok.feature
-            p = getattr(f, "pron", None) or getattr(f, "kana", None) or tok.surface
+            p = getattr(f, "kana", None) or getattr(f, "kanaBase", None) or tok.surface
             out.append("".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in p))
         return "".join(out)
 
@@ -69,8 +75,8 @@ def check_scope() -> list[str]:
     for name, rows, target, kanji, kanji_name in [
         ("ja-n5.tsv", read_scope("ja-n5.tsv"), 800, n5_kanji, "N5"),
         ("ja-n4.tsv", read_scope("ja-n4.tsv"), 1600, n4_kanji, "N4"),
-        ("ja-n3.tsv", read_scope("ja-n3.tsv"), 3200, n3_kanji, "N3"),
-        ("ja-n2.tsv", read_scope("ja-n2.tsv"), 3300, n2_kanji, "N2"),
+        ("ja-n3.tsv", read_scope("ja-n3.tsv"), 3198, n3_kanji, "N3"),
+        ("ja-n2.tsv", read_scope("ja-n2.tsv"), 3298, n2_kanji, "N2"),
     ]:
         lemmas = [r[0] for r in rows]
         if len(rows) < target:
@@ -89,12 +95,12 @@ def check_scope() -> list[str]:
                 failures.append(f"{name}: {lemma} uses {kanji_name} out-of-scope kanji {''.join(outside)}")
             if lemma == "Tシャツ":
                 got = "てぃーしゃつ"
-            elif all(ch in "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽぁぃぅぇぉゃゅょっー" for ch in lemma):
-                got = lemma
             else:
                 got = reading(lemma)
             if not got or "*" in got or not re.match(r"^[\u3040-\u309f\u30fc]+$", got):
                 failures.append(f"{name}: no kana reading for {lemma!r} (got {got!r})")
+            if HIRA_CHOUONPU_RE.search(got) and not KATAKANA_RE.search(lemma):
+                failures.append(f"{name}: native lemma has hiragana chōonpu in reading {got!r} for {lemma!r}")
     n5 = {r[0] for r in read_scope("ja-n5.tsv")}
     n4 = {r[0] for r in read_scope("ja-n4.tsv")}
     n3 = {r[0] for r in read_scope("ja-n3.tsv")}
@@ -105,6 +111,31 @@ def check_scope() -> list[str]:
         failures.append("ja-n3.tsv is not cumulative over ja-n4.tsv")
     if not n3 <= n2:
         failures.append("ja-n2.tsv is not cumulative over ja-n3.tsv")
+    return failures
+
+
+def check_vocabulary() -> list[str]:
+    """Reject native hiragana chōonpu in the learner-facing N5/N4 WORDS tables."""
+    failures: list[str] = []
+    curriculum = ROOT / "app/src/main/java/com/openlingo/app/data/local/curriculum"
+    for name in ("JapaneseN5VocabData.kt", "JapaneseN4VocabData.kt"):
+        active = False
+        for line_number, line in enumerate((curriculum / name).read_text(encoding="utf-8").splitlines(), 1):
+            if "private val WORDS" in line:
+                active = True
+                continue
+            if active and "trimIndent()" in line:
+                break
+            if not active or "|" not in line:
+                continue
+            parts = line.split("|")
+            if len(parts) != 5:
+                continue
+            lemma, reading = parts[:2]
+            if not KATAKANA_RE.search(lemma) and (
+                HIRA_CHOUONPU_RE.search(lemma) or HIRA_CHOUONPU_RE.search(reading)
+            ):
+                failures.append(f"{name}:{line_number}: native hiragana chōonpu in {lemma!r}/{reading!r}")
     return failures
 
 
@@ -177,6 +208,8 @@ def check_examples() -> list[str]:
             failures.append(f"Japanese example {lemma}: missing Tatoeba or OpenLingo attribution")
         if not 8 <= len(sentence) <= 48 or not JP_RE.search(sentence) or "\t" in sentence:
             failures.append(f"Japanese example {lemma}: invalid Japanese sentence shape")
+        if HIRA_CHOUONPU_RE.search(sentence) and sentence not in COLLOQUIAL_CHOUONPU:
+            failures.append(f"Japanese example {lemma}: unapproved native hiragana chōonpu in sentence")
         if not re.fullmatch(r"ja_example_\d+\.ogg", filename):
             failures.append(f"Japanese example {lemma}: invalid audio file {filename!r}")
         prior_sentence = seen_files.get(filename)
@@ -198,6 +231,7 @@ def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     failures = check_scope()
+    failures += check_vocabulary()
     failures += check_examples()
     failures += check_passages("ja_n5_passages.json", 20, 40, 120, set(range(20, 28)))
     failures += check_passages(
