@@ -79,4 +79,8 @@ interface MistakeDao {
     /** Full wipe: the reset and backup-import paths, which cover every course. */
     @Query("DELETE FROM mistakes")
     suspend fun clearAllMistakes()
+
+    /** Remove mistake rows pointing at challenges that no longer exist after a reseed. */
+    @Query("DELETE FROM mistakes WHERE challengeId NOT IN (SELECT id FROM challenges)")
+    suspend fun deleteOrphanedMistakes()
 }

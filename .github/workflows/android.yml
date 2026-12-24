@@ -95,7 +95,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install Japanese tokenizer
-        run: python3 -m pip install fugashi unidic-lite
+        run: python3 -m pip install fugashi 'unidic-lite==1.0.8'
 
       - name: Run Japanese content QA
         working-directory: duo-android

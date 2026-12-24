@@ -1,7 +1,7 @@
 # OpenLingo — Zero-Context Handoff
 
 > **Start here.** This document gives a fresh agent or contributor everything needed to resume work on OpenLingo with no prior conversation context.
-> Verified at release **`v1.15.8`** (`versionCode 38`, branch `main`) on **2026-12-24**.
+> Verified at release **`v1.15.9`** (`versionCode 39`, branch `main`) on **2026-12-24**.
 
 ## 1. Project snapshot
 
@@ -12,13 +12,13 @@
 - **Privacy / offline contract:** No account, no backend, no analytics, no `INTERNET` permission, no `WAKE_LOCK`, no `ACCESS_NETWORK_STATE`. Explicit browser hand-offs only (content-issue report & GitHub releases link). See [PRIVACY.md](PRIVACY.md).
 - **Repository:** `https://github.com/maxwell1500/OpenLingo.git` (local path `H:\Projects\DuoLingo\duolingo-clone`, branch `main`).
 - **Website (GitHub Pages from `/docs`):** `https://maxwell1500.github.io/OpenLingo/`
-- **Latest release:** `v1.15.8` (`versionName = "1.15.8"`, `versionCode = 38`).
-  - Signed APK (local build output, gitignored): `duo-android/build/OpenLingo-1.15.8.apk`
+- **Latest release:** `v1.15.9` (`versionName = "1.15.9"`, `versionCode = 39`).
+  - Signed APK (local build output, gitignored): `duo-android/build/OpenLingo-1.15.9.apk`
   - Size: `146,858,615` bytes (~140.1 MiB)
-  - SHA-256: `7ffc8d43ae162407298eb3f59626d52c0af1775798708f11f529379221994988`
-  - F-Droid recipe: `duo-android/dist/fdroid/com.openlingo.app.yml` (updated to `1.15.8` / `38`).
+  - SHA-256: `ffac2ff0aed81ab360fd0f0108339256bf553208c02cb70e3d67b864080b792f`
+  - F-Droid recipe: `duo-android/dist/fdroid/com.openlingo.app.yml` (updated to `1.15.9` / `39`).
 
-## 2. Corpus & test totals (at `v1.15.8`)
+## 2. Corpus & test totals (at `v1.15.9`)
 
 | Metric | Value |
 |---|---|
@@ -29,7 +29,7 @@
 | Bundled audio clips | **20,418** (`9,608` `es`, `4,582` `es_mx`, `6,228` `ja`; `140,334,010` bytes) |
 | Audio manifest rows | **20,023** (`duo-android/tools/audio/audio_manifest.tsv`) |
 | Room DB version | **v19** (`openlingo_local.db`, 14 tables, `exportSchema = true`, migrations `4→5` through `18→19`) |
-| Pure-JVM test suite | **379 tests / 52 classes / 0 failures** (`testDebugUnitTest --rerun-tasks`, XML verified) |
+| Pure-JVM test suite | **381 tests / 52 classes / 0 failures** (`testDebugUnitTest --rerun-tasks`, XML verified) |
 | Android Lint | `:app:lintDebug` **0 errors** |
 
 ## 3. Repository layout
@@ -142,8 +142,9 @@ From [docs/audit-final-2026-12-18.md](docs/audit-final-2026-12-18.md), [docs/rem
 
 The 29 B1/B2 embedding flags from `check_spanish_content.py` were manually triaged on 2026-12-23: every correct answer is supported by its passage, no answer-key changes are needed, and the heuristic remains a non-gating triage signal.
 
-## 8. Recent release history (`v1.15.1` → `v1.15.8`)
+## 8. Recent release history (`v1.15.1` → `v1.15.9`)
 
+- **`v1.15.9` (`versionCode 39`)** — `RomajiToggle` Material 3 dark-mode contrast + header/dialog spacing fix (dropped redundant `Spacer(weight(1f))`), orphan cleanup for removed challenge IDs on reseed and backup import (+2 tests), `check_japanese_content.py` pure-kana direct check, and CI `unidic-lite==1.0.8` pin.
 - **`v1.15.8` (`versionCode 38`)** — Fix systemic Japanese N5/N4 hiragana chōonpu orthography (540 Kotlin rows converted via UniDic `feature.kana`, 59 loanwords + 2 colloquial sentences preserved), dedupe `ほしー`/`よーするに` and retire their 2 OGG clips, update scope counts (N5 825 / N4 1,970 / N3 3,198 / N2 3,298), polish 2 Spanish comprehension answers, document all 29 Spanish embedding flags as manually triaged, and add QA regression guard in `check_japanese_content.py`.
 - **`v1.15.7` (`versionCode 37`)** — Reusable button-based `RomajiToggle` (`あ/a`) across Japanese exercise, unit vocabulary, unlocked words, and flashcard screens; intro cards and vocabulary readings follow `showRomaji`; added `RomajiVisibilityTest`.
 - **`v1.15.6` (`versionCode 36`)** — Fix comma in Spanish A2 passage 910049 and refresh clips; update F-Droid recipe (`c28d80a8d`).

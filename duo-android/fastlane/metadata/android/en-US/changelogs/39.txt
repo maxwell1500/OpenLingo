@@ -1,0 +1,1 @@
+Improved RomajiToggle dark-mode contrast with Material 3 theme colors and tightened header/dialog spacing. Added automatic orphan cleanup for removed challenge IDs after curriculum reseed or backup import. Fixed Japanese content QA CI check to validate pure-kana lemmas directly and pinned unidic-lite==1.0.8.

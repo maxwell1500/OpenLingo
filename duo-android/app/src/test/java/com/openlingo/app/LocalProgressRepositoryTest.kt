@@ -6,6 +6,8 @@ import app.cash.turbine.test
 import com.openlingo.app.data.local.OpenLingoDatabase
 import com.openlingo.app.data.local.entities.ChallengeEntity
 import com.openlingo.app.data.local.entities.ChallengeOptionEntity
+import com.openlingo.app.data.local.entities.ChallengeProgressEntity
+import com.openlingo.app.data.local.entities.MistakeEntity
 import com.openlingo.app.data.local.entities.ReadingPassageEntity
 import com.openlingo.app.data.local.models.ChallengeType
 import com.openlingo.app.data.repository.AnswerResult
@@ -247,6 +249,51 @@ class LocalProgressRepositoryTest {
         assertEquals(1, completedRows.count { it == 2001 })
         assertEquals(2, completedRows.size)
     }
+    @Test
+    fun `reseed drops orphaned progress and mistake rows`() = runTest {
+        // Seed once so the challenges table exists, then insert rows pointing at
+        // a challenge id that no curriculum row uses, simulating a shifted id
+        // left behind by a previous app version.
+        repository.initializeIfNeeded()
+        db.challengeProgressDao().markChallengeCompleted(
+            ChallengeProgressEntity(
+                userId = "guest_local",
+                challengeId = 999_999,
+                completed = true,
+            )
+        )
+        db.mistakeDao().upsertMistake(
+            MistakeEntity(challengeId = 999_999, lessonId = 100)
+        )
+        assertTrue(
+            db.challengeProgressDao().getCompletedChallengeIdsDirect("guest_local").contains(999_999)
+        )
+
+        // Force a reseed by clearing the seed-version marker.
+        // seedPrefs is null in tests, so a re-run always reseeds; call directly.
+        repository.initializeIfNeeded()
+
+        assertFalse(
+            db.challengeProgressDao().getCompletedChallengeIdsDirect("guest_local").contains(999_999)
+        )
+        assertTrue(
+            db.mistakeDao().getAllMistakesDirect().none { it.challengeId == 999_999 }
+        )
+    }
+
+    @Test
+    fun `backup import drops rows for unknown challenges`() = runTest {
+        repository.initializeIfNeeded()
+
+        val json = """{"version":2,"completedChallengeIds":[999999],"mistakes":[{"challengeId":999999,"lessonId":100,"timestamp":1}]}"""
+        assertTrue(repository.importBackupJson(json).isSuccess)
+
+        assertFalse(
+            db.challengeProgressDao().getCompletedChallengeIdsDirect("guest_local").contains(999999)
+        )
+        assertTrue(db.mistakeDao().getAllMistakesDirect().none { it.challengeId == 999999 })
+    }
+
     @Test
     fun `sound and haptics toggles persist`() = runTest {
         repository.initializeIfNeeded()

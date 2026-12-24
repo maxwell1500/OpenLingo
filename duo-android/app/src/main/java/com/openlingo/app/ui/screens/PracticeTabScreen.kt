@@ -689,6 +689,7 @@ private fun VocabFlashcardsDialog(
                         RomajiToggle(
                             showRomaji = showRomaji,
                             onToggle = onToggleRomaji,
+                            modifier = Modifier.padding(end = 8.dp),
                         )
                     }
                     Text(

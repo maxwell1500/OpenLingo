@@ -193,6 +193,9 @@ class LocalProgressRepository(
             if (sampleUnit.size < 8 || seedPrefs == null || seededVersion != BuildConfig.VERSION_CODE) {
                 seedAllCurricula()
                 seedInitialVocabSchedule()
+                // Drop progress/mistake rows whose challengeId no longer exists after a reseed.
+                challengeProgressDao.deleteOrphanedProgress()
+                mistakeDao.deleteOrphanedMistakes()
                 seedPrefs?.edit()?.putInt(KEY_SEED_VERSION, BuildConfig.VERSION_CODE)?.apply()
             }
             repairStoredVocabTranslations()

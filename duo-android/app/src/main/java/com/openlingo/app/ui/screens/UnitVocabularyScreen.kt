@@ -83,8 +83,8 @@ internal fun UnitVocabularyScreen(
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f),
             )
-            Spacer(modifier = Modifier.weight(1f))
             if (isJapanese) {
                 RomajiToggle(
                     showRomaji = showRomaji,

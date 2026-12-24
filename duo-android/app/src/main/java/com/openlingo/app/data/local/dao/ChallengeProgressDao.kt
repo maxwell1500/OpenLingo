@@ -65,4 +65,8 @@ interface ChallengeProgressDao {
 
     @Query("DELETE FROM challenge_progress WHERE userId = :userId")
     suspend fun clearProgressForUser(userId: String)
+
+    /** Remove progress rows pointing at challenges that no longer exist after a reseed. */
+    @Query("DELETE FROM challenge_progress WHERE challengeId NOT IN (SELECT id FROM challenges)")
+    suspend fun deleteOrphanedProgress()
 }

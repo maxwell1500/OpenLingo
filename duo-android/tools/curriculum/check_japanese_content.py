@@ -93,13 +93,18 @@ def check_scope() -> list[str]:
             outside = sorted({c for c in lemma if "\u4e00" <= c <= "\u9fff" and c not in kanji})
             if outside:
                 failures.append(f"{name}: {lemma} uses {kanji_name} out-of-scope kanji {''.join(outside)}")
-            if lemma == "Tシャツ":
+            if KANA_RE.match(lemma):
+                # Pure-kana lemma: validate the lemma itself instead of
+                # re-tokenizing through UniDic, whose kana output can inject
+                # a chōonpu that the source lemma does not contain.
+                got = lemma
+            elif lemma == "Tシャツ":
                 got = "てぃーしゃつ"
             else:
                 got = reading(lemma)
             if not got or "*" in got or not re.match(r"^[\u3040-\u309f\u30fc]+$", got):
                 failures.append(f"{name}: no kana reading for {lemma!r} (got {got!r})")
-            if HIRA_CHOUONPU_RE.search(got) and not KATAKANA_RE.search(lemma):
+            if not KATAKANA_RE.search(lemma) and (HIRA_CHOUONPU_RE.search(got) or HIRA_CHOUONPU_RE.search(lemma)):
                 failures.append(f"{name}: native lemma has hiragana chōonpu in reading {got!r} for {lemma!r}")
     n5 = {r[0] for r in read_scope("ja-n5.tsv")}
     n4 = {r[0] for r in read_scope("ja-n4.tsv")}

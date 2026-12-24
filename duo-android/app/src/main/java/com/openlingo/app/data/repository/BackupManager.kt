@@ -262,6 +262,9 @@ internal class BackupManager(
                     ExerciseTypeStatsEntity(type = s.type, attempts = s.attempts, correct = s.correct),
                 )
             }
+            // Drop restored rows whose challengeId no longer exists in the seeded curriculum.
+            challengeProgressDao.deleteOrphanedProgress()
+            mistakeDao.deleteOrphanedMistakes()
             }
         }
     }
