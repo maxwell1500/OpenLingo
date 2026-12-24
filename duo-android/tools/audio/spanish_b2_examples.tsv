@@ -11,7 +11,7 @@ es	ef_dora	No cuelgue y espere un momento, por favor.	example_momento.ogg
 es	ef_dora	Él exprimió la pasta de dientes del tubo.	example_pasta.ogg
 es	ef_dora	Encontramos un pobre gatito en el patio.	example_patio.ogg
 es	ef_dora	Sí, una salchicha frita con choucroute, por favor.	example_salchicha.ogg
-es	ef_dora	No entres ahí, es un callejón sin salida.	example_salida.ogg
+es	ef_dora	No entres ahí, es un callejón sin salida.	example_callejoon.ogg
 es	ef_dora	Al escuchar la noticia, saltó de su silla.	example_salto.ogg
 es	ef_dora	La Sra. Parker le saludó con una sonrisa.	example_saludo.ogg
 es	ef_dora	El salvavidas siempre está listo para ayudar a los otros.	example_salvavidas.ogg
@@ -22,10 +22,10 @@ es	ef_dora	Ella me explicó cómo usar el secador de pelo.	example_secador.ogg
 es	ef_dora	Su secretario negó haber dejado escapar la información.	example_secretario.ogg
 es	ef_dora	Las manzanas son producidas en este sector.	example_sector.ogg
 es	ef_dora	He tejido este vestido con hilo de seda.	example_seda.ogg
-es	ef_dora	El león es el rey de la selva.	example_selva.ogg
+es	ef_dora	El león es el rey de la selva.	example_leoon.ogg
 es	ef_dora	La semilla de la revolución es la represión.	example_semilla.ogg
 es	ef_dora	-¿Qué clase de sensación? -le preguntó la dependienta.	example_sensacioon.ogg
-es	ef_dora	Una vida sin amor no tiene ningún sentido.	example_sentido.ogg
+es	ef_dora	Una vida sin amor no tiene ningún sentido.	example_ninguun.ogg
 es	ef_dora	Un sentimiento desagradable nunca puede ser bueno.	example_sentimiento.ogg
 es	ef_dora	Espere la señal verde antes de empezar a atravesar.	example_sennal.ogg
 es	ef_dora	Busca el saber de la cuna a la sepultura.	example_sepultura.ogg
@@ -35,9 +35,9 @@ es	ef_dora	¿Están incluidos la propina y el servicio?	example_servicio.ogg
 es	ef_dora	¿Cuál es tu servidor de email favorito?	example_servidor.ogg
 es	ef_dora	A Tatoeba le falta el botón de cerrar sesión.	example_sesioon.ogg
 es	ef_dora	La seta crece cerca del árbol mojado.	example_seta.ogg
-es	ef_dora	A cien años se le llama siglo.	example_siglo.ogg
+es	ef_dora	A cien años se le llama siglo.	example_cien.ogg
 es	ef_dora	No comprendo el significado exacto de esa frase.	example_significado.ogg
-es	ef_dora	La actitud de ella es un signo de orgullo.	example_signo.ogg
+es	ef_dora	La actitud de ella es un signo de orgullo.	example_orgullo.ogg
 es	ef_dora	"¿Dónde está la abuela?" "Durmiendo en el sillón."	example_silloon.ogg
 es	ef_dora	Ese símbolo indica que la respuesta es exacta.	example_siimbolo.ogg
 es	ef_dora	Siento una profunda simpatía por ti.	example_simpatiia.ogg
@@ -60,7 +60,7 @@ es	ef_dora	Tu plan requiere una gran suma de dinero.	example_suma.ogg
 es	ef_dora	La superficie del objeto es bastante áspera.	example_superficie.ogg
 es	ef_dora	Hay un suplemento de veinticinco euros para el AVE.	example_suplemento.ogg
 es	ef_dora	¡Qué susto me llevé cuando abrí la puerta!	example_susto.ogg
-es	ef_dora	El médico me dijo que dejara el tabaco.	example_tabaco.ogg
+es	ef_dora	El médico me dijo que dejara el tabaco.	example_meedico.ogg
 es	ef_dora	Él memorizó la tabla periódica sólo por diversión.	example_tabla.ogg
 es	ef_dora	Jugamos ajedrez con un tablero de damas.	example_tablero.ogg
 es	ef_dora	Él tiene un tremendo talento como artista.	example_talento.ogg
@@ -70,16 +70,16 @@ es	ef_dora	No tenemos tapa para una caja tan grande.	example_tapa.ogg
 es	ef_dora	Antes de bajar del taxi, se paga la tarifa.	example_tarifa.ogg
 es	ef_dora	No puedo poner la tecla "K" en mi teclado.	example_tecla.ogg
 es	ef_dora	¿Oh? Puedes escribir sin mirar el teclado. ¡Qué guay!	example_teclado.ogg
-es	ef_dora	¿Cuál es la ventaja de esta tecnología?	example_tecnologiia.ogg
+es	ef_dora	¿Cuál es la ventaja de esta tecnología?	example_cuaal.ogg
 es	ef_dora	Aquella casa del tejado rojo es la de Tom.	example_tejado.ogg
 es	ef_dora	El tejido muscular consta de innumerables células.	example_tejido.ogg
 es	ef_dora	Estos pantalones están hechos de tela duradera.	example_tela.ogg
-es	ef_dora	Discutir sobre ese tema no sirve de nada.	example_tema.ogg
-es	ef_dora	En su cara aparecieron el temor y la preocupación.	example_temor.ogg
-es	ef_dora	La materia cambia de forma según la temperatura.	example_temperatura.ogg
+es	ef_dora	Discutir sobre ese tema no sirve de nada.	example_de_nada.ogg
+es	ef_dora	En su cara aparecieron el temor y la preocupación.	example_cara.ogg
+es	ef_dora	La materia cambia de forma según la temperatura.	example_materia.ogg
 es	ef_dora	Solía haber un árbol alto junto al templo.	example_templo.ogg
 es	ef_dora	La temporada de calor es muy corta aquí.	example_temporada.ogg
-es	ef_dora	Creo que tengo una teoría sobre eso.	example_teoriia.ogg
+es	ef_dora	Creo que tengo una teoría sobre eso.	example_sobre.ogg
 es	ef_dora	No necesito ir a terapia.	example_terapia.ogg
 es	ef_dora	¿Podemos tener una mesa en la terraza?	example_terraza.ogg
 es	ef_dora	No hay nada tan terrible como un terremoto.	example_terremoto.ogg
@@ -98,7 +98,7 @@ es	ef_dora	–Necesito algo de dinero –dijo Dima con tono avergonzado.	example
 es	ef_dora	Él no pudo salir debido a una terrible tormenta.	example_tormenta.ogg
 es	ef_dora	La casa de Tom fue destruida por un tornado.	example_tornado.ogg
 es	ef_dora	Ese atleta ganó el torneo tres veces seguidas.	example_torneo.ogg
-es	ef_dora	En la cima de esa montaña había una torre.	example_torre.ogg
+es	ef_dora	En la cima de esa montaña había una torre.	example_cima.ogg
 es	ef_dora	El hombre tiene menos torta que su hijo.	example_torta.ogg
 es	ef_dora	Sin ser trabajador, no se puede tener éxito.	example_trabajador.ogg
 es	ef_dora	Es una tradición estadounidense pedir un deseo por tu cumpleaños.	example_tradicioon.ogg
@@ -112,18 +112,18 @@ es	ef_dora	Él es un amigo y lo trato como tal.	example_trato.ogg
 es	ef_dora	Lo escuché por la radio en el trayecto.	example_trayecto.ogg
 es	ef_dora	Estos hombres son las personas más sabias de la tribu.	example_tribu.ogg
 es	ef_dora	Los fideos suelen estar hechos de trigo.	example_trigo.ogg
-es	ef_dora	"¡Pero mamá!" dijo la esposa derramando lágrimas de tristeza.	example_tristeza.ogg
+es	ef_dora	"¡Pero mamá!" dijo la esposa derramando lágrimas de tristeza.	example_mamaa.ogg
 es	ef_dora	Ella triunfó como cantante y se hizo famosa.	example_triunfo.ogg
 es	ef_dora	Ella quería un trozo de tarta pero ya no quedaba más.	example_trozo.ogg
 es	ef_dora	La vieja tubería de acero estaba llena de óxido.	example_tuberiia.ogg
 es	ef_dora	Exprimió la pasta de dientes del tubo dentífrico.	example_tubo.ogg
 es	ef_dora	Antes de atornillar la tuerca, mete una arandela.	example_tuerca.ogg
-es	ef_dora	He visitado la tumba de mi padre.	example_tumba.ogg
+es	ef_dora	He visitado la tumba de mi padre.	example_padre.ogg
 es	ef_dora	El tren fue a través del túnel.	example_tuunel.ogg
 es	ef_dora	Era mi turno para limpiar la habitación.	example_turno.ogg
 es	ef_dora	Pasé días sin hacer nada en las vacaciones.	example_vacaciones.ogg
 es	ef_dora	La experiencia es la mejor vacuna contra el prejuicio.	example_vacuna.ogg
-es	ef_dora	Se esconde un bello valle tras esa colina.	example_valle.ogg
+es	ef_dora	Se esconde un bello valle tras esa colina.	example_colina.ogg
 es	ef_dora	Él no tiene valor para contar la verdad.	example_valor.ogg
 es	ef_dora	Los trenes de vapor fueron sustituidos por trenes eléctricos.	example_vapor.ogg
 es	ef_dora	Esa tienda vende una gran variedad de productos.	example_variedad.ogg
@@ -134,7 +134,7 @@ es	ef_dora	El hombre condujo su automóvil a una velocidad uniforme.	example_vel
 es	ef_dora	La sangre fluyó de la vena cortada.	example_vena.ogg
 es	ef_dora	Estos artículos no están en venta.	example_venta.ogg
 es	ef_dora	Tras seis juegos, Sampras llevaba ventaja a su rival.	example_ventaja.ogg
-es	ef_dora	"A decir verdad, tengo vértigo." "¡Eres un cobarde!"	example_verdad.ogg
+es	ef_dora	"A decir verdad, tengo vértigo." "¡Eres un cobarde!"	example_decir.ogg
 es	ef_dora	Ya me encargo yo de cerrar la verja.	example_verja.ogg
 es	ef_dora	En el vestuario, lo único que decíamos era: ¡genial!	example_vestuario.ogg
 es	ef_dora	Tengo que llevar al gato al veterinario hoy.	example_veterinario.ogg
@@ -148,7 +148,7 @@ es	ef_dora	Él se enamoró de ella a primera vista.	example_vista.ogg
 es	ef_dora	La palta es rica en vitamina E.	example_vitamina.ogg
 es	ef_dora	Mucha gente perdió su vivienda a consecuencia del terremoto.	example_vivienda.ogg
 es	ef_dora	Es un vuelo directo de Tokio a Londres.	example_vuelo.ogg
-es	ef_dora	Debes estar de vuelta el domingo a más tardar.	example_vuelta.ogg
+es	ef_dora	Debes estar de vuelta el domingo a más tardar.	example_domingo.ogg
 es	ef_dora	La liebre se robó una zanahoria del jardín.	example_zanahoria.ogg
 es	ef_dora	Es la zapatilla más cara que haya visto.	example_zapatilla.ogg
 es	ef_dora	Un zorro atrapado es más peligroso que un chacal.	example_zorro.ogg
@@ -161,7 +161,7 @@ es	ef_dora	El jefe de Frank es extremadamente avaro.	example_avaro.ogg
 es	ef_dora	La Tierra es un bello planeta.	example_bello.ogg
 es	ef_dora	Se está volviendo blando ahora que es mayor.	example_blando.ogg
 es	ef_dora	El Sol es la estrella más brillante.	example_brillante.ogg
-es	ef_dora	El año pasado fue abril el mes más caluroso.	example_caluroso.ogg
+es	ef_dora	El año pasado fue abril el mes más caluroso.	example_abril.ogg
 es	ef_dora	Siempre ha sido muy cariñoso con sus cuñados.	example_carinnoso.ogg
 es	ef_dora	Por favor, ven con un vestido casual.	example_casual.ogg
 es	ef_dora	No deberías estar celoso del éxito de otros.	example_celoso.ogg
@@ -175,7 +175,7 @@ es	ef_dora	Hoy he leído un texto muy curioso.	example_curioso.ogg
 es	ef_dora	Dígale al chef que estaba delicioso, por favor.	example_delicioso.ogg
 es	ef_dora	Tal vez yo no debería ser tan desconfiado.	example_desconfiado.ogg
 es	ef_dora	Fue descuidado por su parte dejar la puerta abierta.	example_descuidado.ogg
-es	ef_dora	El comportamiento de ella es digno de admiración.	example_digno.ogg
+es	ef_dora	El comportamiento de ella es digno de admiración.	example_comportamiento.ogg
 es	ef_dora	Él fue educado por su tío.	example_educado.ogg
 es	ef_dora	No dejan entrar a nadie sin permiso especial.	example_especial.ogg
 es	ef_dora	El maestro es estricto con sus alumnos.	example_estricto.ogg
@@ -202,7 +202,7 @@ es	ef_dora	Es imposible que él llegue a ser médico.	example_imposible.ogg
 es	ef_dora	¡Qué increíble que tu madre hable seis idiomas!	example_increiible.ogg
 es	ef_dora	No deberías mimarla tanto. Necesita aprender a ser independiente.	example_independiente.ogg
 es	ef_dora	Él intentó dejar el tabaco, pero fue inútil.	example_inuutil.ogg
-es	ef_dora	Justo al colgar el teléfono, volvió a sonar.	example_justo.ogg
+es	ef_dora	Justo al colgar el teléfono, volvió a sonar.	example_colgar.ogg
 es	ef_dora	Es lamentable que no fuera elegido capitán del equipo.	example_lamentable.ogg
 es	ef_dora	Vas a resfriarte con ese vestido tan ligero.	example_ligero.ogg
 es	ef_dora	Mi madre me hizo un vestido maravilloso.	example_maravilloso.ogg
@@ -214,14 +214,14 @@ es	ef_dora	El paciente está recuperándose de su enfermedad.	example_paciente.o
 es	ef_dora	Él no es un estudiante tan perezoso como piensas.	example_perezoso.ogg
 es	ef_dora	Efectivamente el coche es pequeño, pero poderoso.	example_poderoso.ogg
 es	ef_dora	Mira el lado positivo de las cosas.	example_positivo.ogg
-es	ef_dora	El fútbol es mi deporte preferido.	example_preferido.ogg
+es	ef_dora	El fútbol es mi deporte preferido.	example_fuutbol.ogg
 es	ef_dora	Estoy preocupado por dónde estará él ahora.	example_preocupado.ogg
 es	ef_dora	Deberías estar preparado para lo peor.	example_preparado.ogg
-es	ef_dora	Ese estanque es muy poco profundo para nadar.	example_profundo.ogg
+es	ef_dora	Ese estanque es muy poco profundo para nadar.	example_estanque.ogg
 es	ef_dora	El éxito sólo depende de tu propio esfuerzo.	example_propio.ogg
 es	ef_dora	La primera edición se publicó hace diez años.	example_puublico.ogg
 es	ef_dora	¿Si él hubiera estado allí, habrías querido venir?	example_querido.ogg
-es	ef_dora	A veces él puede ser un chico raro.	example_raro.ogg
+es	ef_dora	A veces él puede ser un chico raro.	example_eel.ogg
 es	ef_dora	Él siempre ha sido más razonable que yo.	example_razonable.ogg
 es	ef_dora	"¿Su historia es real?" "Me temo que no."	example_real.ogg
 es	ef_dora	Necesitaremos calzado recio y resistente para un terreno así.	example_recio.ogg
@@ -231,7 +231,7 @@ es	ef_dora	Este chocolate es muy dulce y sabroso.	example_sabroso.ogg
 es	ef_dora	Es secreto, pero ella está enferma.	example_secreto.ogg
 es	ef_dora	Ser siempre honesto no es algo sencillo.	example_sencillo.ogg
 es	ef_dora	Ponemos énfasis en la importancia de ser sincero.	example_sincero.ogg
-es	ef_dora	Es solitario en la silla desde que el caballo murió.	example_solitario.ogg
+es	ef_dora	Es solitario en la silla desde que el caballo murió.	example_caballo.ogg
 es	ef_dora	Hay una sutil diferencia entre las dos palabras.	example_sutil.ogg
 es	ef_dora	Es cierto que es rico, pero es un tacaño.	example_tacanno.ogg
 es	ef_dora	Siempre estoy tenso antes de subir a un avión.	example_tenso.ogg
@@ -244,7 +244,7 @@ es	ef_dora	Todavía no había ninguna señal visible de la primavera.	example_vi
 es	ef_dora	Por alguna razón, me siento más vivo por la noche.	example_vivo.ogg
 es	ef_dora	Ese día hizo frío, además comenzó a llover.	example_ademaas.ogg
 es	ef_dora	¿Rompiste la ventana adrede o por accidente?	example_adrede.ogg
-es	ef_dora	Apenas hay gente que tenga dos coches.	example_apenas.ogg
+es	ef_dora	Apenas hay gente que tenga dos coches.	example_apenar.ogg
 es	ef_dora	Tengo muchos deberes, así que no puedo salir.	example_asii_que.ogg
 es	ef_dora	Aunque él se disculpó, aún estoy enojada.	example_aunque.ogg
 es	ef_dora	Los vuelos directos son casi siempre más caros.	example_casi_siempre.ogg
@@ -261,7 +261,7 @@ es	ef_dora	Sin querer, le dijo exactamente lo que quería saber.	example_exactam
 es	ef_dora	Él trabaja todos los días excepto los domingos.	example_excepto.ogg
 es	ef_dora	¿Cuidarás a mi perro mientras estoy fuera de casa?	example_fuera.ogg
 es	ef_dora	Los japoneses son generalmente considerados ser muy esforzados.	example_generalmente.ogg
-es	ef_dora	Él ganó gracias a su fuerza de voluntad.	example_gracias_a.ogg
+es	ef_dora	Él ganó gracias a su fuerza de voluntad.	example_fuerza.ogg
 es	ef_dora	Incluso los estudiantes más inteligentes pueden cometer errores estúpidos.	example_incluso.ogg
 es	ef_dora	El comunismo nunca será alcanzado mientras yo viva.	example_mientras.ogg
 es	ef_dora	Mientras tanto pedí tres platos para nosotros.	example_mientras_tanto.ogg
@@ -276,30 +276,30 @@ es	ef_dora	Por fin se dio cuenta de su error.	example_por_fin.ogg
 es	ef_dora	Él podría por lo menos disculparse.	example_por_lo_menos.ogg
 es	ef_dora	Di por supuesto que te unirías a nosotros.	example_por_supuesto.ogg
 es	ef_dora	Ella compró ese libro por prácticamente nada.	example_praacticamente.ogg
-es	ef_dora	Eso fue probablemente lo que influenció su decisión.	example_probablemente.ogg
+es	ef_dora	Eso fue probablemente lo que influenció su decisión.	example_lo.ogg
 es	ef_dora	¿Qué puedes perder pidiéndole salir? ¿Un poco de orgullo quizá?	example_quizaa.ogg
 es	ef_dora	Ella rara vez llega tarde a las citas.	example_rara_vez.ogg
-es	ef_dora	Seguramente él me llamará por teléfono esta noche.	example_seguramente.ogg
+es	ef_dora	Seguramente él me llamará por teléfono esta noche.	example_esta_noche.ogg
 es	ef_dora	Eso es algo inusual, sin duda alguna.	example_sin_duda.ogg
-es	ef_dora	A mí me gusta Nara, sobre todo en otoño.	example_sobre_todo.ogg
-es	ef_dora	Ella no habla solamente inglés, también habla francés.	example_solamente.ogg
+es	ef_dora	A mí me gusta Nara, sobre todo en otoño.	example_otonno.ogg
+es	ef_dora	Ella no habla solamente inglés, también habla francés.	example_habla.ogg
 es	ef_dora	No puedo decírselo ahora. Ya no es tan simple.	example_tan.ogg
-es	ef_dora	Tengo tanto trabajo que me quedo una hora más.	example_tanto.ogg
-es	ef_dora	El bebé todavía no puede usar una cuchara.	example_todaviia_no.ogg
-es	ef_dora	Todo el mundo se merece una segunda oportunidad.	example_todo_el_mundo.ogg
+es	ef_dora	Tengo tanto trabajo que me quedo una hora más.	example_hora.ogg
+es	ef_dora	El bebé todavía no puede usar una cuchara.	example_todaviia.ogg
+es	ef_dora	Todo el mundo se merece una segunda oportunidad.	example_oportunidad.ogg
 es	ef_dora	En Japón se come tres veces al día.	example_tres_veces.ogg
-es	ef_dora	Él ha estado aumentando de peso últimamente.	example_uultimamente.ogg
+es	ef_dora	Él ha estado aumentando de peso últimamente.	example_peso.ogg
 es	ef_dora	Deberíamos corroborar sus intenciones una vez más.	example_una_vez.ogg
-es	ef_dora	¡No sé cómo demostrarlo, ya que es tan evidente!	example_ya_que.ogg
+es	ef_dora	¡No sé cómo demostrarlo, ya que es tan evidente!	example_como.ogg
 es	ef_dora	Él se sentó junto a ella.	example_junto_a.ogg
 es	ef_dora	En matemáticas estoy por debajo de él.	example_debajo_de.ogg
-es	ef_dora	Mira el libro de encima de la mesa.	example_encima_de.ogg
+es	ef_dora	Mira el libro de encima de la mesa.	example_encima.ogg
 es	ef_dora	El mercado está al lado de la farmacia.	example_al_lado_de.ogg
 es	ef_dora	¿Puedo escoger el escritorio cerca de la ventana?	example_cerca_de.ogg
 es	ef_dora	Él siempre va detrás de unas faldas.	example_detraas_de.ogg
-es	ef_dora	Ellos van y vienen delante de la estación.	example_delante_de.ogg
+es	ef_dora	Ellos van y vienen delante de la estación.	example_delante.ogg
 es	ef_dora	Es mejor no andar alrededor de este sitio.	example_alrededor_de.ogg
-es	ef_dora	Siempre me gustaron más los personajes misteriosos.	example_maas.ogg
+es	ef_dora	Siempre me gustaron más los personajes misteriosos.	example_los.ogg
 es	ef_dora	Por fin está más o menos explicado.	example_menos.ogg
 es	ef_dora	Muchos jóvenes murieron por la democracia durante esa guerra.	example_durante.ogg
 es	ef_dora	Es la cosa más estúpida que he dicho nunca.	example_cosa.ogg
@@ -311,23 +311,23 @@ es	ef_dora	La maestra y los alumnos están en el museo.	example_maestra.ogg
 es	ef_dora	Nuestra profesora es muy dura de cabeza, ¿o no?	example_profesora.ogg
 es	ef_dora	¿Giro a la izquierda en el primer semáforo?	example_giro.ogg
 es	ef_dora	Ayudé a mi padre a regar las flores.	example_regar.ogg
-es	ef_dora	Es peligroso telefonear y conducir a la vez.	example_vez.ogg
-es	ef_dora	Algunas veces no puedo evitar mostrar mis sentimientos.	example_veces.ogg
+es	ef_dora	Es peligroso telefonear y conducir a la vez.	example_conducir.ogg
+es	ef_dora	Algunas veces no puedo evitar mostrar mis sentimientos.	example_evitar.ogg
 es	ef_dora	Debes dejar de actuar de forma tan tonta.	example_dejar.ogg
-es	ef_dora	Ven a pasar un rato el próximo domingo.	example_rato.ogg
+es	ef_dora	Ven a pasar un rato el próximo domingo.	example_pasar.ogg
 es	ef_dora	Quiero hacer una llamada, pero no ando con cambio.	example_cambio.ogg
 es	ef_dora	No estoy seguro si este objeto es de valor.	example_seguro.ogg
-es	ef_dora	Ellos bajaron en la siguiente parada de autobús.	example_siguiente.ogg
+es	ef_dora	Ellos bajaron en la siguiente parada de autobús.	example_parada.ogg
 es	ef_dora	El próximo domingo iremos a visitar a nuestra tía.	example_prooximo.ogg
 es	ef_dora	Había árboles tumbados por el tifón del día anterior.	example_anterior.ogg
 es	ef_dora	A este equipo lo dirige un buen entrenador.	example_buen.ogg
 es	ef_dora	Él está enseñando español a los niños.	example_espannol.ogg
 es	ef_dora	El aire de las grandes ciudades está contaminado.	example_aire.ogg
-es	ef_dora	Pasamos el día libre en la costa.	example_libre.ogg
+es	ef_dora	Pasamos el día libre en la costa.	example_costa.ogg
 es	ef_dora	¿Cómo has llegado a esta idea loca?	example_idea.ogg
 es	ef_dora	Mejor con calma que apurado y equivocándose.	example_calma.ogg
 es	ef_dora	Estábamos todos entusiasmados por el resultado de la experiencia.	example_experiencia.ogg
-es	ef_dora	Mi jefe rechazó el presupuesto para el nuevo proyecto.	example_proyecto.ogg
+es	ef_dora	Mi jefe rechazó el presupuesto para el nuevo proyecto.	example_nuevo.ogg
 es	ef_dora	Ella se preocupa mucho de su presentación personal.	example_presentacioon.ogg
 es	ef_dora	El asunto de su propuesta está en consideración.	example_propuesta.ogg
 es	ef_dora	¡Para ya! ¡La estás haciendo sentir incómoda!	example_sentar.ogg
@@ -387,11 +387,11 @@ es	ef_dora	En muchos lugares los ciegos venden billetes de lotería.	example_lot
 es	ef_dora	Preocuparse es como pagar una deuda que no tienes.	example_deuda.ogg
 es	ef_dora	No me preocupo tanto por mi currículum.	example_curriiculum.ogg
 es	ef_dora	Él fue nominado como candidato a la presidencia.	example_candidato.ogg
-es	ef_dora	No hables en la sala de lectura.	example_sala.ogg
+es	ef_dora	No hables en la sala de lectura.	example_lectura.ogg
 es	ef_dora	El agua es un recurso natural de vital importancia.	example_recurso.ogg
 es	ef_dora	No puedes encontrar este archivo en ningún sitio.	example_archivo.ogg
 es	ef_dora	¡¿Acaso te quieres burlar de mí?!	example_acaso.ogg
-es	ef_dora	Ted finalmente logró comunicar sus pensamientos en japonés.	example_finalmente.ogg
+es	ef_dora	Ted finalmente logró comunicar sus pensamientos en japonés.	example_comunicar.ogg
 es	ef_dora	La forma de las cajas es normalmente cuadrada.	example_normalmente.ogg
 es	ef_dora	Tú simplemente huyes de los problemas de la vida.	example_simplemente.ogg
 es	ef_dora	Él ha ido a Osaka por un asunto urgente.	example_urgente.ogg
@@ -400,16 +400,16 @@ es	ef_dora	El segundo recreo es más largo que el primero.	example_recreo.ogg
 es	ef_dora	Estamos preocupados por el abuelito y la abuelita.	example_preocupar.ogg
 es	ef_dora	Eso, sin embargo, es sólo para hombres guapos.	example_embargo.ogg
 es	ef_dora	¿Por qué lamentas algo que no has hecho?	example_hecho.ogg
-es	ef_dora	Parte de Osaka hacia Tokio a las diez.	example_partir.ogg
+es	ef_dora	Parte de Osaka hacia Tokio a las diez.	example_hacia.ogg
 es	ef_dora	Con tal de que corra, cualquier coche sirve.	example_tal.ogg
-es	ef_dora	Ellas cuidaban de varios tipos de mascotas.	example_varios.ogg
-es	ef_dora	A él lo confunden con un estudiante a menudo.	example_menudo.ogg
+es	ef_dora	Ellas cuidaban de varios tipos de mascotas.	example_ellas.ogg
+es	ef_dora	A él lo confunden con un estudiante a menudo.	example_estudiante.ogg
 es	ef_dora	Ese pintor fue a París a estudiar.	example_pintor.ogg
 es	ef_dora	La directora presentó a la nueva profesora.	example_directora.ogg
 es	ef_dora	La función de búsqueda tiene muy pocas opciones.	example_buusqueda.ogg
 es	ef_dora	Miguel no tenía miedo de él, y tenía mucha curiosidad.	example_curiosidad.ogg
 es	ef_dora	Tom es crítico de arte e historiador.	example_historiador.ogg
-es	ef_dora	El visitante dejó un mensaje con su hermana.	example_visitante.ogg
+es	ef_dora	El visitante dejó un mensaje con su hermana.	example_hermana.ogg
 es	ef_dora	¿Alguna vez has hecho un trabajo de voluntario?	example_voluntario.ogg
 es	ef_dora	Tengo la impresión de que ella vendrá hoy.	example_impresioon.ogg
 es	ef_dora	Tom trabaja como recepcionista en un hotel.	example_recepcionista.ogg
@@ -438,7 +438,7 @@ es	ef_dora	Lo que es yo, no tengo ninguna queja.	example_quejar.ogg
 es	ef_dora	Perdí la carta con la felicitación de cumpleaños.	example_felicitacioon.ogg
 es	ef_dora	El crecimiento económico del país cayó el último trimestre.	example_trimestre.ogg
 es	ef_dora	El responsable de eso eres tú.	example_responsable.ogg
-es	ef_dora	El inglés se ha convertido en un idioma internacional.	example_internacional.ogg
+es	ef_dora	El inglés se ha convertido en un idioma internacional.	example_idioma.ogg
 es	ef_dora	Esa casa se quemó por completo en un incendio.	example_completo.ogg
 es	ef_dora	Me sentía aliviado cuando mi avión aterrizó seguramente.	example_aliviado.ogg
 es	ef_dora	El chándal está todo arrugado.	example_arrugado.ogg
@@ -450,5 +450,5 @@ es	ef_dora	Me quedé dormido porque mi alarma no sonó.	example_alarma.ogg
 es	ef_dora	El caldo de pescado se gelatiniza cuando se enfría.	example_caldo.ogg
 es	ef_dora	Un vaso de agua con gas, por favor.	example_gas.ogg
 es	ef_dora	El capitán abandonó el barco de repente.	example_repente.ogg
-es	ef_dora	Para desayunar me gusta el café con tostadas.	example_tostar.ogg
+es	ef_dora	Para desayunar me gusta el café con tostadas.	example_desayunar.ogg
 es	ef_dora	El camino a través del cañón parece empinado.	example_empinado.ogg

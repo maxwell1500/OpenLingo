@@ -169,9 +169,22 @@ object LatinAmericanSpanishData {
                     correct = correct,
                     romaji = if (changed) null else option.romaji,
                     audioSrc = when {
+                        option.audioSrc?.contains("/vocab_") == true ||
+                            option.audioSrc in setOf(
+                                "asset:///audio/es/manual_vocab_908000.ogg",
+                                "asset:///audio/es/manual_vocab_908400.ogg",
+                                "asset:///audio/es/manual_vocab_909200.ogg",
+                                "asset:///audio/es/manual_vocab_928000.ogg",
+                                "asset:///audio/es/manual_vocab_945600.ogg",
+                                "asset:///audio/es/manual_vocab_946000.ogg",
+                                "asset:///audio/es/manual_vocab_949200.ogg",
+                                "asset:///audio/es/manual_vocab_1007200.ogg",
+                                "asset:///audio/es/manual_vocab_1009200.ogg",
+                                "asset:///audio/es/manual_vocab_1011900.ogg",
+                                "asset:///audio/es/legacy_95700_vivo.ogg",
+                            ) ->
+                            vocabularyAudioSrcOriginal(text).replace("asset:///audio/es/", "asset:///audio/es_mx/")
                         !changed -> mxAudioSrc(option.audioSrc)
-                        option.audioSrc?.contains("/vocab_") == true ->
-                            vocabularyAudioSrc(text).replace("asset:///audio/es/", "asset:///audio/es_mx/")
                         else -> null
                     },
                     errorTag = tag,

@@ -115,6 +115,10 @@ internal fun nextIncompleteLessonId(
         !isSupplementalLesson(it.title) && it.id !in completedLessonIds
     }?.id ?: allLessons.firstOrNull { it.id !in completedLessonIds }?.id
 
+/** Pure guard for the cold-start scroll LaunchedEffect: scroll only once, only after saved progress has loaded. */
+internal fun shouldColdStartScroll(initialScrollDone: Boolean, progressLoaded: Boolean, unitsEmpty: Boolean): Boolean =
+    !initialScrollDone && progressLoaded && !unitsEmpty
+
 /** LazyColumn item offset to scroll to for the next incomplete lesson, or null when already at top. */
 internal fun nextLessonScrollOffset(
     unitsWithLessons: List<UnitWithLessons>,
@@ -164,7 +168,7 @@ internal fun LessonMapScreen(
     // Scroll once to the unit containing the next uncompleted lesson when entering the map,
     // waiting for the saved completion history so a cold start does not land on the first unit.
     androidx.compose.runtime.LaunchedEffect(courseId, sortedUnits, completedLessonIds, brokenStreak, progressLoaded) {
-        if (initialScrollDone || !progressLoaded || sortedUnits.isEmpty()) return@LaunchedEffect
+        if (!shouldColdStartScroll(initialScrollDone, progressLoaded, sortedUnits.isEmpty())) return@LaunchedEffect
         initialScrollDone = true
         // Keep the map focused on the main course path; supplemental reading/
         // vocabulary stays available in each unit's separate optional section.

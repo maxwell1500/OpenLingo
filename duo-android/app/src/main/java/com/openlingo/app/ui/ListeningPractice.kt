@@ -14,7 +14,7 @@ object ListeningPractice {
     fun prompts(words: List<UnitWord>, dictionary: Dictionary): List<ListeningPrompt> =
         words.mapNotNull { word ->
             val hasExample = !word.exampleSentence.isNullOrBlank()
-            val sentence = if (hasExample) word.exampleSentence!! else word.term.takeIf { it.isNotBlank() }
+            val sentence = if (hasExample) word.exampleSentence else word.term.takeIf { it.isNotBlank() }
                 ?: return@mapNotNull null
             val audio = if (hasExample) word.exampleAudioSrc ?: word.audioSrc else word.audioSrc
             ListeningPrompt(

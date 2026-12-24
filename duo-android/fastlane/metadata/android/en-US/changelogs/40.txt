@@ -1,0 +1,1 @@
+Deduplicated 158 redundant Spanish example audio clips (155 exact text/voice groups, saving ~1.41 MiB), added cold-start scroll guard tests in LessonMapScrollTest while preserving next-incomplete tests, removed an unnecessary non-null assertion warning in ListeningPractice, and added a single retry for transient unit-test failures in CI.

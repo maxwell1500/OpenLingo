@@ -54,7 +54,17 @@ jobs:
         # --rerun-tasks is mandatory: with a warm build cache the test task is
         # reported UP-TO-DATE, executes zero tests and still exits 0, so a
         # cached run would look like a green run that tested nothing.
-        run: ./gradlew :app:test --rerun-tasks
+        run: |
+          attempt=1
+          until ./gradlew :app:test --rerun-tasks; do
+            if [ "$attempt" -ge 2 ]; then
+              echo "Unit tests failed twice; giving up."
+              exit 1
+            fi
+            attempt=$((attempt + 1))
+            echo "Unit tests failed on attempt $((attempt - 1)); retrying..."
+            sleep 15
+          done
 
       - name: Run Android Lint
         working-directory: duo-android

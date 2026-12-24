@@ -43,7 +43,7 @@ object SpanishB2VocabData {
                 option(id = 1400000000, text = "costar", correct = true, audioSrc = "asset:///audio/es/vocab_costar.ogg")
             }
             challenge(id = 520000001, lessonId = 12000, type = ChallengeType.INTRO, question = "to pick up", orderIndex = 1, exampleSentence = SpanishExampleSentences.forLemma("recoger"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("recoger")) {
-                option(id = 1400000001, text = "recoger", correct = true, audioSrc = "asset:///audio/es/vocab_recoger.ogg")
+                option(id = 1400000001, text = "recoger", correct = true, audioSrc = "asset:///audio/es/manual_vocab_949200.ogg")
             }
             challenge(id = 520000002, lessonId = 12000, type = ChallengeType.INTRO, question = "chocolate", orderIndex = 2, exampleSentence = SpanishExampleSentences.forLemma("chocolate"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("chocolate")) {
                 option(id = 1400000002, text = "chocolate", correct = true, audioSrc = "asset:///audio/es/vocab_chocolate.ogg")
@@ -66,11 +66,11 @@ object SpanishB2VocabData {
             challenge(id = 520000008, lessonId = 12000, type = ChallengeType.SELECT, question = "Which word means 'to cost'?", orderIndex = 8) {
                 option(id = 1400000008, text = "costar", correct = true, audioSrc = "asset:///audio/es/vocab_costar.ogg")
                 option(id = 1400000009, text = "chocolate", correct = false, audioSrc = "asset:///audio/es/vocab_chocolate.ogg")
-                option(id = 1400000010, text = "recoger", correct = false, audioSrc = "asset:///audio/es/vocab_recoger.ogg")
+                option(id = 1400000010, text = "recoger", correct = false, audioSrc = "asset:///audio/es/manual_vocab_949200.ogg")
             }
             challenge(id = 520000009, lessonId = 12000, type = ChallengeType.SELECT, question = "Which word means 'to pick up'?", orderIndex = 9) {
                 option(id = 1400000011, text = "chocolate", correct = false, audioSrc = "asset:///audio/es/vocab_chocolate.ogg")
-                option(id = 1400000012, text = "recoger", correct = true, audioSrc = "asset:///audio/es/vocab_recoger.ogg")
+                option(id = 1400000012, text = "recoger", correct = true, audioSrc = "asset:///audio/es/manual_vocab_949200.ogg")
                 option(id = 1400000013, text = "dibujo", correct = false, audioSrc = "asset:///audio/es/vocab_dibujo.ogg")
             }
             challenge(id = 520000010, lessonId = 12000, type = ChallengeType.SELECT, question = "Which word means 'chocolate'?", orderIndex = 10) {
@@ -101,7 +101,7 @@ object SpanishB2VocabData {
             challenge(id = 520000015, lessonId = 12000, type = ChallengeType.SELECT, question = "Which word means 'place'?", orderIndex = 15) {
                 option(id = 1400000029, text = "costar", correct = false, audioSrc = "asset:///audio/es/vocab_costar.ogg")
                 option(id = 1400000030, text = "lugar", correct = true, audioSrc = "asset:///audio/es/vocab_lugar.ogg")
-                option(id = 1400000031, text = "recoger", correct = false, audioSrc = "asset:///audio/es/vocab_recoger.ogg")
+                option(id = 1400000031, text = "recoger", correct = false, audioSrc = "asset:///audio/es/manual_vocab_949200.ogg")
             }
             challenge(id = 520000016, lessonId = 12001, type = ChallengeType.INTRO, question = "moment", orderIndex = 0, exampleSentence = SpanishExampleSentences.forLemma("momento"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("momento")) {
                 option(id = 1400000032, text = "momento", correct = true, audioSrc = "asset:///audio/es/vocab_momento.ogg")
@@ -756,7 +756,7 @@ object SpanishB2VocabData {
                 option(id = 1400000355, text = "título", correct = true, audioSrc = "asset:///audio/es/vocab_tiitulo.ogg")
             }
             challenge(id = 520000180, lessonId = 12011, type = ChallengeType.INTRO, question = "ankle", orderIndex = 4, exampleSentence = SpanishExampleSentences.forLemma("tobillo"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("tobillo")) {
-                option(id = 1400000356, text = "tobillo", correct = true, audioSrc = "asset:///audio/es/vocab_tobillo.ogg")
+                option(id = 1400000356, text = "tobillo", correct = true, audioSrc = "asset:///audio/es/manual_vocab_908400.ogg")
             }
             challenge(id = 520000181, lessonId = 12011, type = ChallengeType.INTRO, question = "bacon", orderIndex = 5, exampleSentence = SpanishExampleSentences.forLemma("tocino"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("tocino")) {
                 option(id = 1400000357, text = "tocino", correct = true, audioSrc = "asset:///audio/es/vocab_tocino.ogg")
@@ -778,18 +778,18 @@ object SpanishB2VocabData {
                 option(id = 1400000365, text = "título", correct = false, audioSrc = "asset:///audio/es/vocab_tiitulo.ogg")
             }
             challenge(id = 520000186, lessonId = 12011, type = ChallengeType.SELECT, question = "Which word means 'strip'?", orderIndex = 10) {
-                option(id = 1400000366, text = "tobillo", correct = false, audioSrc = "asset:///audio/es/vocab_tobillo.ogg")
+                option(id = 1400000366, text = "tobillo", correct = false, audioSrc = "asset:///audio/es/manual_vocab_908400.ogg")
                 option(id = 1400000367, text = "título", correct = false, audioSrc = "asset:///audio/es/vocab_tiitulo.ogg")
                 option(id = 1400000368, text = "tira", correct = true, audioSrc = "asset:///audio/es/vocab_tira.ogg")
             }
             challenge(id = 520000187, lessonId = 12011, type = ChallengeType.SELECT, question = "Which word means 'title'?", orderIndex = 11) {
                 option(id = 1400000369, text = "título", correct = true, audioSrc = "asset:///audio/es/vocab_tiitulo.ogg")
-                option(id = 1400000370, text = "tobillo", correct = false, audioSrc = "asset:///audio/es/vocab_tobillo.ogg")
+                option(id = 1400000370, text = "tobillo", correct = false, audioSrc = "asset:///audio/es/manual_vocab_908400.ogg")
                 option(id = 1400000371, text = "tocino", correct = false, audioSrc = "asset:///audio/es/vocab_tocino.ogg")
             }
             challenge(id = 520000188, lessonId = 12011, type = ChallengeType.SELECT, question = "Which word means 'ankle'?", orderIndex = 12) {
                 option(id = 1400000372, text = "tocino", correct = false, audioSrc = "asset:///audio/es/vocab_tocino.ogg")
-                option(id = 1400000373, text = "tobillo", correct = true, audioSrc = "asset:///audio/es/vocab_tobillo.ogg")
+                option(id = 1400000373, text = "tobillo", correct = true, audioSrc = "asset:///audio/es/manual_vocab_908400.ogg")
                 option(id = 1400000374, text = "tomillo", correct = false, audioSrc = "asset:///audio/es/vocab_tomillo.ogg")
             }
             challenge(id = 520000189, lessonId = 12011, type = ChallengeType.SELECT, question = "Which word means 'bacon'?", orderIndex = 13) {
@@ -2021,7 +2021,7 @@ object SpanishB2VocabData {
                 option(id = 1400000973, text = "visible", correct = true, audioSrc = "asset:///audio/es/vocab_visible.ogg")
             }
             challenge(id = 520000486, lessonId = 12031, type = ChallengeType.INTRO, question = "alive", orderIndex = 7, exampleSentence = SpanishExampleSentences.forLemma("vivo"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("vivo")) {
-                option(id = 1400000974, text = "vivo", correct = true, audioSrc = "asset:///audio/es/vocab_vivo.ogg")
+                option(id = 1400000974, text = "vivo", correct = true, audioSrc = "asset:///audio/es/legacy_95700_vivo.ogg")
             }
             challenge(id = 520000487, lessonId = 12031, type = ChallengeType.SELECT, question = "Which word means 'tense'?", orderIndex = 8) {
                 option(id = 1400000975, text = "tenso", correct = true, audioSrc = "asset:///audio/es/vocab_tenso.ogg")
@@ -2050,17 +2050,17 @@ object SpanishB2VocabData {
             }
             challenge(id = 520000492, lessonId = 12031, type = ChallengeType.SELECT, question = "Which word means 'vigorous'?", orderIndex = 13) {
                 option(id = 1400000990, text = "visible", correct = false, audioSrc = "asset:///audio/es/vocab_visible.ogg")
-                option(id = 1400000991, text = "vivo", correct = false, audioSrc = "asset:///audio/es/vocab_vivo.ogg")
+                option(id = 1400000991, text = "vivo", correct = false, audioSrc = "asset:///audio/es/legacy_95700_vivo.ogg")
                 option(id = 1400000992, text = "vigoroso", correct = true, audioSrc = "asset:///audio/es/vocab_vigoroso.ogg")
             }
             challenge(id = 520000493, lessonId = 12031, type = ChallengeType.SELECT, question = "Which word means 'visible'?", orderIndex = 14) {
                 option(id = 1400000993, text = "visible", correct = true, audioSrc = "asset:///audio/es/vocab_visible.ogg")
                 option(id = 1400000994, text = "tenso", correct = false, audioSrc = "asset:///audio/es/vocab_tenso.ogg")
-                option(id = 1400000995, text = "vivo", correct = false, audioSrc = "asset:///audio/es/vocab_vivo.ogg")
+                option(id = 1400000995, text = "vivo", correct = false, audioSrc = "asset:///audio/es/legacy_95700_vivo.ogg")
             }
             challenge(id = 520000494, lessonId = 12031, type = ChallengeType.SELECT, question = "Which word means 'alive'?", orderIndex = 15) {
                 option(id = 1400000996, text = "tenso", correct = false, audioSrc = "asset:///audio/es/vocab_tenso.ogg")
-                option(id = 1400000997, text = "vivo", correct = true, audioSrc = "asset:///audio/es/vocab_vivo.ogg")
+                option(id = 1400000997, text = "vivo", correct = true, audioSrc = "asset:///audio/es/legacy_95700_vivo.ogg")
                 option(id = 1400000998, text = "terrible", correct = false, audioSrc = "asset:///audio/es/vocab_terrible.ogg")
             }
             challenge(id = 520000495, lessonId = 12032, type = ChallengeType.INTRO, question = "besides", orderIndex = 0, exampleSentence = SpanishExampleSentences.forLemma("además"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("además")) {

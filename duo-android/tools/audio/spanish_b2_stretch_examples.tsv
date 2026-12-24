@@ -1,12 +1,12 @@
 lang	voice	text	file
-es	ef_dora	La investigación en las causas del cáncer es muy costosa.	example_investigacioon.ogg
-es	ef_dora	Un asesinato hace a un villano, millones a un héroe.	example_heeroe.ogg
+es	ef_dora	La investigación en las causas del cáncer es muy costosa.	example_caancer.ogg
+es	ef_dora	Un asesinato hace a un villano, millones a un héroe.	example_asesinato.ogg
 es	ef_dora	No deberías juzgar a una persona sólo por su apariencia.	example_apariencia.ogg
-es	ef_dora	A juzgar por la pinta del cielo, va a nevar.	example_pinta.ogg
-es	ef_dora	Al gatito le encantaba perseguir las monedas que iban rodando.	example_perseguir.ogg
-es	ef_dora	Es francés de nacimiento, aunque ahora tiene la nacionalidad estadounidense.	example_nacionalidad.ogg
+es	ef_dora	A juzgar por la pinta del cielo, va a nevar.	example_nevar.ogg
+es	ef_dora	Al gatito le encantaba perseguir las monedas que iban rodando.	example_gatito.ogg
+es	ef_dora	Es francés de nacimiento, aunque ahora tiene la nacionalidad estadounidense.	example_nacimiento.ogg
 es	ef_dora	Tom encontró una pistola cerca del cubo de la basura.	example_cubo.ogg
-es	ef_dora	Una ardilla está sentada arriba del árbol comiendo una nuez.	example_nuez.ogg
+es	ef_dora	Una ardilla está sentada arriba del árbol comiendo una nuez.	example_ardilla.ogg
 es	ef_dora	El odio, las infamias, la calumnia no abatieron mi ánimo.	example_aanimo.ogg
 es	ef_dora	"Quien ama a los dioses muere joven," se decía antaño.	example_antanno.ogg
 es	ef_dora	¿Te han diagnosticado alguna vez de una discapacidad del aprendizaje?	example_aprendizaje.ogg
@@ -21,12 +21,12 @@ es	ef_dora	Un gánster no haría eso. Este atraco es de aficionado.	example_afic
 es	ef_dora	Van a arrestar a Tom si hace eso otra vez.	example_arrestar.ogg
 es	ef_dora	No deberías asumir ciertas cosas tan a la ligera.	example_asumir.ogg
 es	ef_dora	Cuando me quede calvo no me pondré ni peluca ni peluquín.	example_calvo.ogg
-es	ef_dora	No nos preparamos para el campeonato, de ahí nuestra derrota.	example_derrota.ogg
+es	ef_dora	No nos preparamos para el campeonato, de ahí nuestra derrota.	example_campeonato.ogg
 es	ef_dora	¿Qué te hace inclinar la cabeza así?	example_inclinar.ogg
 es	ef_dora	Por el momento eso es todo lo que podemos informar.	example_informar.ogg
 es	ef_dora	Las flores de azahar de mi naranjo huelen de maravilla.	example_maravilla.ogg
 es	ef_dora	Solo de esta manera podemos proceder en este tema.	example_proceder.ogg
-es	ef_dora	Una cascada de sudor comenzó a escurrir de mi cara.	example_sudor.ogg
+es	ef_dora	Una cascada de sudor comenzó a escurrir de mi cara.	example_cascada.ogg
 es	ef_dora	Intentaba controlar las lágrimas, pero el sufrimiento no las contenía.	example_sufrimiento.ogg
 es	ef_dora	Creo que vale la pena tomar en cuenta su sugerencia.	example_sugerencia.ogg
 es	ef_dora	Ella sucumbió a la tentación y acabó comprando esa joya.	example_tentacioon.ogg
@@ -68,12 +68,12 @@ es	ef_dora	No nos vemos capaces de hallar la solución a la ecuación.	example_h
 es	ef_dora	Ella me explicó lo ocurrido con todo lujo de detalles.	example_lujo.ogg
 es	ef_dora	La carne está dura y es difícil de masticar.	example_masticar.ogg
 es	ef_dora	La mayor parte de esos hombres trabajaban en la mina.	example_mina.ogg
-es	ef_dora	Efectuaron diversas maniobras aéreas para evitar colisionar con el ovni.	example_ovni.ogg
+es	ef_dora	Efectuaron diversas maniobras aéreas para evitar colisionar con el ovni.	example_colisionar.ogg
 es	ef_dora	Intentó reflejar los cambios radicales que experimentó la sociedad japonesa en sus películas.	example_reflejar.ogg
 es	ef_dora	Tom recibió un disparo en la cabeza de un francotirador.	example_disparo.ogg
 es	ef_dora	No hay nada como un buen café para iniciar el día.	example_iniciar.ogg
 es	ef_dora	La lluvia ha logrado refrescar un poco el ambiente.	example_refrescar.ogg
-es	ef_dora	En referencia a tu solicitud, yo quiero brindar mi apoyo.	example_solicitud.ogg
+es	ef_dora	En referencia a tu solicitud, yo quiero brindar mi apoyo.	example_brindar.ogg
 es	ef_dora	Un tercio del territorio de Suiza está cubierto de bosques.	example_territorio.ogg
 es	ef_dora	Tom no tenía ni voz ni voto en el asunto.	example_voto.ogg
 es	ef_dora	Espero que no nos vuelva a decepcionar llegando tarde.	example_decepcionar.ogg
@@ -132,7 +132,7 @@ es	ef_dora	Adjunte una fotografía reciente a su formulario de solicitud.	exampl
 es	ef_dora	Esa chica inglesa trata de impresionar a las familias italianas.	example_impresionar.ogg
 es	ef_dora	El padre de Mary fue un marinero que nunca regresó.	example_marinero.ogg
 es	ef_dora	La peor soledad es no sentirte a gusto contigo mismo.	example_soledad.ogg
-es	ef_dora	La foto captó la tensión en la corte muy bien.	example_tensioon.ogg
+es	ef_dora	La foto captó la tensión en la corte muy bien.	example_corte.ogg
 es	ef_dora	Soy incapaz de retener la mayoría de vocabulario del mandarín.	example_vocabulario.ogg
 es	ef_dora	El águila extendió las alas, preparado para echar a volar.	example_aaguila.ogg
 es	ef_dora	El híspido alienígena hizo vibrar y entrechocar sus púas óseas.	example_alieniigena.ogg
@@ -162,7 +162,7 @@ es	ef_dora	Él hace aeróbic únicamente para agradar a su novia.	example_agrada
 es	ef_dora	Es una de las cualidades que más aprecio en ti.	example_aprecio.ogg
 es	ef_dora	Los huevos se tienen que batir a punto nieve.	example_batir.ogg
 es	ef_dora	A estas alturas, el chaval ya es un insomne irrecuperable.	example_chaval.ogg
-es	ef_dora	El tiro de la chimenea ayuda a avivar el fuego.	example_chimenea.ogg
+es	ef_dora	El tiro de la chimenea ayuda a avivar el fuego.	example_avivar.ogg
 es	ef_dora	La defensa de la tesis tuvo lugar por la mañana.	example_defensa.ogg
 es	ef_dora	Según algunas religiones, el diablo es el señor del mal.	example_diablo.ogg
 es	ef_dora	El pueblo está ubicado en el extremo norte de Japón.	example_extremo.ogg
@@ -294,7 +294,7 @@ es	ef_dora	No puedes tomar el volante por el momento: ¡has tomado!	example_vola
 es	ef_dora	Sus partituras solo podían ser adecuadamente interpretadas por auténticos virtuosos.	example_adecuadamente.ogg
 es	ef_dora	El policía investigó cuidadosamente el cuarto en busca de evidencia.	example_busca.ogg
 es	ef_dora	Vámonos deprisa de aquí. No quiero meterme en ningún follón.	example_deprisa.ogg
-es	ef_dora	No siento nada más que desprecio por semejante conducta deshonesta.	example_desprecio.ogg
+es	ef_dora	No siento nada más que desprecio por semejante conducta deshonesta.	example_conducta.ogg
 es	ef_dora	Es importante destacar que las consecuencias no son las mismas	example_destacar.ogg
 es	ef_dora	Te apuesto un dólar a que Tom no se presenta.	example_doolar.ogg
 es	ef_dora	Lo mejor es pedirle a un experto que la repare.	example_experto.ogg
@@ -371,7 +371,7 @@ es	ef_dora	Estuve a punto de ahogarme al intentar rescatar a un chico.	example_r
 es	ef_dora	Sé que estamos a punto de enfrentarnos a un reto.	example_reto.ogg
 es	ef_dora	Un terremoto de magnitud 7,1 acaba de sacudir Filipinas.	example_sacudir.ogg
 es	ef_dora	Tom llegó a la mitad de la sentencia cuando murió.	example_sentencia.ogg
-es	ef_dora	Estuve en una aldea nepalesa terriblemente afectada por el seísmo.	example_terriblemente.ogg
+es	ef_dora	Estuve en una aldea nepalesa terriblemente afectada por el seísmo.	example_aldea.ogg
 es	ef_dora	Me voy a tumbar por un minuto.	example_tumbar.ogg
 es	ef_dora	Pero este vicio de estar en Tatoeba nunca me sacia.	example_vicio.ogg
 es	ef_dora	No existe grandeza donde no hay facilidad, bondad y verdad.	example_bondad.ogg
@@ -476,7 +476,7 @@ es	ef_dora	La escalera mecánica me agarró un cordón del zapato.	example_cordo
 es	ef_dora	No llego a despejar las dudas que tengo sobre ello.	example_despejar.ogg
 es	ef_dora	Tom es un lambiscón de su jefe, no tiene dignidad.	example_dignidad.ogg
 es	ef_dora	Hay más de 800.000 hablantes de euskera en el mundo.	example_euskera.ogg
-es	ef_dora	Sucedió un accidente como resultado de su falta de atención.	example_falta.ogg
+es	ef_dora	Sucedió un accidente como resultado de su falta de atención.	example_accidente.ogg
 es	ef_dora	Cuando termine la grabación, reprodúcelo y déjame escucharlo, por favor.	example_grabacioon.ogg
 es	ef_dora	Las Naciones Unidas mandaron tropas para intervenir en el conflicto.	example_intervenir.ogg
 es	ef_dora	Aquel día nació el invento más importante de la humanidad.	example_invento.ogg
@@ -635,12 +635,12 @@ es	ef_dora	Créeme, estaba justamente pensando en ti antes de que entrarás.	exa
 es	ef_dora	Tom le preguntó a Mary qué tenía en el maletín.	example_maletiin.ogg
 es	ef_dora	Los borrachos al volante pueden ocasionar accidentes mortales.	example_ocasionar.ogg
 es	ef_dora	Silvia vio su peluca amarilla en las manos del muñeco.	example_peluca.ogg
-es	ef_dora	No soy un pez de verdad, sólo soy un peluche.	example_peluche.ogg
+es	ef_dora	No soy un pez de verdad, sólo soy un peluche.	example_de.ogg
 es	ef_dora	¿Por qué siempre tienes que irte dando un portazo?	example_portazo.ogg
 es	ef_dora	Hay que tener precaución porque este líquido es extremadamente inflamable.	example_precaucioon.ogg
 es	ef_dora	¿Dónde lo encontraste? En algún sitio del bosque. No podría precisar.	example_precisar.ogg
 es	ef_dora	Tom estaba feliz de que el dueño bajara la renta.	example_renta.ogg
-es	ef_dora	Cuando la policía entró en acción, el bandido se rindió.	example_bandido.ogg
+es	ef_dora	Cuando la policía entró en acción, el bandido se rindió.	example_accioon.ogg
 es	ef_dora	En el capitalismo, un ciudadano no está obligado a comprar.	example_capitalismo.ogg
 es	ef_dora	Tom ha dado un montón de dinero a la caridad.	example_caridad.ogg
 es	ef_dora	Haber conseguido 100.000 frases en francés es motivo de celebración.	example_celebracioon.ogg
@@ -727,7 +727,7 @@ es	ef_dora	Por supuesto que se requiere licencia para operar una grúa.	example_
 es	ef_dora	Hay alcohólicos que habitualmente se dedican al consumo subrepticio de alcohol.	example_habitualmente.ogg
 es	ef_dora	Ni siquiera sé hervir agua, mucho menos asar un pavo.	example_hervir.ogg
 es	ef_dora	Se pueden ver unas flores en maceta por la ventana.	example_maceta.ogg
-es	ef_dora	Viana es un municipio brasilero de aproximadamente 65 mil habitantes.	example_municipio.ogg
+es	ef_dora	Viana es un municipio brasilero de aproximadamente 65 mil habitantes.	example_aproximadamente.ogg
 es	ef_dora	Tiendo a murmurar en algunas ocasiones.	example_murmurar.ogg
 es	ef_dora	Raul Seixas es un músico muy famoso entre los brasileños.	example_muusico.ogg
 es	ef_dora	Los niños no tienen noción del bien y el mal.	example_nocioon.ogg
@@ -813,7 +813,7 @@ es	ef_dora	La familia Jackson se desprestigió tras el arresto de Tom.	example_a
 es	ef_dora	Si tuvieras que caracterizar a tu mujer con tres palabras, ¿cuáles elegirías?	example_caracterizar.ogg
 es	ef_dora	La tan cacareada moción de censura nunca llegó a término.	example_censura.ogg
 es	ef_dora	Nos fugamos por una alcantarilla que descubrimos por pura chiripa.	example_chiripa.ogg
-es	ef_dora	Carecer de libros propios es el colmo de la miseria.	example_colmo.ogg
+es	ef_dora	Carecer de libros propios es el colmo de la miseria.	example_carecer.ogg
 es	ef_dora	La danza es un importante componente cultural de la humanidad.	example_componente.ogg
 es	ef_dora	Se puede congelar un alimento sin necesidad de un congelador.	example_congelador.ogg
 es	ef_dora	Si no reducen los impuestos al consumidor, no hay acuerdo.	example_consumidor.ogg
@@ -823,10 +823,10 @@ es	ef_dora	Nadie debería tener acceso a un arma de destrucción masiva.	example
 es	ef_dora	Tom no cree que su género le deba dictar cómo actuar.	example_dictar.ogg
 es	ef_dora	Él médico le recetó dos dosis diarias al paciente.	example_dosis.ogg
 es	ef_dora	Lo que te voy a decir es estrictamente entre nosotros.	example_estrictamente.ogg
-es	ef_dora	Piensas que no importa caer eternamente si se logra escapar.	example_eternamente.ogg
+es	ef_dora	Piensas que no importa caer eternamente si se logra escapar.	example_escapar.ogg
 es	ef_dora	Millones de viajeros de ferrocarril en Alemania pueden respirar tranquilos.	example_ferrocarril.ogg
 es	ef_dora	Quizás pueda hablar fluidamente dentro de un mes.	example_fluidamente.ogg
-es	ef_dora	Que un chiste sea divertido depende fuertemente de la cultura.	example_fuertemente.ogg
+es	ef_dora	Que un chiste sea divertido depende fuertemente de la cultura.	example_chiste.ogg
 es	ef_dora	Todos se oponían, pero Sally y Bob se casaron igualmente.	example_igualmente.ogg
 es	ef_dora	Una indicación de usted es bastante.	example_indicacioon.ogg
 es	ef_dora	La inflación está dando al país muchos quebraderos de cabeza.	example_inflacioon.ogg
@@ -874,7 +874,7 @@ es	ef_dora	La responsabilidad de Sami es la de facilitar la investigación.	exam
 es	ef_dora	Tomó una flor del florero y me la tendió.	example_florero.ogg
 es	ef_dora	No nos preparamos para el campeonato, de ahí nuestra derrota.	example_campeonato.ogg
 es	ef_dora	Sólo con luz solar concentrada se pueden fundir metales.	example_fundir.ogg
-es	ef_dora	La caída de granizo en Bs As provocó grandes destrozos.	example_granizo.ogg
+es	ef_dora	La caída de granizo en Bs As provocó grandes destrozos.	example_caiida.ogg
 es	ef_dora	La reina fracasó en darle un heredero varón al rey.	example_heredero.ogg
 es	ef_dora	Muchos afirman que la hipocresía es peor que la ignorancia.	example_hipocresiia.ogg
 es	ef_dora	¿Cuál es el código de identificación fiscal de la empresa?	example_identificacioon.ogg
@@ -905,7 +905,7 @@ es	ef_dora	La curiosidad es un rasgo definitorio de los seres humanos.	example_r
 es	ef_dora	La cubeta estaba llena, casi a rebosar, de anguilas vivas.	example_rebosar.ogg
 es	ef_dora	El toki pona es un intento de recrear el primer idioma hablado en las cuevas de África.	example_recrear.ogg
 es	ef_dora	El equipo de rescate nunca encontró a los cuatro individuos.	example_rescate.ogg
-es	ef_dora	La revisión de la ley no puede demorar más.	example_revisioon.ogg
+es	ef_dora	La revisión de la ley no puede demorar más.	example_demorar.ogg
 es	ef_dora	Una falta así no se enmienda con una simple sanción.	example_sancioon.ogg
 es	ef_dora	Tom no pudo sobornar a Mary. Sin embargo, lo intentó.	example_sobornar.ogg
 es	ef_dora	Lindbergh fue el primer hombre en sobrevolar el Océano Atlántico.	example_sobrevolar.ogg
@@ -1023,7 +1023,7 @@ es	ef_dora	La corneta es más fácil de tocar que la trompeta.	example_trompeta.
 es	ef_dora	Probad a hacerla con claras de huevo batidas y vainilla.	example_vainilla.ogg
 es	ef_dora	Nunca cruces la calle sin comenzar por verificar que no vengan vehículos.	example_verificar.ogg
 es	ef_dora	Él dijo haber perdido su vigor a los cuarenta.	example_vigor.ogg
-es	ef_dora	Una gran ola hizo volcar al ferry.	example_volcar.ogg
+es	ef_dora	Una gran ola hizo volcar al ferry.	example_ola.ogg
 es	ef_dora	El ángulo agudo es más cerrado que el ángulo recto.	example_aangulo.ogg
 es	ef_dora	La Pioneer 10 cruzó la órbita de Plutón en 1983.	example_oorbita.ogg
 es	ef_dora	Todos debemos acatar las leyes para vivir en cualquier sociedad.	example_acatar.ogg

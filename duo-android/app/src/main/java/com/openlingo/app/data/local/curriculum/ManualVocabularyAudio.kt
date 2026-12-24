@@ -252,12 +252,12 @@ private val MANUAL_VOCAB_AUDIO: Map<Int, String> = mapOf(
     1008800 to "manual_vocab_1008800.ogg",
     1009200 to "manual_vocab_1009200.ogg",
     1009600 to "manual_vocab_1009600.ogg",
-    1011600 to "manual_vocab_1011600.ogg",
-    1011700 to "manual_vocab_1011700.ogg",
-    1011800 to "manual_vocab_1011800.ogg",
-    1011802 to "manual_vocab_1011802.ogg",
-    1011804 to "manual_vocab_1011804.ogg",
-    1011900 to "manual_vocab_1011900.ogg",
+    1011600 to "legacy_95640_el_semaaforo.ogg",
+    1011700 to "legacy_95680_el_atardecer.ogg",
+    1011800 to "legacy_95600_el_barrio.ogg",
+    1011802 to "legacy_95620_la_esquina.ogg",
+    1011804 to "legacy_95640_el_semaaforo.ogg",
+    1011900 to "legacy_95700_vivo.ogg",
 )
 
 internal fun List<UnitPayload>.withManualVocabularyAudio(): List<UnitPayload> =
