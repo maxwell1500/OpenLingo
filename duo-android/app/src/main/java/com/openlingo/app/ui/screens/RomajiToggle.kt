@@ -37,7 +37,7 @@ internal fun RomajiToggle(
         ),
     ) {
         Text(
-            text = if (showRomaji) "???/a" else "???",
+            text = if (showRomaji) "あ/a" else "あ",
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
             fontSize = 12.sp,
             fontWeight = FontWeight.Bold,

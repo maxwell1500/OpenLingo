@@ -1638,11 +1638,11 @@ object SpanishB2ExtensionVocabData {
             challenge(id = 581000400, lessonId = 12525, type = ChallengeType.STORY, question = "What do volunteers often gain?", orderIndex = 0, passageId = 930007) {
                 option(id = 1450000800, text = "A sense of usefulness and new neighbours", correct = true)
                 option(id = 1450000801, text = "A large salary", correct = false)
-                option(id = 1450000802, text = "Free holidays", correct = false)
+                option(id = 1450000802, text = "Long paid holidays at coastal resorts every summer", correct = false)
             }
             challenge(id = 581000401, lessonId = 12525, type = ChallengeType.STORY, question = "What do experts say about volunteering?", orderIndex = 1, passageId = 930007) {
                 option(id = 1450000803, text = "It should complement public responsibility", correct = true)
-                option(id = 1450000804, text = "It should replace public services", correct = false)
+                option(id = 1450000804, text = "It should completely replace local public services", correct = false)
                 option(id = 1450000805, text = "It is unnecessary in cities", correct = false)
             }
             challenge(id = 581000402, lessonId = 12525, type = ChallengeType.STORY, question = "What is essential to begin volunteering?", orderIndex = 2, passageId = 930007) {
@@ -3297,7 +3297,7 @@ object SpanishB2ExtensionVocabData {
             }
             challenge(id = 581000806, lessonId = 12551, type = ChallengeType.STORY, question = "What is the first step of a good negotiation?", orderIndex = 0, passageId = 930009) {
                 option(id = 1450001618, text = "Listening to the other side's needs", correct = true)
-                option(id = 1450001619, text = "Repeating your own demands loudly", correct = false)
+                option(id = 1450001619, text = "Repeating your own demands louder until others agree", correct = false)
                 option(id = 1450001620, text = "Avoiding all conversation", correct = false)
             }
             challenge(id = 581000807, lessonId = 12551, type = ChallengeType.STORY, question = "What do specialists recommend?", orderIndex = 1, passageId = 930009) {
@@ -3317,7 +3317,7 @@ object SpanishB2ExtensionVocabData {
             }
             challenge(id = 581000810, lessonId = 12551, type = ChallengeType.STORY, question = "Why is sleeping important?", orderIndex = 4, passageId = 930010) {
                 option(id = 1450001630, text = "The brain consolidates the day's memories", correct = true)
-                option(id = 1450001631, text = "It replaces the need for practice", correct = false)
+                option(id = 1450001631, text = "It completely replaces active review and regular practice", correct = false)
                 option(id = 1450001632, text = "It prevents all mistakes", correct = false)
             }
             challenge(id = 581000811, lessonId = 12551, type = ChallengeType.STORY, question = "What happens when learners correct a mistake?", orderIndex = 5, passageId = 930010) {

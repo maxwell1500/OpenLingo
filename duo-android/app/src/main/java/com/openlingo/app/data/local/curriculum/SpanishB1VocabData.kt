@@ -1383,12 +1383,14 @@ salario|salary|noun
                         question = "Which word means '${word.gloss}'?",
                         orderIndex = localOrder++,
                     )
-                    val distractors = (1 until chunk.size)
+                    val candidates = (1 until chunk.size)
                         .map { (index + it) % chunk.size }
                         .map { chunk[it] }
                         .filter { it.lemma != word.lemma }
                         .distinctBy { it.lemma.lowercase(Locale.ROOT) }
-                        .take(2)
+                    val targetGloss = word.gloss.trim().lowercase(Locale.ROOT)
+                    val distinctGloss = candidates.filter { it.gloss.trim().lowercase(Locale.ROOT) != targetGloss }
+                    val distractors = (distinctGloss + candidates.filterNot { it in distinctGloss }).take(2)
                     val choices = mutableListOf(word to true)
                     distractors.forEach { choices += it to false }
                     val ordered = choices.sortedBy { it.first.lemma.lowercase(Locale.ROOT) }.toMutableList()

@@ -387,6 +387,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             // Every held-out item is included; taught items top the session up to the cap.
             val sample = (heldOut + taught.take((MAX_CHECKPOINT_CHALLENGES - heldOut.size).coerceAtLeast(0)))
                 .shuffled()
+                .map { ExerciseQuizRules.withShuffledOptions(it) }
             session.isInPracticeSession = true
             session.challenges = sample
             session.pointsAccumulated = 0
@@ -399,6 +400,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 challengeIndex = 0,
                 totalChallenges = sample.size,
                 currentChallenge = firstChallenge,
+                isAssessment = true,
             )
             resumeStore.save(ResumeSessionStore.KIND_CHECKPOINT, level)
         }
@@ -443,19 +445,21 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
             // Only a real run flips the session flags, so a start that fails
             // cannot corrupt the next lesson's scoring.
+            val shuffledSample = sample.map { ExerciseQuizRules.withShuffledOptions(it) }
             session.isInPracticeSession = true
             session.isInCheckpoint = true
-            session.challenges = sample
+            session.challenges = shuffledSample
             session.pointsAccumulated = 0
             session.mistakes = 0
             session.combo = 0
-            val first = sample[0]
+            val first = shuffledSample[0]
             first.challenge.audioSrc?.let { playVoiceIfEnabled(it) }
             _activeScreen.value = ActiveScreen.Exercise(
                 lessonId = -1,
                 challengeIndex = 0,
-                totalChallenges = sample.size,
+                totalChallenges = shuffledSample.size,
                 currentChallenge = first,
+                isAssessment = true,
             )
         }
     }
@@ -509,9 +513,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         // Leave the result screen before writing, so a second Done tap cannot apply twice.
         _activeScreen.value = ActiveScreen.LessonMap
         viewModelScope.launch {
-            val units = placementOutcome(courseId, correct, total).units
-            if (units.isNotEmpty()) {
-                repository.completeChallengesUpToUnit(units)
+            val outcome = placementOutcome(courseId, correct, total)
+            if (outcome.units.isNotEmpty()) {
+                repository.completeChallengesUpToUnit(outcome.units)
+            }
+            if (outcome.label == "A2" || outcome.label == "N4") {
+                val bypassedBand = if (courseId == 2) "N5" else "A1"
+                val userId = userProgress.value?.userId ?: "guest_local"
+                repository.saveCheckpointScore(userId, courseId, bypassedBand, correct, total)
+                if (courseId == 2) {
+                    repository.recordKanaMasteryForLesson(200)
+                    repository.recordKanaMasteryForLesson(201)
+                }
             }
             repository.setOnboardingSeen()
             refreshProfileStats()
@@ -533,8 +546,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         resumeChecked = true
         val saved = resumeStore.read() ?: return
         when (saved.first) {
-            ResumeSessionStore.KIND_LESSON -> {
-                // Consume immediately: resuming is a one-time recovery, not a standing rule.
+            ResumeSessionStore.KIND_LESSON -> viewModelScope.launch {
+                // Wait for profile/initial seeding on cold upgrade before loading the lesson.
+                repository.getUserProgress().filterNotNull().first()
                 resumeStore.clear()
                 saved.second.toIntOrNull()?.let { startLesson(it) }
             }
@@ -569,16 +583,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 _placementError.value = "This lesson has no challenges yet"
                 return@launch
             }
-            session.challenges = challenges
+            val shuffledChallenges = challenges.map { ExerciseQuizRules.withShuffledOptions(it) }
+            session.challenges = shuffledChallenges
             session.pointsAccumulated = 0
             session.mistakes = 0
             session.combo = 0
-            val firstChallenge = challenges[0]
+            val firstChallenge = shuffledChallenges[0]
             firstChallenge.challenge.audioSrc?.let { playVoiceIfEnabled(it) }
             _activeScreen.value = ActiveScreen.Exercise(
                 lessonId = lessonId,
                 challengeIndex = 0,
-                totalChallenges = challenges.size,
+                totalChallenges = shuffledChallenges.size,
                 currentChallenge = firstChallenge,
             )
             resumeStore.save(ResumeSessionStore.KIND_LESSON, lessonId.toString())
@@ -595,17 +610,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         session.sessionStartJob = viewModelScope.launch {
             val challenges = repository.getMistakeChallenges(userProgress.value?.activeCourseId ?: 1)
             if (challenges.isNotEmpty()) {
+                val shuffledChallenges = challenges.map { ExerciseQuizRules.withShuffledOptions(it) }
                 session.isInPracticeSession = true
-                session.challenges = challenges
+                session.challenges = shuffledChallenges
                 session.pointsAccumulated = 0
                 session.mistakes = 0
                 session.combo = 0
-                val firstChallenge = challenges[0]
+                val firstChallenge = shuffledChallenges[0]
                 firstChallenge.challenge.audioSrc?.let { playVoiceIfEnabled(it) }
                 _activeScreen.value = ActiveScreen.Exercise(
                     lessonId = -1,
                     challengeIndex = 0,
-                    totalChallenges = challenges.size,
+                    totalChallenges = shuffledChallenges.size,
                     currentChallenge = firstChallenge,
                 )
             }
@@ -618,7 +634,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         // Pronounce the tap, so an option with no clip still says itself.
         val option = current.currentChallenge.options.find { it.id == optionId }
         val isJapanese = userProgress.value?.activeCourseId == 2
-        if (option != null && (option.audioSrc != null || !isJapanese || com.openlingo.app.ui.components.FuriganaParser.containsJapanese(option.text))) {
+        if (option != null && ExerciseQuizRules.shouldPronounceOptionOnTap(
+                challenge = current.currentChallenge.challenge,
+                option = option,
+                isJapanese = isJapanese,
+                isChecked = false,
+            )
+        ) {
             pronounceOption(option)
         }
     }
@@ -658,7 +680,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (current.selectedWordTileIds.contains(optionId)) return
         val option = current.currentChallenge.options.find { it.id == optionId }
         val isJapanese = userProgress.value?.activeCourseId == 2
-        if (option != null && (option.audioSrc != null || !isJapanese || com.openlingo.app.ui.components.FuriganaParser.containsJapanese(option.text))) {
+        if (option != null && ExerciseQuizRules.shouldPronounceOptionOnTap(
+                challenge = current.currentChallenge.challenge,
+                option = option,
+                isJapanese = isJapanese,
+                isChecked = false,
+            )
+        ) {
             pronounceOption(option)
         }
         _activeScreen.value = current.copy(
@@ -673,7 +701,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
         val option = current.currentChallenge.options.find { it.id == optionId }
         val isJapanese = userProgress.value?.activeCourseId == 2
-        if (option != null && (option.audioSrc != null || !isJapanese || com.openlingo.app.ui.components.FuriganaParser.containsJapanese(option.text))) {
+        if (option != null && ExerciseQuizRules.shouldPronounceOptionOnTap(
+                challenge = current.currentChallenge.challenge,
+                option = option,
+                isJapanese = isJapanese,
+                isChecked = false,
+            )
+        ) {
             pronounceOption(option)
         }
 
@@ -773,7 +807,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun removeWordTile(optionId: Int) {
         val current = _activeScreen.value as? ActiveScreen.Exercise ?: return
         if (current.feedback != null) return
-        pronounceOption(current.currentChallenge.options.find { it.id == optionId })
+        val option = current.currentChallenge.options.find { it.id == optionId }
+        val isJapanese = userProgress.value?.activeCourseId == 2
+        if (option != null && ExerciseQuizRules.shouldPronounceOptionOnTap(
+                challenge = current.currentChallenge.challenge,
+                option = option,
+                isJapanese = isJapanese,
+                isChecked = false,
+            )
+        ) {
+            pronounceOption(option)
+        }
         _activeScreen.value = current.copy(
             selectedWordTileIds = current.selectedWordTileIds - optionId
         )
@@ -819,7 +863,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             // A recovery-round *correct* answer is graded normally, so the challenge it
             // recovers is marked complete and the lesson it belongs to can finish.
             val isPracticeWrite = session.isInPracticeSession || (session.isReviewingMistakes && !isCorrect)
-            when (val result = repository.submitAnswer(current.currentChallenge.challenge.id, isCorrect, isPractice = isPracticeWrite)) {
+            val isPlacementWrite = session.isInCheckpoint && session.checkpointLevel == "Placement"
+            when (val result = repository.submitAnswer(current.currentChallenge.challenge.id, isCorrect, isPractice = isPracticeWrite, isPlacement = isPlacementWrite)) {
                 is AnswerResult.Correct -> {
                     session.recordCheckpointAnswer(current.currentChallenge.challenge.id, isCorrect = true)
                     if (soundOn()) audioPlayer.playCorrectSound()
@@ -907,6 +952,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 challengeIndex = nextIndex,
                 totalChallenges = session.challenges.size,
                 currentChallenge = nextChallenge,
+                isAssessment = current.isAssessment,
             )
         } else if (session.isInCheckpoint) {
             // Checkpoint done — show results now so a second CONTINUE tap cannot
@@ -964,7 +1010,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             // so this repeats until the learner clears the queue. Reached only for an
             // ordinary lesson — the checkpoint and practice branches above returned for
             // their own sessions.
-            val review = session.retryQueue.toList()
+            val review = session.retryQueue.toList().map { ExerciseQuizRules.withShuffledOptions(it) }
             session.retryQueue.clear()
             session.isReviewingMistakes = true
             session.challenges = review

@@ -214,10 +214,10 @@ private fun KanaBlitzDialog(
         onTimeout = {},
     )
 
-    val currentTarget = remember(questionCount) {
-        characterList.random(kotlin.random.Random(System.currentTimeMillis() + questionCount))
+    val currentTarget = remember(round, questionCount, characterList) {
+        characterList.random(kotlin.random.Random(System.currentTimeMillis() + questionCount + round * 31))
     }
-    val currentOptions = remember(currentTarget) {
+    val currentOptions = remember(round, questionCount, currentTarget) {
         val distractors = characterList
             .filter { it.character != currentTarget.character }
             .shuffled()

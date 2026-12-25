@@ -793,7 +793,7 @@ object B1CurriculumData {
                 option(id = 700663, text = "No digo eso, por favor", correct = false, errorTag = "WRONG_PERSON")
             }
         },
-        unit(id = 34, courseId = 1, title = "Unit 15: El Pluscuamperfecto", description = "hubiera, hubiese — what was not, and might have been", orderIndex = 14) {
+        unit(id = 34, courseId = 1, title = "Unit 15: Imperfect & Pluperfect Subjunctive", description = "hubiera, hubiese — what was not, and might have been", orderIndex = 14) {
             lesson(id = 700, title = "Lesson 33: If I Had Known", orderIndex = 0)
             lesson(id = 701, title = "Lesson 34: As If It Were So", orderIndex = 1)
             lesson(id = 702, title = "Lesson 35: Two Had Clauses", orderIndex = 2)

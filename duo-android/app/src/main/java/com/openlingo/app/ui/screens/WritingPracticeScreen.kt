@@ -206,12 +206,14 @@ fun WritingPracticeScreen(
                 }
             }
 
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Button(
-                    onClick = { onPlayVoice(current.audioSrc ?: "", current.term) },
-                    shape = RoundedCornerShape(14.dp),
-                ) {
-                    Text("🔊 Hear the word")
+            if (grade != null) {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Button(
+                        onClick = { onPlayVoice(current.audioSrc ?: "", current.term) },
+                        shape = RoundedCornerShape(14.dp),
+                    ) {
+                        Text("🔊 Hear the word")
+                    }
                 }
             }
 

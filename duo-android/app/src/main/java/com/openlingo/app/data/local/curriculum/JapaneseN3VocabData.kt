@@ -8,7 +8,7 @@ import com.openlingo.app.data.local.models.ChallengeType
  */
 object JapaneseN3VocabData {
     val japaneseN3Units: List<UnitPayload> = listOf(
-        unit(id = 48, courseId = 2, title = "Unit 21: Japanese N3 Vocabulary I", description = "Society, work and everyday life at N3 level", orderIndex = 18) {
+        unit(id = 48, courseId = 2, title = "Unit 19: Japanese N3 Vocabulary I", description = "Society, work and everyday life at N3 level", orderIndex = 18) {
             lesson(id = 13000, title = "Vocabulary: 受ける - 人々", orderIndex = 0)
             lesson(id = 13001, title = "Vocabulary: 飛行 - 知れる", orderIndex = 1)
             lesson(id = 13002, title = "Vocabulary: 両親 - 一生", orderIndex = 2)
@@ -1392,18 +1392,18 @@ object JapaneseN3VocabData {
             }
             challenge(id = 560000340, lessonId = 13022, type = ChallengeType.STORY, question = "What is rising interest in?", orderIndex = 0, passageId = 32000001) {
                 option(id = 1500000678, text = "Environmental problems", correct = true)
-                option(id = 1500000679, text = "Traffic rules", correct = false)
+                option(id = 1500000679, text = "Highway speed limits and tolls", correct = false)
                 option(id = 1500000680, text = "City festivals", correct = false)
             }
             challenge(id = 560000341, lessonId = 13022, type = ChallengeType.STORY, question = "What pollutes city air?", orderIndex = 1, passageId = 32000001) {
                 option(id = 1500000681, text = "Exhaust gas from traffic", correct = true)
                 option(id = 1500000682, text = "Rain", correct = false)
-                option(id = 1500000683, text = "Bicycles", correct = false)
+                option(id = 1500000683, text = "Electric bicycles and scooters", correct = false)
             }
             challenge(id = 560000342, lessonId = 13022, type = ChallengeType.STORY, question = "Why must efforts continue?", orderIndex = 2, passageId = 32000001) {
                 option(id = 1500000684, text = "For future generations", correct = true)
                 option(id = 1500000685, text = "For tourists", correct = false)
-                option(id = 1500000686, text = "For companies", correct = false)
+                option(id = 1500000686, text = "For overseas manufacturing firms", correct = false)
             }
             challenge(id = 560000343, lessonId = 13022, type = ChallengeType.STORY, question = "What two things are important?", orderIndex = 3, passageId = 32000002) {
                 option(id = 1500000687, text = "Diet and exercise", correct = true)
@@ -1412,12 +1412,12 @@ object JapaneseN3VocabData {
             }
             challenge(id = 560000344, lessonId = 13022, type = ChallengeType.STORY, question = "What food is described as good?", orderIndex = 4, passageId = 32000002) {
                 option(id = 1500000690, text = "Vegetables and fish", correct = true)
-                option(id = 1500000691, text = "Cake and cola", correct = false)
+                option(id = 1500000691, text = "Sweet desserts and soft drinks", correct = false)
                 option(id = 1500000692, text = "Meat only", correct = false)
             }
             challenge(id = 560000345, lessonId = 13022, type = ChallengeType.STORY, question = "What is the secret to staying healthy?", orderIndex = 5, passageId = 32000002) {
                 option(id = 1500000693, text = "Continuing good habits", correct = true)
-                option(id = 1500000694, text = "Working harder", correct = false)
+                option(id = 1500000694, text = "Working longer hours each night", correct = false)
                 option(id = 1500000695, text = "Eating less", correct = false)
             }
             challenge(id = 560000346, lessonId = 13022, type = ChallengeType.STORY, question = "Why is the library popular with students?", orderIndex = 6, passageId = 32000003) {
@@ -1432,7 +1432,7 @@ object JapaneseN3VocabData {
             }
             challenge(id = 560000348, lessonId = 13022, type = ChallengeType.STORY, question = "What events does the library hold?", orderIndex = 8, passageId = 32000003) {
                 option(id = 1500000702, text = "Reading groups and lectures", correct = true)
-                option(id = 1500000703, text = "Sports matches", correct = false)
+                option(id = 1500000703, text = "Indoor sports tournaments and games", correct = false)
                 option(id = 1500000704, text = "Film shoots", correct = false)
             }
             challenge(id = 560000349, lessonId = 13022, type = ChallengeType.STORY, question = "Why is cycling to work increasing?", orderIndex = 9, passageId = 32000004) {
@@ -1448,14 +1448,14 @@ object JapaneseN3VocabData {
             challenge(id = 560000351, lessonId = 13022, type = ChallengeType.STORY, question = "What do some companies do?", orderIndex = 11, passageId = 32000004) {
                 option(id = 1500000711, text = "Provide parking and improve allowances", correct = true)
                 option(id = 1500000712, text = "Ban bicycles", correct = false)
-                option(id = 1500000713, text = "Sell bicycles", correct = false)
+                option(id = 1500000713, text = "Rent bicycles to visiting tourists hourly", correct = false)
             }
             passage(id = 32000001, title = "環境問題", body = "近年、環境問題への関心が高まっています。空気や水を汚すと、人の健康だけでなく、動物や植物の生活にも悪影響が出ます。都市では交通量が多く、排気ガスが問題になっています。一方で、市民がごみを分別したり、自転車を使ったりする小さな行動も大切です。将来の世代のために、自然を守る努力を続ける必要があります。一人ひとりの行動が、地球の未来を左右します。", orderIndex = 0, lessonId = 13022, audioSrc = "asset:///audio/ja/ja_n3_passage_32000001.ogg")
             passage(id = 32000002, title = "健康的な生活", body = "健康な生活を送るためには、食事と運動の両方が大切だと思います。野菜や魚を中心とした食事は体に良いとされています。また、毎日少し歩く習慣も、病気を予防する効果があります。忙しい人でも、階段を使うなど、生活の中で工夫できます。良い習慣を続けることが、長く元気でいる秘訣だと思います。規則正しい生活は、仕事や勉強の効率も高めてくれます。", orderIndex = 1, lessonId = 13022, audioSrc = "asset:///audio/ja/ja_n3_passage_32000002.ogg")
             passage(id = 32000003, title = "図書館の利用", body = "町の図書館は、静かに勉強できる場所として学生に人気があります。閲覧室の席は朝から埋まってしまうことも少なくありません。最近は、インターネットで本を予約し、窓口で受け取る人も増えました。図書館では、読書会や講演会などの行事も開かれています。地域の人たちが集まり、学ぶ機会として大切な役割を果たしています。", orderIndex = 2, lessonId = 13022, audioSrc = "asset:///audio/ja/ja_n3_passage_32000003.ogg")
             passage(id = 32000004, title = "自転車通勤", body = "最近、自転車で会社に通う人が増えています。自転車は、短い距離なら電車より速いこともありますし、渋滞にも巻き込まれません。運動不足の解消にもなりますが、雨の日は不便です。会社によっては、駐輪場を整備したり、通勤手当を改善したりして、自転車通勤を奨励しています。安全のために、ヘルメットを被る人も多いそうです。", orderIndex = 3, lessonId = 13022, audioSrc = "asset:///audio/ja/ja_n3_passage_32000004.ogg")
         },
-        unit(id = 49, courseId = 2, title = "Unit 22: Japanese N3 Vocabulary II", description = "Environment, health, cities and society at N3 level", orderIndex = 19) {
+        unit(id = 49, courseId = 2, title = "Unit 20: Japanese N3 Vocabulary II", description = "Environment, health, cities and society at N3 level", orderIndex = 19) {
             lesson(id = 13023, title = "Vocabulary: 価値 - 場合", orderIndex = 0)
             lesson(id = 13024, title = "Vocabulary: 選手 - 犯す", orderIndex = 1)
             lesson(id = 13025, title = "Vocabulary: 掃除 - 情報", orderIndex = 2)
@@ -2839,12 +2839,12 @@ object JapaneseN3VocabData {
             }
             challenge(id = 560000692, lessonId = 13045, type = ChallengeType.STORY, question = "What did the father do?", orderIndex = 0, passageId = 32000005) {
                 option(id = 1500001392, text = "Left his company and started a new job", correct = true)
-                option(id = 1500001393, text = "Retired early", correct = false)
+                option(id = 1500001393, text = "Retired early and moved to a quiet village", correct = false)
                 option(id = 1500001394, text = "Opened a shop", correct = false)
             }
             challenge(id = 560000693, lessonId = 13045, type = ChallengeType.STORY, question = "How did he learn the work?", orderIndex = 1, passageId = 32000005) {
                 option(id = 1500001395, text = "By consulting colleagues", correct = true)
-                option(id = 1500001396, text = "By reading a book", correct = false)
+                option(id = 1500001396, text = "By reading old manuals by himself", correct = false)
                 option(id = 1500001397, text = "Alone at night", correct = false)
             }
             challenge(id = 560000694, lessonId = 13045, type = ChallengeType.STORY, question = "What does the father say is important?", orderIndex = 2, passageId = 32000005) {
@@ -2865,7 +2865,7 @@ object JapaneseN3VocabData {
             challenge(id = 560000697, lessonId = 13045, type = ChallengeType.STORY, question = "Why is the festival important?", orderIndex = 5, passageId = 32000006) {
                 option(id = 1500001407, text = "It deepens local connections", correct = true)
                 option(id = 1500001408, text = "It raises prices", correct = false)
-                option(id = 1500001409, text = "It closes the shrine", correct = false)
+                option(id = 1500001409, text = "It keeps the local shrine closed all autumn", correct = false)
             }
             challenge(id = 560000698, lessonId = 13045, type = ChallengeType.STORY, question = "How long was the study abroad?", orderIndex = 6, passageId = 32000007) {
                 option(id = 1500001410, text = "One year", correct = true)
@@ -2894,7 +2894,7 @@ object JapaneseN3VocabData {
             }
             challenge(id = 560000703, lessonId = 13045, type = ChallengeType.STORY, question = "What is the first step to a safe town?", orderIndex = 11, passageId = 32000008) {
                 option(id = 1500001425, text = "Residents discussing priorities", correct = true)
-                option(id = 1500001426, text = "Building a station", correct = false)
+                option(id = 1500001426, text = "Building a large shopping mall downtown", correct = false)
                 option(id = 1500001427, text = "Planting trees", correct = false)
             }
             passage(id = 32000005, title = "新しい仕事", body = "父は長年勤めた会社を辞め、新しい仕事を始めました。最初は不安もありましたが、仲間に相談しながら仕事を覚え、今では責任ある立場を任されています。新しい環境に慣れるまでには時間がかかりますが、挑戦する気持ちが大切だと父は言います。家族も応援していて、週末には一緒に散歩を楽しむ時間が増えました。新しい挑戦は、視野を広げてくれると思います。", orderIndex = 0, lessonId = 13045, audioSrc = "asset:///audio/ja/ja_n3_passage_32000005.ogg")

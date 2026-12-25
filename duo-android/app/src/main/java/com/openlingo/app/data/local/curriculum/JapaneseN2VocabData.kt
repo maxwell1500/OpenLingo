@@ -118,7 +118,7 @@ object JapaneseN2VocabData {
     val japaneseN2Units: List<UnitPayload> by lazy {
         val all = WORDS
         listOf(
-            unit(id = 58, courseId = 2, title = "Unit 1: Japanese N2 Foundation", description = "Foundation vocabulary and first N2 reading passages", orderIndex = 24) {
+            unit(id = 58, courseId = 2, title = "Unit 25: Japanese N2 Foundation", description = "Foundation vocabulary and first N2 reading passages", orderIndex = 24) {
             lesson(id = 17000, title = "Vocabulary: 青白い - 改める", orderIndex = 0)
             lesson(id = 17001, title = "Vocabulary: 慌ただしい - 勇ましい", orderIndex = 1)
             lesson(id = 17002, title = "Vocabulary: 一応 - 承る", orderIndex = 2)
@@ -934,8 +934,8 @@ object JapaneseN2VocabData {
             }
             challenge(id = 680000200, lessonId = 17012, type = ChallengeType.STORY, question = "What problems grow when car use increases?", orderIndex = 0, passageId = 34000001) {
                 option(id = 2100000400, text = "Traffic jams, air pollution and noise", correct = true)
-                option(id = 2100000401, text = "Cheaper public transport", correct = false)
-                option(id = 2100000402, text = "Fewer pedestrians and cyclists", correct = false)
+                option(id = 2100000401, text = "Lower fares and quieter suburban bus stops", correct = false)
+                option(id = 2100000402, text = "Fewer pedestrians, cyclists, and local trains", correct = false)
             }
             challenge(id = 680000201, lessonId = 17012, type = ChallengeType.STORY, question = "Why must new train lines be planned carefully?", orderIndex = 1, passageId = 34000001) {
                 option(id = 2100000403, text = "They cost a lot of money and time", correct = true)
@@ -944,12 +944,12 @@ object JapaneseN2VocabData {
             }
             challenge(id = 680000202, lessonId = 17012, type = ChallengeType.STORY, question = "What perspective does the passage say is essential?", orderIndex = 2, passageId = 34000001) {
                 option(id = 2100000406, text = "Whether older people and families with children can use it easily", correct = true)
-                option(id = 2100000407, text = "Whether drivers have newer cars", correct = false)
-                option(id = 2100000408, text = "Whether streets are empty at night", correct = false)
+                option(id = 2100000407, text = "Whether commuters can replace their older private cars every few years", correct = false)
+                option(id = 2100000408, text = "Whether commercial streets stay completely empty late at night", correct = false)
             }
             challenge(id = 680000203, lessonId = 17012, type = ChallengeType.STORY, question = "What is important when working with people from other cultures?", orderIndex = 3, passageId = 34000002) {
                 option(id = 2100000409, text = "Trying to understand the other person's habits and views", correct = true)
-                option(id = 2100000410, text = "Judging them by your own common sense", correct = false)
+                option(id = 2100000410, text = "Judging every coworker solely by your own background and habits", correct = false)
                 option(id = 2100000411, text = "Avoiding direct questions", correct = false)
             }
             challenge(id = 680000204, lessonId = 17012, type = ChallengeType.STORY, question = "How can teams reduce differences in understanding?", orderIndex = 4, passageId = 34000002) {
@@ -959,8 +959,8 @@ object JapaneseN2VocabData {
             }
             challenge(id = 680000205, lessonId = 17012, type = ChallengeType.STORY, question = "What happens in a workplace that discusses how to communicate better?", orderIndex = 5, passageId = 34000002) {
                 option(id = 2100000415, text = "The whole team becomes stronger", correct = true)
-                option(id = 2100000416, text = "Foreign workers leave the team", correct = false)
-                option(id = 2100000417, text = "Mistakes are always punished", correct = false)
+                option(id = 2100000416, text = "International staff eventually leave the company", correct = false)
+                option(id = 2100000417, text = "Every small mistake is strictly punished in public", correct = false)
             }
             passage(id = 34000001, title = "都市の交通と暮らし", body = "都市の交通をどのように改善するかは、住民の暮らしに直接関わる重要な課題です。自動車の利用が増えると移動は便利になりますが、渋滞や大気の汚れ、騒音といった問題も深刻になります。そこで多くの都市では、電車やバスなどの公共交通を充実させるとともに、歩行者や自転車が安全に移動できる道を整備しています。さらに、駅の近くに住宅や店を集め、車を使わなくても生活できる街づくりを進めている例もあります。一方で、新しい路線を作るには多額の費用と時間がかかるため、住民の意見を丁寧に聞きながら計画を進める必要があります。便利さだけでなく、高齢者や子育て中の家族にとって使いやすいかどうかという視点も欠かせません。交通の仕組みを考えることは、未来の都市の姿を選ぶことにつながっているのです。", orderIndex = 0, lessonId = 17012, audioSrc = "asset:///audio/ja/ja_n2_passage_34000001.ogg")
             passage(id = 34000002, title = "異文化コミュニケーション", body = "異なる文化を持つ人々が一緒に働く場面では、言葉の意味だけでなく、相手の習慣や考え方を理解しようとする姿勢が大切です。たとえば、会議で意見をはっきり述べることを重視する文化もあれば、相手に遠慮して間接的に伝えることを好む文化もあります。自分の常識だけで相手を判断すると、誤解が生まれやすくなります。コミュニケーションを円滑にするには、分からないことを素直に質問し、相手の説明を最後まで聞くことが役立ちます。また、決めた内容は口頭だけで済ませず、文書に残して確認し合うと、後で認識の違いが起きたときにも役に立ちます。失敗を責めるのではなく、どうすれば次にうまく伝えられるかを話し合える職場では、外国人も含めたチーム全体の力が高まっていくでしょう。", orderIndex = 1, lessonId = 17012, audioSrc = "asset:///audio/ja/ja_n2_passage_34000002.ogg")

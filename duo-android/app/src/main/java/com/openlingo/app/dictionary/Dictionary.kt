@@ -250,6 +250,7 @@ object DictionaryIndex {
         val pending = LinkedHashMap<String, Pending>()
 
         for (challenge in challenges) {
+            if (challenge.heldOut) continue
             val correct = optionsByChallenge[challenge.id].orEmpty().filter { it.correct }
             if (correct.isEmpty()) continue
 

@@ -328,7 +328,7 @@ object LatinAmericanSpanishData {
     )
 
     private const val RULE_70015 =
-        "The subjunctive plural of estar for ustedes is estén: it takes the -én ending where the present están takes í.\n" +
+        "The subjunctive plural of estar for ustedes is estén: it takes the -én ending where the present están takes -án.\n" +
             "están is the present indicative, which is a fact rather than a hope, and estar is the infinitive; " +
             "esté is the subjunctive but the wrong person, because that form is for él/ella/usted."
 

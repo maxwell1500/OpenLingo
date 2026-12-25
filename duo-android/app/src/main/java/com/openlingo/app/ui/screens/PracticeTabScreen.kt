@@ -48,7 +48,7 @@ import com.openlingo.app.grammar.GrammarFocus
 
 @Composable
 fun PracticeTabScreen(
-    onPlayVoice: (String) -> Unit,
+    onPlayVoice: (String, String?) -> Unit,
     onStartPractice: () -> Unit,
     mistakes: List<com.openlingo.app.data.local.entities.MistakeEntry> = emptyList(),
     onClearAllMistakes: () -> Unit = {},
@@ -382,7 +382,10 @@ fun PracticeTabScreen(
 
         item(key = "level_skill_check") {
             val band = com.openlingo.app.ui.LevelSkillCheck.currentBand(courseId, checkpointStars)
-            val latest = listOf("READING", "LISTENING", "WRITING", "SPEAKING", "MOCK", "EXAM")
+            val latest = listOf(
+                "READING", "LISTENING", "WRITING", "SPEAKING", "MOCK",
+                "EXAM_READING", "EXAM_LISTENING", "EXAM_WRITING", "EXAM",
+            )
                 .mapNotNull { section -> skillBandScores["$band:$section"]?.let { "$section ${it.correct}/${it.total}" } }
                 .joinToString(" • ")
             Card(
@@ -626,7 +629,8 @@ private fun DueBadge(dueVocabCount: Int) {
  */
 internal fun fsrsBannerSummary(vocabCount: Int, dueCount: Int): String = when {
     vocabCount == 0 -> "No cards yet — every word you meet in a lesson becomes one."
-    dueCount > 0 -> "$dueCount cards due for optimal memory retention"
+    dueCount == 1 -> "1 card due for optimal memory retention"
+    dueCount > 1 -> "$dueCount cards due for optimal memory retention"
     else -> "All cards caught up! Practice ahead anytime."
 }
 
@@ -641,7 +645,7 @@ internal fun dueBadgeLabel(dueCount: Int): String = "$dueCount DUE"
 private fun VocabFlashcardsDialog(
     vocabList: List<com.openlingo.app.data.local.entities.VocabScheduleEntity>,
     unlockedWords: List<com.openlingo.app.ui.UnitWord>,
-    onPlayVoice: (String) -> Unit,
+    onPlayVoice: (String, String?) -> Unit,
     onReviewVocab: (com.openlingo.app.data.local.entities.VocabScheduleEntity, Int) -> Unit,
     onDismiss: () -> Unit,
     showRomaji: Boolean = true,
@@ -650,7 +654,12 @@ private fun VocabFlashcardsDialog(
 ) {
     var currentIndex by remember { mutableIntStateOf(0) }
     var isFlipped by remember { mutableStateOf(false) }
-    val cards = remember { vocabList.toList() }
+    val cards = remember {
+        androidx.compose.runtime.mutableStateListOf<com.openlingo.app.data.local.entities.VocabScheduleEntity>().apply {
+            addAll(vocabList.shuffled())
+        }
+    }
+    val againCounts = remember { androidx.compose.runtime.mutableStateMapOf<String, Int>() }
 
     val rotation by animateFloatAsState(
         targetValue = if (isFlipped) 180f else 0f,
@@ -790,7 +799,7 @@ private fun VocabFlashcardsDialog(
                                     }
                                     if (reviewContext.audioSrc != null) {
                                         Button(
-                                            onClick = { onPlayVoice(reviewContext.audioSrc) },
+                                            onClick = { onPlayVoice(reviewContext.audioSrc, currentWord.foreign) },
                                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF3D7EA6)),
                                             shape = CircleShape,
                                             contentPadding = androidx.compose.foundation.layout.PaddingValues(6.dp),
@@ -850,6 +859,11 @@ private fun VocabFlashcardsDialog(
                             Button(
                                 onClick = {
                                     onReviewVocab(currentWord, com.openlingo.app.data.fsrs.FsrsScheduler.RATING_AGAIN)
+                                    val requeues = againCounts[currentWord.id] ?: 0
+                                    if (requeues < 2) {
+                                        againCounts[currentWord.id] = requeues + 1
+                                        cards.add(currentWord)
+                                    }
                                     isFlipped = false
                                     if (currentIndex + 1 < cards.size) currentIndex++ else onDismiss()
                                 },
@@ -945,7 +959,7 @@ private fun VocabFlashcardsDialog(
 private fun UnlockedWordCard(
     word: com.openlingo.app.ui.UnitWord,
     dictionary: com.openlingo.app.dictionary.Dictionary,
-    onPlayVoice: (String) -> Unit,
+    onPlayVoice: (String, String?) -> Unit,
     showRomaji: Boolean = true,
 ) {
     val entry = remember(word, dictionary) { dictionary.lookup(word.term) }
@@ -999,7 +1013,7 @@ private fun UnlockedWordCard(
                     modifier = Modifier
                         .size(40.dp)
                         .background(Color(0xFFE5F5FF), CircleShape)
-                        .clickable { onPlayVoice(audioSrc) },
+                        .clickable { onPlayVoice(audioSrc, word.term) },
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(text = "🔊", fontSize = 18.sp)

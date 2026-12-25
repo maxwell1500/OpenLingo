@@ -52,7 +52,7 @@ internal fun UnitVocabularyScreen(
     words: List<com.openlingo.app.ui.UnitWord>,
     dictionary: com.openlingo.app.dictionary.Dictionary,
     onLookup: (com.openlingo.app.dictionary.DictionaryEntry) -> Unit,
-    onPlayVoice: (String) -> Unit,
+    onPlayVoice: (String, String?) -> Unit,
     onBack: () -> Unit,
     showRomaji: Boolean = true,
     onToggleRomaji: () -> Unit = {},
@@ -148,7 +148,7 @@ private fun UnitVocabularyRow(
     word: com.openlingo.app.ui.UnitWord,
     dictionary: com.openlingo.app.dictionary.Dictionary,
     onLookup: (com.openlingo.app.dictionary.DictionaryEntry) -> Unit,
-    onPlayVoice: (String) -> Unit,
+    onPlayVoice: (String, String?) -> Unit,
     showRomaji: Boolean = true,
 ) {
     val entry = remember(word, dictionary) { dictionary.lookup(word.term) }
@@ -200,7 +200,7 @@ private fun UnitVocabularyRow(
                     modifier = Modifier
                         .size(40.dp)
                         .background(Color(0xFFE5F5FF), CircleShape)
-                        .clickable { onPlayVoice(audioSrc) },
+                        .clickable { onPlayVoice(audioSrc, word.term) },
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(text = "🔊", fontSize = 18.sp)

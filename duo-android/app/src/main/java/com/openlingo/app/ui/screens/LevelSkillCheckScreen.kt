@@ -3,7 +3,11 @@ package com.openlingo.app.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -81,6 +85,10 @@ fun LevelSkillCheckScreen(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.surfaceVariant)
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .imePadding()
+            .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
@@ -117,7 +125,8 @@ fun LevelSkillCheckScreen(
                 }
             }
             "band" -> {
-                LevelSkillHeader(check.band, onBack)
+                BackHandler { mode = null }
+                LevelSkillHeader(check.band) { mode = null }
                 BandCheck(
                     check = check,
                     onPlayVoice = onPlayVoice,
@@ -234,12 +243,14 @@ private fun ReadingSection(
     showDialogueId: Boolean = false,
     finishButtonLabel: String = "Finish reading",
     revealOnSubmit: Boolean = true,
+    onPlayVoice: (String, String?) -> Unit = { _, _ -> },
     onFinished: (Int) -> Unit,
     onScoreChanged: (Int) -> Unit = {},
 ) {
     var index by remember(questions) { mutableIntStateOf(0) }
     var selected by remember(questions) { mutableStateOf<Int?>(null) }
     var submitted by remember(questions) { mutableStateOf(false) }
+    var showTranslation by remember(questions, index) { mutableStateOf(false) }
     var correct by remember(questions) { mutableIntStateOf(0) }
     var finished by remember(questions) { mutableStateOf(false) }
     fun finish(count: Int) {
@@ -267,6 +278,64 @@ private fun ReadingSection(
         },
         fontWeight = FontWeight.Bold,
     )
+    if (question.dialogueLines.isNotEmpty()) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(14.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        ) {
+            Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = "DIALOGUE",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    Text(
+                        text = if (showTranslation) "Hide English" else "Show English",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.clickable { showTranslation = !showTranslation }.padding(4.dp),
+                    )
+                }
+                question.dialogueLines.forEach { line ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "${line.speaker}: ${line.text}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            if (showTranslation) {
+                                Text(
+                                    text = line.translation,
+                                    fontSize = 11.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                        Text(
+                            text = "🔊",
+                            fontSize = 16.sp,
+                            modifier = Modifier
+                                .clickable { onPlayVoice(line.audioSrc, line.text) }
+                                .padding(4.dp),
+                        )
+                    }
+                }
+            }
+        }
+    }
     Text(question.prompt, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
     question.options.forEachIndexed { i, option ->
         val isSelected = selected == i
@@ -338,6 +407,7 @@ private fun TypedSection(
     onFinished: (Int) -> Unit,
     onScoreChanged: (Int) -> Unit = {},
     revealAnswer: Boolean = true,
+    showPlayAudio: Boolean = true,
 ) {
     var index by remember(items) { mutableIntStateOf(0) }
     var input by remember(items) { mutableStateOf("") }
@@ -367,6 +437,7 @@ private fun TypedSection(
         grade = grade,
         emptyWarning = emptyWarning,
         revealAnswer = revealAnswer,
+        showPlayAudio = showPlayAudio,
         onInput = { input = it; grade = null; emptyWarning = false },
         onCheck = {
             val result = LevelSkillCheck.gradeTyped(item.accepted, input)
@@ -450,6 +521,7 @@ private fun BandCheck(
         0 -> ReadingSection(
             questions = check.reading,
             showDialogueId = true,
+            onPlayVoice = onPlayVoice,
             onFinished = { count ->
                 readingCorrect = count
                 finishSection("READING", count, check.reading.size)
@@ -475,6 +547,7 @@ private fun BandCheck(
                 finishSection("WRITING", count, check.writing.size)
                 step = 3
             },
+            showPlayAudio = false,
         )
         else -> {
             val q = check.speaking.getOrNull(speakIndex)
@@ -507,6 +580,20 @@ private fun BandCheck(
                     ) { Text("🔊 Play model") }
                     Button(
                         onClick = {
+                            val next = speakIndex + 1
+                            if (next < check.speaking.size) {
+                                speakIndex = next
+                            } else {
+                                finishSection("SPEAKING", speakCorrect, check.speaking.size)
+                                step = 4
+                            }
+                        },
+                        shape = RoundedCornerShape(14.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8C6B1F)),
+                        modifier = Modifier.weight(1f),
+                    ) { Text("Need practice") }
+                    Button(
+                        onClick = {
                             val nextCorrect = speakCorrect + 1
                             speakCorrect = nextCorrect
                             val next = speakIndex + 1
@@ -535,6 +622,7 @@ private fun TypedStep(
     grade: WritingGrade?,
     emptyWarning: Boolean,
     revealAnswer: Boolean,
+    showPlayAudio: Boolean = true,
     onInput: (String) -> Unit,
     onCheck: () -> Unit,
     onSkip: () -> Unit,
@@ -544,11 +632,13 @@ private fun TypedStep(
 ) {
     Text(title, fontWeight = FontWeight.Bold)
     Text(prompt, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-    Button(
-        onClick = onPlay,
-        shape = RoundedCornerShape(14.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8C6B1F)),
-    ) { Text("🔊 Play audio") }
+    if (showPlayAudio) {
+        Button(
+            onClick = onPlay,
+            shape = RoundedCornerShape(14.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8C6B1F)),
+        ) { Text("🔊 Play audio") }
+    }
     OutlinedTextField(
         value = input,
         onValueChange = onInput,
@@ -679,6 +769,7 @@ private fun MockCheck(
                     questions = paper.reading,
                     finishButtonLabel = "Next",
                     revealOnSubmit = false,
+                    onPlayVoice = onPlayVoice,
                     onScoreChanged = { sectionCorrect = it },
                     onFinished = { count ->
                         completedCorrect += count
@@ -707,6 +798,7 @@ private fun MockCheck(
                         finish(completedCorrect + count)
                     },
                     revealAnswer = false,
+                    showPlayAudio = false,
                 )
             }
         }
@@ -954,6 +1046,7 @@ private fun ExamRun(
             ExamSection.READING -> ReadingSection(
                 questions = paper.reading,
                 revealOnSubmit = false,
+                onPlayVoice = onPlayVoice,
                 onScoreChanged = { readingCorrect = it },
                 onFinished = { count ->
                     readingCorrect = count
@@ -981,6 +1074,7 @@ private fun ExamRun(
                     finishSection(ExamSection.WRITING, count)
                 },
                 revealAnswer = false,
+                showPlayAudio = false,
             )
         }
     }

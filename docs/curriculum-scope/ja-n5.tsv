@@ -22,7 +22,7 @@ lemma	gloss	part_of_speech
 いもうと	younger sister	noun
 お父さん	father	noun
 お母さん	mother	noun
-おあにさん	older brother	noun
+おにいさん	older brother	noun
 おねえさん	older sister	noun
 おとうとさん	younger brother	noun
 いもうとさん	younger sister	noun
@@ -81,8 +81,8 @@ lemma	gloss	part_of_speech
 ごめんなさい	I am sorry	phrase
 はじめまして	nice to meet you	phrase
 どうぞ	please go ahead	phrase
-いただきます	thank you for the meal	phrase
-ごちそうさまでした	thank you for the meal	phrase
+いただきます	thank you for the meal (before eating)	phrase
+ごちそうさまでした	thank you for the meal (after eating)	phrase
 おやすみなさい	good night	phrase
 さようなら	goodbye	phrase
 行ってきます	I am leaving	phrase
@@ -206,7 +206,7 @@ lemma	gloss	part_of_speech
 前	before	noun
 後	after	noun
 先	previous	noun
-じ	next	noun
+つぎ	next	noun
 さいきん	recently	adv
 すぐ	soon	adv
 もう	already	adv
@@ -337,7 +337,7 @@ lemma	gloss	part_of_speech
 げんかん	entrance	noun
 まど	window	noun
 ドア	door	noun
-ど	door	noun
+と	door	noun
 かべ	wall	noun
 ゆか	floor	noun
 てんじょう	ceiling	noun
@@ -398,7 +398,7 @@ lemma	gloss	part_of_speech
 山	mountain	noun
 川	river	noun
 海	sea	noun
-こ	lake	noun
+みずうみ	lake	noun
 いけ	pond	noun
 もり	forest	noun
 はやし	woods	noun
@@ -612,7 +612,7 @@ Tシャツ	T-shirt	noun
 はじまる	to begin	verb
 おわる	to finish	verb
 おえる	to finish	verb
-つずける	to continue	verb
+つづける	to continue	verb
 やめる	to stop	verb
 きめる	to decide	verb
 かわる	to change	verb
@@ -630,7 +630,7 @@ Tシャツ	T-shirt	noun
 よていする	to plan	verb
 よういする	to prepare	verb
 じゅんびする	to prepare	verb
-かたずける	to tidy up	verb
+かたづける	to tidy up	verb
 おもいつく	to think of	verb
 しらべる	to investigate	verb
 しつもんする	to ask a question	verb

@@ -10,6 +10,7 @@ data class LevelReadingQuestion(
     val prompt: String,
     val options: List<String>,
     val correctIndex: Int,
+    val dialogueLines: List<DialogueLine> = emptyList(),
 )
 
 /** Shuffle the choices while keeping the same correct answer. */
@@ -88,7 +89,13 @@ object LevelSkillCheck {
             .flatMap { dialogue ->
                 dialogue.questions.map { q ->
                     val shuffled = q.shuffledOptions(random)
-                    LevelReadingQuestion(dialogue.id, shuffled.prompt, shuffled.options, shuffled.correctIndex)
+                    LevelReadingQuestion(
+                        dialogueId = dialogue.id,
+                        prompt = shuffled.prompt,
+                        options = shuffled.options,
+                        correctIndex = shuffled.correctIndex,
+                        dialogueLines = dialogue.lines,
+                    )
                 }
             }
             .shuffled(random)

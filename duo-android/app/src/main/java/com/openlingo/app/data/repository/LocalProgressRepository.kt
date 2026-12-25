@@ -193,6 +193,7 @@ class LocalProgressRepository(
             if (sampleUnit.size < 8 || seedPrefs == null || seededVersion != BuildConfig.VERSION_CODE) {
                 seedAllCurricula()
                 seedInitialVocabSchedule()
+                reconcileVocabScheduleOnUpgrade()
                 // Drop progress/mistake rows whose challengeId no longer exists after a reseed.
                 challengeProgressDao.deleteOrphanedProgress()
                 mistakeDao.deleteOrphanedMistakes()
@@ -342,30 +343,30 @@ class LocalProgressRepository(
         markChallengeCompletedOnce(challengeId)
     }
 
-    suspend fun submitAnswer(challengeId: Int, isCorrect: Boolean, isPractice: Boolean = false): AnswerResult =
+    suspend fun submitAnswer(
+        challengeId: Int,
+        isCorrect: Boolean,
+        isPractice: Boolean = false,
+        isPlacement: Boolean = false,
+    ): AnswerResult =
         withContext(Dispatchers.IO) {
             val user = userProgressDao.getUserProgressDirect(GUEST_USER_ID)
                 ?: UserProgressEntity(userId = GUEST_USER_ID, activeCourseId = 1, points = 0)
 
             val challenge = lessonDao.getChallengeById(challengeId)
-            // Track accuracy per exercise type with one atomic UPDATE (the
-            // DAO's recordAttempt) instead of read-modify-write. Wrapping the
-            // whole answer in a Room transaction deadlocked the placement
-            // flow (single-connection database + Flow invalidation), so the
-            // remaining writes stay sequential: a process death mid-answer
-            // loses at most this one answer's later writes, never corrupts
-            // the counters.
-            challenge?.let { c ->
-                val typeName = c.type.rawValue
-                val updated = exerciseTypeStatsDao.recordAttempt(typeName, if (isCorrect) 1 else 0)
-                if (updated == 0) {
-                    exerciseTypeStatsDao.upsertStats(
-                        ExerciseTypeStatsEntity(
-                            type = typeName,
-                            attempts = 1,
-                            correct = if (isCorrect) 1 else 0,
+            if (!isPlacement) {
+                challenge?.let { c ->
+                    val typeName = c.type.rawValue
+                    val updated = exerciseTypeStatsDao.recordAttempt(typeName, if (isCorrect) 1 else 0)
+                    if (updated == 0) {
+                        exerciseTypeStatsDao.upsertStats(
+                            ExerciseTypeStatsEntity(
+                                type = typeName,
+                                attempts = 1,
+                                correct = if (isCorrect) 1 else 0,
+                            )
                         )
-                    )
+                    }
                 }
             }
 
@@ -410,8 +411,9 @@ class LocalProgressRepository(
                     )
                 }
             } else {
-                // Record the miss for review — LISTEN mis-hears and practice misses included.
-                if (challenge != null || !isPractice) {
+                // Record the miss for review — skip during placement tests so an
+                // unplaced learner isn't buried in mistakes from higher bands.
+                if (!isPlacement && (challenge != null || !isPractice)) {
                     mistakeDao.upsertMistake(
                         MistakeEntity(
                             challengeId = challengeId,
@@ -541,6 +543,45 @@ class LocalProgressRepository(
     }
 
     /**
+     * Reconciles stored review cards on a curriculum reseed:
+     * 1. Merges/re-keys legacy slug IDs (e.g. "es:buenos_dias") into canonical
+     *    literal IDs ("es:buenos días") so answering them doesn't create duplicates.
+     * 2. Refreshes stale/deleted audioSrc pointers from the freshly seeded dictionary.
+     */
+    private suspend fun reconcileVocabScheduleOnUpgrade() {
+        val existing = vocabScheduleDao.getAllVocabDirect()
+        if (existing.isEmpty()) return
+        val dict = DictionaryIndex.build(
+            challenges = lessonDao.getAllChallenges(),
+            options = lessonDao.getAllOptions(),
+            vocab = emptyList(),
+        )
+        val byId = existing.associateBy { it.id }.toMutableMap()
+        for (card in existing) {
+            val canonicalId = vocabCardId(card.language, card.foreign)
+            val refreshedAudio = dict.lookup(card.foreign)?.audioSrc ?: card.audioSrc
+            if (canonicalId != card.id) {
+                vocabScheduleDao.deleteById(card.id)
+                byId.remove(card.id)
+                val target = byId[canonicalId]
+                if (target == null) {
+                    val migrated = card.copy(id = canonicalId, audioSrc = refreshedAudio)
+                    vocabScheduleDao.upsertAll(listOf(migrated))
+                    byId[canonicalId] = migrated
+                } else if (refreshedAudio != target.audioSrc) {
+                    val updated = target.copy(audioSrc = refreshedAudio)
+                    vocabScheduleDao.update(updated)
+                    byId[canonicalId] = updated
+                }
+            } else if (refreshedAudio != card.audioSrc) {
+                val updated = card.copy(audioSrc = refreshedAudio)
+                vocabScheduleDao.update(updated)
+                byId[canonicalId] = updated
+            }
+        }
+    }
+
+    /**
      * Full local reset: wipes completions, mistakes, kana mastery, the day's quest
      * progress and the profile's learning totals (points, streak, broken streak).
      * The learner's course, theme, daily goal and other preferences are preserved,
@@ -578,7 +619,13 @@ class LocalProgressRepository(
     }
     suspend fun exportBackupJson(): String = backupManager.exportBackupJson()
 
-    suspend fun importBackupJson(jsonString: String): Result<Unit> = backupManager.importBackupJson(jsonString)
+    suspend fun importBackupJson(jsonString: String): Result<Unit> =
+        backupManager.importBackupJson(jsonString).onSuccess {
+            withContext(Dispatchers.IO) {
+                seedInitialVocabSchedule()
+                reconcileVocabScheduleOnUpgrade()
+            }
+        }
 
     /**
      * Turns a first correct answer into a review card, so the FSRS schedule grows
@@ -587,6 +634,9 @@ class LocalProgressRepository(
      * typed blanks would carry the question with its ___ as a meaning, so they,
      * board/story/listen items are skipped.
      */
+    private fun vocabCardId(language: String, foreign: String): String =
+        "$language:${foreign.trim().lowercase(java.util.Locale.ROOT)}"
+
     private suspend fun queueVocabCard(challenge: ChallengeEntity) {
         if (challenge.type !in setOf(ChallengeType.SELECT, ChallengeType.CONJUGATE)) return
         val correctOption = lessonDao.getOptionsForChallenge(challenge.id).firstOrNull { it.correct }
@@ -595,7 +645,7 @@ class LocalProgressRepository(
             ?: return
         val courseId = lessonDao.getCourseIdForLesson(challenge.lessonId) ?: return
         val language = if (courseId == 2) "ja" else "es"
-        val id = "$language:${foreign.trim().lowercase()}"
+        val id = vocabCardId(language, foreign)
         if (vocabScheduleDao.getVocabById(id) != null) return
         vocabScheduleDao.insertAll(
             listOf(
@@ -648,9 +698,11 @@ class LocalProgressRepository(
             201 -> listOf("か", "き", "く", "け", "こ", "さ", "し", "す", "せ", "そ")
             else -> return@withContext
         }.forEach { char ->
-            characterMasteryDao.upsertMastery(
-                CharacterMasteryEntity(character = char, script = "HIRAGANA")
-            )
+            if (characterMasteryDao.getMasteryDirect(char) == null) {
+                characterMasteryDao.upsertMastery(
+                    CharacterMasteryEntity(character = char, script = "HIRAGANA")
+                )
+            }
         }
     }
 
@@ -910,20 +962,20 @@ class LocalProgressRepository(
     private suspend fun seedInitialVocabSchedule() {
         if (vocabScheduleDao.getTotalCount() > 0) return
         val initialItems = listOf(
-            VocabScheduleEntity("es:hola", "es", "Hola", null, "Hello", "asset:///audio/es/hola.ogg", "Spanish Essentials"),
-            VocabScheduleEntity("es:buenos_dias", "es", "Buenos días", null, "Good morning", "asset:///audio/es/buenos_dias.ogg", "Spanish Essentials"),
-            VocabScheduleEntity("es:gracias", "es", "Gracias", null, "Thank you", "asset:///audio/es/gracias.ogg", "Spanish Essentials"),
-            VocabScheduleEntity("es:un_cafe", "es", "Un café, por favor", null, "A coffee, please", "asset:///audio/es/un_cafe_por_favor.ogg", "Food & Dining"),
-            VocabScheduleEntity("es:la_cuenta", "es", "La cuenta, por favor", null, "The bill, please", "asset:///audio/es/la_cuenta.ogg", "Food & Dining"),
-            VocabScheduleEntity("es:yo_hablo", "es", "Yo hablo español", null, "I speak Spanish", "asset:///audio/es/yo_hablo_espanol.ogg", "Action Verbs"),
-            VocabScheduleEntity("ja:konnichiwa", "ja", "こんにちは", "Konnichiwa", "Hello / Good day", "asset:///audio/ja/konnichiwa.ogg", "Japanese Greetings"),
-            VocabScheduleEntity("ja:ohayou", "ja", "おはようございます", "Ohayou gozaimasu", "Good morning", "asset:///audio/ja/ohayou.ogg", "Japanese Greetings"),
-            VocabScheduleEntity("ja:mizu", "ja", "お水", "Mizu", "Water", "asset:///audio/ja/mizu.ogg", "Food & Refreshments"),
-            VocabScheduleEntity("ja:koohii", "ja", "コーヒー", "Koohii", "Coffee", "asset:///audio/ja/koohii.ogg", "Katakana Loanwords"),
-            VocabScheduleEntity("ja:pan", "ja", "パン", "Pan", "Bread", "asset:///audio/ja/pan.ogg", "Katakana Loanwords"),
-            VocabScheduleEntity("ja:tabemasu", "ja", "たべます", "Tabemasu", "To eat", "asset:///audio/ja/tabemasu.ogg", "Daily Verbs"),
-            VocabScheduleEntity("ja:nomimasu", "ja", "のみます", "Nomimasu", "To drink", "asset:///audio/ja/nomimasu.ogg", "Daily Verbs"),
-            VocabScheduleEntity("ja:sumimasen", "ja", "すみません", "Sumimasen", "Excuse me / Sorry", "asset:///audio/ja/sumimasen.ogg", "Polite Expressions"),
+            VocabScheduleEntity(vocabCardId("es", "Hola"), "es", "Hola", null, "Hello", "asset:///audio/es/hola.ogg", "Spanish Essentials"),
+            VocabScheduleEntity(vocabCardId("es", "Buenos días"), "es", "Buenos días", null, "Good morning", "asset:///audio/es/buenos_dias.ogg", "Spanish Essentials"),
+            VocabScheduleEntity(vocabCardId("es", "Gracias"), "es", "Gracias", null, "Thank you", "asset:///audio/es/gracias.ogg", "Spanish Essentials"),
+            VocabScheduleEntity(vocabCardId("es", "Un café, por favor"), "es", "Un café, por favor", null, "A coffee, please", "asset:///audio/es/un_cafe_por_favor.ogg", "Food & Dining"),
+            VocabScheduleEntity(vocabCardId("es", "La cuenta, por favor"), "es", "La cuenta, por favor", null, "The bill, please", "asset:///audio/es/la_cuenta.ogg", "Food & Dining"),
+            VocabScheduleEntity(vocabCardId("es", "Yo hablo español"), "es", "Yo hablo español", null, "I speak Spanish", "asset:///audio/es/yo_hablo_espanol.ogg", "Action Verbs"),
+            VocabScheduleEntity(vocabCardId("ja", "こんにちは"), "ja", "こんにちは", "Konnichiwa", "Hello / Good day", "asset:///audio/ja/konnichiwa.ogg", "Japanese Greetings"),
+            VocabScheduleEntity(vocabCardId("ja", "おはようございます"), "ja", "おはようございます", "Ohayou gozaimasu", "Good morning", "asset:///audio/ja/ohayou.ogg", "Japanese Greetings"),
+            VocabScheduleEntity(vocabCardId("ja", "お水"), "ja", "お水", "Mizu", "Water", "asset:///audio/ja/mizu.ogg", "Food & Refreshments"),
+            VocabScheduleEntity(vocabCardId("ja", "コーヒー"), "ja", "コーヒー", "Koohii", "Coffee", "asset:///audio/ja/koohii.ogg", "Katakana Loanwords"),
+            VocabScheduleEntity(vocabCardId("ja", "パン"), "ja", "パン", "Pan", "Bread", "asset:///audio/ja/pan.ogg", "Katakana Loanwords"),
+            VocabScheduleEntity(vocabCardId("ja", "たべます"), "ja", "たべます", "Tabemasu", "To eat", "asset:///audio/ja/tabemasu.ogg", "Daily Verbs"),
+            VocabScheduleEntity(vocabCardId("ja", "のみます"), "ja", "のみます", "Nomimasu", "To drink", "asset:///audio/ja/nomimasu.ogg", "Daily Verbs"),
+            VocabScheduleEntity(vocabCardId("ja", "すみません"), "ja", "すみません", "Sumimasen", "Excuse me / Sorry", "asset:///audio/ja/sumimasen.ogg", "Polite Expressions"),
         )
         vocabScheduleDao.insertAll(initialItems)
     }

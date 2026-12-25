@@ -53,6 +53,10 @@ class PracticeTabScreenTest {
             "the sentence quotes a different number than the badge",
             fsrsBannerSummary(vocabCount = 14, dueCount = due).startsWith(dueBadgeLabel(due).substringBefore(' ')),
         )
+        assertEquals(
+            "1 card due for optimal memory retention",
+            fsrsBannerSummary(vocabCount = 14, dueCount = 1),
+        )
     }
 
     /** Met cards, none due: the deck is real and the learner is on top of it. */

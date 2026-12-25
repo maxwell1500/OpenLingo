@@ -263,7 +263,7 @@ object SpanishB2VocabData {
             challenge(id = 520000057, lessonId = 12003, type = ChallengeType.SELECT, question = "Which word means 'feeling'?", orderIndex = 9) {
                 option(id = 1400000107, text = "sentido", correct = false, audioSrc = "asset:///audio/es/vocab_sentido.ogg")
                 option(id = 1400000108, text = "sensación", correct = true, audioSrc = "asset:///audio/es/vocab_sensacioon.ogg")
-                option(id = 1400000109, text = "sentimiento", correct = false, audioSrc = "asset:///audio/es/vocab_sentimiento.ogg")
+                option(id = 1400000109, text = "señal", correct = false, audioSrc = "asset:///audio/es/vocab_sennal.ogg")
             }
             challenge(id = 520000058, lessonId = 12003, type = ChallengeType.SELECT, question = "Which word means 'sense'?", orderIndex = 10) {
                 option(id = 1400000110, text = "sentimiento", correct = false, audioSrc = "asset:///audio/es/vocab_sentimiento.ogg")
@@ -1857,8 +1857,8 @@ object SpanishB2VocabData {
             }
             challenge(id = 520000454, lessonId = 12029, type = ChallengeType.STORY, question = "What advantage of working from home is mentioned?", orderIndex = 0, passageId = 930001) {
                 option(id = 1400000908, text = "Saves time", correct = true)
-                option(id = 1400000909, text = "Earning more money", correct = false)
-                option(id = 1400000910, text = "Meeting more people", correct = false)
+                option(id = 1400000909, text = "Earns more money", correct = false)
+                option(id = 1400000910, text = "Meets more people", correct = false)
             }
             challenge(id = 520000455, lessonId = 12029, type = ChallengeType.STORY, question = "What problem can working from home cause?", orderIndex = 1, passageId = 930001) {
                 option(id = 1400000911, text = "Feeling lonely", correct = true)
@@ -1867,12 +1867,12 @@ object SpanishB2VocabData {
             }
             challenge(id = 520000456, lessonId = 12029, type = ChallengeType.STORY, question = "What should companies do?", orderIndex = 2, passageId = 930001) {
                 option(id = 1400000914, text = "Agree clear objectives and meet often", correct = true)
-                option(id = 1400000915, text = "Close the office", correct = false)
+                option(id = 1400000915, text = "Close the office permanently and cut staff", correct = false)
                 option(id = 1400000916, text = "Reduce salaries", correct = false)
             }
             challenge(id = 520000457, lessonId = 12029, type = ChallengeType.STORY, question = "What can contaminate city air?", orderIndex = 3, passageId = 930002) {
                 option(id = 1400000917, text = "Traffic and industry", correct = true)
-                option(id = 1400000918, text = "Bicycles and parks", correct = false)
+                option(id = 1400000918, text = "Public bicycles and leafy parks", correct = false)
                 option(id = 1400000919, text = "Rain and wind", correct = false)
             }
             challenge(id = 520000458, lessonId = 12029, type = ChallengeType.STORY, question = "Which small action helps the environment?", orderIndex = 4, passageId = 930002) {
@@ -1887,7 +1887,7 @@ object SpanishB2VocabData {
             }
             challenge(id = 520000460, lessonId = 12029, type = ChallengeType.STORY, question = "What is different at university compared with school?", orderIndex = 6, passageId = 930003) {
                 option(id = 1400000926, text = "Classes are bigger and the pace faster", correct = true)
-                option(id = 1400000927, text = "There are fewer books", correct = false)
+                option(id = 1400000927, text = "There are far fewer textbooks and assignments overall", correct = false)
                 option(id = 1400000928, text = "Students never work", correct = false)
             }
             challenge(id = 520000461, lessonId = 12029, type = ChallengeType.STORY, question = "What habit is essential at university?", orderIndex = 7, passageId = 930003) {
@@ -1898,7 +1898,7 @@ object SpanishB2VocabData {
             challenge(id = 520000462, lessonId = 12029, type = ChallengeType.STORY, question = "What else does university life teach?", orderIndex = 8, passageId = 930003) {
                 option(id = 1400000932, text = "Independence and responsibility", correct = true)
                 option(id = 1400000933, text = "How to drive", correct = false)
-                option(id = 1400000934, text = "How to cook professionally", correct = false)
+                option(id = 1400000934, text = "How to cook professionally in busy kitchens", correct = false)
             }
             passage(id = 930001, title = "Trabajar desde casa", body = "En los últimos años, muchas personas han cambiado su forma de trabajar. Antes, la mayoría iba cada día a una oficina y pasaba mucho tiempo en el transporte. Ahora, algunos profesionales pueden trabajar desde casa varios días por semana. Esta opción ofrece ventajas claras: se ahorra tiempo, se reduce el ruido y es más fácil concentrarse en las tareas importantes. Sin embargo, también tiene inconvenientes. Algunas personas se sienten solas, mezclan el tiempo de trabajo con el descanso y echan de menos las conversaciones con sus compañeros. Para evitar estos problemas, conviene crear un espacio tranquilo, seguir un horario fijo y salir a pasear entre las tareas. Las empresas, por su parte, deben acordar objetivos claros y reunirse con frecuencia para mantener el contacto. En resumen, trabajar desde casa puede funcionar muy bien cuando hay disciplina, confianza y comunicación constante entre todas las personas. Muchas empresas han descubierto que la confianza aumenta cuando los equipos pueden elegir dónde concentrarse mejor. Con reuniones cortas por videollamada y mensajes claros, los compañeros siguen muy unidos aunque trabajen en ciudades distintas durante toda la semana.", orderIndex = 0, lessonId = 12029, audioSrc = "asset:///audio/es/passage_930001.ogg")
             passage(id = 930002, title = "Proteger el medio ambiente", body = "El cuidado del medio ambiente se ha convertido en una preocupación importante para muchas comunidades. El aire, el agua y los bosques necesitan protección porque las personas dependen de ellos para vivir con salud. En las ciudades, el tráfico y la industria pueden contaminar el aire, por eso cada vez hay más carriles para bicicletas y zonas verdes. En el campo, es necesario cuidar los ríos y evitar el uso excesivo de productos químicos en la agricultura. Los pequeños gestos también cuentan: reciclar la basura, ahorrar agua y energía, y comprar productos locales ayudan a reducir el daño. Además, la educación ambiental enseña a los niños a respetar la naturaleza desde pequeños. Los gobiernos deben crear normas claras, pero la responsabilidad es de todas las personas. Si cada comunidad protege su entorno hoy, las generaciones futuras podrán disfrutar de un mundo más limpio y equilibrado. Las familias también pueden participar plantando árboles, cuidando los espacios comunes y hablando con los vecinos sobre las normas del barrio. Cuando muchas personas cambian un hábito pequeño cada semana, el efecto acumulado es grande y visible en parques, calles y ríos de toda la región durante los años siguientes.", orderIndex = 1, lessonId = 12029, audioSrc = "asset:///audio/es/passage_930002.ogg")
@@ -2607,7 +2607,7 @@ object SpanishB2VocabData {
             challenge(id = 520000632, lessonId = 12040, type = ChallengeType.SELECT, question = "Which word means 'teacher (female)'?", orderIndex = 9) {
                 option(id = 1400001266, text = "giro", correct = false, audioSrc = "asset:///audio/es/vocab_giro.ogg")
                 option(id = 1400001267, text = "maestra", correct = true, audioSrc = "asset:///audio/es/vocab_maestra.ogg")
-                option(id = 1400001268, text = "profesora", correct = false, audioSrc = "asset:///audio/es/vocab_profesora.ogg")
+                option(id = 1400001268, text = "regar", correct = false, audioSrc = "asset:///audio/es/vocab_regar.ogg")
             }
             challenge(id = 520000633, lessonId = 12040, type = ChallengeType.SELECT, question = "Which word means 'teacher (female)'?", orderIndex = 10) {
                 option(id = 1400001269, text = "giro", correct = false, audioSrc = "asset:///audio/es/vocab_giro.ogg")
@@ -2681,7 +2681,7 @@ object SpanishB2VocabData {
             challenge(id = 520000650, lessonId = 12041, type = ChallengeType.SELECT, question = "Which word means 'next'?", orderIndex = 11) {
                 option(id = 1400001304, text = "siguiente", correct = true, audioSrc = "asset:///audio/es/vocab_siguiente.ogg")
                 option(id = 1400001305, text = "anterior", correct = false, audioSrc = "asset:///audio/es/vocab_anterior.ogg")
-                option(id = 1400001306, text = "próximo", correct = false, audioSrc = "asset:///audio/es/vocab_prooximo.ogg")
+                option(id = 1400001306, text = "buen", correct = false, audioSrc = "asset:///audio/es/vocab_buen.ogg")
             }
             challenge(id = 520000651, lessonId = 12041, type = ChallengeType.SELECT, question = "Which word means 'next'?", orderIndex = 12) {
                 option(id = 1400001307, text = "anterior", correct = false, audioSrc = "asset:///audio/es/vocab_anterior.ogg")
@@ -3744,11 +3744,11 @@ object SpanishB2VocabData {
             challenge(id = 520000915, lessonId = 12059, type = ChallengeType.STORY, question = "How can a small budget traveller save on accommodation?", orderIndex = 0, passageId = 930004) {
                 option(id = 1400001837, text = "Booking early and choosing simple rooms", correct = true)
                 option(id = 1400001838, text = "Renting a luxury hotel", correct = false)
-                option(id = 1400001839, text = "Travelling only in high season", correct = false)
+                option(id = 1400001839, text = "Booking luxury resorts exclusively during high season", correct = false)
             }
             challenge(id = 520000916, lessonId = 12059, type = ChallengeType.STORY, question = "Why is walking useful when travelling?", orderIndex = 1, passageId = 930004) {
                 option(id = 1400001840, text = "It is a cheap way to get to know the city", correct = true)
-                option(id = 1400001841, text = "It is faster than any transport", correct = false)
+                option(id = 1400001841, text = "It is usually faster than underground trains or buses", correct = false)
                 option(id = 1400001842, text = "It avoids needing a map", correct = false)
             }
             challenge(id = 520000917, lessonId = 12059, type = ChallengeType.STORY, question = "What attitude is recommended?", orderIndex = 2, passageId = 930004) {
@@ -3774,7 +3774,7 @@ object SpanishB2VocabData {
             challenge(id = 520000921, lessonId = 12059, type = ChallengeType.STORY, question = "What does population growth require cities to improve?", orderIndex = 6, passageId = 930006) {
                 option(id = 1400001855, text = "Public transport and affordable housing", correct = true)
                 option(id = 1400001856, text = "More cars and roads", correct = false)
-                option(id = 1400001857, text = "Fewer green spaces", correct = false)
+                option(id = 1400001857, text = "Fewer green parks and much wider parking lots", correct = false)
             }
             challenge(id = 520000922, lessonId = 12059, type = ChallengeType.STORY, question = "What can help manage resources in future cities?", orderIndex = 7, passageId = 930006) {
                 option(id = 1400001858, text = "Technology", correct = true)

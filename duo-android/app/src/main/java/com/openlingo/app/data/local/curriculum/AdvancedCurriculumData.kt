@@ -322,7 +322,7 @@ object AdvancedCurriculumData {
                 option(id = 300249, text = "五百円", romaji = "Gohyakuen", correct = true)
             }
             challenge(id = 20285, lessonId = 208, type = ChallengeType.INTRO, question = "1,000 yen", audioSrc = "asset:///audio/ja/senen.ogg", orderIndex = 4) {
-                option(id = 300250, text = "千円", romaji = "Sennen", correct = true, audioSrc = "asset:///audio/ja/senen.ogg")
+                option(id = 300250, text = "千円", romaji = "sen'en", correct = true, audioSrc = "asset:///audio/ja/senen.ogg")
             }
             challenge(id = 2028, lessonId = 208, type = ChallengeType.SELECT, question = "How do you say 'One book'?", audioSrc = "asset:///audio/ja/issatsu.ogg", orderIndex = 5, grammaticalFocus = "ja.counter_classifier", ruleText = "Japanese counts with classifiers, and the noun alone never tells you which one. Books take 冊 (いっさつ), long thin things take 本 (いっぽん), small round things take 個 (いっこ), people take 人 (ひとり).\nAll four answers start with 一 — the classifier is the entire difference.") {
                 option(id = 20096, text = "一冊", romaji = "Issatsu", correct = true, audioSrc = "asset:///audio/ja/issatsu.ogg")
@@ -333,11 +333,11 @@ object AdvancedCurriculumData {
             challenge(id = 2029, lessonId = 208, type = ChallengeType.WORD_BANK, question = "Assemble: 'It's 500 yen'", orderIndex = 6) {
                 option(id = 20100, text = "五百円", romaji = "Gohyakuen", correct = true)
                 option(id = 20101, text = "です", romaji = "Desu", correct = true)
-                option(id = 20102, text = "千円", romaji = "Sennen", correct = false)
+                option(id = 20102, text = "千円", romaji = "sen'en", correct = false)
                 option(id = 20103, text = "二人", romaji = "Futari", correct = false)
             }
             challenge(id = 2030, lessonId = 208, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/ja/senen.ogg", orderIndex = 7) {
-                option(id = 20104, text = "千円", romaji = "Sennen", correct = true)
+                option(id = 20104, text = "千円", romaji = "sen'en", correct = true)
                 option(id = 20105, text = "百円", romaji = "Hyakuen", correct = false)
                 option(id = 20106, text = "五百円", romaji = "Gohyakuen", correct = false)
             }

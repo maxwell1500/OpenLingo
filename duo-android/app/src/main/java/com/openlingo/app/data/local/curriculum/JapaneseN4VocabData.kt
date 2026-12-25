@@ -106,7 +106,7 @@ object JapaneseN4VocabData {
 会話|かいわ|conversation|noun|ja_n4_vocab_82.ogg
 作文|さくぶん|composition|noun|ja_n4_vocab_83.ogg
 日記|にっき|diary|noun|ja_n4_vocab_84.ogg
-小包|こずつみ|parcel|noun|ja_n4_vocab_85.ogg
+小包|こづつみ|parcel|noun|ja_n4_vocab_85.ogg
 ゆうびん|ゆうびん|mail|noun|ja_n4_vocab_86.ogg
 ゆうびんばんごう|ゆうびんばんごう|postal code|noun|ja_n4_vocab_87.ogg
 住所|じゅうしょ|address|noun|ja_n4_vocab_88.ogg
@@ -203,7 +203,7 @@ object JapaneseN4VocabData {
 出発|しゅっぱつ|departure|noun|ja_n4_vocab_179.ogg
 時間割|じかんわり|timetable|noun|ja_n4_vocab_180.ogg
 めざましとけい|めざましとけい|alarm clock|noun|ja_n4_vocab_181.ogg
-ひずけ|ひずけ|date|noun|ja_n4_vocab_182.ogg
+ひづけ|ひづけ|date|noun|ja_n4_vocab_182.ogg
 へいじつ|へいじつ|weekday|noun|ja_n4_vocab_183.ogg
 休日|きゅうじつ|holiday|noun|ja_n4_vocab_184.ogg
 しゅくじつ|しゅくじつ|national holiday|noun|ja_n4_vocab_185.ogg
@@ -714,7 +714,7 @@ object JapaneseN4VocabData {
 しゃくやじん|しゃくやじん|tenant|noun|ja_n4_vocab_696.ogg
 ふどうさんや|ふどうさんや|real estate agent|noun|ja_n4_vocab_697.ogg
 ひっこし|ひっこし|moving|noun|ja_n4_vocab_698.ogg
-にずくり|にずくり|packing|noun|ja_n4_vocab_699.ogg
+にづくり|にづくり|packing|noun|ja_n4_vocab_699.ogg
 にほどき|にほどき|unpacking|noun|ja_n4_vocab_700.ogg
 じゅうしょへんこう|じゅうしょへんこう|change of address|noun|ja_n4_vocab_701.ogg
 転校|てんこう|changing schools|noun|ja_n4_vocab_702.ogg
@@ -888,7 +888,7 @@ object JapaneseN4VocabData {
 どりょくする|どりょくする|to make an effort|verb|ja_n4_vocab_871.ogg
 がまんする|がまんする|to endure|verb|ja_n4_vocab_872.ogg
 しゅうちゅうする|しゅうちゅうする|to concentrate|verb|ja_n4_vocab_873.ogg
-気をつける|きおつける|to be careful|verb|ja_n4_vocab_874.ogg
+気をつける|きをつける|to be careful|verb|ja_n4_vocab_874.ogg
 気になる|きになる|to be on one's mind|verb|ja_n4_vocab_875.ogg
 気に入る|きにはいる|to like|verb|ja_n4_vocab_876.ogg
 すききらいする|すききらいする|to like or dislike|phrase|ja_n4_vocab_877.ogg
@@ -912,7 +912,7 @@ object JapaneseN4VocabData {
 えんりょする|えんりょする|to hold back|verb|ja_n4_vocab_895.ogg
 あまえる|あまえる|to act spoiled|verb|ja_n4_vocab_896.ogg
 がんばる|がんばる|to do one's best|verb|ja_n4_vocab_897.ogg
-つずく|つずく|to continue|verb|ja_n4_vocab_899.ogg
+つづく|つづく|to continue|verb|ja_n4_vocab_899.ogg
 くらべる|くらべる|to compare|verb|ja_n4_vocab_900.ogg
 ちがえる|ちがえる|to mistake|verb|ja_n4_vocab_901.ogg
 たしかめる|たしかめる|to confirm|verb|ja_n4_vocab_902.ogg
@@ -958,8 +958,8 @@ object JapaneseN4VocabData {
 折る|おる|to fold|verb|ja_n4_vocab_944.ogg
 やぶる|やぶる|to tear|verb|ja_n4_vocab_945.ogg
 やぶれる|やぶれる|to tear|verb|ja_n4_vocab_946.ogg
-片づける|かたずける|to tidy up|verb|ja_n4_vocab_947.ogg
-片づく|かたずく|to be tidied up|verb|ja_n4_vocab_948.ogg
+片づける|かたづける|to tidy up|verb|ja_n4_vocab_947.ogg
+片づく|かたづく|to be tidied up|verb|ja_n4_vocab_948.ogg
 ならべる|ならべる|to line up|verb|ja_n4_vocab_949.ogg
 ならぶ|ならぶ|to stand in line|verb|ja_n4_vocab_950.ogg
 かさねる|かさねる|to pile up|verb|ja_n4_vocab_951.ogg
@@ -1134,7 +1134,7 @@ object JapaneseN4VocabData {
 そのまま|そのまま|as it is|adv|ja_n4_vocab_1127.ogg
 そのうちに|そのうちに|before long|adv|ja_n4_vocab_1128.ogg
 それから|それから|after that|conj|ja_n4_vocab_1129.ogg
-それでは|それでわ|well then|conj|ja_n4_vocab_1130.ogg
+それでは|それでは|well then|conj|ja_n4_vocab_1130.ogg
 ところで|ところで|by the way|conj|ja_n4_vocab_1131.ogg
 しかし|しかし|however|conj|ja_n4_vocab_1132.ogg
 けれども|けれども|however|conj|ja_n4_vocab_1133.ogg
@@ -1154,14 +1154,14 @@ object JapaneseN4VocabData {
 すなわち|すなわち|namely|conj|ja_n4_vocab_1147.ogg
 たとえば|たとえば|for example|conj|ja_n4_vocab_1148.ogg
 および|および|and|conj|ja_n4_vocab_1150.ogg
-または|またわ|or|conj|ja_n4_vocab_1151.ogg
-もしくは|もしくわ|or|conj|ja_n4_vocab_1152.ogg
-ないしは|ないしわ|or|conj|ja_n4_vocab_1153.ogg
+または|または|or|conj|ja_n4_vocab_1151.ogg
+もしくは|もしくは|or|conj|ja_n4_vocab_1152.ogg
+ないしは|ないしは|or|conj|ja_n4_vocab_1153.ogg
 というのは|というのは|because|conj|ja_n4_vocab_1154.ogg
 なぜなら|なぜなら|because|conj|ja_n4_vocab_1155.ogg
 それなら|それなら|in that case|conj|ja_n4_vocab_1156.ogg
 それならば|それならば|in that case|conj|ja_n4_vocab_1157.ogg
-では|でわ|then|conj|ja_n4_vocab_1158.ogg
+では|では|then|conj|ja_n4_vocab_1158.ogg
 じゃあ|じゃあ|well then|conj|ja_n4_vocab_1159.ogg
 それで|それで|and so|conj|ja_n4_vocab_1160.ogg
 そこで|そこで|so there|conj|ja_n4_vocab_1161.ogg
@@ -1227,12 +1227,14 @@ object JapaneseN4VocabData {
                         question = "Which word means '${word.gloss}'?",
                         orderIndex = localOrder++,
                     )
-                    val distractors = (1 until chunk.size)
+                    val candidates = (1 until chunk.size)
                         .map { (index + it) % chunk.size }
                         .map { chunk[it] }
                         .filter { it.lemma != word.lemma }
                         .distinctBy { it.lemma.lowercase(Locale.ROOT) }
-                        .take(2)
+                    val targetGloss = word.gloss.trim().lowercase(Locale.ROOT)
+                    val distinctGloss = candidates.filter { it.gloss.trim().lowercase(Locale.ROOT) != targetGloss }
+                    val distractors = (distinctGloss + candidates.filterNot { it in distinctGloss }).take(2)
                     val choices = mutableListOf(word to true)
                     distractors.forEach { choices += it to false }
                     val ordered = choices.sortedBy { it.first.lemma.lowercase(Locale.ROOT) }.toMutableList()

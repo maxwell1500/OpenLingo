@@ -26,6 +26,8 @@ sealed interface ActiveScreen {
         val feedback: FeedbackState? = null,
         /** Free text typed by the learner on a FILL_BLANK challenge. */
         val typedAnswer: String = "",
+        /** True during checkpoint or placement runs (disables pre-check hints/lookup). */
+        val isAssessment: Boolean = false,
     ) : ActiveScreen
     data class CharacterDrawing(
         val character: com.openlingo.app.data.local.character.JapaneseCharacter,

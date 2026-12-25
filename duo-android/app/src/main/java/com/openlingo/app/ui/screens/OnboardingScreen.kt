@@ -41,6 +41,8 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 internal fun OnboardingPager(
+    activeCourseId: Int = 1,
+    onSelectCourse: (Int) -> Unit = {},
     onDone: () -> Unit,
     onTakePlacement: () -> Unit,
 ) {
@@ -98,6 +100,47 @@ internal fun OnboardingPager(
             }
             Spacer(modifier = Modifier.height(24.dp))
             if (page == pages.lastIndex) {
+                Text(
+                    text = "Choose your course",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                val choices = listOf(
+                    1 to "🇪🇸 Spain",
+                    3 to "🇲🇽 Mexico",
+                    2 to "🇯🇵 Japanese",
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    choices.forEach { (id, label) ->
+                        val selected = activeCourseId == id
+                        Surface(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clickable { onSelectCourse(id) },
+                            shape = RoundedCornerShape(12.dp),
+                            color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
+                            border = androidx.compose.foundation.BorderStroke(
+                                width = if (selected) 2.dp else 1.dp,
+                                color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+                            ),
+                        ) {
+                            Text(
+                                text = label,
+                                modifier = Modifier.padding(vertical = 10.dp, horizontal = 4.dp),
+                                textAlign = TextAlign.Center,
+                                fontSize = 12.sp,
+                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+                Spacer(modifier = Modifier.height(14.dp))
                 Button(
                     onClick = onTakePlacement,
                     modifier = Modifier.fillMaxWidth().height(50.dp),

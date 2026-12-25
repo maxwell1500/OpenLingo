@@ -1561,13 +1561,13 @@ object SpanishB2StretchVocabData {
             }
             challenge(id = 620000381, lessonId = 15024, type = ChallengeType.STORY, question = "What challenge do libraries face according to the passage?", orderIndex = 1, passageId = 930011) {
                 option(id = 1800000763, text = "Adapting to new habits without losing their essence", correct = true)
-                option(id = 1800000764, text = "Closing their printed collections", correct = false)
+                option(id = 1800000764, text = "Closing every printed book collection at all branches", correct = false)
                 option(id = 1800000765, text = "Refusing to lend digital materials", correct = false)
             }
             challenge(id = 620000382, lessonId = 15024, type = ChallengeType.STORY, question = "Why is a public space for reading especially valuable today?", orderIndex = 2, passageId = 930011) {
                 option(id = 1800000766, text = "It supports critical thinking and careful reading", correct = true)
-                option(id = 1800000767, text = "It replaces all schools", correct = false)
-                option(id = 1800000768, text = "It guarantees that news is always true", correct = false)
+                option(id = 1800000767, text = "It completely replaces formal schools and teachers", correct = false)
+                option(id = 1800000768, text = "It guarantees every online headline is completely true", correct = false)
             }
             passage(id = 930011, title = "El valor de las bibliotecas", body = "En muchas ciudades, las bibliotecas públicas siguen siendo uno de los espacios más apreciados por sus vecinos. Aunque hoy es posible consultar casi cualquier libro en internet, la biblioteca ofrece algo que la pantalla no puede sustituir: un lugar tranquilo donde leer, estudiar o simplemente pensar sin prisa. Además, sus servicios se han ampliado con el tiempo. Muchas prestan guías, películas, música y materiales para aprender idiomas o iniciarse en la programación. También organizan talleres para niños y personas mayores, clubes de lectura y charlas con autores. Para quienes no pueden comprar todos los libros que necesitan, la biblioteca representa una oportunidad real de aprender a lo largo de toda la vida. Los responsables de estos centros explican que su mayor reto consiste en adaptarse a los nuevos hábitos sin perder su esencia. Por eso combinan las colecciones impresas con recursos digitales y ofrecen ayuda para usar las nuevas herramientas. En tiempos de prisa y de noticias falsas, contar con un espacio público dedicado a la lectura y al pensamiento crítico resulta especialmente valioso. Visitar una biblioteca de vez en cuando puede descubrirnos autores que nunca habríamos buscado y abrirnos nuevas preguntas.", orderIndex = 0, lessonId = 15024, audioSrc = "asset:///audio/es/passage_930011.ogg")
         },
@@ -3120,12 +3120,12 @@ object SpanishB2StretchVocabData {
             challenge(id = 620000763, lessonId = 15049, type = ChallengeType.STORY, question = "Why is planning weekly menus useful?", orderIndex = 0, passageId = 930012) {
                 option(id = 1800001529, text = "It helps avoid buying too much and wasting food", correct = true)
                 option(id = 1800001530, text = "It makes fresh food disappear", correct = false)
-                option(id = 1800001531, text = "It replaces the need to read labels", correct = false)
+                option(id = 1800001531, text = "It completely removes the need to check food labels", correct = false)
             }
             challenge(id = 620000764, lessonId = 15049, type = ChallengeType.STORY, question = "What do school gardens teach students?", orderIndex = 1, passageId = 930012) {
                 option(id = 1800001532, text = "Where food comes from and how plants grow", correct = true)
                 option(id = 1800001533, text = "How to advertise snacks", correct = false)
-                option(id = 1800001534, text = "Why local farms should close", correct = false)
+                option(id = 1800001534, text = "Why small nearby farms should stop growing vegetables", correct = false)
             }
             challenge(id = 620000765, lessonId = 15049, type = ChallengeType.STORY, question = "What do experts say about a balanced diet?", orderIndex = 2, passageId = 930012) {
                 option(id = 1800001535, text = "It depends on variety and proper amounts", correct = true)
@@ -3134,12 +3134,12 @@ object SpanishB2StretchVocabData {
             }
             challenge(id = 620000766, lessonId = 15049, type = ChallengeType.STORY, question = "What do responsible travelers do before a trip?", orderIndex = 3, passageId = 930013) {
                 option(id = 1800001538, text = "They inform themselves and respect local customs", correct = true)
-                option(id = 1800001539, text = "They avoid all contact with residents", correct = false)
+                option(id = 1800001539, text = "They deliberately avoid speaking with local residents", correct = false)
                 option(id = 1800001540, text = "They book every museum in advance", correct = false)
             }
             challenge(id = 620000767, lessonId = 15049, type = ChallengeType.STORY, question = "What do walking routes allow visitors to enjoy?", orderIndex = 4, passageId = 930013) {
                 option(id = 1800001541, text = "Details that are often missed in a hurry", correct = true)
-                option(id = 1800001542, text = "Faster transport between cities", correct = false)
+                option(id = 1800001542, text = "Much faster high-speed transport between major cities", correct = false)
                 option(id = 1800001543, text = "Cheaper meals in restaurants", correct = false)
             }
             challenge(id = 620000768, lessonId = 15049, type = ChallengeType.STORY, question = "What does responsible tourism mean?", orderIndex = 5, passageId = 930013) {
@@ -4698,13 +4698,13 @@ object SpanishB2StretchVocabData {
             }
             challenge(id = 620001149, lessonId = 15074, type = ChallengeType.STORY, question = "What can prolonged stress cause?", orderIndex = 0, passageId = 930014) {
                 option(id = 1800002307, text = "Worse concentration and more mistakes", correct = true)
-                option(id = 1800002308, text = "Better sleep all night", correct = false)
+                option(id = 1800002308, text = "Deeper sleep and higher energy each morning", correct = false)
                 option(id = 1800002309, text = "Fewer mistakes at work", correct = false)
             }
             challenge(id = 620001150, lessonId = 15074, type = ChallengeType.STORY, question = "What do specialists recommend?", orderIndex = 1, passageId = 930014) {
                 option(id = 1800002310, text = "Setting realistic priorities and asking for help", correct = true)
                 option(id = 1800002311, text = "Working without any breaks", correct = false)
-                option(id = 1800002312, text = "Ignoring messages from colleagues", correct = false)
+                option(id = 1800002312, text = "Ignoring difficult messages from coworkers and managers", correct = false)
             }
             challenge(id = 620001151, lessonId = 15074, type = ChallengeType.STORY, question = "What helps create confidence in a team?", orderIndex = 2, passageId = 930014) {
                 option(id = 1800002313, text = "A respectful environment where people listen", correct = true)
@@ -6261,12 +6261,12 @@ object SpanishB2StretchVocabData {
             }
             challenge(id = 620001532, lessonId = 15099, type = ChallengeType.STORY, question = "Why does music often connect to personal memories?", orderIndex = 0, passageId = 930015) {
                 option(id = 1800003076, text = "It activates several brain areas tied to emotion", correct = true)
-                option(id = 1800003077, text = "It removes all emotional memories", correct = false)
+                option(id = 1800003077, text = "It erases strong emotional memories from childhood", correct = false)
                 option(id = 1800003078, text = "It replaces daily practice", correct = false)
             }
             challenge(id = 620001533, lessonId = 15099, type = ChallengeType.STORY, question = "How do music and language learning connect?", orderIndex = 1, passageId = 930015) {
                 option(id = 1800003079, text = "Rhythm and repetition help remember expressions", correct = true)
-                option(id = 1800003080, text = "Music makes vocabulary unnecessary", correct = false)
+                option(id = 1800003080, text = "Listening to songs makes vocabulary practice unnecessary", correct = false)
                 option(id = 1800003081, text = "Students forget songs quickly", correct = false)
             }
             challenge(id = 620001534, lessonId = 15099, type = ChallengeType.STORY, question = "What extra benefit does playing an instrument provide?", orderIndex = 2, passageId = 930015) {
@@ -7825,11 +7825,11 @@ object SpanishB2StretchVocabData {
             challenge(id = 620001915, lessonId = 15124, type = ChallengeType.STORY, question = "What is useful to agree on before starting a project?", orderIndex = 0, passageId = 930016) {
                 option(id = 1800003845, text = "Goals, deadlines and how to share progress", correct = true)
                 option(id = 1800003846, text = "Who to blame for future problems", correct = false)
-                option(id = 1800003847, text = "A rule against taking notes", correct = false)
+                option(id = 1800003847, text = "A strict policy against writing notes during meetings", correct = false)
             }
             challenge(id = 620001916, lessonId = 15124, type = ChallengeType.STORY, question = "Why should a team listen to all proposals?", orderIndex = 1, passageId = 930016) {
                 option(id = 1800003848, text = "Good ideas from quieter members may be missed", correct = true)
-                option(id = 1800003849, text = "Meetings should last longer", correct = false)
+                option(id = 1800003849, text = "Team meetings should last several extra hours", correct = false)
                 option(id = 1800003850, text = "Voting is never necessary", correct = false)
             }
             challenge(id = 620001917, lessonId = 15124, type = ChallengeType.STORY, question = "What happens when people analyse problems together?", orderIndex = 2, passageId = 930016) {
@@ -7840,11 +7840,11 @@ object SpanishB2StretchVocabData {
             challenge(id = 620001918, lessonId = 15124, type = ChallengeType.STORY, question = "What does the passage say is behind every drop from the tap?", orderIndex = 3, passageId = 930017) {
                 option(id = 1800003854, text = "A complex network of pipes and treatment plants", correct = true)
                 option(id = 1800003855, text = "A single simple tank", correct = false)
-                option(id = 1800003856, text = "A private company in every home", correct = false)
+                option(id = 1800003856, text = "A separate private purification plant inside each home", correct = false)
             }
             challenge(id = 620001919, lessonId = 15124, type = ChallengeType.STORY, question = "Which measure is mentioned to reduce water use?", orderIndex = 4, passageId = 930017) {
                 option(id = 1800003857, text = "Collecting rainwater for parks and streets", correct = true)
-                option(id = 1800003858, text = "Closing all public parks", correct = false)
+                option(id = 1800003858, text = "Closing every public park and sports field in summer", correct = false)
                 option(id = 1800003859, text = "Increasing the number of taps", correct = false)
             }
             challenge(id = 620001920, lessonId = 15124, type = ChallengeType.STORY, question = "Who is responsible for caring for water?", orderIndex = 5, passageId = 930017) {
@@ -9321,13 +9321,13 @@ object SpanishB2StretchVocabData {
             }
             challenge(id = 620002281, lessonId = 15147, type = ChallengeType.STORY, question = "What should someone listening to a problem do first?", orderIndex = 0, passageId = 930018) {
                 option(id = 1800004583, text = "Ask questions to understand the problem", correct = true)
-                option(id = 1800004584, text = "Give an immediate solution", correct = false)
+                option(id = 1800004584, text = "Offer a quick definitive solution right away", correct = false)
                 option(id = 1800004585, text = "Change the subject", correct = false)
             }
             challenge(id = 620002282, lessonId = 15147, type = ChallengeType.STORY, question = "Why avoid absolute phrases like 'you should do this'?", orderIndex = 1, passageId = 930018) {
                 option(id = 1800004586, text = "The person keeps responsibility for their own decision", correct = true)
                 option(id = 1800004587, text = "They are too polite", correct = false)
-                option(id = 1800004588, text = "They make questions unnecessary", correct = false)
+                option(id = 1800004588, text = "They prevent the listener from ever asking follow-up questions", correct = false)
             }
             challenge(id = 620002283, lessonId = 15147, type = ChallengeType.STORY, question = "What strengthens trust between two people?", orderIndex = 2, passageId = 930018) {
                 option(id = 1800004589, text = "Being able to speak without fear of judgment", correct = true)

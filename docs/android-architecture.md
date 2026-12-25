@@ -139,7 +139,7 @@ All alarms are local `AlarmManager` `RTC_WAKEUP` intents — no FCM, no network:
 
 ## 10. Tests
 
-The test suite is pure JVM — Robolectric, so no emulator — across 52 classes and 383 tests (0 failures). Android Lint (`:app:lintDebug`, 0 errors) runs in CI alongside the tests. Most classes use `Room.inMemoryDatabaseBuilder`, which builds the current schema directly and never runs a migration; `MigrationTest` instead writes real on-disk v12 and v14 database files and opens them through Room, so the migrations are exercised against a real upgrade:
+The test suite is pure JVM — Robolectric, so no emulator — across 53 XML suites (52 source test files) and 395 tests (0 failures). Android Lint (`:app:lintDebug`, 0 errors) runs in CI alongside the tests. Most classes use `Room.inMemoryDatabaseBuilder`, which builds the current schema directly and never runs a migration; `MigrationTest` instead writes real on-disk v12 and v14 database files and opens them through Room, so the migrations are exercised against a real upgrade:
 
 - `CurriculumStructureTest`, `CurriculumIntroTest`, `CurriculumGrammarTest`, `CurriculumAudioTest`, `CurriculumHeldOutTest` — the split successors of the old kitchen-sink integrity test: global ID uniqueness, foreign keys, contiguous order indexes, answerability, INTRO-before-grading, grammar tags, audio existence, and per-level held-out pools.
 - `LocalProgressRepositoryTest` — seeding, day rollover, streaks/repair, backup export/import, transactional restore, FSRS card creation/dedupe/live due state.

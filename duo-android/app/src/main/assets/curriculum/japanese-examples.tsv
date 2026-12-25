@@ -22,7 +22,7 @@ N5	おとうと	9965913	small_snow	こちらの方はスクーラーの弟のヤ
 N5	いもうと	997357	mookeee	あなたの妹は私の友だちの中で一番勤勉だ。	ja_example_20.ogg
 N5	お父さん	912344	thyc244	あなたのお父さんはとても背が高いですね。	ja_example_14.ogg
 N5	お母さん	9936349	small_snow	お母さんのお手伝いをしないといけないの。	ja_example_22.ogg
-N5	おあにさん	4080009	stephenmac7	トムさんはメアリーさんのお兄さんです。	ja_example_23.ogg
+N5	おにいさん	4080009	stephenmac7	トムさんはメアリーさんのお兄さんです。	ja_example_23.ogg
 N5	おねえさん	10763974	small_snow	「薬指」は「お姉さん指」とも言います。	ja_example_24.ogg
 N5	おとうとさん	172073	bunbuku	今度来る時には、弟さんを連れて来なさい。	ja_example_25.ogg
 N5	いもうとさん	11933188	small_snow	妹さんは、スコットランドにお住まいなのよ。	ja_example_26.ogg
@@ -206,7 +206,7 @@ N5	何曜日	4630426	tommy_san	「今日何曜日ですか？」「水曜日で�
 N5	前	12642030	small_snow	1年前の今日はどんな日だったか覚えてる？	ja_example_67.ogg
 N5	後	4091452	tommy_san	「ほうれん草食べないの？」「後で食べる」	ja_example_205.ogg
 N5	先	11001489	small_snow	この先まっすぐ、駅まで五分くらいですよ。	ja_example_145.ogg
-N5	じ	2183192	bunbuku	この次は友達をみんな連れてきてください。	ja_example_207.ogg
+N5	つぎ	2183192	bunbuku	この次は友達をみんな連れてきてください。	ja_example_207.ogg
 N5	さいきん	2182887	e4zh1nmcz	それは君が思っているよりも最近のことだ。	ja_example_208.ogg
 N5	すぐ	236550	mookeee	「すぐ帰ってくるから」と彼は付け足した。	ja_example_209.ogg
 N5	もう	1163894	bunbuku	あなたにもう一度会うつもりはありません。	ja_example_210.ogg
@@ -337,7 +337,7 @@ N5	せんめんしょ	2393519	wakatyann630	洗面所をつかった後には、�
 N5	げんかん	174946	bunbuku	玄関のドアがバタンと閉まるのが聞こえた。	ja_example_335.ogg
 N5	まど	11848400	small_snow	このボタンを押すと、窓は自動で開きます。	ja_example_336.ogg
 N5	ドア	8877839	bunbuku	すみません、ドアを閉めていただけますか？	ja_example_337.ogg
-N5	ど	11170820	small_snow	トムはメアリーの部屋の戸をノックした。	ja_example_338.ogg
+N5	と	11170820	small_snow	トムはメアリーの部屋の戸をノックした。	ja_example_338.ogg
 N5	かべ	198613	small_snow	ねずみがかじって壁に穴をあけちゃったの。	ja_example_339.ogg
 N5	ゆか	88046	bunbuku	彼女は台所の床をブラシでごしごし洗った。	ja_example_340.ogg
 N5	てんじょう	125212	bunbuku	天井にハエが１匹とまっているのが見えた。	ja_example_341.ogg
@@ -398,7 +398,7 @@ N5	北	12473180	NoahAB	カナダは北アメリカに位置する国です。	ja
 N5	山	74673	fcbond	しかしそこには山ほど未踏の問題があった。	ja_example_396.ogg
 N5	川	11708383	bunbuku	トムはバケツの水をくみに川へ行きました。	ja_example_397.ogg
 N5	海	8868865	mochico	一日中海で遊び、日焼けしてしまいました。	ja_example_398.ogg
-N5	こ	3465027	arnab	日本には琵琶湖ほど大きな湖はほかにない。	ja_example_399.ogg
+N5	みずうみ	3465027	arnab	日本には琵琶湖ほど大きな湖はほかにない。	ja_example_399.ogg
 N5	いけ	12608136	bunbuku	10月以降、ボストンには行ってないんだ。	ja_example_400.ogg
 N5	もり	767696	arihato	この木のせいで森を見ることができません。	ja_example_401.ogg
 N5	はやし	1794117	e4zh1nmcz	天の海に雲の波立ち月の船星の林に漕ぎ隠る見ゆ。	ja_example_402.ogg
@@ -612,7 +612,7 @@ N5	はじめる	216964	bunbuku	さあ、そろそろ本気で勉強を始めな�
 N5	はじまる	209691	small_snow	この自動車の生産は１９８０年に始まった。	ja_example_610.ogg
 N5	おわる	13176216	Gardenia	休み時間が終わるのが、いつも早く感じる。	ja_example_611.ogg
 N5	おえる	204687	mookeee	それを１日で終えるのはほとんど不可能だ。	ja_example_612.ogg
-N5	つずける	1731659	bunbuku	トムは会話を続けるのは難しいとわかった。	ja_example_613.ogg
+N5	つづける	1731659	bunbuku	トムは会話を続けるのは難しいとわかった。	ja_example_613.ogg
 N5	やめる	11324989	small_snow	「やめ」の合図で、鉛筆を置いてください。	ja_example_461.ogg
 N5	きめる	10950934	small_snow	あなたが着ていく服は、私が決めてあげる。	ja_example_435.ogg
 N5	かわる	10984954	small_snow	お好み焼きの材料は作るたびに変わります。	ja_example_616.ogg
@@ -630,7 +630,7 @@ N5	よやくする	156669	arnab	私は三週間前にホテルを予約してお
 N5	よていする	235220	e4zh1nmcz	４月６日にストライキが予定されている。	ja_example_628.ogg
 N5	よういする	10194973	small_snow	ここには、様々な服をご用意しております。	ja_example_629.ogg
 N5	じゅんびする	231222	bunbuku	あのレストランは毎日二千食準備している。	ja_example_101.ogg
-N5	かたずける	149774	bunbuku	自分の部屋はきちんと片づけておきなさい。	ja_example_631.ogg
+N5	かたづける	149774	bunbuku	自分の部屋はきちんと片づけておきなさい。	ja_example_631.ogg
 N5	おもいつく	218020	bunbuku	これよりいいアイディア思いつかないかな。	ja_example_632.ogg
 N5	しらべる	13146824	Gardenia	エラーの原因を自分で調べる習慣をつける。	ja_example_633.ogg
 N5	しつもんする	12037799	small_snow	「質問してもいいですか？」「何なりと」	ja_example_634.ogg
@@ -1005,7 +1005,7 @@ N4	到着	5150	mookeee	ジュネーブから来る列車が駅に到着します
 N4	出発	2098960	bunbuku	トムがいつ出発するのかよく分かりません。	ja_example_1004.ogg
 N4	時間割	13492179	Gardenia	授業の準備のために時間割を活用している。	ja_example_1005.ogg
 N4	めざましとけい	79906	mookeee	目覚まし時計のなる時間を合わせなさい。	ja_example_1006.ogg
-N4	ひずけ	12142789	small_snow	書類の日付は、2013年10月20日だった。	ja_example_1007.ogg
+N4	ひづけ	12142789	small_snow	書類の日付は、2013年10月20日だった。	ja_example_1007.ogg
 N4	へいじつ	83550	small_snow	平日料金と休日料金で、１万円も違うんだ。	ja_example_970.ogg
 N4	休日	207632	tommy__san	その店は休日の買い物客で混み合っていた。	ja_example_1009.ogg
 N4	しゅくじつ	4530297	atomsk	祝日に家の近くにある店は普通に休業だ。	ja_example_1010.ogg
@@ -1516,7 +1516,7 @@ N4	大家	1627095	mookeee	店子は毎月末に大家に家賃を払わなけれ
 N4	しゃくやじん	original	OpenLingo	借家人は家賃を毎月払います。	ja_example_1515.ogg
 N4	ふどうさんや	original	OpenLingo	不動産屋で部屋を探しています。	ja_example_1516.ogg
 N4	ひっこし	8615735	small_snow	トムの両親はオーストラリアに引っ越した。	ja_example_16.ogg
-N4	にずくり	10085406	bunbuku	スーツケースの荷造り、手伝ってくれない？	ja_example_1518.ogg
+N4	にづくり	10085406	bunbuku	スーツケースの荷造り、手伝ってくれない？	ja_example_1518.ogg
 N4	にほどき	219347	small_snow	この問題をいっしょに解いてみよう。	ja_example_1519.ogg
 N4	じゅうしょへんこう	original	OpenLingo	引っ越しの後で住所変更をしました。	ja_example_1520.ogg
 N4	転校	10588058	Sonata	明後日、転校生が来ることになっている。	ja_example_1521.ogg
@@ -1714,7 +1714,7 @@ N4	じまんする	9955609	bunbuku	そのこと、あんまり自慢するんじ
 N4	えんりょする	230008	KK_kaku_	ありがとう、でも遠慮しておきます。	ja_example_1713.ogg
 N4	あまえる	8606821	small_snow	お言葉に甘えさせていただきます。	ja_example_1714.ogg
 N4	がんばる	13060657	Gardenia	がんばれ、君なら必ずできると信じている。	ja_example_1715.ogg
-N4	つずく	2218550	tommy_san	喜びも悲しみもいつまでも続くことはない。	ja_example_1138.ogg
+N4	つづく	2218550	tommy_san	喜びも悲しみもいつまでも続くことはない。	ja_example_1138.ogg
 N4	くらべる	1484675	marshmallowcat	お前はカルキとチーズを比べているんだぞ！	ja_example_1717.ogg
 N4	ちがえる	1172678	mookeee	彼は約束を違えるところを最も想像しがたい男だ。	ja_example_1718.ogg
 N4	たしかめる	10229632	bunbuku	ドアが開くかどうか自分で確かめてみろよ。	ja_example_1719.ogg

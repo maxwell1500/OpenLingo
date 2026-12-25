@@ -43,9 +43,9 @@ object JapaneseN5VocabData {
 あね|あね|older sister|noun|ja_vocab_18.ogg
 おとうと|おとうと|younger brother|noun|ja_vocab_19.ogg
 いもうと|いもうと|younger sister|noun|ja_vocab_20.ogg
-お父さん|おちちさん|father|noun|ja_vocab_21.ogg
-お母さん|おははさん|mother|noun|ja_vocab_22.ogg
-おあにさん|おあにさん|older brother|noun|ja_vocab_23.ogg
+お父さん|おとうさん|father|noun|ja_vocab_21.ogg
+お母さん|おかあさん|mother|noun|ja_vocab_22.ogg
+おにいさん|おにいさん|older brother|noun|ja_vocab_23.ogg
 おねえさん|おねえさん|older sister|noun|ja_vocab_24.ogg
 おとうとさん|おとうとさん|younger brother|noun|ja_vocab_25.ogg
 いもうとさん|いもうとさん|younger sister|noun|ja_vocab_26.ogg
@@ -104,8 +104,8 @@ object JapaneseN5VocabData {
 ごめんなさい|ごめんなさい|I am sorry|phrase|ja_vocab_79.ogg
 はじめまして|はじめまして|nice to meet you|phrase|ja_vocab_80.ogg
 どうぞ|どうぞ|please go ahead|phrase|ja_vocab_81.ogg
-いただきます|Itadakimasu|thank you for the meal|phrase|ja_vocab_82.ogg
-ごちそうさまでした|ごちそうさまでした|thank you for the meal|phrase|ja_vocab_83.ogg
+いただきます|Itadakimasu|thank you for the meal (before eating)|phrase|ja_vocab_82.ogg
+ごちそうさまでした|ごちそうさまでした|thank you for the meal (after eating)|phrase|ja_vocab_83.ogg
 おやすみなさい|おやすみなさい|good night|phrase|ja_vocab_84.ogg
 さようなら|さようなら|goodbye|phrase|ja_vocab_85.ogg
 行ってきます|いってきます|I am leaving|phrase|ja_vocab_86.ogg
@@ -229,7 +229,7 @@ object JapaneseN5VocabData {
 前|まえ|before|noun|ja_vocab_204.ogg
 後|あと|after|noun|ja_vocab_205.ogg
 先|さき|previous|noun|ja_vocab_206.ogg
-じ|じ|next|noun|ja_vocab_207.ogg
+つぎ|つぎ|next|noun|ja_vocab_207.ogg
 さいきん|さいきん|recently|adv|ja_vocab_208.ogg
 すぐ|すぐ|soon|adv|ja_vocab_209.ogg
 もう|もう|already|adv|ja_vocab_210.ogg
@@ -360,7 +360,7 @@ object JapaneseN5VocabData {
 げんかん|げんかん|entrance|noun|ja_vocab_337.ogg
 まど|まど|window|noun|ja_vocab_338.ogg
 ドア|doa|door|noun|ja_vocab_339.ogg
-ど|ど|door|noun|ja_vocab_340.ogg
+と|と|door|noun|ja_vocab_340.ogg
 かべ|かべ|wall|noun|ja_vocab_341.ogg
 ゆか|ゆか|floor|noun|ja_vocab_342.ogg
 てんじょう|てんじょう|ceiling|noun|ja_vocab_343.ogg
@@ -421,7 +421,7 @@ object JapaneseN5VocabData {
 山|Yama|mountain|noun|ja_vocab_400.ogg
 川|kawa|river|noun|ja_vocab_401.ogg
 海|うみ|sea|noun|ja_vocab_402.ogg
-こ|こ|lake|noun|ja_vocab_403.ogg
+みずうみ|みずうみ|lake|noun|ja_vocab_403.ogg
 いけ|いけ|pond|noun|ja_vocab_404.ogg
 もり|もり|forest|noun|ja_vocab_405.ogg
 はやし|はやし|woods|noun|ja_vocab_406.ogg
@@ -635,7 +635,7 @@ Tシャツ|てぃーしゃつ|T-shirt|noun|ja_vocab_443.ogg
 はじまる|はじまる|to begin|verb|ja_vocab_617.ogg
 おわる|おわる|to finish|verb|ja_vocab_618.ogg
 おえる|おえる|to finish|verb|ja_vocab_619.ogg
-つずける|つずける|to continue|verb|ja_vocab_620.ogg
+つづける|つづける|to continue|verb|ja_vocab_620.ogg
 やめる|やめる|to stop|verb|ja_vocab_621.ogg
 きめる|きめる|to decide|verb|ja_vocab_622.ogg
 かわる|かわる|to change|verb|ja_vocab_624.ogg
@@ -653,7 +653,7 @@ Tシャツ|てぃーしゃつ|T-shirt|noun|ja_vocab_443.ogg
 よていする|よていする|to plan|verb|ja_vocab_636.ogg
 よういする|よういする|to prepare|verb|ja_vocab_637.ogg
 じゅんびする|じゅんびする|to prepare|verb|ja_vocab_638.ogg
-かたずける|かたずける|to tidy up|verb|ja_vocab_639.ogg
+かたづける|かたづける|to tidy up|verb|ja_vocab_639.ogg
 おもいつく|おもいつく|to think of|verb|ja_vocab_640.ogg
 しらべる|しらべる|to investigate|verb|ja_vocab_641.ogg
 しつもんする|しつもんする|to ask a question|verb|ja_vocab_642.ogg
@@ -835,8 +835,8 @@ Tシャツ|てぃーしゃつ|T-shirt|noun|ja_vocab_443.ogg
 そろそろ|そろそろ|soon|adv|ja_vocab_823.ogg
 ちょうど|ちょうど|just|adv|ja_vocab_824.ogg
 まっすぐ|まっすぐ|straight|adv|ja_vocab_825.ogg
-右へ|みぎえ|to the right|phrase|ja_vocab_826.ogg
-左へ|ひだりえ|to the left|phrase|ja_vocab_827.ogg
+右へ|みぎへ|to the right|phrase|ja_vocab_826.ogg
+左へ|ひだりへ|to the left|phrase|ja_vocab_827.ogg
 ゆっくりと|ゆっくりと|slowly|phrase|ja_vocab_828.ogg
 口|くち|mouth|noun|ja_vocab_829.ogg
 国|くに|country|noun|ja_vocab_830.ogg
@@ -906,12 +906,14 @@ Tシャツ|てぃーしゃつ|T-shirt|noun|ja_vocab_443.ogg
                         question = "Which word means '${word.gloss}'?",
                         orderIndex = localOrder++,
                     )
-                    val distractors = (1 until chunk.size)
+                    val candidates = (1 until chunk.size)
                         .map { (index + it) % chunk.size }
                         .map { chunk[it] }
                         .filter { it.lemma != word.lemma }
                         .distinctBy { it.lemma.lowercase(Locale.ROOT) }
-                        .take(2)
+                    val targetGloss = word.gloss.trim().lowercase(Locale.ROOT)
+                    val distinctGloss = candidates.filter { it.gloss.trim().lowercase(Locale.ROOT) != targetGloss }
+                    val distractors = (distinctGloss + candidates.filterNot { it in distinctGloss }).take(2)
                     val choices = mutableListOf(word to true)
                     distractors.forEach { choices += it to false }
                     val ordered = choices.sortedBy { it.first.lemma.lowercase(Locale.ROOT) }.toMutableList()

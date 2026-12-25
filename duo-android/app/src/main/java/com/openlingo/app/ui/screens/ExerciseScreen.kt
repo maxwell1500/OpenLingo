@@ -132,25 +132,19 @@ internal fun ExerciseScreen(
     }
     // Transcript fallback for LISTEN: resets with each new challenge.
     val listenAnswer = options.firstOrNull { it.correct }
-    // WI-01a: the rule card is a per-challenge disclosure, dismissed for the
-    // rest of this challenge's display and reset by the next one.
-    var ruleDismissed by remember(challenge.id) { mutableStateOf(false) }
-    // WI-14: playback speed for every audio button on this screen. 1.0x is the
-    // default; 0.5x/0.75x cover the "too fast to catch the phonemes" case that
-    // the old hardcoded 0.6f turtle button served.
-    //
-    // Session scope is deliberate and is what `remember` (with no key) already
-    // gives: ExerciseScreen is composed only while an exercise session is on
-    // screen, so leaving the session (exit, lesson complete, checkpoint result)
-    // discards this state and the next session starts at 1.0x. That resets the
-    // speed between lessons, so a learner who picked 0.5x in lesson 3 does not
-    // silently get 0.5x in lesson 4 with no visible indication why. It is NOT
-    // keyed on challenge.id, so the choice persists across the consecutive
-    // challenges of one session — re-picking per question would be tedious.
+    val isChecked = exercise.feedback != null
+    val isAssessment = exercise.isAssessment
+    val allowPromptLookup = com.openlingo.app.ui.ExerciseQuizRules.canLookupPrompt(isChecked, isAssessment)
+    val allowOptionLookup = com.openlingo.app.ui.ExerciseQuizRules.canLookupOption(isChecked, isAssessment)
+    val promptDictionary = if (allowPromptLookup) dictionary else com.openlingo.app.dictionary.Dictionary.EMPTY
+    val canPeekRule = com.openlingo.app.ui.ExerciseQuizRules.canPeekRuleBeforeCheck(challenge, isAssessment)
+    // Collapsed by default on graded challenges so grammar rules never spoil the answer before trying.
+    var ruleExpanded by remember(challenge.id) { mutableStateOf(false) }
     var audioSpeed by remember { mutableStateOf(1.0f) }
     val playAtChosenSpeed: (String) -> Unit = { src -> onPlayVoice(src, audioSpeed, null) }
     val ruleText = challenge.ruleText
-    val showRuleCard = ruleText != null && !ruleDismissed
+    val showRuleToggle = ruleText != null && !isChecked && canPeekRule && !ruleExpanded
+    val showRuleCard = ruleText != null && !isChecked && canPeekRule && ruleExpanded
     val isIntro = challenge.type == ChallengeType.INTRO
     val introOption = options.firstOrNull()
     // The curriculum puts the target in the option when it seeded one (option.text,
@@ -192,10 +186,10 @@ internal fun ExerciseScreen(
         )
     }
     val exerciseScrollState = remember(challenge.id) { androidx.compose.foundation.ScrollState(0) }
-    val showOptionRomaji = showRomaji && !shouldSuppressOptionRomaji(
+    val showOptionRomaji = isJapanese && showRomaji && !shouldSuppressOptionRomaji(
         challenge = challenge,
         options = options,
-        isChecked = exercise.feedback != null,
+        isChecked = isChecked,
     )
 
     Scaffold(
@@ -280,7 +274,7 @@ internal fun ExerciseScreen(
                 IntroChallengeCard(
                     glyph = introGlyph,
                     reading = introOption?.romaji,
-                    showReading = showRomaji,
+                    showReading = isJapanese && showRomaji,
                     meaning = introMeaning,
                     exampleSentence = challenge.exampleSentence,
                     ruleText = ruleText,
@@ -388,7 +382,7 @@ internal fun ExerciseScreen(
                             }
                             LookupText(
                                 text = passage.body,
-                                dictionary = dictionary,
+                                dictionary = promptDictionary,
                                 onLookup = onLookup,
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = Color(0xFF2C2C2C),
@@ -398,7 +392,7 @@ internal fun ExerciseScreen(
                         }
                         LookupText(
                             text = challenge.question,
-                            dictionary = dictionary,
+                            dictionary = promptDictionary,
                             onLookup = onLookup,
                             style = MaterialTheme.typography.bodyMedium,
                             color = Color(0xFF2C2C2C),
@@ -430,7 +424,7 @@ internal fun ExerciseScreen(
                         } else {
                             challenge.question
                         },
-                        dictionary = dictionary,
+                        dictionary = promptDictionary,
                         onLookup = onLookup,
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold,
@@ -458,7 +452,7 @@ internal fun ExerciseScreen(
                     Column(modifier = Modifier.weight(1f)) {
                         LookupText(
                             text = challenge.question,
-                            dictionary = dictionary,
+                            dictionary = promptDictionary,
                             onLookup = onLookup,
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold,
@@ -497,7 +491,7 @@ internal fun ExerciseScreen(
                     }
                     LookupText(
                         text = challenge.question,
-                        dictionary = dictionary,
+                        dictionary = promptDictionary,
                         onLookup = onLookup,
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold,
@@ -519,23 +513,38 @@ internal fun ExerciseScreen(
                 )
             }
 
-            // WI-11: the lookup is invisible until it is named once. A tap on
-            // the prompt, a hold on an answer - the gesture differs because a
-            // tap on an answer is the lesson, and that is not this feature's
-            // to take away.
-            Text(
-                text = "Tap a word above to look it up · hold an answer for its definition",
-                style = MaterialTheme.typography.labelSmall,
-                color = Color(0xFFAAAAAA),
-            )
+            if (allowPromptLookup || allowOptionLookup) {
+                Text(
+                    text = if (allowOptionLookup) {
+                        "Tap a word above to look it up · hold an answer for its definition"
+                    } else {
+                        "Tap a word above to look it up"
+                    },
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
 
-            // WI-01a: the rule this challenge teaches, above the answers and
-            // dismissible. Instruction, never a choice.
+            if (showRuleToggle) {
+                Surface(
+                    modifier = Modifier.clickable { ruleExpanded = true },
+                    shape = RoundedCornerShape(10.dp),
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                ) {
+                    Text(
+                        text = "💡 Show grammar rule",
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    )
+                }
+            }
             if (showRuleCard) {
                 RuleCard(
                     ruleText = ruleText,
                     grammaticalFocus = challenge.grammaticalFocus,
-                    onDismiss = { ruleDismissed = true },
+                    onDismiss = { ruleExpanded = false },
                 )
             }
 
@@ -547,6 +556,7 @@ internal fun ExerciseScreen(
                     matchedIds = exercise.matchedPairIds,
                     hint = exercise.pairMissHint,
                     showRomaji = showOptionRomaji,
+                    allowLookup = allowOptionLookup,
                     dictionary = dictionary,
                     onLookup = onLookup,
                     onSelect = onSelectPairTile,
@@ -556,7 +566,8 @@ internal fun ExerciseScreen(
                     options = options,
                     selectedOptionIds = exercise.selectedWordTileIds,
                     showRomaji = showOptionRomaji,
-                    isChecked = exercise.feedback != null,
+                    isChecked = isChecked,
+                    allowLookup = allowOptionLookup,
                     dictionary = dictionary,
                     onLookup = onLookup,
                     onSelectTile = onSelectWordTile,
@@ -584,7 +595,12 @@ internal fun ExerciseScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     options.forEach { option ->
                         val isSelected = exercise.selectedOptionId == option.id
-                        val isChecked = exercise.feedback != null
+                        val showAudio = com.openlingo.app.ui.ExerciseQuizRules.shouldShowOptionAudioButton(
+                            challenge = challenge,
+                            options = options,
+                            option = option,
+                            isChecked = isChecked,
+                        )
 
                         OptionCard(
                             text = option.text,
@@ -593,11 +609,14 @@ internal fun ExerciseScreen(
                             isSelected = isSelected,
                             isChecked = isChecked,
                             isCorrectAnswer = exercise.feedback is FeedbackState.Incorrect && option.correct,
-                            hasAudio = option.audioSrc != null,
+                            hasAudio = showAudio,
+                            allowLookup = allowOptionLookup,
                             dictionary = dictionary,
                             onLookup = onLookup,
                             onClick = { onSelectOption(option.id) },
-                            onAudioClick = { option.audioSrc?.let(playAtChosenSpeed) },
+                            onAudioClick = {
+                                option.audioSrc?.let { src -> onPlayVoice(src, audioSpeed, option.text) }
+                            },
                         )
                     }
                 }
@@ -680,7 +699,7 @@ private fun IntroChallengeCard(
                             lineHeight = if (isKana) 60.sp else 40.sp,
                             fontWeight = FontWeight.Bold,
                         ),
-                        baseColor = Color(0xFF2C2C2C),
+                        baseColor = MaterialTheme.colorScheme.onSurface,
                     )
                 } else {
                     Text(
@@ -688,7 +707,7 @@ private fun IntroChallengeCard(
                         fontSize = if (isKana) 48.sp else 32.sp,
                         lineHeight = if (isKana) 60.sp else 40.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF2C2C2C),
+                        color = MaterialTheme.colorScheme.onSurface,
                         textAlign = TextAlign.Center,
                     )
                     if (readingVisible) {
@@ -696,7 +715,7 @@ private fun IntroChallengeCard(
                             text = reading.orEmpty(),
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Medium,
-                            color = Color(0xFF666666),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center,
                         )
                     }
@@ -789,6 +808,7 @@ private fun WordBankContent(
     options: List<ChallengeOptionEntity>,
     selectedOptionIds: List<Int>,
     showRomaji: Boolean,
+    allowLookup: Boolean = false,
     dictionary: com.openlingo.app.dictionary.Dictionary,
     onLookup: (com.openlingo.app.dictionary.DictionaryEntry) -> Unit,
     isChecked: Boolean,
@@ -825,6 +845,7 @@ private fun WordBankContent(
                                 text = option.text,
                                 romaji = option.romaji,
                                 showRomaji = showRomaji,
+                                allowLookup = allowLookup,
                                 dictionary = dictionary,
                                 onLookup = onLookup,
                                 onClick = { if (!isChecked) onRemoveTile(optionId) },
@@ -850,6 +871,7 @@ private fun WordBankContent(
                     romaji = option.romaji,
                     showRomaji = showRomaji,
                     isPlaced = isPlaced,
+                    allowLookup = allowLookup,
                     dictionary = dictionary,
                     onLookup = onLookup,
                     onClick = { if (!isChecked) onSelectTile(option.id) },
@@ -866,6 +888,7 @@ private fun WordTileChip(
     romaji: String? = null,
     showRomaji: Boolean = true,
     isPlaced: Boolean = false,
+    allowLookup: Boolean = false,
     dictionary: com.openlingo.app.dictionary.Dictionary,
     onLookup: (com.openlingo.app.dictionary.DictionaryEntry) -> Unit,
     onClick: () -> Unit,
@@ -873,14 +896,20 @@ private fun WordTileChip(
     Surface(
         modifier = Modifier.combinedClickable(
             onClick = { if (!isPlaced) onClick() },
-            onLongClick = { dictionary.lookup(text)?.let(onLookup) },
-        ).semantics { contentDescription = "Word tile $text; long press for a definition" },
+            onLongClick = if (allowLookup) ({ dictionary.lookup(text)?.let(onLookup) }) else null,
+        ).semantics {
+            contentDescription = if (allowLookup) {
+                "Word tile $text; long press for a definition"
+            } else {
+                "Word tile $text"
+            }
+        },
         shape = RoundedCornerShape(12.dp),
-        color = if (isPlaced) Color(0xFFE5E5E5) else Color.White,
+        color = if (isPlaced) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surface,
         shadowElevation = if (isPlaced) 0.dp else 2.dp,
         border = androidx.compose.foundation.BorderStroke(
             width = 1.5.dp,
-            color = if (isPlaced) Color(0xFFE5E5E5) else Color(0xFFE0E0E0),
+            color = if (isPlaced) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.outlineVariant,
         ),
     ) {
         Column(
@@ -911,6 +940,7 @@ private fun AssembledWordTileChip(
     text: String,
     romaji: String? = null,
     showRomaji: Boolean = true,
+    allowLookup: Boolean = false,
     dictionary: com.openlingo.app.dictionary.Dictionary,
     onLookup: (com.openlingo.app.dictionary.DictionaryEntry) -> Unit,
     onClick: () -> Unit,
@@ -918,7 +948,7 @@ private fun AssembledWordTileChip(
     Surface(
         modifier = Modifier.combinedClickable(
             onClick = onClick,
-            onLongClick = { dictionary.lookup(text)?.let(onLookup) },
+            onLongClick = if (allowLookup) ({ dictionary.lookup(text)?.let(onLookup) }) else null,
         ).semantics { contentDescription = "Placed tile $text; tap to remove" },
         shape = RoundedCornerShape(12.dp),
         color = Color(0xFFE5F5FF),
@@ -959,6 +989,7 @@ private fun MatchPairsContent(
     matchedIds: Set<Int>,
     hint: String?,
     showRomaji: Boolean,
+    allowLookup: Boolean = false,
     dictionary: com.openlingo.app.dictionary.Dictionary,
     onLookup: (com.openlingo.app.dictionary.DictionaryEntry) -> Unit,
     onSelect: (Int) -> Unit,
@@ -993,9 +1024,15 @@ private fun MatchPairsContent(
                         .alpha(if (isMatched) 0.3f else 1f)
                         .combinedClickable(
                             onClick = { if (!isMatched) onSelect(opt.id) },
-                            onLongClick = { dictionary.lookup(opt.text)?.let(onLookup) },
+                            onLongClick = if (allowLookup) ({ dictionary.lookup(opt.text)?.let(onLookup) }) else null,
                         )
-                        .semantics { contentDescription = "Match tile ${opt.text}; long press for a definition" },
+                        .semantics {
+                            contentDescription = if (allowLookup) {
+                                "Match tile ${opt.text}; long press for a definition"
+                            } else {
+                                "Match tile ${opt.text}"
+                            }
+                        },
                     shape = RoundedCornerShape(14.dp),
                     colors = CardDefaults.cardColors(
                         containerColor = when {
@@ -1126,26 +1163,18 @@ private fun OptionCard(
     isChecked: Boolean,
     isCorrectAnswer: Boolean = false,
     hasAudio: Boolean,
+    allowLookup: Boolean = false,
     dictionary: com.openlingo.app.dictionary.Dictionary,
     onLookup: (com.openlingo.app.dictionary.DictionaryEntry) -> Unit,
     onClick: () -> Unit,
     onAudioClick: () -> Unit,
 ) {
-    // WI-11: the long press stays live after the answer is graded, when the
-    // learner is most likely to want the definition. `enabled` is deliberately
-    // NOT used to gate it — `combinedClickable(enabled = false)` kills
-    // onLongClick along with onClick, which took the lookup away from a graded
-    // question. Selection is gated inside onClick instead, so a tap after
-    // grading still does nothing, and the submitted answer cannot change: the
-    // card's highlight is driven by `isSelected`, which only a tap CHECK
-    // accepts ever moves, so a long press leaves the graded state looking
-    // exactly as it did.
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .combinedClickable(
                 onClick = { if (!isChecked) onClick() },
-                onLongClick = { dictionary.lookup(text)?.let(onLookup) },
+                onLongClick = if (allowLookup) ({ dictionary.lookup(text)?.let(onLookup) }) else null,
             )
             .semantics {
                 val answerState = when {
@@ -1153,7 +1182,8 @@ private fun OptionCard(
                     isSelected && isChecked -> "; your incorrect answer"
                     else -> ""
                 }
-                contentDescription = "Answer option $text$answerState; long press for a definition"
+                val lookupHint = if (allowLookup) "; long press for a definition" else ""
+                contentDescription = "Answer option $text$answerState$lookupHint"
             },
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(

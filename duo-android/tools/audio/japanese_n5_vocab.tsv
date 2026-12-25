@@ -22,7 +22,7 @@ ja	jf_alpha	おとうと	ja_vocab_19.ogg
 ja	jf_alpha	いもうと	ja_vocab_20.ogg
 ja	jf_alpha	お父さん	ja_vocab_21.ogg
 ja	jf_alpha	お母さん	ja_vocab_22.ogg
-ja	jf_alpha	おあにさん	ja_vocab_23.ogg
+ja	jf_alpha	おにいさん	ja_vocab_23.ogg
 ja	jf_alpha	おねえさん	ja_vocab_24.ogg
 ja	jf_alpha	おとうとさん	ja_vocab_25.ogg
 ja	jf_alpha	いもうとさん	ja_vocab_26.ogg
@@ -206,7 +206,7 @@ ja	jf_alpha	何曜日	ja_vocab_203.ogg
 ja	jf_alpha	前	ja_vocab_204.ogg
 ja	jf_alpha	後	ja_vocab_205.ogg
 ja	jf_alpha	先	ja_vocab_206.ogg
-ja	jf_alpha	じ	ja_vocab_207.ogg
+ja	jf_alpha	つぎ	ja_vocab_207.ogg
 ja	jf_alpha	さいきん	ja_vocab_208.ogg
 ja	jf_alpha	すぐ	ja_vocab_209.ogg
 ja	jf_alpha	もう	ja_vocab_210.ogg
@@ -337,7 +337,7 @@ ja	jf_alpha	せんめんしょ	ja_vocab_336.ogg
 ja	jf_alpha	げんかん	ja_vocab_337.ogg
 ja	jf_alpha	まど	ja_vocab_338.ogg
 ja	jf_alpha	ドア	ja_vocab_339.ogg
-ja	jf_alpha	ど	ja_vocab_340.ogg
+ja	jf_alpha	と	ja_vocab_340.ogg
 ja	jf_alpha	かべ	ja_vocab_341.ogg
 ja	jf_alpha	ゆか	ja_vocab_342.ogg
 ja	jf_alpha	てんじょう	ja_vocab_343.ogg
@@ -398,7 +398,7 @@ ja	jf_alpha	北	ja_vocab_399.ogg
 ja	jf_alpha	山	ja_vocab_400.ogg
 ja	jf_alpha	川	ja_vocab_401.ogg
 ja	jf_alpha	海	ja_vocab_402.ogg
-ja	jf_alpha	こ	ja_vocab_403.ogg
+ja	jf_alpha	みずうみ	ja_vocab_403.ogg
 ja	jf_alpha	いけ	ja_vocab_404.ogg
 ja	jf_alpha	もり	ja_vocab_405.ogg
 ja	jf_alpha	はやし	ja_vocab_406.ogg
@@ -612,7 +612,7 @@ ja	jf_alpha	はじめる	ja_vocab_616.ogg
 ja	jf_alpha	はじまる	ja_vocab_617.ogg
 ja	jf_alpha	おわる	ja_vocab_618.ogg
 ja	jf_alpha	おえる	ja_vocab_619.ogg
-ja	jf_alpha	つずける	ja_vocab_620.ogg
+ja	jf_alpha	つづける	ja_vocab_620.ogg
 ja	jf_alpha	やめる	ja_vocab_621.ogg
 ja	jf_alpha	きめる	ja_vocab_622.ogg
 ja	jf_alpha	かわる	ja_vocab_624.ogg
@@ -630,7 +630,7 @@ ja	jf_alpha	よやくする	ja_vocab_635.ogg
 ja	jf_alpha	よていする	ja_vocab_636.ogg
 ja	jf_alpha	よういする	ja_vocab_637.ogg
 ja	jf_alpha	じゅんびする	ja_vocab_638.ogg
-ja	jf_alpha	かたずける	ja_vocab_639.ogg
+ja	jf_alpha	かたづける	ja_vocab_639.ogg
 ja	jf_alpha	おもいつく	ja_vocab_640.ogg
 ja	jf_alpha	しらべる	ja_vocab_641.ogg
 ja	jf_alpha	しつもんする	ja_vocab_642.ogg

@@ -94,6 +94,8 @@ fun ProfileTabScreen(
             // kana to master and must not be shown the stat.
             if (isJapanese) {
                 StatCard(emoji = "🈁", value = "$kanaCount", label = "Kana mastered", modifier = Modifier.weight(1f))
+            } else {
+                Spacer(modifier = Modifier.weight(1f))
             }
         }
 
@@ -147,6 +149,9 @@ fun ProfileTabScreen(
                             "LISTEN" -> "Listening Comprehension"
                             "MATCH_PAIRS" -> "Matching Pairs"
                             "STORY" -> "Story Comprehension"
+                            "FILL_BLANK" -> "Fill in the Blank"
+                            "CONJUGATE" -> "Verb Conjugation"
+                            "INTRO" -> "Introduction"
                             else -> stat.type
                         }
                         val acc = stat.accuracyPercent

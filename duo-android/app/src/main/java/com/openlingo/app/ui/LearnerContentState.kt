@@ -87,8 +87,11 @@ internal class LearnerContentState(
         completedLessonIds,
     ) { units, completed ->
         val done = completed ?: return@combine false
-        val allLessonIds = units.flatMap { it.lessons.map { l -> l.id } }
-        allLessonIds.isNotEmpty() && allLessonIds.all { done.contains(it) }
+        val coreLessonIds = units
+            .flatMap { it.lessons }
+            .filterNot { com.openlingo.app.ui.screens.isSupplementalLesson(it.title) }
+            .map { it.id }
+        coreLessonIds.isNotEmpty() && coreLessonIds.all { done.contains(it) }
     }.stateIn(scope, SharingStarted.WhileSubscribed(5000), false)
 
 

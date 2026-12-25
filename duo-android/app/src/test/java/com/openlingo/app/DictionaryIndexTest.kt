@@ -213,7 +213,8 @@ class DictionaryIndexTest {
 
     @Test
     fun `the index holds exactly the distinct headwords its sources offer`() {
-        val taught = options.filter { it.correct }
+        val lessonChallengeIds = challenges.filterNot { it.heldOut }.map { it.id }.toSet()
+        val taught = options.filter { it.correct && it.challengeId in lessonChallengeIds }
             .map { DictionaryIndex.key(it.text) }
             .filter { it.isNotEmpty() }
             .toSet()
@@ -243,7 +244,7 @@ class DictionaryIndexTest {
         // expectation is computed in the build's own order.
         val optionsByChallenge = options.groupBy { it.challengeId }
         val firstReading = LinkedHashMap<String, String>()
-        challenges.forEach { challenge ->
+        challenges.filterNot { it.heldOut }.forEach { challenge ->
             optionsByChallenge[challenge.id].orEmpty().forEach { option ->
                 if (option.correct && option.romaji != null && option.text.isJapanese()) {
                     firstReading.putIfAbsent(DictionaryIndex.key(option.text), option.romaji)
@@ -422,7 +423,7 @@ class DictionaryIndexTest {
      */
     @Test
     fun `every conjugation answer in the corpus really is a verb form`() {
-        val conjugations = challenges.filter { it.type == ChallengeType.CONJUGATE }
+        val conjugations = challenges.filter { it.type == ChallengeType.CONJUGATE && !it.heldOut }
         assertTrue("corpus has no conjugation drills to test", conjugations.size >= 10)
         conjugations.forEach { drill ->
             val answers = options.filter { it.challengeId == drill.id && it.correct }

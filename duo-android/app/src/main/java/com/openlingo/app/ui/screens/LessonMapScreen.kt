@@ -157,7 +157,7 @@ internal fun LessonMapScreen(
     // hold a star, and erasing one band asks for confirmation first.
     var resetPickerOpen by remember { mutableStateOf(false) }
     var resetConfirmLevel by remember { mutableStateOf<String?>(null) }
-    val levels = if (courseId == 1 || courseId == 3) listOf("A1", "A2", "B1", "B2") else listOf("N5", "N4", "N3")
+    val levels = LevelStars.levelsForCourse(courseId)
     val resettableLevels = levels.filter { (checkpointStars[it] ?: 0) > 0 }
     val sortedUnits = remember(unitsWithLessons) {
         unitsWithLessons.sortedBy { it.unit.orderIndex }
@@ -227,7 +227,7 @@ internal fun LessonMapScreen(
 
         // Streak repair card: earn the broken streak back with a replay.
         if (brokenStreak > 0) {
-            val repairLessonId = unitsWithLessons.firstOrNull()?.lessons?.firstOrNull()?.id
+            val repairLessonId = sortedUnits.firstOrNull()?.lessons?.minByOrNull { it.orderIndex }?.id
             item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -258,7 +258,7 @@ internal fun LessonMapScreen(
             }
             }
         }
-        items(unitsWithLessons, key = { it.unit.id }) { unitWithLessons ->
+        items(sortedUnits, key = { it.unit.id }) { unitWithLessons ->
             UnitSection(
                 unitWithLessons = unitWithLessons,
                 ruleTexts = unitRuleTexts[unitWithLessons.unit.id].orEmpty(),
@@ -293,9 +293,9 @@ internal fun LessonMapScreen(
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Row(
+                Column(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     levels.forEachIndexed { index, level ->
                         val unlocked = LevelStars.isBandUnlocked(level, levels, checkpointStars)
@@ -303,7 +303,7 @@ internal fun LessonMapScreen(
                         Button(
                             onClick = { if (unlocked) onStartCheckpoint(level) },
                             enabled = unlocked,
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(12.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E7D32)),
                         ) {
@@ -418,7 +418,9 @@ private fun UnitSection(
     onStartLesson: (Int) -> Unit,
 ) {
     val unit = unitWithLessons.unit
-    val lessons = unitWithLessons.lessons
+    val lessons = remember(unitWithLessons.lessons) {
+        unitWithLessons.lessons.sortedBy { it.orderIndex }
+    }
     Column(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(16.dp),

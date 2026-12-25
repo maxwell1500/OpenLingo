@@ -518,7 +518,7 @@ object JapaneseN3ExtensionVocabData {
     val japaneseN3ExtensionUnits: List<UnitPayload> by lazy {
         val all = WORDS
         listOf(
-            unit(id = 52, courseId = 2, title = "Unit 23: Japanese N3 Vocabulary III", description = "Community, science and everyday life at N3 level", orderIndex = 20) {
+            unit(id = 52, courseId = 2, title = "Unit 21: Japanese N3 Vocabulary III", description = "Community, science and everyday life at N3 level", orderIndex = 20) {
             lesson(id = 13600, title = "Vocabulary: 作法 - 自殺", orderIndex = 0)
             lesson(id = 13601, title = "Vocabulary: 事情 - 資本", orderIndex = 1)
             lesson(id = 13602, title = "Vocabulary: 霜 - 乗客", orderIndex = 2)
@@ -2553,7 +2553,7 @@ object JapaneseN3ExtensionVocabData {
             }
             challenge(id = 570000500, lessonId = 13631, type = ChallengeType.STORY, question = "What do volunteers do?", orderIndex = 0, passageId = 33000001) {
                 option(id = 1701001000, text = "Help elderly people, clean parks, and teach children", correct = true)
-                option(id = 1701001001, text = "Sell food at markets", correct = false)
+                option(id = 1701001001, text = "Sell handmade clothes and food at local weekend markets", correct = false)
                 option(id = 1701001002, text = "Build new roads", correct = false)
             }
             challenge(id = 570000501, lessonId = 13631, type = ChallengeType.STORY, question = "What do experts say is important?", orderIndex = 1, passageId = 33000001) {
@@ -2563,7 +2563,7 @@ object JapaneseN3ExtensionVocabData {
             }
             challenge(id = 570000502, lessonId = 13631, type = ChallengeType.STORY, question = "What benefit does volunteering give?", orderIndex = 2, passageId = 33000001) {
                 option(id = 1701001006, text = "Chances to meet local people and feel useful", correct = true)
-                option(id = 1701001007, text = "A high salary", correct = false)
+                option(id = 1701001007, text = "A guaranteed high monthly salary from city hall", correct = false)
                 option(id = 1701001008, text = "Free bus tickets", correct = false)
             }
             challenge(id = 570000503, lessonId = 13631, type = ChallengeType.STORY, question = "What do scientists do to check results?", orderIndex = 3, passageId = 33000002) {
@@ -2578,13 +2578,13 @@ object JapaneseN3ExtensionVocabData {
             }
             challenge(id = 570000505, lessonId = 13631, type = ChallengeType.STORY, question = "What does learning to discuss at school help people do?", orderIndex = 5, passageId = 33000002) {
                 option(id = 1701001015, text = "Explain opinions calmly and respect others", correct = true)
-                option(id = 1701001016, text = "Win every argument", correct = false)
+                option(id = 1701001016, text = "Win every debate without changing your own view", correct = false)
                 option(id = 1701001017, text = "Avoid asking questions", correct = false)
             }
             passage(id = 33000001, title = "ボランティア活動", body = "最近、地域のボランティア活動に参加する人が増えています。活動の内容はさまざまで、お年寄りの話し相手になったり、公園の掃除をしたり、子どもに勉強を教えたりします。ボランティアはお金をもらう仕事ではありませんが、地域の人と知り合う機会になり、生活にやりがいを感じることができます。ただ、専門家は、ボランティアだけに頼るのではなく、行政のサービスと協力して活動を続けることが大切だと言っています。一人が月に一度でも参加すれば、地域はもっと住みやすくなるでしょう。", orderIndex = 0, lessonId = 13631, audioSrc = "asset:///audio/ja/ja_n3b_passage_33000001.ogg")
             passage(id = 33000002, title = "科学と情報", body = "インターネットで情報を調べることは便利ですが、すべてが正しいとは限りません。科学者は、観察や実験をして、結果が本当に正しいかどうかを確かめます。また、間違いが見つかったときは、それを認めてやり直すことも大切にしています。私たちも、驚くようなニュースを読んだときは、誰が書いたのか、ほかに証拠があるかを考える必要があります。学校で議論の方法を学ぶと、自分の意見を冷静に説明し、相手の考えも尊重できるようになります。情報をうのみにしない習慣が、よりよい社会を作る第一歩になるでしょう。", orderIndex = 1, lessonId = 13631, audioSrc = "asset:///audio/ja/ja_n3b_passage_33000002.ogg")
             },
-            unit(id = 53, courseId = 2, title = "Unit 24: Japanese N3 Vocabulary IV", description = "Negotiation, memory and study habits at N3 level", orderIndex = 21) {
+            unit(id = 53, courseId = 2, title = "Unit 22: Japanese N3 Vocabulary IV", description = "Negotiation, memory and study habits at N3 level", orderIndex = 21) {
             lesson(id = 13632, title = "Vocabulary: 中止 - 散る", orderIndex = 0)
             lesson(id = 13633, title = "Vocabulary: 通過 - 定期", orderIndex = 1)
             lesson(id = 13634, title = "Vocabulary: 停電 - 問い", orderIndex = 2)
@@ -4619,7 +4619,7 @@ object JapaneseN3ExtensionVocabData {
             }
             challenge(id = 570001006, lessonId = 13663, type = ChallengeType.STORY, question = "What is the first step of good negotiation?", orderIndex = 0, passageId = 33000003) {
                 option(id = 1701002018, text = "Listening to what the other person needs", correct = true)
-                option(id = 1701002019, text = "Shouting the loudest", correct = false)
+                option(id = 1701002019, text = "Repeating your demands loudly until others agree", correct = false)
                 option(id = 1701002020, text = "Hiding your goals", correct = false)
             }
             challenge(id = 570001007, lessonId = 13663, type = ChallengeType.STORY, question = "What helps when talks reach a dead end?", orderIndex = 1, passageId = 33000003) {
@@ -4629,17 +4629,17 @@ object JapaneseN3ExtensionVocabData {
             }
             challenge(id = 570001008, lessonId = 13663, type = ChallengeType.STORY, question = "How is a successful negotiation judged?", orderIndex = 2, passageId = 33000003) {
                 option(id = 1701002024, text = "Whether both sides accept it and can cooperate again", correct = true)
-                option(id = 1701002025, text = "Only by who earns more money", correct = false)
-                option(id = 1701002026, text = "By who speaks the longest", correct = false)
+                option(id = 1701002025, text = "Solely by which side wins the larger financial share", correct = false)
+                option(id = 1701002026, text = "By whoever manages to talk the longest in the meeting", correct = false)
             }
             challenge(id = 570001009, lessonId = 13663, type = ChallengeType.STORY, question = "What makes knowledge stay longer?", orderIndex = 3, passageId = 33000004) {
                 option(id = 1701002027, text = "Reviewing little by little and recalling without the book", correct = true)
-                option(id = 1701002028, text = "Studying all night without sleep", correct = false)
-                option(id = 1701002029, text = "Reading the same page silently", correct = false)
+                option(id = 1701002028, text = "Cramming continuously all night without getting any sleep", correct = false)
+                option(id = 1701002029, text = "Rereading the exact same textbook page without stopping", correct = false)
             }
             challenge(id = 570001010, lessonId = 13663, type = ChallengeType.STORY, question = "What does correcting a mistaken answer mean?", orderIndex = 4, passageId = 33000004) {
                 option(id = 1701002030, text = "A valuable chance to understand more deeply", correct = true)
-                option(id = 1701002031, text = "A sign that you should give up", correct = false)
+                option(id = 1701002031, text = "A clear signal that you should switch to a simpler topic", correct = false)
                 option(id = 1701002032, text = "A waste of time", correct = false)
             }
             challenge(id = 570001011, lessonId = 13663, type = ChallengeType.STORY, question = "What is a good way to plan study?", orderIndex = 5, passageId = 33000004) {

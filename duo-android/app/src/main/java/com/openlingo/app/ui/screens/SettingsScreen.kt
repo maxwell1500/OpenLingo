@@ -135,7 +135,7 @@ internal fun SettingsScreen(
         SettingRow(
             emoji = "🈁",
             title = "Show romaji",
-            subtitle = "Pronunciation hints under Japanese",
+            subtitle = "Pronunciation hints under Japanese (Japanese course only)",
             checked = userProgress?.showRomaji ?: true,
             onCheckedChange = { onToggleRomaji() },
         )
@@ -313,10 +313,21 @@ internal fun SettingsScreen(
             OutlinedButton(
                 onClick = {
                     onExportBackup { json ->
+                        // Share via FileProvider cache file instead of EXTRA_TEXT to avoid
+                        // Android's ~1 MB Binder TransactionTooLargeException on large backups.
+                        val backupDir = java.io.File(context.cacheDir, "backups").apply { mkdirs() }
+                        val backupFile = java.io.File(backupDir, "openlingo_backup.json")
+                        backupFile.writeText(json, Charsets.UTF_8)
+                        val uri = androidx.core.content.FileProvider.getUriForFile(
+                            context,
+                            "${context.packageName}.fileprovider",
+                            backupFile,
+                        )
                         val shareIntent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
-                            type = "text/plain"
+                            type = "application/json"
                             putExtra(android.content.Intent.EXTRA_SUBJECT, "OpenLingo Backup")
-                            putExtra(android.content.Intent.EXTRA_TEXT, json)
+                            putExtra(android.content.Intent.EXTRA_STREAM, uri)
+                            addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
                         }
                         context.startActivity(android.content.Intent.createChooser(shareIntent, "Share OpenLingo Backup"))
                     }

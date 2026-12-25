@@ -1,5 +1,6 @@
 package com.openlingo.app.ui.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -150,6 +151,8 @@ private fun DialogueDetail(
 ) {
     val answers = remember(dialogue.id) { mutableStateMapOf<Int, Int>() }
     val questions = remember(dialogue.id) { dialogue.questions.map { it.shuffledOptions() } }
+    var showTranslations by remember(dialogue.id) { mutableStateOf(false) }
+    BackHandler { onBack() }
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
@@ -168,7 +171,14 @@ private fun DialogueDetail(
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 15.sp,
                 )
-                Text(dialogue.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text(dialogue.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                Text(
+                    text = if (showTranslations) "Hide EN" else "Show EN",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.clickable { showTranslations = !showTranslations }.padding(6.dp),
+                )
             }
         }
         itemsIndexed(dialogue.lines) { _, line ->
@@ -195,11 +205,13 @@ private fun DialogueDetail(
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
-                        Text(
-                            text = line.translation,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                        if (showTranslations) {
+                            Text(
+                                text = line.translation,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
                     Button(
                         onClick = { onPlayVoice(line.audioSrc, line.text) },

@@ -222,12 +222,20 @@ class MainActivity : ComponentActivity() {
                                     }
                                     is MainTab.Practice -> {
                                         com.openlingo.app.ui.screens.PracticeTabScreen(
-                                            onPlayVoice = viewModel::playVoice,
+                                            onPlayVoice = { src, fallback ->
+                                                viewModel.playVoice(src, fallbackText = fallback)
+                                            },
                                             onStartPractice = {
                                                 if (mistakes.isNotEmpty()) {
                                                     viewModel.startMistakePractice()
                                                 } else {
-                                                    viewModel.startLesson(if (isJapanese) 200 else 100)
+                                                    val cid = userProgress?.activeCourseId ?: 1
+                                                    val firstLesson = when (cid) {
+                                                        2 -> 200
+                                                        3 -> 1_000_100
+                                                        else -> 100
+                                                    }
+                                                    viewModel.startLesson(firstLesson)
                                                 }
                                             },
                                             mistakes = mistakes,
@@ -280,6 +288,8 @@ class MainActivity : ComponentActivity() {
                                 }
                                 if (userProgress?.onboardingSeen == false) {
                                     OnboardingPager(
+                                        activeCourseId = userProgress?.activeCourseId ?: 1,
+                                        onSelectCourse = viewModel::switchCourse,
                                         onDone = viewModel::completeOnboarding,
                                         onTakePlacement = viewModel::startPlacementTest,
                                     )
@@ -340,7 +350,9 @@ class MainActivity : ComponentActivity() {
                                     words = unitVocabulary,
                                     dictionary = dictionary,
                                     onLookup = { entry -> lookupEntry = entry },
-                                    onPlayVoice = { src -> viewModel.playVoice(src) },
+                                    onPlayVoice = { src, fallback ->
+                                        viewModel.playVoice(src, fallbackText = fallback)
+                                    },
                                     onBack = viewModel::closeUnitVocabulary,
                                     showRomaji = showRomaji,
                                     onToggleRomaji = viewModel::toggleRomaji,
@@ -472,7 +484,7 @@ class MainActivity : ComponentActivity() {
                         lookupEntry?.let { entry ->
                             DictionarySheet(
                                 entry = entry,
-                                onPlayVoice = { src -> viewModel.playVoice(src) },
+                                onPlayVoice = { src -> viewModel.playVoice(src, fallbackText = entry.term) },
                                 onDismiss = { lookupEntry = null },
                             )
                         }

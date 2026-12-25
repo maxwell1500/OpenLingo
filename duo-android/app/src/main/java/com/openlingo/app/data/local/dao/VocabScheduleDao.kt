@@ -47,6 +47,9 @@ interface VocabScheduleDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAll(items: List<VocabScheduleEntity>)
 
+    @Query("DELETE FROM vocab_schedule WHERE id = :id")
+    suspend fun deleteById(id: String)
+
     @Query("DELETE FROM vocab_schedule")
     suspend fun clearAll()
 }

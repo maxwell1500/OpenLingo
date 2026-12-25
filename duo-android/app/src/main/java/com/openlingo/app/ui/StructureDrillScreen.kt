@@ -1,5 +1,6 @@
 package com.openlingo.app.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -95,7 +96,12 @@ fun StructureDrillScreen(
 
         val quiz = paradigms.firstOrNull { it.focus == quizFocus }
         if (quiz != null && !quiz.isEmpty) {
-            ParadigmQuiz(paradigm = quiz, onPlayVoice = onPlayVoice, onExit = { quizFocus = null })
+            ParadigmQuiz(
+                paradigm = quiz,
+                onPlayVoice = onPlayVoice,
+                onExit = { quizFocus = null },
+                hapticsEnabled = hapticsEnabled,
+            )
             Spacer(modifier = Modifier.height(16.dp))
             return@Column
         }
@@ -286,6 +292,7 @@ private fun ParadigmQuiz(
     hapticsEnabled: Boolean = true,
 ) {
     val context = LocalContext.current
+    BackHandler { onExit() }
     val entries = paradigm.entries
     var index by remember { mutableIntStateOf(0) }
     var typed by remember { mutableStateOf("") }
@@ -364,7 +371,7 @@ private fun ParadigmQuiz(
                         text = if (isCorrect) "✓ Correct!" else "✗ Correct answer: ${entry.form}",
                         fontSize = 16.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        color = Color(0xFF1F2937),
                         modifier = Modifier.weight(1f),
                     )
                     // Hearing the right form immediately is the point of a conjugation
@@ -390,7 +397,7 @@ private fun ParadigmQuiz(
                         text = typedWhy ?: ErrorHint.forTypedAnswer(typed, entry.form, entry.focus).orEmpty(),
                         style = MaterialTheme.typography.bodyMedium,
                         lineHeight = 18.sp,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        color = Color(0xFF1F2937),
                     )
                     entry.distractors.filter { it !== typedDistractor }.forEach { distractor ->
                         val why = ErrorHint.forChoice(
@@ -491,7 +498,10 @@ private fun ParadigmEmptyState() {
 private fun DrillChip(text: String, isSelected: Boolean, onClick: () -> Unit) {
     Box(
         modifier = Modifier
-            .background(if (isSelected) Color(0xFF2E9E6B) else Color(0xFFF0F0F0), RoundedCornerShape(10.dp))
+            .background(
+                if (isSelected) Color(0xFF2E9E6B) else MaterialTheme.colorScheme.surfaceVariant,
+                RoundedCornerShape(10.dp),
+            )
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 6.dp),
     ) {
@@ -499,7 +509,7 @@ private fun DrillChip(text: String, isSelected: Boolean, onClick: () -> Unit) {
             text = text,
             fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
-            color = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurface,
+            color = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }

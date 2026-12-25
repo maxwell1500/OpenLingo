@@ -701,18 +701,18 @@ object JapaneseN4CurriculumData {
                 option(id = 6410009, text = "あしたは一緒に映画を見た。", romaji = "ashita wa isshoni eiga o mita", correct = false, errorTag = "WRONG_TENSE")
             }
         },
-        unit(id = 45, courseId = 2, title = "Unit 16: Keigo & Three られる", description = "A first, small set of 尊敬語 and 謙譲語 with the ascript お〜になる, and the rule that tells the passive, the potential and 得る apart", orderIndex = 15) {
+        unit(id = 45, courseId = 2, title = "Unit 16: Keigo & Three られる", description = "A first, small set of 尊敬語 and 謙譲語 with the honorific お〜になる, and the rule that tells the passive, the potential and 得る apart", orderIndex = 15) {
             lesson(id = 803, title = "Lesson 36: Lifting the Other Person", orderIndex = 0)
             lesson(id = 804, title = "Lesson 37: Lowering Yourself", orderIndex = 1)
             lesson(id = 805, title = "Lesson 38: られる, Three Times Over", orderIndex = 2)
             challenge(id = 64015, lessonId = 803, type = ChallengeType.SELECT, question = "The president is having lunch. Which one uses 尊敬語?", audioSrc = "asset:///audio/ja/ja_keigo_shachou_ga_hirougohan_o_meshimasu.ogg", orderIndex = 0, grammaticalFocus = "ja.keigo_honorific", ruleText = "尊敬語 lifts the other person's action, and 食べる → 召し上がる is one of the everyday substitutions, so 社長がお昼を召し上がります is a sentence about the president.\nお昼をいただきます is 謙譲語: it lowers the speaker's own action, so used here it makes the speaker the one eating and the president's lunch an eavesdropped one. 社長がお昼を食べます is 丁寧語, which is neutral — it neither lifts the president nor lowers the speaker, and neutral is the level this course already speaks at. 社長がお昼を食べなさいます is なさる, which is the honorific of する and never of 食べる.") {
-                option(id = 6400065, text = "社長がお昼を召し上がります。", romaji = "shachou ga ohiru o meshimasu", correct = true, audioSrc = "asset:///audio/ja/ja_keigo_shachou_ga_hirougohan_o_meshimasu.ogg")
+                option(id = 6400065, text = "社長がお昼を召し上がります。", romaji = "shachou ga ohiru o meshiagarimasu", correct = true, audioSrc = "asset:///audio/ja/ja_keigo_shachou_ga_hirougohan_o_meshimasu.ogg")
                 option(id = 6400066, text = "お昼をいただきます。", romaji = "ohiru o itadakimasu", correct = false, errorTag = "WRONG_REGISTER")
                 option(id = 6400067, text = "社長がお昼を食べます。", romaji = "shachou ga ohiru o tabemasu", correct = false, errorTag = "WRONG_REGISTER")
                 option(id = 6400068, text = "社長がお昼を食べなさいます。", romaji = "shachou ga ohiru o tabenasaimasu", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 64016, lessonId = 803, type = ChallengeType.SELECT, question = "The manager is reading the contract. How do you say it with 尊敬語?", audioSrc = "asset:///audio/ja/ja_keigo_bucho_ga_keiyakusho_o_okomi_ni_narimasu.ogg", orderIndex = 1, grammaticalFocus = "ja.keigo_honorific", ruleText = "お〜になる is the ascript honorific: お + the verb's ます-stem + になる, so 読みます → お読みになります.\n部長が契約書を読みます is 丁寧語, which leaves the manager at the neutral level where this sentence needs him lifted. 部長が契約書をお読みます glues the お onto a ます form, and the honorific is お + ます-stem + になる, so お読みます is not a shape Japanese has. 部長が契約書をお書きになります is the honorific of 書く and not of 読む, so it puts a different verb in the slot.") {
-                option(id = 6400069, text = "部長が契約書を お読みになります。", romaji = "bucho ga keiyakusho o oyomi ni narimasu", correct = true, audioSrc = "asset:///audio/ja/ja_keigo_bucho_ga_keiyakusho_o_okomi_ni_narimasu.ogg")
+            challenge(id = 64016, lessonId = 803, type = ChallengeType.SELECT, question = "The manager is reading the contract. How do you say it with 尊敬語?", audioSrc = "asset:///audio/ja/ja_keigo_bucho_ga_keiyakusho_o_okomi_ni_narimasu.ogg", orderIndex = 1, grammaticalFocus = "ja.keigo_honorific", ruleText = "お〜になる is the honorific pattern: お + the verb's ます-stem + になる, so 読みます → お読みになります.\n部長が契約書を読みます is 丁寧語, which leaves the manager at the neutral level where this sentence needs him lifted. 部長が契約書をお読みます glues the お onto a ます form, and the honorific is お + ます-stem + になる, so お読みます is not a shape Japanese has. 部長が契約書をお書きになります is the honorific of 書く and not of 読む, so it puts a different verb in the slot.") {
+                option(id = 6400069, text = "部長が契約書をお読みになります。", romaji = "buchou ga keiyakusho o oyomi ni narimasu", correct = true, audioSrc = "asset:///audio/ja/ja_keigo_bucho_ga_keiyakusho_o_okomi_ni_narimasu.ogg")
                 option(id = 6400070, text = "部長が契約書を読みます。", romaji = "bucho ga keiyakusho o yomimasu", correct = false, errorTag = "WRONG_REGISTER")
                 option(id = 6400071, text = "部長が契約書をお読みます。", romaji = "bucho ga keiyakusho o oyomimasu", correct = false, errorTag = "WRONG_FORM")
                 option(id = 6400072, text = "部長が契約書をお書きになります。", romaji = "bucho ga keiyakusho o okaki ni narimasu", correct = false, errorTag = "WRONG_FORM")
@@ -788,7 +788,7 @@ object JapaneseN4CurriculumData {
                 option(id = 6400122, text = "すられる", romaji = "sureraru", correct = false, errorTag = "WRONG_FORM")
                 option(id = 6400123, text = "できた", romaji = "dekita", correct = false, errorTag = "WRONG_TENSE")
             }
-            challenge(id = 64103, lessonId = 805, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/ja/ja_keigo_shachou_wa_mou_okaeri_ni_narimashita.ogg", orderIndex = 6, grammaticalFocus = "ja.keigo_honorific", ruleText = "社長はもうお帰りになりました is お + 帰ります + になる + ました, the ascript honorific in the polite past.\n社長はもう帰りました is the 丁寧 past, which leaves the president at the neutral level this sentence is supposed to lift him above. 社長はもうお帰りください hangs ください off the noun お帰り, and ください attaches to the て-form rather than to a noun.") {
+            challenge(id = 64103, lessonId = 805, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/ja/ja_keigo_shachou_wa_mou_okaeri_ni_narimashita.ogg", orderIndex = 6, grammaticalFocus = "ja.keigo_honorific", ruleText = "社長はもうお帰りになりました is お + 帰ります + になる + ました, the honorific form in the polite past.\n社長はもう帰りました is the 丁寧 past, which leaves the president at the neutral level this sentence is supposed to lift him above. 社長はもうお帰りください hangs ください off the noun お帰り, and ください attaches to the て-form rather than to a noun.") {
                 option(id = 6410010, text = "社長はもうお帰りになりました。", romaji = "shachou wa mou okaeri ni narimashita", correct = true)
                 option(id = 6410011, text = "社長はもう帰りました。", romaji = "shachou wa mou kaerimashita", correct = false, errorTag = "WRONG_REGISTER")
                 option(id = 6410012, text = "社長はもうお帰りください。", romaji = "shachou wa mou okaeri kudasai", correct = false, errorTag = "WRONG_FORM")
@@ -1155,7 +1155,7 @@ object JapaneseN4CurriculumData {
                 option(id = 7500012, text = "the perforation", romaji = null, correct = true, errorTag = null)
             }
             challenge(id = 65201, lessonId = 853, type = ChallengeType.MATCH_PAIRS, question = "Match the station words", orderIndex = 1) {
-                option(id = 7500013, text = "停留所", romaji = "teiryuujyo", correct = true, errorTag = null)
+                option(id = 7500013, text = "停留所", romaji = "teiryuujo", correct = true, errorTag = null)
                 option(id = 7500014, text = "bus stop", romaji = null, correct = true, errorTag = null)
                 option(id = 7500015, text = "乗り換え", romaji = "norikae", correct = true, errorTag = null)
                 option(id = 7500016, text = "a change", romaji = null, correct = true, errorTag = null)
@@ -1203,7 +1203,7 @@ object JapaneseN4CurriculumData {
                 option(id = 7500052, text = "片道券", romaji = "katamichiken", correct = false, errorTag = null)
             }
             challenge(id = 65205, lessonId = 853, type = ChallengeType.SELECT, question = "Which one means 'the bus stop'?", audioSrc = "asset:///audio/ja/teeryuujo.ogg", orderIndex = 5, ruleText = "停留所 is 停留 (a stop, as in 停留所) written with a kanji form you do not need: said teeRYUUjo. The り carries a long vowel, so ryuu, and the 所 is jo.\n待合室 is the indoor waiting room, 切符売り場 the ticket office, and 入口 the way in. Three places inside a station, and the one the bus stops at is 停留所.") {
-                option(id = 7500053, text = "停留所", romaji = "teiryuujyo", correct = true, errorTag = null, audioSrc = "asset:///audio/ja/teeryuujo.ogg")
+                option(id = 7500053, text = "停留所", romaji = "teiryuujo", correct = true, errorTag = null, audioSrc = "asset:///audio/ja/teeryuujo.ogg")
                 option(id = 7500054, text = "待合室", romaji = "machiaishitsu", correct = false, errorTag = null)
                 option(id = 7500055, text = "切符売り場", romaji = "kippuuriba", correct = false, errorTag = null)
                 option(id = 7500056, text = "入口", romaji = "iriguchi", correct = false, errorTag = null)
@@ -1233,7 +1233,7 @@ object JapaneseN4CurriculumData {
             challenge(id = 65302, lessonId = 853, type = ChallengeType.STORY, question = "📖 駅\n\n\n私: 「切符を一枚お願いします。」\n駅員: 「片道ですか、往復ですか。」\n私: 「往復で。定期券は持っています。」\n駅員: 「では、切符売り場へどうぞ。」\n\n❓ Where does the station staff send her?", orderIndex = 10, ruleText = "切符売り場 is where you buy the ticket: 切符 + 売り (selling) + 場 (a place), said kippuURIBA. The 売 carries the り, so the middle syllable is longer than the first.\n待合室 is where you sit and wait, 停留所 is where the bus stops, and 入口 is the way in. The 場 is the same 場 as in 駐車場 and 工場 — the counter for a place, and 売り場 is the part of a shop where a thing is sold.") {
                 option(id = 7500071, text = "切符売り場", romaji = "kippuuriba", correct = true, errorTag = null)
                 option(id = 7500072, text = "待合室", romaji = "machiaishitsu", correct = false, errorTag = "UNRELATED")
-                option(id = 7500073, text = "停留所", romaji = "teiryuujyo", correct = false, errorTag = "UNRELATED")
+                option(id = 7500073, text = "停留所", romaji = "teiryuujo", correct = false, errorTag = "UNRELATED")
                 option(id = 7500074, text = "入口", romaji = "iriguchi", correct = false, errorTag = "UNRELATED")
             }
             challenge(id = 65210, lessonId = 854, type = ChallengeType.MATCH_PAIRS, question = "Match the job titles", orderIndex = 0) {

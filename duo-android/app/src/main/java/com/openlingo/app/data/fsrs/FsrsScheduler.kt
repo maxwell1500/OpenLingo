@@ -29,6 +29,8 @@ object FsrsScheduler {
     const val RATING_GOOD = 3
     const val RATING_EASY = 4
 
+    const val AGAIN_INTERVAL_MS = 10L * 60_000L // 10-minute relearning step
+
     private const val REQUEST_RETENTION = 0.90
     private const val ONE_DAY_MS = 24 * 60 * 60 * 1000L
 
@@ -79,7 +81,11 @@ object FsrsScheduler {
 
         val intervalDays = nextInterval(safeStability)
         val intervalMs = (intervalDays * ONE_DAY_MS).toLong()
-        val dueTime = now + max(60_000L, intervalMs) // At least 1 minute into the future
+        val dueTime = if (clampedRating == RATING_AGAIN) {
+            now + AGAIN_INTERVAL_MS
+        } else {
+            now + max(60_000L, intervalMs)
+        }
 
         return entity.copy(
             difficulty = (newDifficulty * 100.0).toLong() / 100.0,

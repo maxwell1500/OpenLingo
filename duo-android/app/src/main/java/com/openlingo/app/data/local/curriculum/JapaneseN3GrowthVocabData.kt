@@ -406,7 +406,7 @@ object JapaneseN3GrowthVocabData {
     val japaneseN3GrowthUnits: List<UnitPayload> by lazy {
         val all = WORDS
         listOf(
-            unit(id = 56, courseId = 2, title = "Unit 25: Japanese N3 Vocabulary V", description = "Work, society and daily life at N3 level", orderIndex = 22) {
+            unit(id = 56, courseId = 2, title = "Unit 23: Japanese N3 Vocabulary V", description = "Work, society and daily life at N3 level", orderIndex = 22) {
             lesson(id = 16000, title = "Vocabulary: 種類 - 物音", orderIndex = 0)
             lesson(id = 16001, title = "Vocabulary: 友情 - 減少", orderIndex = 1)
             lesson(id = 16002, title = "Vocabulary: 全身 - 中身", orderIndex = 2)
@@ -1986,17 +1986,17 @@ object JapaneseN3GrowthVocabData {
             }
             challenge(id = 660000388, lessonId = 16024, type = ChallengeType.STORY, question = "What do some students value more than memorising new words every day?", orderIndex = 0, passageId = 33000005) {
                 option(id = 2050000776, text = "Reading books and articles they like", correct = true)
-                option(id = 2050000777, text = "Using a dictionary for every word", correct = false)
-                option(id = 2050000778, text = "Avoiding conversation with friends", correct = false)
+                option(id = 2050000777, text = "Checking a dictionary for every single unfamiliar word", correct = false)
+                option(id = 2050000778, text = "Avoiding speaking practice with classmates", correct = false)
             }
             challenge(id = 660000389, lessonId = 16024, type = ChallengeType.STORY, question = "What helps a new word stay in memory?", orderIndex = 1, passageId = 33000005) {
                 option(id = 2050000779, text = "Guessing its meaning from the context", correct = true)
-                option(id = 2050000780, text = "Looking it up immediately", correct = false)
-                option(id = 2050000781, text = "Skipping the sentence around it", correct = false)
+                option(id = 2050000780, text = "Checking the exact dictionary entry immediately", correct = false)
+                option(id = 2050000781, text = "Ignoring the surrounding sentences completely", correct = false)
             }
             challenge(id = 660000390, lessonId = 16024, type = ChallengeType.STORY, question = "What does the teacher say is a shortcut to improvement?", orderIndex = 2, passageId = 33000005) {
                 option(id = 2050000782, text = "Continuing to speak without fearing mistakes", correct = true)
-                option(id = 2050000783, text = "Staying silent until perfect", correct = false)
+                option(id = 2050000783, text = "Waiting in silence until every sentence is perfect", correct = false)
                 option(id = 2050000784, text = "Memorising only grammar rules", correct = false)
             }
             challenge(id = 660000391, lessonId = 16024, type = ChallengeType.STORY, question = "What is an important role of local festivals?", orderIndex = 3, passageId = 33000006) {
@@ -2006,8 +2006,8 @@ object JapaneseN3GrowthVocabData {
             }
             challenge(id = 660000392, lessonId = 16024, type = ChallengeType.STORY, question = "How do some foreign residents take part?", orderIndex = 4, passageId = 33000006) {
                 option(id = 2050000788, text = "They volunteer and sell food from their countries", correct = true)
-                option(id = 2050000789, text = "They stay away from the festival", correct = false)
-                option(id = 2050000790, text = "They repair the streets", correct = false)
+                option(id = 2050000789, text = "They usually avoid attending the festival altogether", correct = false)
+                option(id = 2050000790, text = "They repair roads and repaint every storefront nearby", correct = false)
             }
             challenge(id = 660000393, lessonId = 16024, type = ChallengeType.STORY, question = "Why do more people bring their own bottles?", orderIndex = 5, passageId = 33000006) {
                 option(id = 2050000791, text = "To reduce waste at the festival", correct = true)
@@ -2017,7 +2017,7 @@ object JapaneseN3GrowthVocabData {
             passage(id = 33000005, title = "日本語の勉強", body = "日本語を勉強している留学生の中には、毎日新しい単語を覚えるよりも、好きな本や記事を読むことを大切にしている人が多いそうです。知らない言葉が出てきても、すぐに辞書を引かず、前後の文から意味を想像してみると記憶に残りやすくなります。また、覚えた表現を友達との会話で使うと、間違いを直してもらえるだけでなく、自分の言葉で伝える自信にもつながります。先生は、間違いを恐れずに話し続けることが上達への近道だと話しています。", orderIndex = 0, lessonId = 16024, audioSrc = "asset:///audio/ja/ja_n3c_passage_33000005.ogg")
             passage(id = 33000006, title = "地域の祭り", body = "地域の祭りは、古い伝統を次の世代に伝える大切な機会です。祭りの準備は数か月前から始まり、大人も子どもも一緒に飾りを作ったり、食べ物を用意したりします。最近では、外国から来た住民もボランティアとして参加し、自分の国の料理を屋台で売ることも増えました。祭りの当日は、道が人でいっぱいになりますが、ゴミを減らすためにマイボトルを持ってくる人も増えています。こうした交流を通して、住民同士のつながりが強くなっていくのです。", orderIndex = 1, lessonId = 16024, audioSrc = "asset:///audio/ja/ja_n3c_passage_33000006.ogg")
             },
-            unit(id = 57, courseId = 2, title = "Unit 26: Japanese N3 Vocabulary VI", description = "Reading, rest and study habits at N3 level", orderIndex = 23) {
+            unit(id = 57, courseId = 2, title = "Unit 24: Japanese N3 Vocabulary VI", description = "Reading, rest and study habits at N3 level", orderIndex = 23) {
             lesson(id = 16025, title = "Vocabulary: 騒音 - 揃える", orderIndex = 0)
             lesson(id = 16026, title = "Vocabulary: 損 - 唯", orderIndex = 1)
             lesson(id = 16027, title = "Vocabulary: 畳む - 知恵", orderIndex = 2)
@@ -3602,17 +3602,17 @@ object JapaneseN3GrowthVocabData {
             }
             challenge(id = 660000783, lessonId = 16049, type = ChallengeType.STORY, question = "What did the recent survey find?", orderIndex = 1, passageId = 33000007) {
                 option(id = 2050001573, text = "People who take short breaks make fewer mistakes", correct = true)
-                option(id = 2050001574, text = "Long working hours improve accuracy", correct = false)
+                option(id = 2050001574, text = "Working long hours without stops improves accuracy", correct = false)
                 option(id = 2050001575, text = "Breaks should be avoided", correct = false)
             }
             challenge(id = 660000784, lessonId = 16049, type = ChallengeType.STORY, question = "How do some companies reduce stress?", orderIndex = 2, passageId = 33000007) {
                 option(id = 2050001576, text = "Walking time at lunch or one early-leave day a week", correct = true)
-                option(id = 2050001577, text = "Longer meetings every evening", correct = false)
+                option(id = 2050001577, text = "Mandatory late meetings at the end of every evening", correct = false)
                 option(id = 2050001578, text = "Fewer holidays", correct = false)
             }
             challenge(id = 660000785, lessonId = 16049, type = ChallengeType.STORY, question = "What does the passage suggest doing in a bookshop?", orderIndex = 3, passageId = 33000008) {
                 option(id = 2050001579, text = "Reading the first few pages before choosing", correct = true)
-                option(id = 2050001580, text = "Choosing only by the cover", correct = false)
+                option(id = 2050001580, text = "Picking books solely by the cover design or title", correct = false)
                 option(id = 2050001581, text = "Buying the longest book", correct = false)
             }
             challenge(id = 660000786, lessonId = 16049, type = ChallengeType.STORY, question = "What is an advantage of trying an unfamiliar field?", orderIndex = 4, passageId = 33000008) {
@@ -3622,8 +3622,8 @@ object JapaneseN3GrowthVocabData {
             }
             challenge(id = 660000787, lessonId = 16049, type = ChallengeType.STORY, question = "Why write down impressions after reading?", orderIndex = 5, passageId = 33000008) {
                 option(id = 2050001585, text = "To remember the content and choose the next book better", correct = true)
-                option(id = 2050001586, text = "To avoid reading again", correct = false)
-                option(id = 2050001587, text = "To sell the notes later", correct = false)
+                option(id = 2050001586, text = "To avoid needing to read any other books later on", correct = false)
+                option(id = 2050001587, text = "To sell detailed reading summaries to classmates at school", correct = false)
             }
             passage(id = 33000007, title = "仕事と休み", body = "働きすぎると、集中力が落ちるだけでなく、体調を崩しやすくなります。最近の調査によると、短い休憩を意識的に取る人のほうが、長時間続けて作業する人よりも間違いが少ないという結果が出ました。会社によっては、昼休みに散歩をする時間を設けたり、週に一度早く帰る日を決めたりしています。また、仕事の内容を同僚と相談して優先順位を決めることも、無理な負担を減らす方法の一つです。休むことは怠けることではなく、よい仕事を続けるための準備だと考えられています。", orderIndex = 0, lessonId = 16049, audioSrc = "asset:///audio/ja/ja_n3c_passage_33000007.ogg")
             passage(id = 33000008, title = "本を選ぶ楽しさ", body = "書店に入ると、たくさんの本の中から何を読むか迷ってしまいます。そんなときは、表紙や題名だけで決めず、最初の数ページを読んでみるとよいでしょう。文章の調子が自分に合うかどうかは、短い部分でも意外に分かります。友達にすすめられた本を読むのも楽しいですが、時には普段選ばない分野に挑戦すると、新しい考え方に出会えます。読んだ感想をノートに少し書いておくと、後で内容を思い出しやすくなり、次の本を選ぶときの参考にもなります。", orderIndex = 1, lessonId = 16049, audioSrc = "asset:///audio/ja/ja_n3c_passage_33000008.ogg")

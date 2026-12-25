@@ -806,6 +806,56 @@ class LocalProgressRepositoryTest {
     }
 
     @Test
+    fun `recordKanaMasteryForLesson preserves existing tracing attempts and masteredAt`() = runTest {
+        repository.initializeIfNeeded()
+        repository.markCharacterMastered("あ", "HIRAGANA")
+        repository.markCharacterMastered("あ", "HIRAGANA")
+        val before = db.characterMasteryDao().getMasteryDirect("あ")!!
+
+        repository.recordKanaMasteryForLesson(200)
+
+        val after = db.characterMasteryDao().getMasteryDirect("あ")!!
+        assertEquals(2, after.attempts)
+        assertEquals(before.masteredAt, after.masteredAt)
+    }
+
+    @Test
+    fun `reseed reconciles legacy vocab slug ids and stale audio paths`() = runTest {
+        repository.initializeIfNeeded()
+        db.vocabScheduleDao().insertAll(
+            listOf(
+                VocabScheduleEntity(
+                    id = "es:buenos_dias",
+                    language = "es",
+                    foreign = "Buenos días",
+                    translation = "Good morning",
+                    audioSrc = "asset:///audio/es/deleted_old.ogg",
+                    category = "Spanish Essentials",
+                ),
+            ),
+        )
+
+        repository.initializeIfNeeded()
+
+        assertNull(db.vocabScheduleDao().getVocabById("es:buenos_dias"))
+        val migrated = db.vocabScheduleDao().getVocabById("es:buenos días")
+        assertNotNull("legacy slug id should migrate to literal key", migrated)
+        assertTrue(
+            "stale audioSrc should refresh from current curriculum",
+            migrated!!.audioSrc != "asset:///audio/es/deleted_old.ogg",
+        )
+    }
+
+    @Test
+    fun `placement answers do not mutate mistakes or exercise stats`() = runTest {
+        repository.initializeIfNeeded()
+        repository.submitAnswer(challengeId = 2001, isCorrect = false, isPractice = true, isPlacement = true)
+
+        assertTrue(db.mistakeDao().getAllMistakesDirect().none { it.challengeId == 2001 })
+        assertTrue(db.exerciseTypeStatsDao().getAllStats().first().isEmpty())
+    }
+
+    @Test
     fun `daily quest reads today's XP row independent of a stale profile date`() = runTest {
         repository.initializeIfNeeded()
         val today = LocalDate.now().toString()
@@ -1112,5 +1162,16 @@ class LocalProgressRepositoryTest {
             "skill rows must not create a B1 star band row",
             repository.observeSkillCheckScore("guest_local", 1).first() == null,
         )
+    }
+
+    @Test
+    fun `backup import with empty vocabSchedule restores starter cards`() = runTest {
+        repository.initializeIfNeeded()
+        val exported = repository.exportBackupJson()
+        val emptyVocabBackup = exported.replace(Regex("\"vocabSchedule\"\\s*:\\s*\\[.*?\\]", RegexOption.DOT_MATCHES_ALL), "\"vocabSchedule\":[]")
+        assertTrue(emptyVocabBackup.contains("\"vocabSchedule\":[]"))
+        val result = repository.importBackupJson(emptyVocabBackup)
+        assertTrue(result.isSuccess)
+        assertEquals(14, db.vocabScheduleDao().getTotalCount())
     }
 }

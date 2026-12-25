@@ -45,6 +45,7 @@ class FsrsSchedulerTest {
         assertEquals(1, scheduled.lapses)
         assertEquals(3, scheduled.state) // Relearning state
         assertTrue("Stability should decrease on forget", scheduled.stability < learned.stability)
+        assertEquals("Again must schedule short relearning step", now + FsrsScheduler.AGAIN_INTERVAL_MS, scheduled.due)
     }
 
     @Test
