@@ -18,6 +18,7 @@ other files are preserved so batches can be added incrementally.
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import hashlib
 import re
 import subprocess
@@ -144,6 +145,30 @@ def encode_opus(wav_path: Path, out_path: Path, bitrate: str) -> None:
         raise RuntimeError(f"ffmpeg produced no output for {out_path}")
 
 
+def encode_and_hash(
+    audio: np.ndarray,
+    out_path: Path,
+    bitrate: str,
+    lang: str,
+    voice: str,
+    text: str,
+    file: str,
+) -> tuple[tuple[str, str], dict[str, str], int]:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            wav_path = Path(tmp) / "clip.wav"
+            sf.write(str(wav_path), np.clip(audio, -1.0, 1.0), 24000, subtype="PCM_16")
+            encode_opus(wav_path, out_path, bitrate)
+    except BaseException:
+        out_path.unlink(missing_ok=True)
+        raise
+
+    digest = sha256(out_path)
+    entry = {"lang": lang, "voice": voice, "text": text, "file": file, "sha256": digest}
+    return (lang, file), entry, out_path.stat().st_size
+
+
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -153,9 +178,15 @@ def main() -> int:
     ap.add_argument("--manifest", default=str(Path(__file__).parent / "audio_manifest.tsv"))
     ap.add_argument("--bitrate", default="24k", help="Opus bitrate; 24k is the project default for speech clips")
     ap.add_argument("--device", default="auto", choices=["auto", "cuda", "cpu"])
+    ap.add_argument("--encode-workers", type=int, default=1, help="parallel Opus encoder threads (synthesis remains sequential)")
+    ap.add_argument("--checkpoint-every", type=int, default=250, help="write manifest checkpoint every N generated clips (0 to disable)")
     ap.add_argument("--force", action="store_true", help="overwrite existing clips")
     ap.add_argument("--limit", type=int, default=0, help="smoke-test only: stop after N rows")
     args = ap.parse_args()
+    if args.encode_workers < 1:
+        raise SystemExit("--encode-workers must be >= 1")
+    if args.checkpoint_every < 0:
+        raise SystemExit("--checkpoint-every must be >= 0")
 
     import torch
 
@@ -180,6 +211,35 @@ def main() -> int:
     generated = skipped = 0
     new_rows: dict[tuple[str, str], dict[str, str]] = {}
     total_bytes = 0
+    last_checkpoint = 0
+
+    def record_completed(key: tuple[str, str], entry: dict[str, str], size: int, idx: int) -> None:
+        nonlocal generated, total_bytes, last_checkpoint
+        new_rows[key] = entry
+        generated += 1
+        total_bytes += size
+        if args.checkpoint_every > 0 and (generated - last_checkpoint) >= args.checkpoint_every:
+            for k, v in new_rows.items():
+                manifest[k] = v
+            write_manifest(manifest_path, manifest)
+            last_checkpoint = generated
+            print(f"[checkpoint] wrote manifest ({len(manifest)} rows) after {generated} generated")
+        print(f"[{idx}/{len(rows)}] {entry['lang']}/{entry['file']} {size} bytes  {entry['text']}", flush=True)
+
+    pending: dict = {}
+    executor = ThreadPoolExecutor(max_workers=args.encode_workers) if args.encode_workers > 1 else None
+    max_pending = args.encode_workers * 2
+
+    def drain_pending(block_all: bool = False) -> None:
+        while pending and (block_all or len(pending) >= max_pending):
+            done, _ = wait(
+                pending.keys(),
+                return_when=FIRST_COMPLETED if not block_all else "ALL_COMPLETED",
+            )
+            for fut in done:
+                idx = pending.pop(fut)
+                key, entry, size = fut.result()
+                record_completed(key, entry, size, idx)
 
     try:
       for idx, row in enumerate(rows, start=1):
@@ -209,29 +269,34 @@ def main() -> int:
         pipe = pipelines[pipe_key]
 
         audio = synthesise(pipe, text, voice)
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                wav_path = Path(tmp) / "clip.wav"
-                sf.write(str(wav_path), np.clip(audio, -1.0, 1.0), 24000, subtype="PCM_16")
-                encode_opus(wav_path, out_path, args.bitrate)
-        except BaseException:
-            out_path.unlink(missing_ok=True)
-            raise
-
-        digest = sha256(out_path)
-        entry = {"lang": lang, "voice": voice, "text": text, "file": file, "sha256": digest}
-        new_rows[key] = entry
-        generated += 1
-        size = out_path.stat().st_size
-        total_bytes += size
-        print(f"[{idx}/{len(rows)}] {lang}/{file} {size} bytes  {text}")
+        if executor is not None:
+            fut = executor.submit(encode_and_hash, audio, out_path, args.bitrate, lang, voice, text, file)
+            pending[fut] = idx
+            drain_pending(block_all=False)
+        else:
+            key_out, entry, size = encode_and_hash(audio, out_path, args.bitrate, lang, voice, text, file)
+            record_completed(key_out, entry, size, idx)
+      if executor is not None:
+          drain_pending(block_all=True)
     except BaseException:
+        if executor is not None:
+            for fut in list(pending.keys()):
+                if fut.done() and not fut.cancelled():
+                    try:
+                        idx = pending.pop(fut)
+                        key_out, entry, size = fut.result()
+                        new_rows[key_out] = entry
+                    except BaseException:
+                        pass
+            executor.shutdown(wait=True, cancel_futures=True)
         # Persist completed clips so a transient synthesis/encoder failure never orphans work.
         for key, entry in new_rows.items():
             manifest[key] = entry
         write_manifest(manifest_path, manifest)
         raise
+    else:
+        if executor is not None:
+            executor.shutdown(wait=True)
 
     # Merge rows produced by this plan into the manifest, preserving other batches.
     for key, entry in new_rows.items():

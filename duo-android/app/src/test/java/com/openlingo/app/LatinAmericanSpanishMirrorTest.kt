@@ -134,4 +134,56 @@ class LatinAmericanSpanishMirrorTest {
         }
         assertEquals("mirrored challenges with duplicate options: $duplicates", emptyList<String>(), duplicates)
     }
+
+    @Test
+    fun `mirror example sentences all use bundled mexican audio`() {
+        val withExamples = latin.flatMap { it.challenges }
+            .filter { !it.exampleSentence.isNullOrBlank() }
+        assertEquals("mirrored INTRO challenges with example sentences", 4483, withExamples.size)
+        val missingOrWrong = withExamples.mapNotNull { c ->
+            val src = c.exampleAudioSrc
+            if (src == null || !src.startsWith("asset:///audio/es_mx/example_") || !src.endsWith(".ogg")) {
+                "challenge ${c.id}: $src"
+            } else {
+                null
+            }
+        }
+        assertEquals(
+            "mirrored examples missing es_mx audio: $missingOrWrong",
+            emptyList<String>(),
+            missingOrWrong,
+        )
+    }
+
+    @Test
+    fun `mirror fixes gender and agreement defects in passages and examples`() {
+        val allText = buildList {
+            latin.forEach { payload ->
+                payload.passages.forEach { add(it.title); add(it.body) }
+                payload.challenges.forEach { c ->
+                    add(c.question)
+                    c.exampleSentence?.let { add(it) }
+                    c.ruleText?.let { add(it) }
+                }
+                payload.options.forEach { add(it.text) }
+            }
+        }.joinToString("\n")
+
+        val forbidden = listOf(
+            "el computadora",
+            "un computadora",
+            "el pluma",
+            "la pan tostado",
+            "lentes rojas",
+            "esos pisos",
+            "segundo departamento",
+            "escupir al departamento",
+        )
+        forbidden.forEach { phrase ->
+            assertFalse(
+                "Defective phrase '$phrase' survived in Latin American mirror",
+                allText.contains(phrase, ignoreCase = true),
+            )
+        }
+    }
 }

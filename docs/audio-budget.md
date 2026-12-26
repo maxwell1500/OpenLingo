@@ -1,18 +1,19 @@
 # Bundled audio budget and distribution decision
 
-Status: **v1.15.6 (versionCode 36)**; signed APK `OpenLingo-1.15.6.apk` is 146,865,783 bytes (~140.0 MiB), SHA-256 `2684ed72c6abce8af5b559e657dcc1d58d993c6d753a2e2f77b178a6fbc30e1f`.
+Status: **v1.19.0 (versionCode 44)**; signed APK `OpenLingo-1.19.0.apk` is 188,365,532 bytes (~179.6 MiB), SHA-256 `af8c12b8a77973c60132ab48c78234a8e8637573acd5525681018307dea0ee84`.
 
 ## Current bundle
 
 | Metric | Value |
 |---|---:|
-| Audio clips on disk | 20,418 |
-| Audio asset bytes | 140,334,010 (~133.8 MiB) |
-| Clip directories | `es` 9,608 · `es_mx` 4,582 · `ja` 6,228 |
-| Manifest rows (`tools/audio/audio_manifest.tsv`) | 20,023 |
+| Audio clips on disk | 24,663 |
+| Audio asset bytes | 181,134,259 (~172.74 MiB) |
+| Clip directories | `es` 9,450 (67.25 MiB) · `es_mx` 8,985 (64.73 MiB) · `ja` 6,228 (40.76 MiB) |
+| Manifest rows (`tools/audio/audio_manifest.tsv`) | 24,271 |
+| Mexican Spanish example clips (`es_mx/example_*.ogg`) | 4,341 clips (24 kbps Opus) covering 4,483 Course 3 example attachments |
 | Japanese example clips (`ja_example_*.ogg`) | 2,607 clips (24 kbps Opus) for 3,298 example sentences |
 | Manifest hashes | SHA-256 per clip; checked by `CurriculumAudioTest` |
-| Signed release APK | 146,865,783 bytes (~140.0 MiB), certificate `CN=OpenLingo, O=OpenLingo FOSS` |
+| Signed release APK | 188,365,532 bytes (~179.6 MiB), certificate `CN=OpenLingo, O=OpenLingo FOSS` |
 
 Core speech is pre-rendered Kokoro-82M audio encoded as 24 kbps mono Opus for
 every clip family (vocabulary, passages, examples, dialogues). The app has no
@@ -22,14 +23,18 @@ absent.
 
 ## Decision
 
-Accept the offline bundle at roughly 134 MiB of audio for v1.15.6; APK 140.0 MiB
-is under the 145 MiB Phase 3 gate and the ~150 MB soft cap. The release APK
-remains a single signed APK with bundled assets. Do not add a network download
-path. If the APK grows beyond about 150 MB, reduce encode bitrate or tier
-optional/extra content rather than silently dropping required coverage.
-Unchanged Mexican example items reuse the Castilian example clip; changed
-Mexican examples use device `es-MX` TTS, and unreferenced Mexican example clips
-were pruned (the mirror no longer points at missing files).
+In **v1.19.0**, the project deliberately lifted the previous 145 MiB / ~150 MB
+self-imposed APK target to bundle dedicated **Mexican Spanish (`es_mx`, Kokoro
+`em_alex`)** clips for all **4,341** distinct Spanish example sentences (4,483
+Course 3 example attachments, +41,614,079 bytes of Opus audio, +42,285,367 bytes
+APK delta over v1.18.0). Course 3 now plays native Mexican-accented Kokoro
+audio for vocabulary, passages, dialogues, and example sentences without reusing
+Castilian example clips or falling back to device TTS for changed examples. The
+release APK remains a single signed APK with bundled assets and zero network
+download path.
+
+*(Historical context: v1.15.6 kept unchanged Mexican example items shared on
+Castilian clips to hold the APK at 140.0 MiB under the earlier 145 MiB cap.)*
 
 ## Checks
 

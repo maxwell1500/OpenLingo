@@ -1,7 +1,7 @@
 # OpenLingo — Zero-Context Handoff
 
 > **Start here.** This document gives a fresh agent or contributor everything needed to resume work on OpenLingo with no prior conversation context.
-> Verified at release **`v1.18.0`** (`versionCode 43`, branch `main`) on **2026-12-26**.
+> Verified at release **`v1.19.0`** (`versionCode 44`, branch `main`) on **2026-12-26**.
 
 ## 1. Project snapshot
 
@@ -12,13 +12,13 @@
 - **Privacy / offline contract:** No account, no backend, no analytics, no `INTERNET` permission, no `WAKE_LOCK`, no `ACCESS_NETWORK_STATE`. Explicit browser hand-offs only (content-issue report & GitHub releases link). See [PRIVACY.md](PRIVACY.md).
 - **Repository:** `https://github.com/maxwell1500/OpenLingo.git` (local path `H:\Projects\DuoLingo\duolingo-clone`, branch `main`).
 - **Website (GitHub Pages from `/docs`):** `https://maxwell1500.github.io/OpenLingo/`
-- **Latest release:** `v1.18.0` (`versionName = "1.18.0"`, `versionCode = 43`).
-  - Signed APK (local build output, gitignored): `duo-android/build/OpenLingo-1.18.0.apk`
-  - Size: `146,080,165` bytes (~139.3 MiB)
-  - SHA-256: `545baaecf9887aeff58bc94e767a8e9555888c73c79dd5ba63d20c06b68c8975`
-  - F-Droid recipe: `duo-android/dist/fdroid/com.openlingo.app.yml` (updated to `1.18.0` / `43`).
+- **Latest release:** `v1.19.0` (`versionName = "1.19.0"`, `versionCode = 44`).
+  - Signed APK (local build output, gitignored): `duo-android/build/OpenLingo-1.19.0.apk`
+  - Size: `188,365,532` bytes (~179.6 MiB)
+  - SHA-256: `af8c12b8a77973c60132ab48c78234a8e8637573acd5525681018307dea0ee84`
+  - F-Droid recipe: `duo-android/dist/fdroid/com.openlingo.app.yml` (still at `1.18.0` / `43` until `v1.19.0` is committed and tagged).
 
-## 2. Corpus & test totals (at `v1.18.0`)
+## 2. Corpus & test totals (at `v1.19.0`)
 
 | Metric | Value |
 |---|---|
@@ -26,11 +26,11 @@
 | Lessons | **1,843** |
 | Seeded challenges | **27,018** (26,826 on lesson paths + 192 held-out checkpoint items) |
 | Graded reading passages | **267** (`reading_passages` table) |
-| Bundled audio clips | **20,322** (`9,450` `es`, `4,644` `es_mx`, `6,228` `ja`; `139,519,629` bytes) |
-| Audio manifest rows | **19,930** (`duo-android/tools/audio/audio_manifest.tsv`) |
+| Bundled audio clips | **24,663** (`9,450` `es`, `8,985` `es_mx`, `6,228` `ja`; `181,134,259` bytes / `172.74 MiB`) |
+| Audio manifest rows | **24,271** (`duo-android/tools/audio/audio_manifest.tsv`) |
 | Room DB version | **v19** (`openlingo_local.db`, 14 tables, `exportSchema = true`, migrations `4→5` through `18→19`) |
-| Pure-JVM test suite | **401 tests / 53 XML suites (52 source files) / 0 failures** (`testDebugUnitTest --rerun-tasks`, XML verified) |
-| Android Lint | `:app:lintDebug` **0 errors** |
+| Pure-JVM test suite | **403 tests / 53 XML suites (53 source files) / 0 failures** (`testDebugUnitTest --rerun-tasks`, XML verified) |
+| Android Lint | `:app:lintDebug` **0 errors** (43 advisory warnings) |
 
 ## 3. Repository layout
 
@@ -66,7 +66,7 @@ duolingo-clone/
     │   │                                  LearnerContentState, ExerciseSession, ExerciseGrader
     │   └── widget/                     ← OpenLingoWidgetProvider
     ├── app/src/main/assets/audio/      ← es/, es_mx/, ja/ (24 kbps mono Opus)
-    ├── app/src/test/                   ← 52 pure-JVM Robolectric test classes
+    ├── app/src/test/                   ← 53 pure-JVM Robolectric test classes
     ├── dist/fdroid/com.openlingo.app.yml ← F-Droid recipe (copied into fdroiddata)
     ├── fastlane/metadata/android/en-US/  ← Play/F-Droid copy, screenshots, changelogs/
     └── tools/                          ← Audio gen, Japanese/Spanish QA scripts, review UI
@@ -135,15 +135,15 @@ From [docs/audit-final-2026-12-18.md](docs/audit-final-2026-12-18.md), [docs/rem
 
 1. **F-Droid MR !62695 resubmission (after 2027-03-15).** Closed on 2026-12-17 under the 6-month public-maintenance rule (first public commit 2026-09-15). Keep the fork/branch and resubmit on or after 2027-03-15 at the latest release tag.
 2. **Physical-device smoke & full spoken TalkBack walkthrough.** Most recent verification used `emulator-5556`; hardware audio output and spoken TalkBack UX remain unverified.
-3. **Unchanged `es_mx` example clip duplication (deferred by budget).** Duplicating 4,280 unchanged Castilian example clips in `es_mx` would add ~35–40 MiB and exceed the 145 MiB APK cap; unchanged examples stay shared per [docs/audio-budget.md](docs/audio-budget.md).
-4. **Kokoro G2P test in CI (optional).** Currently a local pre-release check due to heavy TTS/ML dependencies.
-5. **Future UX/curriculum growth.** See [docs/fluency-roadmap.md](docs/fluency-roadmap.md) and [docs/curriculum-scope/README.md](docs/curriculum-scope/README.md).
-6. **Emulator/UI test gap noted in `v1.15.3`.** The timed mock/exam exit-confirmation dialog ("End test?") and cold-start lesson-map scroll with saved progress have unit tests but no Compose UI test (project has no UI-test dependency).
+3. **Kokoro G2P test in CI (optional).** Currently a local pre-release check due to heavy TTS/ML dependencies.
+4. **Future UX/curriculum growth.** See [docs/fluency-roadmap.md](docs/fluency-roadmap.md) and [docs/curriculum-scope/README.md](docs/curriculum-scope/README.md).
+5. **Emulator/UI test gap noted in `v1.15.3`.** The timed mock/exam exit-confirmation dialog ("End test?") and cold-start lesson-map scroll with saved progress have unit tests but no Compose UI test (project has no UI-test dependency).
 
 The 29 B1/B2 embedding flags from `check_spanish_content.py` were manually triaged on 2026-12-23: every correct answer is supported by its passage, no answer-key changes are needed, and the heuristic remains a non-gating triage signal.
 
-## 8. Recent release history (`v1.15.1` → `v1.18.0`)
+## 8. Recent release history (`v1.15.1` → `v1.19.0`)
 
+- **`v1.19.0` (`versionCode 44`)** — Bundled dedicated Mexican Spanish (`es_mx`, Kokoro `em_alex`, 24 kbps Opus) clips for all **4,341** distinct Spanish example sentences (`4,483` Course 3 example attachments; `24,663` total clips / `181,134,259` bytes / `24,271` manifest rows), fixed `es_mx` gender/agreement defects in passages and examples (`la computadora` / `la suya` / `Ella la abrió`, `la pluma`, `el pan tostado`, `lentes rojos`, `esos departamentos`, `segundo piso`, `escupir al piso`, `Contesten cuando se les llame`) and regenerated the 3 affected passage clips, synced `spanish_mx_changed.tsv` (including `passage_20920025.ogg`), added `--encode-workers` and `--checkpoint-every` to `generate_audio.py`, and updated `CurriculumAudioTest` + `LatinAmericanSpanishMirrorTest` (`403` tests / `53` XML suites).
 - **`v1.18.0` (`versionCode 43`)** — Deep user-story & correctness remediation (Wave 1 + Wave 2): fixed Japanese punctuation (`。`/`、`/`？`/`！`/`「」`) and NFKC/full-width normalization in `WritingPractice` and `AnswerGrader` (preserving katakana `ー`), enforced `allowArticleStrip = false` on Listening dictation in `LevelSkillCheckScreen`, filtered `ChallengeType.INTRO` out of `startCheckpoint()` and `samplePlacementChallenges()`, fixed placement mistake/stats leakage + `applyPlacementScore` race + `mid-N5` kana mastery, single-tap `INTRO` `"CONTINUE"`, hid top/bottom chrome during `OnboardingPager`, fixed `MATCH_PAIRS` XP/combo/streak-repair/completion sync, course-switch `LessonMapScreen` auto-scroll race, re-queued `"Again"` flashcard lock + Course 3/1 audio preference, Writing/Listening completion state, edge-to-edge/IME/scroll insets on 5 Practice screens, Speaking audio overlap, `AudioPlayer` lifecycle/`stopVoice`/`@Volatile pendingSpeech`/locale fallback/ExoPlayer error fallback, `resetAllProgress()` Profile refresh, backup `refreshDailyState()` + Characters tab reset, cold-start dictionary wait, transactional stale-row cleanup in `seedAllCurricula()`, `StreakReminderReceiver` early-fire guard, `DailyResetReceiver` await widget refresh, `SettingsScreen` `ON_RESUME` permission refresh, beginner `INTRO` cards in Spanish Unit 3 & Japanese Units 2–4, strictly sequential `Lesson 1..49` numbering across both Spanish and Japanese, and 25+ curriculum/grammar/WORD_BANK/held-out fixes (`27,018` challenges, `401` tests / `53` XML suites).
 - **`v1.17.0` (`versionCode 42`)** — Batch 3 curriculum expansion & polish: added 60 new `heldOut = true` checkpoint items across B1 (32–37), B2 (50–51, 54–55, 60–65), N4 (42–47), N3 (48–49, 52–53, 56–57), and N2 (58) (`+92` mirrored rows, `CurriculumHeldOutTest` updated), rewrote 97 Spanish B2 cognate `SELECT` prompts to meaning clues, added 12 Mexican Spanish dialogues (`id = 101..112`, `lang = "es_mx"`) with 64 Kokoro `em_alex` clips + regional LatAm word/audio fixes (74 clips generated, 11 superseded `es_mx` clips pruned; `20,322` clips / `19,930` manifest rows), fixed `frigorífico`/`boli` content bugs, rebalanced all 5 non-DSL reading files to `33.3–35.7%` strictly-longest, added study-ahead flashcards, article-stripping symmetry in `SkillCheck`/`LevelSkillCheck`, accurate `brokenStreak` copy, and working trophy spring animations.
 - **`v1.16.0` (`versionCode 41`)** — Full deep-audit remediation across quiz fairness, flow, content, audio, FSRS, upgrade safety, and dark mode: runtime option & `WORD_BANK` shuffling (`ExerciseQuizRules`), hide pre-check audio/rule/dictionary/IPA quiz leaks, restore `RomajiToggle` UTF-8 `"あ/a"`, add `N2` checkpoint and vertical checkpoint layout on `LessonMapScreen`, attach dialogues & hide `WRITING` audio in `LevelSkillCheckScreen`, fix Japanese readings/yotsugana/family terms/3 audited keigo+currency clips (7 Kokoro clips regenerated; `19,868` manifest rows), rebalance `STORY` distractors to 33.3% strictly-longest across all 7 vocab files, filter same-gloss distractors, fix Japanese unit numbering and Unit 15 title, add FSRS 10-min `Again` step + flashcard re-queue, unify & reconcile `vocab_schedule` IDs/audio on upgrade and empty-vocab backup import, add onboarding course picker, fix placement checkpoint/kana mastery, switch backup export to `FileProvider`, fix dark-mode contrast in `IntroChallengeCard`/`WordTileChip`/`StructureDrillScreen`, add `BackHandler` on sub-screens, hide `WritingPractice` pre-check audio, gate `courseComplete` on core lessons, display `EXAM_*` scores, fix `KanaBlitzDialog` keys and `resumePendingSession` race, and bump `setup-java@v5`.

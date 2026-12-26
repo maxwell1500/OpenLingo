@@ -15,8 +15,10 @@ import com.openlingo.app.data.local.entities.UnitEntity
  * (base curriculum, vocabulary, reading and grammar phases) with dedicated ID
  * blocks, so progress, mistakes and checkpoints are completely separate from the
  * Spain course. Text is transformed with a small, explicit Peninsular ->
- * Mexican mapping; challenges whose stored Castilian audio would contradict the
- * new text drop their clip and fall back to the device's `es-MX` TTS voice.
+ * Mexican mapping; vocabulary, reading passages, dialogues, and example
+ * sentences carry bundled `audio/es_mx` clips, while any unbundled legacy
+ * challenge whose Castilian audio would contradict the new text drops its clip
+ * and falls back to the device's `es-MX` TTS voice.
  */
 object LatinAmericanSpanishData {
     const val COURSE_ID = 3
@@ -27,8 +29,8 @@ object LatinAmericanSpanishData {
     private const val UNIT_OFFSET = 1000
 
     /**
-     * Word and passage clips exist for the Mexican course under audio/es_mx
-     * (seseo + yeísmo G2P); legacy challenge clips remain under audio/es.
+     * Word, passage, and example clips exist for the Mexican course under
+     * audio/es_mx (seseo + yeísmo G2P); legacy challenge clips remain under audio/es.
      */
     private fun mxAudioSrc(src: String?): String? = src?.let {
         val name = it.substringAfterLast("/")
@@ -223,15 +225,16 @@ object LatinAmericanSpanishData {
                 else -> mxAudioSrc(challenge.audioSrc)
             }
             val newRomaji = if (questionChanged || correctChanged) null else challenge.romaji
-            val newExampleSentence = challenge.exampleSentence?.let { mx(it, ctx) }
-            // Unchanged example text reuses the bundled Castilian example clip;
-            // changed examples fall back to device es-MX TTS rather than borrowing
-            // a clip whose text contradicts what is shown.
-            val newExampleAudioSrc = if (newExampleSentence != null && newExampleSentence == challenge.exampleSentence) {
-                challenge.exampleAudioSrc
-            } else {
-                null
+            val preservePiso = challenge.exampleSentence.orEmpty().let {
+                it.contains("segundo piso", ignoreCase = true) ||
+                    it.contains("escupir al piso", ignoreCase = true)
             }
+            val newExampleSentence = challenge.exampleSentence?.let {
+                mx(it, ctx.copy(preservePiso = preservePiso))
+            }
+            // All Course 3 example sentences carry dedicated bundled es_mx clips.
+            val newExampleAudioSrc = challenge.exampleAudioSrc
+                ?.replaceFirst("asset:///audio/es/", "asset:///audio/es_mx/")
             challenges += challenge.copy(
                 id = challenge.id + CHALLENGE_OFFSET,
                 lessonId = challenge.lessonId + LESSON_OFFSET,
@@ -257,17 +260,25 @@ object LatinAmericanSpanishData {
     private data class Ctx(
         val challengeId: Int = -1,
         val preserveBillete: Boolean = false,
+        val preservePiso: Boolean = false,
     )
 
     private val PHRASES: List<Pair<String, String>> = listOf(
         "El ordenador prestado" to "La computadora prestada",
         "un ordenador moderno" to "una computadora moderna",
+        "había olvidado el ordenador en casa. Como tenía que entregar un trabajo aquella tarde, le pidió a su compañera Clara que le prestara el suyo. Ella lo abrió" to
+            "había olvidado la computadora en casa. Como tenía que entregar un trabajo aquella tarde, le pidió a su compañera Clara que le prestara la suya. Ella la abrió",
+        "Contestad cuando se os llame por vuestro nombre." to "Contesten cuando se les llame por su nombre.",
         "he, has, ha, hemos, habéis, han" to "he, has, ha, hemos, han",
         "me, te, le, nos, os, les" to "me, te, le, nos, les",
     )
 
     private val WORDS: List<Pair<String, String>> = listOf(
         "ordenador prestado" to "computadora prestada",
+        "el ordenador" to "la computadora",
+        "un ordenador" to "una computadora",
+        "del ordenador" to "de la computadora",
+        "al ordenador" to "a la computadora",
         "ordenadores" to "computadoras",
         "ordenador" to "computadora",
         "coche" to "carro",
@@ -283,12 +294,14 @@ object LatinAmericanSpanishData {
         "chaval" to "chavo",
         "jersey" to "suéter",
         "una tostada" to "un pan tostado",
+        "la tostada" to "el pan tostado",
         "tostada" to "pan tostado",
         "una nevera nueva" to "un refrigerador nuevo",
         "una nevera" to "un refrigerador",
         "la nevera" to "el refrigerador",
         "frigorífico" to "refrigerador",
         "nevera" to "refrigerador",
+        "el bolígrafo" to "la pluma",
         "bolígrafo" to "pluma",
         "bañador" to "traje de baño",
         "melocotón" to "durazno",
@@ -308,12 +321,14 @@ object LatinAmericanSpanishData {
         "euros" to "pesos",
         "las gafas" to "los lentes",
         "unas gafas" to "unos lentes",
+        "gafas rojas" to "lentes rojos",
         "gafas" to "lentes",
         "la tarta" to "el pastel",
         "una tarta" to "un pastel",
         "las tartas" to "los pasteles",
         "tarta" to "pastel",
         "los pisos" to "los departamentos",
+        "esos pisos" to "esos departamentos",
         "el piso" to "el departamento",
         "un piso" to "un departamento",
         "del piso" to "del departamento",
@@ -393,6 +408,7 @@ object LatinAmericanSpanishData {
         }
         for ((from, to) in WORDS) {
             if ((from == "billete" || from == "billetes") && ctx.preserveBillete) continue
+            if (ctx.preservePiso && from.contains("piso")) continue
             out = replaceWord(out, from, to)
         }
         return out
