@@ -26,7 +26,7 @@ class DailyResetReceiver : BroadcastReceiver() {
             try {
                 val app = context.applicationContext as? OpenLingoApplication
                 app?.repository?.refreshDailyState()
-                com.openlingo.app.widget.OpenLingoWidgetProvider.updateAll(context)
+                com.openlingo.app.widget.OpenLingoWidgetProvider.updateAllSuspend(context)
             } catch (e: Exception) {
                 android.util.Log.e("DailyReset", "reset failed: ${e.message}")
             } finally {

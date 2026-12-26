@@ -157,11 +157,12 @@ class MainActivity : ComponentActivity() {
                         else -> Unit
                     }
                 }
+                val showOnboarding = activeScreen is ActiveScreen.LessonMap && userProgress?.onboardingSeen == false
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
                     contentWindowInsets = WindowInsets(0, 0, 0, 0),
                     topBar = {
-                        if (activeScreen is ActiveScreen.LessonMap) {
+                        if (activeScreen is ActiveScreen.LessonMap && !showOnboarding) {
                             OpenLingoTopAppBar(
                                 courses = courses,
                                 userProgress = userProgress,
@@ -172,7 +173,7 @@ class MainActivity : ComponentActivity() {
                         }
                     },
                     bottomBar = {
-                        if (activeScreen is ActiveScreen.LessonMap) {
+                        if (activeScreen is ActiveScreen.LessonMap && !showOnboarding) {
                             OpenLingoBottomNavigationBar(
                                 currentTab = currentTab,
                                 isJapanese = isJapanese,
@@ -188,6 +189,14 @@ class MainActivity : ComponentActivity() {
                     ) {
                         when (val screen = activeScreen) {
                             is ActiveScreen.LessonMap -> {
+                                if (showOnboarding) {
+                                    OnboardingPager(
+                                        activeCourseId = userProgress?.activeCourseId ?: 1,
+                                        onSelectCourse = viewModel::switchCourse,
+                                        onDone = viewModel::completeOnboarding,
+                                        onTakePlacement = viewModel::startPlacementTest,
+                                    )
+                                } else {
                                 when (currentTab) {
                                     is MainTab.Learn -> {
                                         Crossfade(
@@ -287,13 +296,6 @@ class MainActivity : ComponentActivity() {
                                         )
                                     }
                                 }
-                                if (userProgress?.onboardingSeen == false) {
-                                    OnboardingPager(
-                                        activeCourseId = userProgress?.activeCourseId ?: 1,
-                                        onSelectCourse = viewModel::switchCourse,
-                                        onDone = viewModel::completeOnboarding,
-                                        onTakePlacement = viewModel::startPlacementTest,
-                                    )
                                 }
                             }
                             is ActiveScreen.CharacterDrawing -> {
@@ -382,6 +384,7 @@ class MainActivity : ComponentActivity() {
                                     onPlayVoice = { src, fallback ->
                                         viewModel.playVoice(src, fallbackText = fallback)
                                     },
+                                    onStopVoice = viewModel::stopVoice,
                                     onBack = viewModel::closeSpeakingPractice,
                                 )
                             }
@@ -511,5 +514,10 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         com.openlingo.app.widget.OpenLingoWidgetProvider.updateAll(this)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        mainViewModel.stopVoice()
     }
 }

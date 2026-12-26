@@ -74,4 +74,13 @@ interface LessonDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertOptions(options: List<ChallengeOptionEntity>)
+
+    @Query("DELETE FROM challenge_options")
+    suspend fun clearOptions()
+
+    @Query("DELETE FROM challenges")
+    suspend fun clearChallenges()
+
+    @Query("DELETE FROM reading_passages")
+    suspend fun clearReadingPassages()
 }

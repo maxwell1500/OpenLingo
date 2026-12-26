@@ -624,6 +624,7 @@ class LocalProgressRepository(
             withContext(Dispatchers.IO) {
                 seedInitialVocabSchedule()
                 reconcileVocabScheduleOnUpgrade()
+                refreshDailyState()
             }
         }
 
@@ -715,7 +716,12 @@ class LocalProgressRepository(
     fun getMistakeCount(courseId: Int): Flow<Int> =
         mistakeDao.getMistakeCount(courseId).flowOn(Dispatchers.IO)
 
-    private suspend fun seedAllCurricula() {
+    private suspend fun seedAllCurricula() = database.withTransaction {
+        lessonDao.clearOptions()
+        lessonDao.clearChallenges()
+        lessonDao.clearReadingPassages()
+        courseDao.clearLessons()
+        courseDao.clearUnits()
         courseDao.insertCourses(
             listOf(
                 CourseEntity(id = 1, title = "Castilian Spanish (Spain)", imageSrc = "🇪🇸"),

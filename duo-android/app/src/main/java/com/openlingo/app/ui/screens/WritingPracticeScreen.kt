@@ -9,10 +9,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -55,6 +59,7 @@ fun WritingPracticeScreen(
     var grade by remember { mutableStateOf<WritingGrade?>(null) }
     var hint by remember { mutableStateOf<String?>(null) }
     var revealed by remember { mutableStateOf(false) }
+    var completed by remember { mutableStateOf(false) }
     var selectedLevel by remember { mutableStateOf<String?>(null) }
     var selectedUnit by remember { mutableStateOf<String?>(null) }
     val levels = prompts.mapNotNull { it.level }.distinct()
@@ -72,20 +77,29 @@ fun WritingPracticeScreen(
         grade = null
         hint = null
         revealed = false
+        completed = false
     }
 
     fun next() {
-        if (index < visiblePrompts.size - 1) index++
-        input = ""
-        grade = null
-        hint = null
-        revealed = false
+        if (index < visiblePrompts.size - 1) {
+            index++
+            input = ""
+            grade = null
+            hint = null
+            revealed = false
+        } else {
+            completed = true
+        }
     }
 
     Column(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.surfaceVariant)
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .imePadding()
+            .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
@@ -165,6 +179,47 @@ fun WritingPracticeScreen(
                         },
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                }
+            }
+        } else if (completed) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(
+                        text = "Session complete!",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFF2E9E6B),
+                    )
+                    Text(
+                        text = "You finished all ${visiblePrompts.size} prompt${if (visiblePrompts.size == 1) "" else "s"}.",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Button(
+                        onClick = { resetProgress() },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(14.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E9E6B)),
+                    ) {
+                        Text("Practice again")
+                    }
+                    Button(
+                        onClick = { onBack() },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(14.dp),
+                    ) {
+                        Text("Back to Practice")
+                    }
                 }
             }
         } else {
@@ -295,7 +350,7 @@ fun WritingPracticeScreen(
                     shape = RoundedCornerShape(14.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E9E6B)),
                 ) {
-                    Text("Next")
+                    Text(if (index >= visiblePrompts.size - 1) "Finish" else "Next")
                 }
             }
 

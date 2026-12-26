@@ -220,6 +220,7 @@ private data class TypedSectionItem(
     val audioSrc: String?,
     val answer: String,
     val accepted: Set<String>,
+    val allowArticleStrip: Boolean,
 )
 
 private fun listeningItem(q: LevelListeningQuestion): TypedSectionItem = TypedSectionItem(
@@ -227,6 +228,7 @@ private fun listeningItem(q: LevelListeningQuestion): TypedSectionItem = TypedSe
     audioSrc = q.audioSrc,
     answer = q.sentence,
     accepted = setOf(WritingPractice.normalize(q.sentence)),
+    allowArticleStrip = false,
 )
 
 private fun writingItem(q: com.openlingo.app.ui.LevelWritingQuestion): TypedSectionItem = TypedSectionItem(
@@ -234,6 +236,7 @@ private fun writingItem(q: com.openlingo.app.ui.LevelWritingQuestion): TypedSect
     audioSrc = q.audioSrc,
     answer = q.term,
     accepted = q.accepted,
+    allowArticleStrip = true,
 )
 
 /** One reusable multiple-choice reading section; empty sections finish via an effect. */
@@ -440,7 +443,11 @@ private fun TypedSection(
         showPlayAudio = showPlayAudio,
         onInput = { input = it; grade = null; emptyWarning = false },
         onCheck = {
-            val result = LevelSkillCheck.gradeTyped(item.accepted, input)
+            val result = LevelSkillCheck.gradeTyped(
+                accepted = item.accepted,
+                input = input,
+                allowArticleStrip = item.allowArticleStrip,
+            )
             if (result == WritingGrade.EMPTY) {
                 emptyWarning = true
             } else {

@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
@@ -135,6 +136,7 @@ internal class LearnerContentState(
      * lookup, so a sheet can never open on a half-built index.
      */
     val dictionary: StateFlow<com.openlingo.app.dictionary.Dictionary> = flow {
+        unitsWithLessons.first { it.isNotEmpty() }
         emit(repository.loadDictionary())
     }.stateIn(scope, SharingStarted.WhileSubscribed(5000), com.openlingo.app.dictionary.Dictionary.EMPTY)
 

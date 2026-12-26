@@ -118,7 +118,7 @@ internal fun CheckpointScreen(
                 )
             }
 
-            if (missed > 0) {
+            if (missed > 0 && level != "Placement") {
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
                     text = "$missed question${if (missed > 1) "s" else ""} added to your practice list",

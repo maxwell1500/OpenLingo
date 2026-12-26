@@ -5,9 +5,9 @@ object B1CurriculumData {
     val spanishA2Units: List<UnitPayload> get() = A2CurriculumData.spanishA2Units
     val spanishB1Units: List<UnitPayload> = listOf(
         unit(id = 30, courseId = 1, title = "Unit 11: Irregular Past — Pretérito", description = "tuve, pude, hice, vine — and what had happened before", orderIndex = 10) {
-            lesson(id = 300, title = "Lesson 20: I Had It", orderIndex = 0)
-            lesson(id = 301, title = "Lesson 21: How the Day Went", orderIndex = 1)
-            lesson(id = 302, title = "Lesson 22: Before All That", orderIndex = 2)
+            lesson(id = 300, title = "Lesson 24: I Had It", orderIndex = 0)
+            lesson(id = 301, title = "Lesson 25: How the Day Went", orderIndex = 1)
+            lesson(id = 302, title = "Lesson 26: Before All That", orderIndex = 2)
             challenge(id = 50100, lessonId = 300, type = ChallengeType.SELECT, question = "Which one means 'I had a terrible day'?", audioSrc = "asset:///audio/es/tuve_un_dia_malo.ogg", orderIndex = 0, grammaticalFocus = "es.preterito.irregular", ruleText = "tener changes stem in the preterite: tuv- + e/iste/o/imos/ieron, so yo tuve.\nTener un día malo leaves the infinitive in the slot and tuviste is tú — the sentence says nothing about anyone but me.") {
                 option(id = 500000, text = "Tuve un día malo", romaji = "tˈubhe un dˈia mˈalo", correct = true, audioSrc = "asset:///audio/es/tuve_un_dia_malo.ogg")
                 option(id = 500001, text = "Tengo un día malo", correct = false, errorTag = "WRONG_TENSE")
@@ -50,10 +50,11 @@ object B1CurriculumData {
                 option(id = 503002, text = "Ayer hizo un bizcocho para la reunión", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 503003, text = "Ayer hacer un bizcocho para la reunión", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 50106, lessonId = 300, type = ChallengeType.WORD_BANK, question = "Assemble: 'I made the cake yesterday'", orderIndex = 7, grammaticalFocus = "es.preterito.irregular", ruleText = "The first person singular of the irregular hacer is hice, so the sentence is Ayer yo hice un bizcocho.\nHacía is the imperfecto and Hizo is él/ella, so neither can follow yo.") {
+            challenge(id = 50106, lessonId = 300, type = ChallengeType.WORD_BANK, question = "Assemble: 'I made the cake yesterday'", orderIndex = 7, grammaticalFocus = "es.preterito.irregular", ruleText = "The first person singular of the irregular hacer is hice, so the sentence is Ayer yo hice el bizcocho.\nHacía is the imperfecto and Hizo is él/ella, so neither can follow yo.") {
                 option(id = 500060, text = "Ayer", correct = true)
                 option(id = 500061, text = "yo", correct = true)
                 option(id = 500062, text = "hice", correct = true)
+                option(id = 500063, text = "el", correct = true)
                 option(id = 500064, text = "bizcocho", correct = true)
                 option(id = 500065, text = "hacía", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 500066, text = "hizo", correct = false, errorTag = "WRONG_PERSON")
@@ -188,7 +189,7 @@ object B1CurriculumData {
                 option(id = 500222, text = "Salía", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 500223, text = "Salir", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 50123, lessonId = 302, type = ChallengeType.CONJUGATE, question = "Which participle does escribir use after había?", orderIndex = 3, grammaticalFocus = "es.past_perfect", ruleText = "escribir builds its participle on the short stem escrib- + ido, so había escrito.\nEscribió is the preterite of the whole verb and Escribiendo is the -ndo form, which never follows había.") {
+            challenge(id = 50123, lessonId = 302, type = ChallengeType.CONJUGATE, question = "Which participle does escribir use after había?", orderIndex = 3, grammaticalFocus = "es.past_perfect", ruleText = "escribir has an irregular past participle, escrito, so había escrito.\nEscribió is the preterite of the whole verb and Escribiendo is the -ndo form, which never follows había.") {
                 option(id = 500230, text = "escrito", correct = true)
                 option(id = 500231, text = "escribió", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 500232, text = "escribiendo", correct = false, errorTag = "WRONG_FORM")
@@ -200,7 +201,7 @@ object B1CurriculumData {
                 option(id = 500242, text = "hacido", correct = false, errorTag = "WRONG_FORM")
                 option(id = 500243, text = "haciendo", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 50125, lessonId = 302, type = ChallengeType.FILL_BLANK, question = "No ___ dicho la verdad.", orderIndex = 5, grammaticalFocus = "es.past_perfect", acceptedAnswers = "dicho", ruleText = "decir has an irregular participle, dicho, so no había dicho.\nDijo is the plain preterite, one telling, and Diciendo is the -ndo form, which cannot follow había.") {
+            challenge(id = 50125, lessonId = 302, type = ChallengeType.FILL_BLANK, question = "No había ___ la verdad.", orderIndex = 5, grammaticalFocus = "es.past_perfect", acceptedAnswers = "dicho", ruleText = "decir has an irregular participle, dicho, so no había dicho.\nDijo is the plain preterite, one telling, and Diciendo is the -ndo form, which cannot follow había.") {
                 option(id = 500250, text = "dicho", correct = true)
                 option(id = 500251, text = "dijo", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 500252, text = "diciendo", correct = false, errorTag = "WRONG_FORM")
@@ -212,8 +213,8 @@ object B1CurriculumData {
                 option(id = 503042, text = "El tren ya había salir cuando llegué", correct = false, errorTag = "WRONG_FORM")
                 option(id = 503043, text = "El tren ya había salido cuando llegó", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 50126, romaji = "dˈia perdhˈidho en la ofisˈina yeghˈe tˈardhe a la rreunˈion mi jˈefe yˈa abhˈia salˈidho despˈues sˈupe kˈe yˈo abhˈia dˈicho la berdhˈad demasˈiadho tˈardhe", lessonId = 302, type = ChallengeType.STORY, question = "Día perdido en la oficina\n\nLlegué tarde a la reunión.\nMi jefe ya había salido.\nDespués supe que yo había dicho la verdad demasiado tarde.", audioSrc = "asset:///audio/es/dia_perdido_en_la_oficina.ogg", orderIndex = 7) {
-                option(id = 500260, text = "In a lost day", correct = true)
+            challenge(id = 50126, romaji = "dˈia perdhˈidho en la ofisˈina yeghˈe tˈardhe a la rreunˈion mi jˈefe yˈa abhˈia salˈidho despˈues sˈupe kˈe yˈo abhˈia dˈicho la berdhˈad demasˈiadho tˈardhe", lessonId = 302, type = ChallengeType.STORY, question = "Día perdido en la oficina\n\nLlegué tarde a la reunión.\nMi jefe ya había salido.\nDespués supe que yo había dicho la verdad demasiado tarde.\n\n❓ Where or when does this story take place?", audioSrc = "asset:///audio/es/dia_perdido_en_la_oficina.ogg", orderIndex = 7) {
+                option(id = 500260, text = "On a lost day at the office", correct = true)
                 option(id = 500261, text = "At a long meeting", correct = false)
                 option(id = 500262, text = "In a train station", correct = false)
                 option(id = 500263, text = "At the beach", correct = false)
@@ -256,9 +257,9 @@ object B1CurriculumData {
             }
         },
         unit(id = 31, courseId = 1, title = "Unit 12: Conditional & Connectives", description = "hablaría, me gustaría — para, porque, así que, aunque", orderIndex = 11) {
-            lesson(id = 303, title = "Lesson 23: What Would You Do?", orderIndex = 0)
-            lesson(id = 304, title = "Lesson 24: I Would Like, Please", orderIndex = 1)
-            lesson(id = 305, title = "Lesson 25: Why, So, Although", orderIndex = 2)
+            lesson(id = 303, title = "Lesson 27: What Would You Do?", orderIndex = 0)
+            lesson(id = 304, title = "Lesson 28: I Would Like, Please", orderIndex = 1)
+            lesson(id = 305, title = "Lesson 29: Why, So, Although", orderIndex = 2)
             challenge(id = 50200, lessonId = 303, type = ChallengeType.CONJUGATE, question = "Which conditional form of hablar goes with 'yo'?", audioSrc = "asset:///audio/es/hablaria.ogg", orderIndex = 0, grammaticalFocus = "es.conditional.regular", ruleText = "The regular conditional keeps the whole infinitive: hablar + ía/ías/ía/íamos/ían, so yo hablaría.\nHablarías is tú and Hablaré is the future, which promises the speech instead of supposing it.") {
                 option(id = 501000, text = "hablaría", romaji = "abhlarˈia", correct = true)
                 option(id = 501001, text = "hablarías", correct = false, errorTag = "WRONG_PERSON")
@@ -465,7 +466,7 @@ object B1CurriculumData {
                 option(id = 501261, text = "Estudio español sin embargo viajar a España", correct = false, errorTag = "WRONG_FORM")
                 option(id = 501262, text = "Estudio español además viajar a España", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 50227, romaji = "el plan kambˈio kerˈia ir a la plˈaya aun asˈi asˈia frˈio entˈonses me kedhˈe en kˈasa y leˈi un lˈibhro", lessonId = 305, type = ChallengeType.STORY, question = "El plan cambió\n\nQuería ir a la playa.\nAun así, hacía frío.\nEntonces me quedé en casa y leí un libro.", audioSrc = "asset:///audio/es/el_plan_cambio.ogg", orderIndex = 8) {
+            challenge(id = 50227, romaji = "el plan kambˈio kerˈia ir a la plˈaya aun asˈi asˈia frˈio entˈonses me kedhˈe en kˈasa y leˈi un lˈibhro", lessonId = 305, type = ChallengeType.STORY, question = "El plan cambió\n\nQuería ir a la playa.\nAun así, hacía frío.\nEntonces me quedé en casa y leí un libro.\n\n❓ What is this story about?", audioSrc = "asset:///audio/es/el_plan_cambio.ogg", orderIndex = 8) {
                 option(id = 501270, text = "A plan that changed", correct = true)
                 option(id = 501271, text = "A day at the beach", correct = false)
                 option(id = 501272, text = "A week in the mountains", correct = false)
@@ -501,9 +502,9 @@ object B1CurriculumData {
             }
         },
         unit(id = 32, courseId = 1, title = "Unit 13: The Subjunctive", description = "quiero que vengas — no creo que sea, para que, a menos que", orderIndex = 12) {
-            lesson(id = 600, title = "Lesson 26: What I Want You To Do", orderIndex = 0)
-            lesson(id = 601, title = "Lesson 27: Feelings, Doubts, Denials", orderIndex = 1)
-            lesson(id = 602, title = "Lesson 28: So That, Unless", orderIndex = 2)
+            lesson(id = 600, title = "Lesson 30: What I Want You To Do", orderIndex = 0)
+            lesson(id = 601, title = "Lesson 31: Feelings, Doubts, Denials", orderIndex = 1)
+            lesson(id = 602, title = "Lesson 32: So That, Unless", orderIndex = 2)
             challenge(id = 70000, lessonId = 600, type = ChallengeType.CONJUGATE, question = "Which form of venir goes with 'tú' in 'Quiero que ___ a mi casa'?", audioSrc = "asset:///audio/es/vengas.ogg", orderIndex = 0, grammaticalFocus = "es.subjunctive.wants", ruleText = "Querer, esperar, necesitar and buscar + que put the second verb in the subjunctive, and against tú that is vengas.\nvienes is the present indicative, which states a fact instead of naming a want, and venir is the infinitive, which cannot follow que at all; venga is the subjunctive but the wrong person, because it is él/ella/usted.") {
                 option(id = 700000, text = "vengas", romaji = "bˈengas", correct = true)
                 option(id = 700001, text = "vienes", correct = false, errorTag = "WRONG_FORM")
@@ -575,7 +576,7 @@ object B1CurriculumData {
                 option(id = 700142, text = "Me alegro de que esté listos", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 700143, text = "Me alegro de que estar listos", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 70015, lessonId = 601, type = ChallengeType.CONJUGATE, question = "Which subjunctive form of estar completes 'Espero que ___ bien' (said to two or more people)?", orderIndex = 5, grammaticalFocus = "es.subjunctive.emotion_doubt", ruleText = "The subjunctive plural of estar is estéis (vosotros) or estén (ustedes): both are correct, with the -éis or -én ending taking é where the present estáis/están takes í.\nestáis is the present indicative, which is a fact rather than a hope, and estar is the infinitive; esté is the subjunctive but the wrong person, because that form is for él/ella/usted.") {
+            challenge(id = 70015, lessonId = 601, type = ChallengeType.CONJUGATE, question = "Which subjunctive form of estar completes 'Espero que ___ bien' (said to two or more people)?", orderIndex = 5, grammaticalFocus = "es.subjunctive.emotion_doubt", ruleText = "The subjunctive plural of estar is estéis (vosotros) or estén (ustedes): both are correct, with the -éis or -én ending taking é where the present estáis/están takes á.\nestáis is the present indicative, which is a fact rather than a hope, and estar is the infinitive; esté is the subjunctive but the wrong person, because that form is for él/ella/usted.") {
                 option(id = 700150, text = "estéis", romaji = "estˈeis", correct = true)
                 option(id = 700151, text = "estáis", correct = false, errorTag = "WRONG_FORM")
                 option(id = 700152, text = "esté", correct = false, errorTag = "WRONG_PERSON")
@@ -632,10 +633,10 @@ object B1CurriculumData {
             }
         },
         unit(id = 33, courseId = 1, title = "Unit 14: Object Pronouns & Reflexive Verbs", description = "lo veo, me gusta, me levanto — habla, no hables", orderIndex = 13) {
-            lesson(id = 603, title = "Lesson 29: Him, Her, It", orderIndex = 0)
-            lesson(id = 604, title = "Lesson 30: To Me, To You", orderIndex = 1)
-            lesson(id = 605, title = "Lesson 31: Doing It Yourself", orderIndex = 2)
-            lesson(id = 606, title = "Lesson 32: Give Orders", orderIndex = 3)
+            lesson(id = 603, title = "Lesson 33: Him, Her, It", orderIndex = 0)
+            lesson(id = 604, title = "Lesson 34: To Me, To You", orderIndex = 1)
+            lesson(id = 605, title = "Lesson 35: Doing It Yourself", orderIndex = 2)
+            lesson(id = 606, title = "Lesson 36: Give Orders", orderIndex = 3)
             challenge(id = 70030, lessonId = 603, type = ChallengeType.CONJUGATE, question = "Which pronoun replaces 'el coche' in 'Ayer vi el coche'?", audioSrc = "asset:///audio/es/lo.ogg", orderIndex = 0, grammaticalFocus = "es.object_pronoun.direct", ruleText = "A direct object takes lo, la, los or las, agreeing with the thing in gender and number: vi el coche → lo vi.\nla is the feminine, which the car is not; me is the reflexive pronoun, which can never point at a third thing; el is the noun itself, which the pronoun exists to replace.") {
                 option(id = 700300, text = "lo", romaji = "lo", correct = true)
                 option(id = 700301, text = "la", correct = false, errorTag = "WRONG_FORM")
@@ -818,9 +819,9 @@ object B1CurriculumData {
             }
         },
         unit(id = 34, courseId = 1, title = "Unit 15: Imperfect & Pluperfect Subjunctive", description = "hubiera, hubiese — what was not, and might have been", orderIndex = 14) {
-            lesson(id = 700, title = "Lesson 33: If I Had Known", orderIndex = 0)
-            lesson(id = 701, title = "Lesson 34: As If It Were So", orderIndex = 1)
-            lesson(id = 702, title = "Lesson 35: Two Had Clauses", orderIndex = 2)
+            lesson(id = 700, title = "Lesson 37: If I Had Known", orderIndex = 0)
+            lesson(id = 701, title = "Lesson 38: As If It Were So", orderIndex = 1)
+            lesson(id = 702, title = "Lesson 39: Two Had Clauses", orderIndex = 2)
             challenge(id = 80000, lessonId = 700, type = ChallengeType.SELECT, question = "Which one means 'If I had known, I would have come'?", audioSrc = "asset:///audio/es/si_hubiera_sabido_habria_venido.ogg", orderIndex = 0, grammaticalFocus = "es.unreal_past", ruleText = "An if-clause that is not a fact takes the subjunctive perfect — hubiera + participle — and the open condition answers with the conditional: Si hubiera sabido, habría venido.\nSi sabía, habría venido states a fact instead: an imperfect si clause says the speaker did know. Si hubiera saber, habría venido puts the infinitive in the slot where the participle belongs. And Si hubieras sabido, habría venido is tú, not the yo the sentence is about.") {
                 option(id = 800000, text = "Si hubiera sabido, habría venido", romaji = "si ubhˈiera sabhˈidho abhrˈia benˈidho", correct = true, audioSrc = "asset:///audio/es/si_hubiera_sabido_habria_venido.ogg")
                 option(id = 800001, text = "Si sabía, habría venido", correct = false, errorTag = "WRONG_TENSE")
@@ -845,8 +846,8 @@ object B1CurriculumData {
                 option(id = 800032, text = "Ojalá habrías estudiado más", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 800033, text = "Ojalá hubieras estudiar más", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 80004, lessonId = 700, type = ChallengeType.WORD_BANK, question = "Assemble: 'If you had warned me, I wouldn't have come'", audioSrc = "asset:///audio/es/si_no_hubieras_avisado_no_hubiera_venido.ogg", orderIndex = 4, grammaticalFocus = "es.subjunctive.past_perfect", ruleText = "Both halves of a counterfactual are subjunctive perfect, and the conditional is not used at all, because neither half is a real event: Si no hubieras avisado, no hubiera venido.\nThe indicative past perfect habías would make the warning a fact, and avisé is the preterite of the whole verb; avisar is the infinitive, which cannot follow si no.") {
-                option(id = 800040, text = "Si no", romaji = "si no", correct = true)
+            challenge(id = 80004, lessonId = 700, type = ChallengeType.WORD_BANK, question = "Assemble: 'If you had warned me, I wouldn't have come'", audioSrc = "asset:///audio/es/si_no_hubieras_avisado_no_hubiera_venido.ogg", orderIndex = 4, grammaticalFocus = "es.subjunctive.past_perfect", ruleText = "Both halves of a counterfactual are subjunctive perfect, and the conditional is not used at all, because neither half is a real event: Si me hubieras avisado, no hubiera venido.\nThe indicative past perfect habías would make the warning a fact, and avisé is the preterite of the whole verb; avisar is the infinitive, which cannot follow si me.") {
+                option(id = 800040, text = "Si me", romaji = "si me", correct = true)
                 option(id = 800041, text = "hubieras", romaji = "ubhˈieras", correct = true)
                 option(id = 800042, text = "avisado", romaji = "abhisˈadho", correct = true)
                 option(id = 800043, text = "no", romaji = "no", correct = true)
@@ -900,7 +901,7 @@ object B1CurriculumData {
                 option(id = 800142, text = "Sentía como si hubiera perder el tren", correct = false, errorTag = "WRONG_FORM")
                 option(id = 800143, text = "Sentías como si hubiera perdido el tren", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 80015, lessonId = 701, type = ChallengeType.WORD_BANK, question = "Assemble: 'It felt as if we had known that man all our lives'", audioSrc = "asset:///audio/es/nos_parecia_como_si_habieramos_conocido_a_ese_hombre.ogg", orderIndex = 5, grammaticalFocus = "es.subjunctive.past_perfect", ruleText = "A plural subject takes the nosotros form of the subjunctive perfect, and the participle follows it: Nos parecía como si hubiéramos conocido a ese hombre.\nThe imperfect conocíamos would make the knowing real; hubiera is the singular form, for él/ella/usted; and conocer is the infinitive, and the slot after como si takes a tensed verb.") {
+            challenge(id = 80015, lessonId = 701, type = ChallengeType.WORD_BANK, question = "Assemble: 'It felt as if we had known that man'", audioSrc = "asset:///audio/es/nos_parecia_como_si_habieramos_conocido_a_ese_hombre.ogg", orderIndex = 5, grammaticalFocus = "es.subjunctive.past_perfect", ruleText = "A plural subject takes the nosotros form of the subjunctive perfect, and the participle follows it: Nos parecía como si hubiéramos conocido a ese hombre.\nThe imperfect conocíamos would make the knowing real; hubiera is the singular form, for él/ella/usted; and conocer is the infinitive, and the slot after como si takes a tensed verb.") {
                 option(id = 800150, text = "Nos", romaji = "nos", correct = true)
                 option(id = 800151, text = "parecía", romaji = "paresˈia", correct = true)
                 option(id = 800152, text = "como si", romaji = "komo si", correct = true)
@@ -970,9 +971,9 @@ object B1CurriculumData {
             }
         },
         unit(id = 35, courseId = 1, title = "Unit 16: Reported Speech and por/para", description = "dijo que — and the two prepositions that never mean the same thing", orderIndex = 15) {
-            lesson(id = 703, title = "Lesson 36: What He Told Me", orderIndex = 0)
-            lesson(id = 704, title = "Lesson 37: When the Tense Stays Put", orderIndex = 1)
-            lesson(id = 705, title = "Lesson 38: por and para", orderIndex = 2)
+            lesson(id = 703, title = "Lesson 40: What He Told Me", orderIndex = 0)
+            lesson(id = 704, title = "Lesson 41: When the Tense Stays Put", orderIndex = 1)
+            lesson(id = 705, title = "Lesson 42: por and para", orderIndex = 2)
             challenge(id = 80030, lessonId = 703, type = ChallengeType.SELECT, question = "He said: 'I am tired.' Which Spanish reports it with the tense moved back?", audioSrc = "asset:///audio/es/dijo_que_estaba_cansado.ogg", orderIndex = 0, grammaticalFocus = "es.reported_speech.backshift", ruleText = "This course reports what someone said by moving the verb one step back in time, so the present inside dijo que becomes the imperfect: Dijo que estaba cansado. Spanish also lets the present stay there, and that is normal — the shifted form is simply the one this course drills.\nThe present in Dijo que está cansado is also acceptable Spanish, but it is not the form this item asks for; Dijeron que estaba cansado is 'they said', and the report is of one speaker; and Dijo que estar cansado puts the infinitive in the slot after que.") {
                 option(id = 800300, text = "Dijo que estaba cansado", romaji = "dˈijo kˈe estˈabha kansˈadho", correct = true, audioSrc = "asset:///audio/es/dijo_que_estaba_cansado.ogg")
                 option(id = 800301, text = "Dijo que está cansado", correct = false, errorTag = "WRONG_TENSE")
@@ -1102,11 +1103,10 @@ object B1CurriculumData {
                 option(id = 800542, text = "Lo hice por ti", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 800543, text = "Lo hice por hacer", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 80055, lessonId = 705, type = ChallengeType.WORD_BANK, question = "Assemble: 'I didn't go because I had no money'", audioSrc = "asset:///audio/es/no_fui_por_que_no_tenia_dinero.ogg", orderIndex = 5, grammaticalFocus = "es.por_para", ruleText = "The money is the cause of the not going, and a cause after a verb goes in por que, which is two words: No fui por que no tenía dinero.\nThe tile para with que would mark a purpose, and no purpose is stated here; sin would make it a negation rather than a reason; and durante would time the not going, and no time is given.") {
+            challenge(id = 80055, lessonId = 705, type = ChallengeType.WORD_BANK, question = "Assemble: 'I didn't go because I had no money'", audioSrc = "asset:///audio/es/no_fui_por_que_no_tenia_dinero.ogg", orderIndex = 5, grammaticalFocus = "es.connectives", ruleText = "The money is the cause of the not going, and a cause after a verb goes in porque (one word): No fui porque no tenía dinero.\nThe tile para would mark a purpose, and no purpose is stated here; sin would make it a negation rather than a reason; and durante would time the not going, and no time is given.") {
                 option(id = 800550, text = "No", romaji = "no", correct = true)
                 option(id = 800551, text = "fui", romaji = "fui", correct = true)
-                option(id = 800552, text = "por", romaji = "por", correct = true)
-                option(id = 800553, text = "que", romaji = "kˈe", correct = true)
+                option(id = 800552, text = "porque", romaji = "pˈorke", correct = true)
                 option(id = 800554, text = "no", romaji = "no", correct = true)
                 option(id = 800555, text = "tenía", romaji = "tenˈia", correct = true)
                 option(id = 800556, text = "dinero", romaji = "dinˈero", correct = true)
@@ -1135,8 +1135,8 @@ object B1CurriculumData {
     ) + SpanishVocabularyCurriculumData.spanishVocabularyUnits
     val japaneseN4Units: List<UnitPayload> = listOf(
         unit(id = 28, courseId = 2, title = "Unit 9: Te-form & Requests", description = "Connect verbs, describe ongoing actions, and make polite requests", orderIndex = 8) {
-            lesson(id = 215, title = "Lesson 16: Wait, Please", orderIndex = 0)
-            lesson(id = 216, title = "Lesson 17: Asking Directions", orderIndex = 1)
+            lesson(id = 215, title = "Lesson 20: Wait, Please", orderIndex = 0)
+            lesson(id = 216, title = "Lesson 21: Asking Directions", orderIndex = 1)
             challenge(id = 2081, lessonId = 215, type = ChallengeType.SELECT, question = "How do you say 'Wait a moment, please'?", audioSrc = "asset:///audio/ja/chotto_matte.ogg", orderIndex = 0, grammaticalFocus = "ja.request_polite", ruleText = "A polite request is the te-form of the verb plus ください: 待ちます → 待って + ください.\n待て is the plain imperative and 待とう is 'let me wait' — neither is a request in the polite てください form.") {
                 option(id = 20306, text = "ちょっと待ってください", romaji = "chotto matte kudasai", correct = true, audioSrc = "asset:///audio/ja/chotto_matte.ogg")
                 option(id = 20307, text = "ちょっと待っています", romaji = "chotto matte imasu", correct = false, errorTag = "WRONG_FORM")
@@ -1223,8 +1223,8 @@ object B1CurriculumData {
             }
         },
         unit(id = 29, courseId = 2, title = "Unit 10: Potential & Ability", description = "Can/can't do: languages, skills (日本語が話せます, 書くことができます)", orderIndex = 9) {
-            lesson(id = 217, title = "Lesson 18: I Can Speak", orderIndex = 0)
-            lesson(id = 218, title = "Lesson 19: I Can Write", orderIndex = 1)
+            lesson(id = 217, title = "Lesson 22: I Can Speak", orderIndex = 0)
+            lesson(id = 218, title = "Lesson 23: I Can Write", orderIndex = 1)
             challenge(id = 2088, lessonId = 217, type = ChallengeType.SELECT, question = "How do you say 'I can speak a little Japanese'?", audioSrc = "asset:///audio/ja/nihongo_ga_hanasemasu.ogg", orderIndex = 0, grammaticalFocus = "ja.potential", ruleText = "話す → 話せます: an ichidan verb drops る and takes the ます-stem plus える. The potential is what says 'can'.\n話します is 'I speak' and 話せました is 'I was able to speak' — right ability, wrong tense.") {
                 option(id = 20333, text = "少し日本語が話せます", romaji = "sukoshi nihongo ga hanasemasu", correct = true, audioSrc = "asset:///audio/ja/nihongo_ga_hanasemasu.ogg")
                 option(id = 20334, text = "少し日本語が話します", romaji = "sukoshi nihongo ga hanashimasu", correct = false, errorTag = "WRONG_FORM")
@@ -1248,14 +1248,12 @@ object B1CurriculumData {
                 option(id = 300222, text = "話せました", romaji = "hanasemashita", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 300223, text = "話した", romaji = "hanashita", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 30026, lessonId = 217, type = ChallengeType.WORD_BANK, question = "Assemble: 「今、本を___います。」— the polite progressive frame", orderIndex = 4, grammaticalFocus = "ja.polite_verb", ruleText = "～ています takes the te-form of ます: 読んで + います.\n読んでます is the contracted casual form, 読んでいた the plain past progressive, and 読ん is a stem with the okurigana missing.") {
-                option(id = 300224, text = "今", romaji = "ima", correct = true)
-                option(id = 300225, text = "本を", romaji = "hon o", correct = true)
-                option(id = 300226, text = "読んで", romaji = "yonde", correct = true)
-                option(id = 300227, text = "います", romaji = "imasu", correct = true)
-                option(id = 300228, text = "読んでます", romaji = "yondemasu", correct = false, errorTag = "WRONG_REGISTER")
-                option(id = 300229, text = "読んでいた", romaji = "yonde ita", correct = false, errorTag = "WRONG_TENSE")
-                option(id = 300230, text = "読ん", romaji = "yon", correct = false, errorTag = "WRONG_FORM")
+            challenge(id = 30026, lessonId = 217, type = ChallengeType.WORD_BANK, question = "Assemble: 'I can speak Japanese'", orderIndex = 4, grammaticalFocus = "ja.potential", ruleText = "話す → 話せます: a godan verb ending in -す changes to -せ before ます to form the potential.\n話します is the plain present 'I speak' and 話した is the plain past 'spoke' — neither carries the potential.") {
+                option(id = 300224, text = "私は", romaji = "watashi wa", correct = true)
+                option(id = 300225, text = "日本語が", romaji = "nihongo ga", correct = true)
+                option(id = 300226, text = "話せます", romaji = "hanasemasu", correct = true)
+                option(id = 300227, text = "話します", romaji = "hanashimasu", correct = false, errorTag = "WRONG_FORM")
+                option(id = 300228, text = "話した", romaji = "hanashita", correct = false, errorTag = "WRONG_TENSE")
             }
             challenge(id = 30027, lessonId = 217, type = ChallengeType.FILL_BLANK, question = "私は日本語が___。", orderIndex = 5, grammaticalFocus = "ja.potential", acceptedAnswers = "話せます|はなせます", ruleText = "話す → 話せます: drop る, keep the ます-stem はな, add せる.\n話します is the plain present and 話せました the polite past — neither carries the potential.") {
                 option(id = 300231, text = "話せます", romaji = "hanasemasu", correct = true)

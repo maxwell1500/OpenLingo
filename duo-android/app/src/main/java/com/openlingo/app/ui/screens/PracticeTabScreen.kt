@@ -735,8 +735,8 @@ private fun VocabFlashcardsDialog(
 
                 if (currentIndex < cards.size) {
                     val currentWord = cards[currentIndex]
-                    var recallInput by remember(currentWord.id) { mutableStateOf("") }
-                    var recallGrade by remember(currentWord.id) { mutableStateOf<com.openlingo.app.ui.WritingGrade?>(null) }
+                    var recallInput by remember(currentIndex, currentWord.id) { mutableStateOf("") }
+                    var recallGrade by remember(currentIndex, currentWord.id) { mutableStateOf<com.openlingo.app.ui.WritingGrade?>(null) }
                     val recallIsGraded = recallGrade == com.openlingo.app.ui.WritingGrade.CORRECT ||
                         recallGrade == com.openlingo.app.ui.WritingGrade.WRONG
                     val reviewContext = remember(currentWord, unlockedWords) {
@@ -820,9 +820,13 @@ private fun VocabFlashcardsDialog(
                                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                                         )
                                     }
-                                    if (reviewContext.audioSrc != null) {
+                                    val activeWordAudio = unlockedWords.firstOrNull {
+                                        it.term.equals(currentWord.foreign, ignoreCase = true)
+                                    }?.audioSrc
+                                    val cardAudio = activeWordAudio ?: reviewContext.audioSrc ?: currentWord.audioSrc
+                                    if (cardAudio != null) {
                                         Button(
-                                            onClick = { onPlayVoice(reviewContext.audioSrc, currentWord.foreign) },
+                                            onClick = { onPlayVoice(cardAudio, currentWord.foreign) },
                                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF3D7EA6)),
                                             shape = CircleShape,
                                             contentPadding = androidx.compose.foundation.layout.PaddingValues(6.dp),

@@ -54,4 +54,15 @@ class StreakReminderSchedulerTest {
         StreakReminderScheduler.scheduleIfEnabled(app)
         assertEquals(0, scheduledAlarmCount())
     }
+
+    @Test
+    fun `scheduled reminder stays more than 60 seconds in the future`() {
+        val before = System.currentTimeMillis()
+        StreakReminderScheduler.schedule(app)
+        val manager = app.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        val triggerAt = shadowOf(manager).scheduledAlarms.single().triggerAtMs
+        assert(triggerAt > before + 60_000L) {
+            "expected alarm strictly beyond 60s window; triggerAt=$triggerAt before=$before"
+        }
+    }
 }

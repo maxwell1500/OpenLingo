@@ -130,7 +130,7 @@ object StreakReminderScheduler {
             set(Calendar.MINUTE, 0)
             set(Calendar.SECOND, 0)
             set(Calendar.MILLISECOND, 0)
-            if (before(now)) {
+            if (timeInMillis <= now.timeInMillis + 60_000L) {
                 add(Calendar.DAY_OF_YEAR, 1)
             }
         }

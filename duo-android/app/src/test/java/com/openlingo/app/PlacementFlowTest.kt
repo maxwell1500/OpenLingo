@@ -405,26 +405,23 @@ class PlacementFlowTest {
         viewModel.selectPairTile(pairs[1].first)
         awaitAnswerLanded()
 
+        // Clearing the board afterwards does not un-miss it, and placement writes
+        // neither exercise_type_stats nor mistakes.
         val stats = repository.getExerciseTypeStats().first()
-            .first { it.type == ChallengeType.MATCH_PAIRS.rawValue }
-        assertEquals("the bad pair was not recorded as an attempt", 1, stats.attempts)
-        assertEquals("the bad pair was recorded as correct", 0, stats.correct)
+        assertTrue("placement must not pollute exercise_type_stats, got $stats", stats.isEmpty())
 
-        // Clearing the board afterwards does not un-miss it.
         clearBoard(exercise)
-        awaitMatchPairsCorrect(1)
+        awaitAnswerLanded()
         viewModel.nextChallengeOrFinish()
         val result = viewModel.activeScreen.first { it is ActiveScreen.CheckpointResult }
             as ActiveScreen.CheckpointResult
         assertEquals(0, result.correct)
         assertEquals(1, result.total)
-        val queued = withContext(Dispatchers.IO) {
-            withTimeout(5_000) {
-                while (repository.getMistakeChallenges(2).none { it.challenge.id == boardId }) delay(10)
-                true
-            }
-        }
-        assertTrue("a fumbled board was not queued for practice", queued)
+        delay(100)
+        assertTrue(
+            "placement must not queue higher-band misses into mistakes",
+            repository.getMistakeChallenges(2).none { it.challenge.id == boardId },
+        )
     }
 
     // ----------------------------------------- finding 14 (orphan checkpoint row)
@@ -576,9 +573,12 @@ class PlacementFlowTest {
      */
     private suspend fun awaitAnswerLanded() = withContext(Dispatchers.IO) {
         withTimeout(5_000) {
-            repository.getExerciseTypeStats().first { stats -> stats.any { it.attempts > 0 } }
+            viewModel.activeScreen.first { screen ->
+                val ex = screen as? ActiveScreen.Exercise
+                ex != null && (ex.feedback != null || ex.pairMissCharged)
+            }
         }
-        delay(200)
+        delay(150)
     }
 
     /**

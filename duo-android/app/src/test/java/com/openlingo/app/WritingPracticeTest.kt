@@ -142,4 +142,33 @@ class WritingPracticeTest {
         val latinHint = WritingPractice.evaluate(japanese, "gakkou")
         assertTrue(latinHint.hint.orEmpty().contains("English meaning") || latinHint.hint.orEmpty().contains("Japanese"))
     }
+
+    @Test
+    fun `japanese punctuation and full-width spaces normalize while choonpu stays distinct`() {
+        val sentence = WritingPrompt(
+            term = "「これは、ペンですか？」",
+            gloss = "Is this a pen?",
+            audioSrc = null,
+            accepted = WritingPractice.acceptedForms("「これは、ペンですか？」"),
+        )
+        assertEquals(WritingGrade.CORRECT, WritingPractice.grade(sentence, "これは、ペンですか?"))
+        assertEquals(WritingGrade.CORRECT, WritingPractice.grade(sentence, "これはペンですか"))
+
+        val spaced = WritingPrompt(
+            term = "これは ペンです",
+            gloss = "This is a pen",
+            audioSrc = null,
+            accepted = WritingPractice.acceptedForms("これは ペンです"),
+        )
+        assertEquals(WritingGrade.CORRECT, WritingPractice.grade(spaced, "これは\u3000ペンです。"))
+
+        val coffee = WritingPrompt(
+            term = "コーヒー",
+            gloss = "coffee",
+            audioSrc = null,
+            accepted = WritingPractice.acceptedForms("コーヒー"),
+        )
+        assertEquals(WritingGrade.CORRECT, WritingPractice.grade(coffee, "コーヒー。"))
+        assertEquals(WritingGrade.WRONG, WritingPractice.grade(coffee, "コヒ"))
+    }
 }

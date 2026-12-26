@@ -149,4 +149,21 @@ class LevelSkillCheckTest {
         assertTrue(LevelSkillCheck.canDo("B2", 80).contains("argue"))
         assertTrue(LevelSkillCheck.canDo("N3", 50).contains("Keep practising"))
     }
+
+    @Test
+    fun `listening rejects spurious leading article while writing tolerates it`() {
+        val listening = com.openlingo.app.ui.LevelListeningQuestion("hola", "hola amigos", null)
+        assertEquals(
+            com.openlingo.app.ui.WritingGrade.WRONG,
+            LevelSkillCheck.gradeListening(listening, "los hola amigos"),
+        )
+        assertEquals(
+            com.openlingo.app.ui.WritingGrade.WRONG,
+            LevelSkillCheck.gradeTyped(setOf("hola amigos"), "el hola amigos", allowArticleStrip = false),
+        )
+        assertEquals(
+            com.openlingo.app.ui.WritingGrade.CORRECT,
+            LevelSkillCheck.gradeTyped(setOf("sol"), "el sol", allowArticleStrip = true),
+        )
+    }
 }

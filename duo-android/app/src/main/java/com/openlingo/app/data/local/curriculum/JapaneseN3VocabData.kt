@@ -1450,7 +1450,7 @@ object JapaneseN3VocabData {
                 option(id = 1500000712, text = "Ban bicycles", correct = false)
                 option(id = 1500000713, text = "Rent bicycles to visiting tourists hourly", correct = false)
             }
-            challenge(id = 560001000, lessonId = 13022, type = ChallengeType.SELECT, question = "Choose the polite conditional for 'if you have time, let's talk'.", orderIndex = 12, heldOut = true, grammaticalFocus = "ja.conditional_nara", ruleText = "Context-based 'if it is the case that...' takes 〜なら: あるなら. あると marks automatic consequence, and あります is a statement.") {
+            challenge(id = 560001000, lessonId = 13022, type = ChallengeType.SELECT, question = "Choose the contextual conditional for 'if you have time, let's talk'.", orderIndex = 12, heldOut = true, grammaticalFocus = "ja.conditional_nara", ruleText = "Context-based 'if it is the case that...' takes 〜なら: あるなら. あると marks automatic consequence, and あります is a statement.") {
                 option(id = 1500002000, text = "あるなら", correct = true)
                 option(id = 1500002001, text = "あると", correct = false, errorTag = "WRONG_FORM")
                 option(id = 1500002002, text = "あります", correct = false, errorTag = "WRONG_REGISTER")

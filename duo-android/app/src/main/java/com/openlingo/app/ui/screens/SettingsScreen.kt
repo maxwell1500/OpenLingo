@@ -38,10 +38,14 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -81,11 +85,25 @@ internal fun SettingsScreen(
     var importJsonText by remember { androidx.compose.runtime.mutableStateOf("") }
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
-    val notificationsAllowed = remember { StreakReminderScheduler.notificationsAllowed(context) }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    var notificationsAllowed by remember {
+        mutableStateOf(StreakReminderScheduler.notificationsAllowed(context))
+    }
     var remindersEnabled by remember {
-        androidx.compose.runtime.mutableStateOf(
+        mutableStateOf(
             notificationsAllowed && ReminderSettings.preferenceEnabled(context)
         )
+    }
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                val allowed = StreakReminderScheduler.notificationsAllowed(context)
+                notificationsAllowed = allowed
+                remindersEnabled = allowed && ReminderSettings.preferenceEnabled(context)
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
     val requestReminderPermission = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),

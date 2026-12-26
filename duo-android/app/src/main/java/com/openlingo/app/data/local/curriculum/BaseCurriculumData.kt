@@ -117,22 +117,25 @@ object BaseCurriculumData {
             challenge(id = 100016, lessonId = 102, type = ChallengeType.INTRO, question = "The family", romaji = "la famˈilia", audioSrc = "asset:///audio/es/la_familia.ogg", orderIndex = 4) {
                 option(id = 1000144, text = "La familia", romaji = "la famˈilia", correct = true, audioSrc = "asset:///audio/es/la_familia.ogg")
             }
-            challenge(id = 100017, lessonId = 102, type = ChallengeType.SELECT, question = "Translate: 'The father'", orderIndex = 5) {
+            challenge(id = 100500, lessonId = 102, type = ChallengeType.INTRO, question = "and", romaji = "i", audioSrc = "asset:///audio/es/vocab_y.ogg", orderIndex = 5) {
+                option(id = 1005000, text = "y", romaji = "i", correct = true, audioSrc = "asset:///audio/es/vocab_y.ogg")
+            }
+            challenge(id = 100017, lessonId = 102, type = ChallengeType.SELECT, question = "Translate: 'The father'", orderIndex = 6) {
                 option(id = 1000145, text = "El padre", romaji = "el pˈadhre", correct = true)
                 option(id = 1000146, text = "La madre", romaji = "la mˈadhre", correct = false)
                 option(id = 1000147, text = "El hombre", romaji = "el ˈombre", correct = false)
             }
-            challenge(id = 100018, lessonId = 102, type = ChallengeType.SELECT, question = "Translate: 'The mother'", orderIndex = 6) {
+            challenge(id = 100018, lessonId = 102, type = ChallengeType.SELECT, question = "Translate: 'The mother'", orderIndex = 7) {
                 option(id = 1000148, text = "La madre", romaji = "la mˈadhre", correct = true)
                 option(id = 1000149, text = "La mujer", romaji = "la mujˈer", correct = false)
                 option(id = 1000150, text = "El padre", romaji = "el pˈadhre", correct = false)
             }
-            challenge(id = 100019, lessonId = 102, type = ChallengeType.SELECT, question = "Translate: 'The woman'", orderIndex = 7) {
+            challenge(id = 100019, lessonId = 102, type = ChallengeType.SELECT, question = "Translate: 'The woman'", orderIndex = 8) {
                 option(id = 1000151, text = "La mujer", romaji = "la mujˈer", correct = true)
                 option(id = 1000152, text = "El hombre", romaji = "el ˈombre", correct = false)
                 option(id = 1000153, text = "La madre", romaji = "la mˈadhre", correct = false)
             }
-            challenge(id = 100020, lessonId = 102, type = ChallengeType.MATCH_PAIRS, question = "Match each person to their meaning", orderIndex = 8) {
+            challenge(id = 100020, lessonId = 102, type = ChallengeType.MATCH_PAIRS, question = "Match each person to their meaning", orderIndex = 9) {
                 option(id = 1000154, text = "El hombre", romaji = "el ˈombre", correct = true)
                 option(id = 1000155, text = "The man", correct = true)
                 option(id = 1000156, text = "La mujer", romaji = "la mujˈer", correct = true)
@@ -142,7 +145,7 @@ object BaseCurriculumData {
                 option(id = 1000160, text = "La madre", romaji = "la mˈadhre", correct = true)
                 option(id = 1000161, text = "The mother", correct = true)
             }
-            challenge(id = 100021, lessonId = 102, type = ChallengeType.WORD_BANK, question = "Translate: 'The father and the mother'", orderIndex = 9) {
+            challenge(id = 100021, lessonId = 102, type = ChallengeType.WORD_BANK, question = "Translate: 'The father and the mother'", orderIndex = 10) {
                 option(id = 1000162, text = "El", correct = true)
                 option(id = 1000163, text = "padre", correct = true)
                 option(id = 1000164, text = "y", correct = true)
@@ -150,7 +153,7 @@ object BaseCurriculumData {
                 option(id = 1000166, text = "madre", correct = true)
                 option(id = 1000167, text = "mujer", correct = false)
             }
-            challenge(id = 100022, lessonId = 102, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/es/la_familia.ogg", orderIndex = 10) {
+            challenge(id = 100022, lessonId = 102, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/es/la_familia.ogg", orderIndex = 11) {
                 option(id = 1000168, text = "La familia", romaji = "la famˈilia", correct = true)
                 option(id = 1000169, text = "El padre", romaji = "el pˈadhre", correct = false)
                 option(id = 1000170, text = "La madre", romaji = "la mˈadhre", correct = false)
@@ -191,7 +194,7 @@ object BaseCurriculumData {
                 option(id = 1000188, text = "Yo estoy un niño", correct = false, errorTag = "WRONG_COPULA")
                 option(id = 1000189, text = "Tú eres un niño", correct = false)
             }
-            challenge(id = 99020, lessonId = 102, type = ChallengeType.CONJUGATE, question = "Which present form of ser goes with 'él'?", orderIndex = 11, heldOut = true, grammaticalFocus = "es.present_person", ruleText = "The present of ser for él is es.\nsoy belongs to yo, era is the imperfecto, and fue the preterite, so none fills a present 'él' slot.") {
+            challenge(id = 99020, lessonId = 102, type = ChallengeType.CONJUGATE, question = "Which present form of ser goes with 'él'?", orderIndex = 12, heldOut = true, grammaticalFocus = "es.present_person", ruleText = "The present of ser for él is es.\nsoy belongs to yo, era is the imperfecto, and fue the preterite, so none fills a present 'él' slot.") {
                 option(id = 7400010, text = "es", correct = true)
                 option(id = 7400011, text = "soy", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 7400012, text = "era", correct = false, errorTag = "WRONG_TENSE")
@@ -335,8 +338,8 @@ object BaseCurriculumData {
                 option(id = 200066, text = "あ", romaji = "a", correct = false)
                 option(id = 200067, text = "う", romaji = "u", correct = false)
             }
-            challenge(id = 20029, lessonId = 20001, type = ChallengeType.SELECT, question = "Which one means 'love'?", orderIndex = 8) {
-                option(id = 200068, text = "あい", romaji = "ai", correct = true)
+            challenge(id = 20029, lessonId = 20001, type = ChallengeType.SELECT, question = "Which one means 'up / above'?", orderIndex = 8) {
+                option(id = 200068, text = "うえ", romaji = "ue", correct = true)
                 option(id = 200069, text = "あお", romaji = "ao", correct = false)
                 option(id = 200070, text = "あさ", romaji = "asa", correct = false)
             }
@@ -421,53 +424,80 @@ object BaseCurriculumData {
             }
         },
         unit(id = 21, courseId = 2, title = "Unit 2: Daily Life & Food", description = "Common phrases for dining, polite interactions, and refreshments", orderIndex = 1) {
-            lesson(id = 202, title = "Lesson 3: Eating & Drinking", orderIndex = 0)
-            challenge(id = 2009, lessonId = 202, type = ChallengeType.SELECT, question = "What is 'Water' in Japanese?", audioSrc = "asset:///audio/ja/mizu.ogg", orderIndex = 0) {
-                option(id = 20029, text = "お水", romaji = "Mizu", correct = true, audioSrc = "asset:///audio/ja/mizu.ogg")
+            lesson(id = 202, title = "Lesson 6: Eating & Drinking", orderIndex = 0)
+            challenge(id = 100501, lessonId = 202, type = ChallengeType.INTRO, question = "Water", romaji = "omizu", audioSrc = "asset:///audio/ja/mizu.ogg", orderIndex = 0) {
+                option(id = 1005001, text = "お水", romaji = "omizu", correct = true, audioSrc = "asset:///audio/ja/mizu.ogg")
+            }
+            challenge(id = 100502, lessonId = 202, type = ChallengeType.INTRO, question = "Green tea", romaji = "ocha", audioSrc = "asset:///audio/ja/ocha.ogg", orderIndex = 1) {
+                option(id = 1005002, text = "お茶", romaji = "ocha", correct = true, audioSrc = "asset:///audio/ja/ocha.ogg")
+            }
+            challenge(id = 100503, lessonId = 202, type = ChallengeType.INTRO, question = "object particle (marks direct object)", romaji = "o", orderIndex = 2) {
+                option(id = 1005003, text = "を", romaji = "o", correct = true)
+            }
+            challenge(id = 100504, lessonId = 202, type = ChallengeType.INTRO, question = "please", romaji = "kudasai", orderIndex = 3) {
+                option(id = 1005004, text = "ください", romaji = "kudasai", correct = true)
+            }
+            challenge(id = 100505, lessonId = 202, type = ChallengeType.INTRO, question = "rice / meal", romaji = "gohan", orderIndex = 4) {
+                option(id = 1005005, text = "ごはん", romaji = "gohan", correct = true)
+            }
+            challenge(id = 2009, lessonId = 202, type = ChallengeType.SELECT, question = "What is 'Water' in Japanese?", audioSrc = "asset:///audio/ja/mizu.ogg", orderIndex = 5) {
+                option(id = 20029, text = "お水", romaji = "omizu", correct = true, audioSrc = "asset:///audio/ja/mizu.ogg")
                 option(id = 20030, text = "お茶", romaji = "Ocha", correct = false, audioSrc = "asset:///audio/ja/ocha.ogg")
                 option(id = 20031, text = "ごはん", romaji = "Gohan", correct = false)
             }
-            challenge(id = 2010, lessonId = 202, type = ChallengeType.SELECT, question = "What is 'Green Tea'?", audioSrc = "asset:///audio/ja/ocha.ogg", orderIndex = 1) {
+            challenge(id = 2010, lessonId = 202, type = ChallengeType.SELECT, question = "What is 'Green Tea'?", audioSrc = "asset:///audio/ja/ocha.ogg", orderIndex = 6) {
                 option(id = 20032, text = "お茶", romaji = "Ocha", correct = true, audioSrc = "asset:///audio/ja/ocha.ogg")
-                option(id = 20033, text = "お水", romaji = "Mizu", correct = false, audioSrc = "asset:///audio/ja/mizu.ogg")
+                option(id = 20033, text = "お水", romaji = "omizu", correct = false, audioSrc = "asset:///audio/ja/mizu.ogg")
                 option(id = 20034, text = "パン", romaji = "Pan", correct = false)
             }
-            challenge(id = 2011, lessonId = 202, type = ChallengeType.WORD_BANK, question = "Assemble: 'Water, please'", orderIndex = 2) {
+            challenge(id = 2011, lessonId = 202, type = ChallengeType.WORD_BANK, question = "Assemble: 'Water, please'", orderIndex = 7) {
                 option(id = 20035, text = "お水", romaji = "omizu", correct = true, audioSrc = "asset:///audio/ja/mizu.ogg")
                 option(id = 20036, text = "を", romaji = "o", correct = true)
                 option(id = 20037, text = "ください", romaji = "kudasai", correct = true)
                 option(id = 20038, text = "お茶", romaji = "ocha", correct = false)
                 option(id = 20039, text = "はい", romaji = "hai", correct = false)
             }
-            challenge(id = 2012, lessonId = 202, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/ja/itadakimasu.ogg", orderIndex = 3) {
+            challenge(id = 2012, lessonId = 202, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/ja/itadakimasu.ogg", orderIndex = 8) {
                 option(id = 20040, text = "いただきます", romaji = "Itadakimasu", correct = true)
                 option(id = 20041, text = "いただきません", romaji = "Itadakimasen", correct = false)
                 option(id = 20042, text = "いだきます", romaji = "Idakimasu", correct = false)
             }
-            lesson(id = 203, title = "Lesson 4: Politeness & Gratitude", orderIndex = 1)
-            challenge(id = 2013, lessonId = 203, type = ChallengeType.SELECT, question = "How do you say 'Yes' in Japanese?", audioSrc = "asset:///audio/ja/hai.ogg", orderIndex = 0) {
+            lesson(id = 203, title = "Lesson 7: Politeness & Gratitude", orderIndex = 1)
+            challenge(id = 100506, lessonId = 203, type = ChallengeType.INTRO, question = "Yes", romaji = "hai", audioSrc = "asset:///audio/ja/hai.ogg", orderIndex = 0) {
+                option(id = 1005006, text = "はい", romaji = "hai", correct = true, audioSrc = "asset:///audio/ja/hai.ogg")
+            }
+            challenge(id = 100507, lessonId = 203, type = ChallengeType.INTRO, question = "Excuse me / Sorry", romaji = "sumimasen", audioSrc = "asset:///audio/ja/sumimasen.ogg", orderIndex = 1) {
+                option(id = 1005007, text = "すみません", romaji = "sumimasen", correct = true, audioSrc = "asset:///audio/ja/sumimasen.ogg")
+            }
+            challenge(id = 100508, lessonId = 203, type = ChallengeType.INTRO, question = "Thank you", romaji = "arigatou", audioSrc = "asset:///audio/ja/arigatou.ogg", orderIndex = 2) {
+                option(id = 1005008, text = "ありがとう", romaji = "arigatou", correct = true, audioSrc = "asset:///audio/ja/arigatou.ogg")
+            }
+            challenge(id = 100509, lessonId = 203, type = ChallengeType.INTRO, question = "Good morning", romaji = "ohayou", audioSrc = "asset:///audio/ja/ohayou.ogg", orderIndex = 3) {
+                option(id = 1005009, text = "おはよう", romaji = "ohayou", correct = true, audioSrc = "asset:///audio/ja/ohayou.ogg")
+            }
+            challenge(id = 2013, lessonId = 203, type = ChallengeType.SELECT, question = "How do you say 'Yes' in Japanese?", audioSrc = "asset:///audio/ja/hai.ogg", orderIndex = 4) {
                 option(id = 20043, text = "はい", romaji = "Hai", correct = true, audioSrc = "asset:///audio/ja/hai.ogg")
                 option(id = 20044, text = "いいえ", romaji = "Iie", correct = false)
                 option(id = 20045, text = "さようなら", romaji = "Sayounara", correct = false)
             }
-            challenge(id = 2014, lessonId = 203, type = ChallengeType.SELECT, question = "How do you say 'Excuse me / Sorry'?", audioSrc = "asset:///audio/ja/sumimasen.ogg", orderIndex = 1) {
+            challenge(id = 2014, lessonId = 203, type = ChallengeType.SELECT, question = "How do you say 'Excuse me / Sorry'?", audioSrc = "asset:///audio/ja/sumimasen.ogg", orderIndex = 5) {
                 option(id = 20046, text = "すみません", romaji = "Sumimasen", correct = true, audioSrc = "asset:///audio/ja/sumimasen.ogg")
                 option(id = 20047, text = "ありがとう", romaji = "Arigatou", correct = false, audioSrc = "asset:///audio/ja/arigatou.ogg")
                 option(id = 20048, text = "おはよう", romaji = "Ohayou", correct = false)
             }
-            challenge(id = 2015, lessonId = 203, type = ChallengeType.WORD_BANK, question = "Assemble: 'Yes, thank you'", orderIndex = 2, grammaticalFocus = "ja.polite_register", ruleText = "ございます is the polite form of あります. Use ある with friends and family, ございます in polite speech.\nSo the polite thank-you is ありがとうございます, never あります.") {
+            challenge(id = 2015, lessonId = 203, type = ChallengeType.WORD_BANK, question = "Assemble: 'Yes, thank you (polite)'", orderIndex = 6, grammaticalFocus = "ja.polite_register", ruleText = "ございます is the polite form of あります. Use ある with friends and family, ございます in polite speech.\nSo the polite thank-you is ありがとうございます, never あります.") {
                 option(id = 20049, text = "はい", romaji = "hai", correct = true, audioSrc = "asset:///audio/ja/hai.ogg")
                 option(id = 20050, text = "ありがとう", romaji = "arigatou", correct = true, audioSrc = "asset:///audio/ja/arigatou.ogg")
                 option(id = 20051, text = "ございます", romaji = "gozaimasu", correct = true)
                 option(id = 20052, text = "あります", romaji = "arimasu", correct = false, errorTag = "WRONG_REGISTER")
                 option(id = 20053, text = "すみません", romaji = "sumimasen", correct = false)
             }
-            challenge(id = 2016, lessonId = 203, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/ja/sumimasen.ogg", orderIndex = 3) {
+            challenge(id = 2016, lessonId = 203, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/ja/sumimasen.ogg", orderIndex = 7) {
                 option(id = 20054, text = "すみません", romaji = "Sumimasen", correct = true)
                 option(id = 20055, text = "すいせん", romaji = "Suinsen", correct = false)
                 option(id = 20056, text = "みません", romaji = "Mimasen", correct = false)
             }
-            challenge(id = 99180, lessonId = 202, type = ChallengeType.CONJUGATE, question = "Which te-form of 読む means 'reading'?", orderIndex = 4, heldOut = true, grammaticalFocus = "ja.te_form", ruleText = "A godan verb ending in -む takes -んで: 読む → 読んで.\n読みます is the polite present, 読んだ the past, and 読む the dictionary form; none is the te-form.") {
+            challenge(id = 99180, lessonId = 202, type = ChallengeType.CONJUGATE, question = "Which te-form of 読む means 'reading'?", orderIndex = 9, heldOut = true, grammaticalFocus = "ja.te_form", ruleText = "A godan verb ending in -む takes -んで: 読む → 読んで.\n読みます is the polite present, 読んだ the past, and 読む the dictionary form; none is the te-form.") {
                 option(id = 7401010, text = "読んで", correct = true)
                 option(id = 7401011, text = "読みます", correct = false, errorTag = "WRONG_FORM")
                 option(id = 7401012, text = "読んだ", correct = false, errorTag = "WRONG_TENSE")

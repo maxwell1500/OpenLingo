@@ -4,9 +4,9 @@ import com.openlingo.app.data.local.models.ChallengeType
 object JapaneseN4CurriculumData {
     val japaneseN4ExtensionUnits: List<UnitPayload> = listOf(
         unit(id = 40, courseId = 2, title = "Unit 11: Past Tense & Adjectives", description = "Talk about yesterday: ました, the plain 断定形 against the polite 丁寧形, ない-form, and い/な adjectives", orderIndex = 10) {
-            lesson(id = 400, title = "Lesson 20: Yesterday", orderIndex = 0)
-            lesson(id = 401, title = "Lesson 21: Plain and Polite", orderIndex = 1)
-            lesson(id = 402, title = "Lesson 22: How Was It?", orderIndex = 2)
+            lesson(id = 400, title = "Lesson 24: Yesterday", orderIndex = 0)
+            lesson(id = 401, title = "Lesson 25: Plain and Polite", orderIndex = 1)
+            lesson(id = 402, title = "Lesson 26: How Was It?", orderIndex = 2)
             challenge(id = 60000, lessonId = 400, type = ChallengeType.SELECT, question = "How do you say 'I went to Osaka yesterday'?", audioSrc = "asset:///audio/ja/kinou_osaka_e_ikimashita.ogg", orderIndex = 0, grammaticalFocus = "ja.past_polite", ruleText = "The polite past is the ます form with た in place of す: 行く → 行きました.\n行きます is the polite present and 行った the plain past — only 行きました is polite *and* past.") {
                 option(id = 600001, text = "昨日大阪へ行きました", romaji = "kinou osaka e ikimashita", correct = true, audioSrc = "asset:///audio/ja/kinou_osaka_e_ikimashita.ogg")
                 option(id = 600002, text = "昨日大阪へ行きます", romaji = "kinou osaka e ikimasu", correct = false, errorTag = "WRONG_TENSE")
@@ -147,21 +147,21 @@ object JapaneseN4CurriculumData {
                 option(id = 600084, text = "かったでした", romaji = "katta deshita", correct = false, errorTag = "WRONG_FORM")
                 option(id = 600085, text = "くなかった", romaji = "ku nakatta", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 60020, lessonId = 402, type = ChallengeType.SELECT, question = "How do you say 'The book wasn't interesting'?", audioSrc = "asset:///audio/ja/hon_wa_omoshiroku_nakatta.ogg", orderIndex = 5, grammaticalFocus = "ja.na_adjective", ruleText = "A な-adjective makes the plain past negative with くなかった: おもしろい → おもしろくなかった.\nおもしろかった and おもしろくない conjugate it like an い-adjective, and おもしろな is not a form of it.") {
-                option(id = 600086, text = "本はおもしろくなかった", romaji = "hon wa omoshiroku nakatta", correct = true, audioSrc = "asset:///audio/ja/hon_wa_omoshiroku_nakatta.ogg")
-                option(id = 600087, text = "本はおもしろかった", romaji = "hon wa omoshirokatta", correct = false, errorTag = "WRONG_TENSE")
-                option(id = 600088, text = "本はおもしろくない", romaji = "hon wa omoshiroku nai", correct = false, errorTag = "WRONG_TENSE")
-                option(id = 600089, text = "本はおもしろな", romaji = "hon wa omoshiro na", correct = false, errorTag = "WRONG_FORM")
+            challenge(id = 60020, lessonId = 402, type = ChallengeType.SELECT, question = "How do you say 'It wasn't quiet' (plain form)?", orderIndex = 5, grammaticalFocus = "ja.na_adjective", ruleText = "A な-adjective makes the plain past negative with じゃなかった: しずか → しずかじゃなかった.\nしずかくなかった wrongly uses the い-adjective ending くなかった, しずかだった is the plain past affirmative, and しずかじゃない is the plain non-past negative.") {
+                option(id = 600086, text = "しずかじゃなかった", romaji = "shizuka ja nakatta", correct = true)
+                option(id = 600087, text = "しずかくなかった", romaji = "shizukaku nakatta", correct = false, errorTag = "WRONG_FORM")
+                option(id = 600088, text = "しずかだった", romaji = "shizuka datta", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 600089, text = "しずかじゃない", romaji = "shizuka ja nai", correct = false, errorTag = "WRONG_TENSE")
             }
             challenge(id = 60021, lessonId = 402, type = ChallengeType.FILL_BLANK, question = "___は安かった。", audioSrc = "asset:///audio/ja/biiru_wa_yasukatta.ogg", orderIndex = 6, heldOut = true, grammaticalFocus = "ja.i_adjective", acceptedAnswers = "ビール|びーる", ruleText = "An い-adjective makes the plain past with かった: 安い → 安かった.\nビールス is not a Japanese word and コーヒー is a different drink — the blank wants the drink that was cheap.") {
                 option(id = 600090, text = "ビール", romaji = "biiru", correct = true)
                 option(id = 600091, text = "ビールス", romaji = "biirusu", correct = false, errorTag = "WRONG_FORM")
                 option(id = 600092, text = "コーヒー", romaji = "koohii", correct = false)
             }
-            challenge(id = 61003, lessonId = 402, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/ja/biiru_wa_yasukatta.ogg", orderIndex = 7, grammaticalFocus = "ja.i_adjective", ruleText = "An い-adjective makes the plain past on its own stem and stops there: 安い → 安かった, so nothing may follow the かった.\nビールは安いです keeps です and is saying the beer is cheap right now, and ビールは安くなかった adds なかった to a かった that already carries the past — なかった is the な-adjective and verb pattern an い-adjective never uses.") {
+            challenge(id = 61003, lessonId = 402, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/ja/biiru_wa_yasukatta.ogg", orderIndex = 7, grammaticalFocus = "ja.i_adjective", ruleText = "An い-adjective makes the plain past by replacing い with かった: 安い → 安かった (and the plain past negative is 安くなかった, never い + じゃなかった).\nビールは安いです is the polite non-past ('is cheap'), and ビールは安いじゃなかった wrongly attaches the な-adjective ending じゃなかった to an い-adjective.") {
                 option(id = 6100010, text = "ビールは安かった", romaji = "biiru wa yasukatta", correct = true)
                 option(id = 6100011, text = "ビールは安いです", romaji = "biiru wa yasui desu", correct = false, errorTag = "WRONG_TENSE")
-                option(id = 6100012, text = "ビールは安くなかった", romaji = "biiru wa yasuku nakatta", correct = false, errorTag = "WRONG_FORM")
+                option(id = 6100012, text = "ビールは安いじゃなかった", romaji = "biiru wa yasui ja nakatta", correct = false, errorTag = "WRONG_FORM")
             }
             challenge(id = 61004, lessonId = 402, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/ja/kyoushitsu_wa_kirei_deshita.ogg", orderIndex = 8, grammaticalFocus = "ja.na_adjective", ruleText = "A な-adjective never changes its stem, so きれい + でした is the whole polite past and the sentence ends there.\n教室はきれいだった swaps です for だ and drops the polite ending — that is the plain 断定形 — and 教室はきれいくでした bolts the い-adjective stem く onto the な-adjective ending, which is exactly the class mistake this unit exists to catch.") {
                 option(id = 6100013, text = "教室はきれいでした", romaji = "kyoushitsu wa kirei deshita", correct = true)
@@ -170,9 +170,9 @@ object JapaneseN4CurriculumData {
             }
         },
         unit(id = 41, courseId = 2, title = "Unit 12: Ability, Opinion & Giving", description = "〜ことができます, 〜と思います, and the あげる/くれる/もらう trio with から and に", orderIndex = 11) {
-            lesson(id = 403, title = "Lesson 23: I Can Do That", orderIndex = 0)
-            lesson(id = 404, title = "Lesson 24: I Think", orderIndex = 1)
-            lesson(id = 405, title = "Lesson 25: Gifts and Favours", orderIndex = 2)
+            lesson(id = 403, title = "Lesson 27: I Can Do That", orderIndex = 0)
+            lesson(id = 404, title = "Lesson 28: I Think", orderIndex = 1)
+            lesson(id = 405, title = "Lesson 29: Gifts and Favours", orderIndex = 2)
             challenge(id = 60022, lessonId = 403, type = ChallengeType.SELECT, question = "How do you say 'I can ride a bicycle'?", audioSrc = "asset:///audio/ja/jitensha_ni_noremasu.ogg", orderIndex = 0, grammaticalFocus = "ja.ability_polite", ruleText = "A godan verb says 'can' with the potential, る → える: 乗る → 乗れます.\n乗ります is the polite present, 乗らない the plain negative, and 乗らなければ the conditional — only 乗れます is a single word that means 'can'.") {
                 option(id = 600093, text = "自転車に乗れます", romaji = "jitensha ni noremasu", correct = true, audioSrc = "asset:///audio/ja/jitensha_ni_noremasu.ogg")
                 option(id = 600094, text = "自転車に乗ります", romaji = "jitensha ni norimasu", correct = false, errorTag = "WRONG_FORM")
@@ -252,11 +252,13 @@ object JapaneseN4CurriculumData {
                 option(id = 600138, text = "昨日は寒かったでしたと思います", romaji = "kinou wa samukatta deshita to omoimasu", correct = false, errorTag = "WRONG_FORM")
                 option(id = 600139, text = "昨日は寒かったを見ます", romaji = "kinou wa samukatta o mimasu", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 60033, lessonId = 404, type = ChallengeType.WORD_BANK, question = "Assemble: 'I think this shop is cheap'", orderIndex = 4, grammaticalFocus = "ja.think", ruleText = "With です the clause stays polite all the way through: この店は安いです + と思います.\n安い would need だ instead (安いと思います), and 安くでした mixes the い-adjective stem with the な-adjective ending.") {
+            challenge(id = 60033, lessonId = 404, type = ChallengeType.WORD_BANK, question = "Assemble: 'I think this shop is cheap'", orderIndex = 4, grammaticalFocus = "ja.think", ruleText = "Before と思います, use the plain form: この店は安いと思います. い-adjectives NEVER take だ.\n安いです keeps the polite です inside the quoted clause, 安いだ ungrammatically attaches だ to an い-adjective, and 安くでした ungrammatically combines the く-stem with でした.") {
                 option(id = 600140, text = "この店は", romaji = "kono mise wa", correct = true)
-                option(id = 600141, text = "安いです", romaji = "yasui desu", correct = true)
-                option(id = 600142, text = "安い", romaji = "yasui", correct = false, errorTag = "WRONG_REGISTER")
-                option(id = 600143, text = "安くでした", romaji = "yaku deshita", correct = false, errorTag = "WRONG_FORM")
+                option(id = 600141, text = "安い", romaji = "yasui", correct = true)
+                option(id = 600142, text = "と思います", romaji = "to omoimasu", correct = true)
+                option(id = 600143, text = "安いです", romaji = "yasui desu", correct = false, errorTag = "WRONG_REGISTER")
+                option(id = 600185, text = "安いだ", romaji = "yasui da", correct = false, errorTag = "WRONG_FORM")
+                option(id = 600186, text = "安くでした", romaji = "yasuku deshita", correct = false, errorTag = "WRONG_FORM")
             }
             challenge(id = 60034, lessonId = 404, type = ChallengeType.SELECT, question = "When someone asks your opinion, what does 「〜と思います」 mean?", orderIndex = 5, grammaticalFocus = "ja.think", ruleText = "〜と思います reports a personal opinion: I think, I suppose, in my view.\n「I will」 is the future and 「Let's」 is a proposal — neither is a claim about what is true now.") {
                 option(id = 600144, text = "I think / I suppose", correct = true)
@@ -272,9 +274,9 @@ object JapaneseN4CurriculumData {
                 option(id = 600152, text = "あの店は高いと思います", romaji = "ano mise wa takai to omoimasu", correct = true, audioSrc = "asset:///audio/ja/ano_mise_wa_takai_to_omoimasu.ogg")
                 option(id = 600153, text = "I think that shop is expensive", correct = true)
             }
-            challenge(id = 60036, lessonId = 404, type = ChallengeType.FILL_BLANK, question = "きのうは___と思います。", orderIndex = 7, heldOut = true, grammaticalFocus = "ja.think", acceptedAnswers = "あつい", ruleText = "The plain clause goes straight in: あつい + と思います = きのうはあついと思います.\nあつかった is the past and あついです adds です — the opinion takes the uninflected adjective.") {
-                option(id = 600154, text = "あつい", romaji = "atsui", correct = true, audioSrc = "asset:///audio/ja/atsui.ogg")
-                option(id = 600155, text = "あつかった", romaji = "atsukatta", correct = false, errorTag = "WRONG_TENSE")
+            challenge(id = 60036, lessonId = 404, type = ChallengeType.FILL_BLANK, question = "きのうは___と思います。", orderIndex = 7, heldOut = true, grammaticalFocus = "ja.think", acceptedAnswers = "あつかった|暑かった", ruleText = "Because the sentence says きのう ('yesterday'), the clause before と思います takes the plain past form: あつかった + と思います.\nあつい is the non-past form (it does not match 'yesterday'), and あついです is both non-past and polite instead of plain past.") {
+                option(id = 600154, text = "あつい", romaji = "atsui", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 600155, text = "あつかった", romaji = "atsukatta", correct = true)
                 option(id = 600156, text = "あついです", romaji = "atsui desu", correct = false, errorTag = "WRONG_REGISTER")
             }
             challenge(id = 61007, lessonId = 404, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/ja/nihongo_wa_muzukashii_to_omoimasu.ogg", orderIndex = 8, grammaticalFocus = "ja.think", ruleText = "The word in front of と思います is the bare plain form, adjectives included: むずかしい + と思います.\n日本語はむずかしくと思います hands ます the い-adjective stem く, which belongs to むずかしいです and to nothing before と思います, and 日本語はむずかしかったと思います puts the past on the adjective, so the opinion is about a day already gone.") {
@@ -330,9 +332,9 @@ object JapaneseN4CurriculumData {
             }
         },
         unit(id = 42, courseId = 2, title = "Unit 13: The Passive (受身)", description = "Say who did it to what: the される・られる forms, the agent particle に, and 受け身 + ている", orderIndex = 12) {
-            lesson(id = 406, title = "Lesson 26: Passive Forms", orderIndex = 0)
-            lesson(id = 407, title = "Lesson 27: Who Did It", orderIndex = 1)
-            lesson(id = 408, title = "Lesson 28: Right Now", orderIndex = 2)
+            lesson(id = 406, title = "Lesson 30: Passive Forms", orderIndex = 0)
+            lesson(id = 407, title = "Lesson 31: Who Did It", orderIndex = 1)
+            lesson(id = 408, title = "Lesson 32: Right Now", orderIndex = 2)
             challenge(id = 62000, lessonId = 406, type = ChallengeType.SELECT, question = "How do you say 'It is read (by people)' in the plain passive?", audioSrc = "asset:///audio/ja/g_passive_yomareru.ogg", orderIndex = 0, grammaticalFocus = "ja.passive_formation", ruleText = "A godan verb makes the plain passive by changing its final う to れる: 読む → 読まれる.\n読める is the potential, 'can be read', and 読みます is the polite present of the active verb — neither puts られる on the stem the way 受身 does.") {
                 option(id = 6300001, text = "読まれる", romaji = "yomareru", correct = true, audioSrc = "asset:///audio/ja/g_passive_yomareru.ogg")
                 option(id = 6300002, text = "読める", romaji = "yomeru", correct = false, errorTag = "WRONG_FORM")
@@ -349,7 +351,9 @@ object JapaneseN4CurriculumData {
                 option(id = 6300043, text = "出されませんでした", romaji = "dasaremasen deshita", correct = false, errorTag = "WRONG_TENSE")
             }
             challenge(id = 62003, lessonId = 406, type = ChallengeType.WORD_BANK, question = "Assemble: 'The room is cleaned every day'", orderIndex = 3, grammaticalFocus = "ja.passive_formation", ruleText = "In the passive the thing acted on becomes the topic and the one doing it takes に: 部屋は毎日掃除されます.\n部屋は毎日掃除します makes the room the one doing the cleaning, and 毎日部屋を掃除されます leaves を on a verb that can no longer take an object, because the object slot is what moved to the topic.") {
-                option(id = 6300061, text = "部屋は毎日掃除されます", romaji = "heya wa mainichi souji saremasu", correct = true)
+                option(id = 6300061, text = "部屋は", romaji = "heya wa", correct = true)
+                option(id = 6300064, text = "毎日", romaji = "mainichi", correct = true)
+                option(id = 6300065, text = "掃除されます", romaji = "souji saremasu", correct = true)
                 option(id = 6300062, text = "部屋は毎日掃除します", romaji = "heya wa mainichi souji shimasu", correct = false, errorTag = "WRONG_FORM")
                 option(id = 6300063, text = "毎日部屋を掃除されます", romaji = "mainichi heya o souji saremasu", correct = false, errorTag = "WRONG_FORM")
             }
@@ -408,7 +412,9 @@ object JapaneseN4CurriculumData {
                 option(id = 6300203, text = "この川は汚染されませんでした", romaji = "kono kawa wa osen saremasen deshita", correct = false, errorTag = "WRONG_TENSE")
             }
             challenge(id = 62011, lessonId = 408, type = ChallengeType.WORD_BANK, question = "Assemble: 'That shop is closed at the moment'", orderIndex = 1, grammaticalFocus = "ja.passive_teiru", ruleText = "The passive progressive is the polite passive plus ています, so その店は今閉められています comes from 閉めます → 閉められます → 閉められています.\nその店は今閉めています has the shop doing the shutting, and その店は店主が閉めています makes the owner the topic and the shop the thing shut — the other way round.") {
-                option(id = 6300221, text = "その店は今閉められています", romaji = "sono mise wa ima shimareteimasu", correct = true)
+                option(id = 6300221, text = "その店は", romaji = "sono mise wa", correct = true)
+                option(id = 6300224, text = "今", romaji = "ima", correct = true)
+                option(id = 6300225, text = "閉められています", romaji = "shimerareteimasu", correct = true)
                 option(id = 6300222, text = "その店は今閉めています", romaji = "sono mise wa ima shimemasu", correct = false, errorTag = "WRONG_FORM")
                 option(id = 6300223, text = "その店は店主が閉めています", romaji = "sono mise wa tenchu ga shimemasu", correct = false, errorTag = "WRONG_FORM")
             }
@@ -458,10 +464,10 @@ object JapaneseN4CurriculumData {
             }
         },
         unit(id = 43, courseId = 2, title = "Unit 14: The Causative (使役) and Relative Clauses (修飾節)", description = "Make someone do it: 〜させる, the する and 来る irregulars, させる + ている — then the clause that modifies a noun: 〜た人, 〜ている人, 〜ない人, and the plain form + の", orderIndex = 13) {
-            lesson(id = 409, title = "Lesson 29: Making Someone Do", orderIndex = 0)
-            lesson(id = 410, title = "Lesson 30: Being Made To Do It", orderIndex = 1)
-            lesson(id = 411, title = "Lesson 31: The Noun With a Story", orderIndex = 2)
-            lesson(id = 412, title = "Lesson 32: Who's In The Clause", orderIndex = 3)
+            lesson(id = 409, title = "Lesson 33: Making Someone Do", orderIndex = 0)
+            lesson(id = 410, title = "Lesson 34: Being Made To Do It", orderIndex = 1)
+            lesson(id = 411, title = "Lesson 35: The Noun With a Story", orderIndex = 2)
+            lesson(id = 412, title = "Lesson 36: Who's In The Clause", orderIndex = 3)
             challenge(id = 62020, lessonId = 409, type = ChallengeType.SELECT, question = "How do you say 'I'll make him eat' in the plain causative?", audioSrc = "asset:///audio/ja/g_causative_tabesaseru.ogg", orderIndex = 0, grammaticalFocus = "ja.causative_formation", ruleText = "The causative adds させる to an ichidan verb's stem: 食べる → 食べさせる, and the thing named by を is the one being made to act.\n食べさせられる carries a ら as well as the せ, which is the passive of 食べさせる. 食べられました is the polite past of the plain passive and never gets anybody to do anything.") {
                 option(id = 6300401, text = "食べさせる", romaji = "tabesaseru", correct = true, audioSrc = "asset:///audio/ja/g_causative_tabesaseru.ogg")
                 option(id = 6300402, text = "食べさせられる", romaji = "tabesaserareru", correct = false, errorTag = "WRONG_FORM")
@@ -478,7 +484,10 @@ object JapaneseN4CurriculumData {
                 option(id = 6300443, text = "食べました", romaji = "tabemashita", correct = false, errorTag = "WRONG_FORM")
             }
             challenge(id = 62023, lessonId = 409, type = ChallengeType.WORD_BANK, question = "Assemble: 'The coach makes the team run every morning'", orderIndex = 3, grammaticalFocus = "ja.causative_formation", ruleText = "走る is a godan verb, so its causative is 走らせる: コーチは毎朝チームを走らせます, and チームを is the one being made to run.\nコーチは毎朝チームが走ります leaves the team running on its own, and コーチは毎朝チームの走らせます leaves を on a verb that has become its own action — once a verb turns causative, what it used to act on moves into に.") {
-                option(id = 6300461, text = "コーチは毎朝チームを走らせます", romaji = "koochi wa mainichi chiimu o hashirasemasu", correct = true)
+                option(id = 6300461, text = "コーチは", romaji = "koochi wa", correct = true)
+                option(id = 6300464, text = "毎朝", romaji = "maiasa", correct = true)
+                option(id = 6300465, text = "チームを", romaji = "chiimu o", correct = true)
+                option(id = 6300466, text = "走らせます", romaji = "hashirasemasu", correct = true)
                 option(id = 6300462, text = "コーチは毎朝チームが走ります", romaji = "koochi wa mainichi chiimu ga hashirimasu", correct = false, errorTag = "WRONG_FORM")
                 option(id = 6300463, text = "コーチは毎朝チームの走らせます", romaji = "koochi wa mainichi chiimu no hashirasemasu", correct = false, errorTag = "WRONG_FORM")
             }
@@ -548,7 +557,8 @@ object JapaneseN4CurriculumData {
                 option(id = 6300663, text = "話した人", romaji = "hanashita hito", correct = false, errorTag = "WRONG_TENSE")
             }
             challenge(id = 62034, lessonId = 411, type = ChallengeType.WORD_BANK, question = "Assemble: 'the book I read yesterday'", orderIndex = 3, grammaticalFocus = "ja.relative_clause", ruleText = "A past relative clause is a た-form plus の, so きのう読んだ本 is きのう + 読んだ + 本.\nきのう読んでいる本 is the ている form and points at a book being read right now. きのう読めた本 is the potential, 'the book I was able to read', which says nothing about the reading being the thing done.") {
-                option(id = 6300681, text = "きのう読んだ本", romaji = "kinou yonda hon", correct = true)
+                option(id = 6300681, text = "きのう読んだ", romaji = "kinou yonda", correct = true)
+                option(id = 6300684, text = "本", romaji = "hon", correct = true)
                 option(id = 6300682, text = "きのう読んでいる本", romaji = "kinou yondeiru hon", correct = false, errorTag = "WRONG_FORM")
                 option(id = 6300683, text = "きのう読めた本", romaji = "kinou yometahon", correct = false, errorTag = "WRONG_FORM")
             }
@@ -588,7 +598,10 @@ object JapaneseN4CurriculumData {
                 option(id = 6300783, text = "読みやすく日本語の本", romaji = "yomiyasuku nihongo no hon", correct = false, errorTag = "WRONG_FORM")
             }
             challenge(id = 62040, lessonId = 412, type = ChallengeType.WORD_BANK, question = "Assemble: 'the woman in the red coat'", orderIndex = 4, grammaticalFocus = "ja.relative_clause", ruleText = "The clause goes in front of the noun it describes and の binds them, so 赤いコートを着ている女性 is 赤い + コートを着ている + 女性.\n赤いコートを着る女性 is the plain form, which describes what she does generally rather than what she has on right now. 赤いコートの女性 puts の straight after コート, which claims the coat itself owns someone.") {
-                option(id = 6300801, text = "赤いコートを着ている女性", romaji = "akai kooto o kiteiru josei", correct = true)
+                option(id = 6300801, text = "赤い", romaji = "akai", correct = true)
+                option(id = 6300804, text = "コートを", romaji = "kooto o", correct = true)
+                option(id = 6300805, text = "着ている", romaji = "kiteiru", correct = true)
+                option(id = 6300806, text = "女性", romaji = "josei", correct = true)
                 option(id = 6300802, text = "赤いコートを着る女性", romaji = "akai kooto o kiru josei", correct = false, errorTag = "WRONG_FORM")
                 option(id = 6300803, text = "赤いコートの女性", romaji = "akai kooto no josei", correct = false, errorTag = "WRONG_FORM")
             }
@@ -610,9 +623,9 @@ object JapaneseN4CurriculumData {
             }
         },
         unit(id = 44, courseId = 2, title = "Unit 15: Conditionals & Proposals", description = "Say 'if' the way Japanese actually divides it: 〜たら, 〜なら and 〜ば, what 〜と refuses to do, and propose a plan with 〜ましょう", orderIndex = 14) {
-            lesson(id = 800, title = "Lesson 33: If It Happens", orderIndex = 0)
-            lesson(id = 801, title = "Lesson 34: If That's The Case", orderIndex = 1)
-            lesson(id = 802, title = "Lesson 35: Let's", orderIndex = 2)
+            lesson(id = 800, title = "Lesson 37: If It Happens", orderIndex = 0)
+            lesson(id = 801, title = "Lesson 38: If That's The Case", orderIndex = 1)
+            lesson(id = 802, title = "Lesson 39: Let's", orderIndex = 2)
             challenge(id = 64000, lessonId = 800, type = ChallengeType.SELECT, question = "How do you say 'If it rains, please stay at home'?", audioSrc = "asset:///audio/ja/ja_cond_ame_ga_futtara_ie_tekudasai.ogg", orderIndex = 0, grammaticalFocus = "ja.conditional_tara", ruleText = "〜たら is the plain past plus たら — 降る → 降った → 降ったら — and it is the one condition that can carry a request, so 明日、雨が降ったら、家にいてください is a condition about tomorrow even though the た is the shape of a past.\n雨が降ると、家にいてください is the と condition, which states a general outcome and never takes a 依頼. 雨が降るたら is 辞書形 + たら, but たら is built on the た and not on the 辞書形. 雨が降りましたら is a real form, though ましたら is the formal business conditional and is the wrong register here.") {
                 option(id = 6400001, text = "雨が降ったら、家にいてください。", romaji = "ame ga futtara, ie ni ite kudasai", correct = true, audioSrc = "asset:///audio/ja/ja_cond_ame_ga_futtara_ie_tekudasai.ogg")
                 option(id = 6400002, text = "雨が降ると、家にいてください。", romaji = "ame ga furuto, ie ni ite kudasai", correct = false, errorTag = "WRONG_FORM")
@@ -702,7 +715,9 @@ object JapaneseN4CurriculumData {
                 option(id = 6400060, text = "彼は来ませんでした。", romaji = "kare wa kimasen deshita", correct = false, errorTag = "WRONG_TENSE")
             }
             challenge(id = 64014, lessonId = 802, type = ChallengeType.WORD_BANK, question = "Assemble: 'Let's all take the train'", orderIndex = 4, grammaticalFocus = "ja.volition_polite", ruleText = "〜ましょう is the ます-stem of 乗る plus ましょう — 乗ります → 乗りましょう — and みんなで marks the group the proposal is made to.\nみんなで電車に乗ります states what the group does. みんなで電車に乗りません is the polite negative, so the group is not riding. みんなで電車に乗った is the plain past, so the ride is already over.") {
-                option(id = 6400061, text = "みんなで電車に乗りましょう。", romaji = "minna de densha ni norimashou", correct = true, audioSrc = "asset:///audio/ja/ja_vol_minna_de_densha_ni_norimashou.ogg")
+                option(id = 6400061, text = "みんなで", romaji = "minna de", correct = true)
+                option(id = 6410019, text = "電車に", romaji = "densha ni", correct = true)
+                option(id = 6410020, text = "乗りましょう。", romaji = "norimashou", correct = true)
                 option(id = 6400062, text = "みんなで電車に乗ります。", romaji = "minna de densha ni norimasu", correct = false, errorTag = "WRONG_FORM")
                 option(id = 6400063, text = "みんなで電車に乗りません。", romaji = "minna de densha ni norimasen", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 6400064, text = "みんなで電車に乗った。", romaji = "minna de densha ni notta", correct = false, errorTag = "WRONG_TENSE")
@@ -734,9 +749,9 @@ object JapaneseN4CurriculumData {
             }
         },
         unit(id = 45, courseId = 2, title = "Unit 16: Keigo & Three られる", description = "A first, small set of 尊敬語 and 謙譲語 with the honorific お〜になる, and the rule that tells the passive, the potential and 得る apart", orderIndex = 15) {
-            lesson(id = 803, title = "Lesson 36: Lifting the Other Person", orderIndex = 0)
-            lesson(id = 804, title = "Lesson 37: Lowering Yourself", orderIndex = 1)
-            lesson(id = 805, title = "Lesson 38: られる, Three Times Over", orderIndex = 2)
+            lesson(id = 803, title = "Lesson 40: Lifting the Other Person", orderIndex = 0)
+            lesson(id = 804, title = "Lesson 41: Lowering Yourself", orderIndex = 1)
+            lesson(id = 805, title = "Lesson 42: られる, Three Times Over", orderIndex = 2)
             challenge(id = 64015, lessonId = 803, type = ChallengeType.SELECT, question = "The president is having lunch. Which one uses 尊敬語?", audioSrc = "asset:///audio/ja/ja_keigo_shachou_ga_hirougohan_o_meshimasu.ogg", orderIndex = 0, grammaticalFocus = "ja.keigo_honorific", ruleText = "尊敬語 lifts the other person's action, and 食べる → 召し上がる is one of the everyday substitutions, so 社長がお昼を召し上がります is a sentence about the president.\nお昼をいただきます is 謙譲語: it lowers the speaker's own action, so used here it makes the speaker the one eating and the president's lunch an eavesdropped one. 社長がお昼を食べます is 丁寧語, which is neutral — it neither lifts the president nor lowers the speaker, and neutral is the level this course already speaks at. 社長がお昼を食べなさいます is なさる, which is the honorific of する and never of 食べる.") {
                 option(id = 6400065, text = "社長がお昼を召し上がります。", romaji = "shachou ga ohiru o meshiagarimasu", correct = true, audioSrc = "asset:///audio/ja/ja_keigo_shachou_ga_hirougohan_o_meshimasu.ogg")
                 option(id = 6400066, text = "お昼をいただきます。", romaji = "ohiru o itadakimasu", correct = false, errorTag = "WRONG_REGISTER")
@@ -847,9 +862,9 @@ object JapaneseN4CurriculumData {
             }
         },
         unit(id = 46, courseId = 2, title = "Unit 17: Shopping, Money & the Home", description = "The everyday N4 nouns of the two places a learner spends money and time: the shop, the till, and the flat", orderIndex = 16) {
-            lesson(id = 850, title = "Lesson 39: At the Shop", orderIndex = 0)
-            lesson(id = 851, title = "Lesson 40: Paying and Prices", orderIndex = 1)
-            lesson(id = 852, title = "Lesson 41: The Home", orderIndex = 2)
+            lesson(id = 850, title = "Lesson 43: At the Shop", orderIndex = 0)
+            lesson(id = 851, title = "Lesson 44: Paying and Prices", orderIndex = 1)
+            lesson(id = 852, title = "Lesson 45: The Home", orderIndex = 2)
             challenge(id = 65000, lessonId = 850, type = ChallengeType.MATCH_PAIRS, question = "Match the shop words", orderIndex = 0) {
                 option(id = 6500001, text = "店", romaji = "mise", correct = true, errorTag = null)
                 option(id = 6500002, text = "shop", romaji = null, correct = true, errorTag = null)
@@ -1189,9 +1204,9 @@ object JapaneseN4CurriculumData {
             }
         },
         unit(id = 47, courseId = 2, title = "Unit 18: Getting Around & Going to Work", description = "The N4 nouns of a commute: the ticket, the platform, the office, and the people in it", orderIndex = 17) {
-            lesson(id = 853, title = "Lesson 42: The Train and the Ticket", orderIndex = 0)
-            lesson(id = 854, title = "Lesson 43: At Work", orderIndex = 1)
-            lesson(id = 855, title = "Lesson 44: The Week and the Weather", orderIndex = 2)
+            lesson(id = 853, title = "Lesson 46: The Train and the Ticket", orderIndex = 0)
+            lesson(id = 854, title = "Lesson 47: At Work", orderIndex = 1)
+            lesson(id = 855, title = "Lesson 48: The Week and the Weather", orderIndex = 2)
             challenge(id = 65200, lessonId = 853, type = ChallengeType.MATCH_PAIRS, question = "Match the ticket words", orderIndex = 0) {
                 option(id = 7500001, text = "切符", romaji = "kippu", correct = true, errorTag = null)
                 option(id = 7500002, text = "ticket", romaji = null, correct = true, errorTag = null)
@@ -1482,7 +1497,7 @@ object JapaneseN4CurriculumData {
                 option(id = 7500225, text = "風", romaji = "kaze", correct = false, errorTag = "UNRELATED")
                 option(id = 7500226, text = "霜", romaji = "shimo", correct = false, errorTag = "UNRELATED")
             }
-            lesson(id = 856, title = "Lesson 45: Around the Station", orderIndex = 3)
+            lesson(id = 856, title = "Lesson 49: Around the Station", orderIndex = 3)
             challenge(id = 65400, lessonId = 856, type = ChallengeType.INTRO, question = "Crossroads", orderIndex = 0) {
                 option(id = 7500300, text = "交差点", romaji = "kousaten", correct = true)
             }

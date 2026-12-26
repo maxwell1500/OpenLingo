@@ -45,10 +45,13 @@ object AnswerGrader {
      * change how `I` compares.
      */
     fun normalize(input: String): String {
-        val collapsed = input.trim().replace(WHITESPACE_RUN, " ")
-            .trimEnd('.', '!', '?', '…')
-        val folded = Normalizer.normalize(collapsed, Normalizer.Form.NFKC)
-        val decomposed = Normalizer.normalize(folded, Normalizer.Form.NFD)
+        val folded = Normalizer.normalize(input, Normalizer.Form.NFKC)
+        val collapsed = folded
+            .replace('\u3000', ' ')
+            .trim()
+            .replace(WHITESPACE_RUN, " ")
+            .trimEnd('.', '!', '?', '…', '。', '！', '？')
+        val decomposed = Normalizer.normalize(collapsed, Normalizer.Form.NFD)
         val withoutLatinMarks = StringBuilder(decomposed.length)
         for ((index, ch) in decomposed.withIndex()) {
             if (Character.getType(ch) == Character.NON_SPACING_MARK.toInt()) {

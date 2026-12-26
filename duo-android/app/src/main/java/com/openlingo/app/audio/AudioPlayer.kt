@@ -7,6 +7,8 @@ import android.media.AudioTrack
 import android.speech.tts.TextToSpeech
 import androidx.annotation.OptIn
 import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import java.util.Locale
@@ -21,13 +23,31 @@ class AudioPlayer(private val context: Context) {
     private val scope = CoroutineScope(Dispatchers.Default)
 
     private val exoPlayer: ExoPlayer by lazy {
-        ExoPlayer.Builder(context).build()
+        ExoPlayer.Builder(context).build().apply {
+            addListener(object : Player.Listener {
+                override fun onPlayerError(error: PlaybackException) {
+                    val fallback = currentClipFallback ?: return
+                    currentClipFallback = null
+                    android.os.Handler(android.os.Looper.getMainLooper()).post {
+                        speakText(fallback.first, fallback.second, fallback.third)
+                    }
+                }
+
+                override fun onPlaybackStateChanged(playbackState: Int) {
+                    if (playbackState == Player.STATE_ENDED) {
+                        currentClipFallback = null
+                    }
+                }
+            })
+        }
     }
 
     private var tts: TextToSpeech? = null
     @Volatile private var ttsReady = false
     /** Last text requested before TTS finished initialising (cold start). */
-    private var pendingSpeech: Triple<String, String, Float>? = null
+    @Volatile private var pendingSpeech: Triple<String, String, Float>? = null
+    /** TTS fallback metadata for the clip currently loaded into ExoPlayer. */
+    @Volatile private var currentClipFallback: Triple<String, String, Float>? = null
 
     init {
         try {
@@ -77,6 +97,12 @@ class AudioPlayer(private val context: Context) {
         }
         try {
             // A clip replacing a spoken word must silence it first.
+            pendingSpeech = null
+            currentClipFallback = if (!fallbackText.isNullOrBlank()) {
+                Triple(fallbackText, languageCode, speed)
+            } else {
+                null
+            }
             runCatching { tts?.stop() }
             val uri = when {
                 audioSource.startsWith("http://") ||
@@ -112,22 +138,31 @@ class AudioPlayer(private val context: Context) {
         }
         try {
             // Speech replacing a clip must silence the clip first.
+            currentClipFallback = null
             runCatching { exoPlayer.stop() }
-            val locale = when (languageCode.lowercase()) {
-                "es", "spanish" -> Locale.forLanguageTag("es-ES")
-                "es-mx", "es_mx" -> Locale.forLanguageTag("es-MX")
-                "ja", "japanese" -> Locale.JAPANESE
-                else -> Locale.getDefault()
+            val localeCandidates = when (languageCode.lowercase(Locale.ROOT)) {
+                "es-mx", "es_mx" -> listOf("es-MX", "es-US", "es-ES", "es")
+                "es", "es-es", "es_es", "spanish" -> listOf("es-ES", "es-MX", "es")
+                "ja", "ja-jp", "ja_jp", "japanese" -> listOf("ja-JP", "ja")
+                else -> listOf(Locale.getDefault().toLanguageTag())
             }
-            tts?.language = locale
-            tts?.setSpeechRate(speed)
-            tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "openlingo_tts_${System.currentTimeMillis()}")
+            val engine = tts ?: return
+            for (tag in localeCandidates) {
+                val status = engine.setLanguage(Locale.forLanguageTag(tag))
+                if (status != TextToSpeech.LANG_MISSING_DATA && status != TextToSpeech.LANG_NOT_SUPPORTED) {
+                    break
+                }
+            }
+            engine.setSpeechRate(speed)
+            engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "openlingo_tts_${System.currentTimeMillis()}")
         } catch (e: Exception) {
             e.printStackTrace()
         }
     }
 
     fun stopVoice() {
+        pendingSpeech = null
+        currentClipFallback = null
         try {
             exoPlayer.stop()
         } catch (_: Exception) {}

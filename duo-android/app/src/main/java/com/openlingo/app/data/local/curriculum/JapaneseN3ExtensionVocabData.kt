@@ -2586,7 +2586,7 @@ object JapaneseN3ExtensionVocabData {
                 option(id = 1701003001, text = "読んで", correct = false, errorTag = "WRONG_FORM")
                 option(id = 1701003002, text = "読みました", correct = false, errorTag = "WRONG_TENSE")
             }
-            challenge(id = 570002001, lessonId = 13631, type = ChallengeType.SELECT, question = "Complete: 'もっと ___、合格できますよ。' ('If you study more, you can pass.')", orderIndex = 7, heldOut = true, grammaticalFocus = "ja.conditional_ba", ruleText = "Conditional 〜ば for する is すれば. して is the te-form, and しましょう means 'let's do'.") {
+            challenge(id = 570002001, lessonId = 13631, type = ChallengeType.SELECT, question = "Complete: 'もっと勉強___、合格できますよ。' ('If you study more, you can pass.')", orderIndex = 7, heldOut = true, grammaticalFocus = "ja.conditional_ba", ruleText = "Conditional 〜ば for する is すれば. して is the te-form, and しましょう means 'let's do'.") {
                 option(id = 1701003004, text = "すれば", correct = true)
                 option(id = 1701003005, text = "して", correct = false, errorTag = "WRONG_FORM")
                 option(id = 1701003006, text = "しましょう", correct = false, errorTag = "WRONG_REGISTER")

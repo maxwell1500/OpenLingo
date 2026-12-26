@@ -93,4 +93,13 @@ class AnswerGraderTest {
         val typed = "e\u0301\u0302"
         assertTrue(AnswerGrader.matches(typed, listOf("é")))
     }
+
+    @Test
+    fun `japanese trailing punctuation and full-width spaces normalize cleanly`() {
+        assertTrue(AnswerGrader.matches("ありがとうございます。", listOf("ありがとうございます")))
+        assertTrue(AnswerGrader.matches("はい？", listOf("はい")))
+        assertTrue(AnswerGrader.matches("いいえ！", listOf("いいえ")))
+        assertTrue(AnswerGrader.matches("soy\u3000\u3000estudiante", listOf("soy estudiante")))
+        assertTrue(AnswerGrader.matches("５", listOf("5")))
+    }
 }

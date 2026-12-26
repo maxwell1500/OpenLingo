@@ -5,9 +5,9 @@ import com.openlingo.app.data.local.models.ChallengeType
 object A2CurriculumData {
     val spanishA2Units: List<UnitPayload> = listOf(
         unit(id = 18, courseId = 1, title = "Unit 9: Past Tense — Pretérito", description = "Completed past actions: hablé, comí, viví, llegamos, fui", orderIndex = 8) {
-            lesson(id = 116, title = "Lesson 16: I Did It", orderIndex = 0)
-            lesson(id = 117, title = "Lesson 17: A Trip to Sevilla", orderIndex = 1)
-            lesson(id = 1201, title = "Lesson 18: Irregular Pretérito: ir & ser", orderIndex = 2)
+            lesson(id = 116, title = "Lesson 17: I Did It", orderIndex = 0)
+            lesson(id = 117, title = "Lesson 18: A Trip to Sevilla", orderIndex = 1)
+            lesson(id = 1201, title = "Lesson 19: Irregular Pretérito: ir & ser", orderIndex = 2)
             challenge(id = 1082, lessonId = 116, type = ChallengeType.SELECT, question = "Which one means 'I spoke with him yesterday'?", audioSrc = "asset:///audio/es/hable_con_el.ogg", orderIndex = 0, grammaticalFocus = "es.preterito.regular", ruleText = "The preterite marks one completed event: 1st person singular ends in -é, so hablé.\nhablaba is the imperfecto (an ongoing habit) and hablaré is the future. The ending decides which one you said.") {
                 option(id = 10309, text = "Hablé con él ayer", romaji = "abhlˈe kon el ˈayer", correct = true, audioSrc = "asset:///audio/es/hable_con_el.ogg")
                 option(id = 10310, text = "Hablaba con él ayer", correct = false, errorTag = "WRONG_TENSE")
@@ -170,10 +170,10 @@ object A2CurriculumData {
             }
         },
         unit(id = 19, courseId = 1, title = "Unit 10: Imperfecto, Future & Comparisons", description = "Past habits (era, vivía), near future (ir + a), and comparisons", orderIndex = 9) {
-            lesson(id = 118, title = "Lesson 18: When I Was a Child", orderIndex = 0)
-            lesson(id = 119, title = "Lesson 19: Past Habits", orderIndex = 1)
-            lesson(id = 1202, title = "Lesson 20: Future with ir + a", orderIndex = 2)
-            lesson(id = 1203, title = "Lesson 21: Comparisons & Daily Routine", orderIndex = 3)
+            lesson(id = 118, title = "Lesson 20: When I Was a Child", orderIndex = 0)
+            lesson(id = 119, title = "Lesson 21: Past Habits", orderIndex = 1)
+            lesson(id = 1202, title = "Lesson 22: Future with ir + a", orderIndex = 2)
+            lesson(id = 1203, title = "Lesson 23: Comparisons & Daily Routine", orderIndex = 3)
             challenge(id = 1088, lessonId = 118, type = ChallengeType.SELECT, question = "Which one means 'When I was a child I lived in Madrid'?", audioSrc = "asset:///audio/es/cuando_era_nino.ogg", orderIndex = 0, grammaticalFocus = "es.imperfecto", ruleText = "era and vivía are both imperfecto: they describe how things were over a stretch of time.\nfue and viví are the preterite, which pins the sentence to a single completed event instead.") {
                 option(id = 10330, text = "Cuando era niño vivía en Madrid", romaji = "kwˈando era nˈiño bibhˈia en madhrˈid", correct = true, audioSrc = "asset:///audio/es/cuando_era_nino.ogg")
                 option(id = 10331, text = "Cuando fue niño vivía en Madrid", correct = false, errorTag = "WRONG_TENSE")

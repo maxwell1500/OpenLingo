@@ -88,10 +88,12 @@ class LessonProgressionTest {
         seedLesson(9001 to ChallengeType.INTRO, 9002 to ChallengeType.SELECT)
         val first = startLesson()
         assertEquals(ChallengeType.INTRO, first.currentChallenge.challenge.type)
-        // An INTRO card has no answer to check: the ViewModel clears it with no write.
+        // An INTRO card has no answer to check: one tap advances directly with no write.
         viewModel.checkAnswer()
-        val cleared = viewModel.activeScreen.value as ActiveScreen.Exercise
-        assertTrue("an INTRO card must not show a graded banner", cleared.feedback is FeedbackState.Intro)
+        val second = viewModel.activeScreen.value as ActiveScreen.Exercise
+        assertEquals(1, second.challengeIndex)
+        assertEquals(ChallengeType.SELECT, second.currentChallenge.challenge.type)
+        assertNull("the next challenge started pre-graded", second.feedback)
 
         assertEquals("an INTRO card paid XP", 0, repository.getUserProgressDirect()!!.points)
         assertTrue(
@@ -102,13 +104,6 @@ class LessonProgressionTest {
             "an INTRO card was marked complete",
             repository.getCompletedChallengeIds().first().isEmpty(),
         )
-
-        // It advances cleanly to the next challenge, which starts ungraded.
-        viewModel.nextChallengeOrFinish()
-        val second = viewModel.activeScreen.value as ActiveScreen.Exercise
-        assertEquals(1, second.challengeIndex)
-        assertEquals(ChallengeType.SELECT, second.currentChallenge.challenge.type)
-        assertNull("the next challenge started pre-graded", second.feedback)
 
         // The card left no phantom retry behind: the lesson finishes on its own.
         answerCurrent(wrong = false)
@@ -287,12 +282,8 @@ class LessonProgressionTest {
         seedLesson(9801 to ChallengeType.INTRO, 9802 to ChallengeType.INTRO, 9803 to ChallengeType.SELECT)
         startLesson()
         viewModel.checkAnswer()
-        assertTrue(
-            "the INTRO card must clear through checkAnswer",
-            (viewModel.activeScreen.value as ActiveScreen.Exercise).feedback is FeedbackState.Intro,
-        )
-        viewModel.nextChallengeOrFinish()
         // Second tap of a fast double-tap lands on the next INTRO card with no feedback yet.
+        viewModel.nextChallengeOrFinish()
         viewModel.nextChallengeOrFinish()
 
         val current = viewModel.activeScreen.value as ActiveScreen.Exercise

@@ -4,9 +4,9 @@ import com.openlingo.app.data.local.models.ChallengeType
 object SpanishVocabularyCurriculumData {
     val spanishVocabularyUnits: List<UnitPayload> = listOf(
         unit(id = 36, courseId = 1, title = "Unit 17: Everyday Life in Spanish", description = "The body, the home, and the table — la salud, la casa y la comida", orderIndex = 16) {
-            lesson(id = 900, title = "Lesson 36: The Body and Health", orderIndex = 0)
-            lesson(id = 901, title = "Lesson 37: The Home, Room by Room", orderIndex = 1)
-            lesson(id = 902, title = "Lesson 38: Food, Shopping and the Restaurant", orderIndex = 2)
+            lesson(id = 900, title = "Lesson 43: The Body and Health", orderIndex = 0)
+            lesson(id = 901, title = "Lesson 44: The Home, Room by Room", orderIndex = 1)
+            lesson(id = 902, title = "Lesson 45: Food, Shopping and the Restaurant", orderIndex = 2)
             challenge(id = 90000, lessonId = 900, type = ChallengeType.MATCH_PAIRS, question = "Match each word to its meaning (6 pairs)", orderIndex = 0) {
                 option(id = 900000, text = "el brazo", correct = true)
                 option(id = 900001, text = "the arm", correct = true)
@@ -602,9 +602,9 @@ object SpanishVocabularyCurriculumData {
             }
         },
         unit(id = 37, courseId = 1, title = "Unit 18: Out in the World", description = "Getting around, the city, and the working week", orderIndex = 17) {
-            lesson(id = 903, title = "Lesson 39: Travel, Transport and Directions", orderIndex = 0)
-            lesson(id = 904, title = "Lesson 40: The City, Places and the Weather", orderIndex = 1)
-            lesson(id = 905, title = "Lesson 41: Work, Jobs and the Workplace", orderIndex = 2)
+            lesson(id = 903, title = "Lesson 46: Travel, Transport and Directions", orderIndex = 0)
+            lesson(id = 904, title = "Lesson 47: The City, Places and the Weather", orderIndex = 1)
+            lesson(id = 905, title = "Lesson 48: Work, Jobs and the Workplace", orderIndex = 2)
             challenge(id = 93000, lessonId = 903, type = ChallengeType.MATCH_PAIRS, question = "Match each word to its meaning (4 pairs)", orderIndex = 0) {
                 option(id = 960000, text = "el avión", correct = true)
                 option(id = 960001, text = "the plane", correct = true)
@@ -1161,7 +1161,7 @@ object SpanishVocabularyCurriculumData {
                 option(id = 1010802, text = "They were trained in the office", correct = false)
                 option(id = 1010803, text = "They did not meet anyone", correct = false)
             }
-            lesson(id = 906, title = "Lesson 45: Around the Block", orderIndex = 3)
+            lesson(id = 906, title = "Lesson 49: Around the Block", orderIndex = 3)
             challenge(id = 95600, lessonId = 906, type = ChallengeType.INTRO, question = "The neighbourhood", orderIndex = 0) {
                 option(id = 1011000, text = "el barrio", correct = true)
             }

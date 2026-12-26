@@ -49,6 +49,10 @@ class OpenLingoWidgetProvider : AppWidgetProvider() {
             }
         }
 
+        suspend fun updateAllSuspend(context: Context) {
+            runCatching { updateWidgets(context) }
+        }
+
         private suspend fun updateWidgets(context: Context) {
             val app = context.applicationContext as? OpenLingoApplication ?: return
             val widgetManager = AppWidgetManager.getInstance(context)

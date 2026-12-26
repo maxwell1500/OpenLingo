@@ -1,6 +1,6 @@
 # Fluency roadmap — what OpenLingo still needs
 
-Status snapshot: **v1.17.0 (versionCode 42)**, 395 tests / 53 XML suites passing, `:app:lintDebug` 0 errors; Phases 1–5, all 9 follow-up audit findings, all 7 UX audit findings, the KanjiVG kana-stroke refresh, the 8-phase audit follow-up, Spanish passage 910049 QA/audio fix, v1.16.0 deep-audit remediation, and v1.17.0 Batch 3 expansion (B1/B2/N4/N3/N2 held-out pools, 97 B2 cognate clues, 12 Mexican Spanish dialogues with `es_mx` audio, and non-DSL reading rebalancing) done (F-Droid resubmission deferred by date/request).
+Status snapshot: **v1.18.0 (versionCode 43)**, 401 tests / 53 XML suites passing, `:app:lintDebug` 0 errors; Phases 1–5, all prior audit remediations, v1.17.0 Batch 3 expansion, and v1.18.0 deep user-story & correctness remediation (Wave 1 runtime/grading/audio/alarms + Wave 2 curriculum/INTRO/numbering/grammar fixes) done (F-Droid resubmission deferred by date/request).
 
 This document is the working backlog for turning OpenLingo from a solid recognition and
 grammar trainer into an app that can actually help someone reach conversational fluency.

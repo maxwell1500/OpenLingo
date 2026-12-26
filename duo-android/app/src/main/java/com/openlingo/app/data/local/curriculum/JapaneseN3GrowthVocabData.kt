@@ -3635,8 +3635,8 @@ object JapaneseN3GrowthVocabData {
                 option(id = 2050001586, text = "To avoid needing to read any other books later on", correct = false)
                 option(id = 2050001587, text = "To sell detailed reading summaries to classmates at school", correct = false)
             }
-            challenge(id = 660001002, lessonId = 16049, type = ChallengeType.SELECT, question = "Choose the reading of られる in 'この部屋から海が見られます。'", orderIndex = 6, heldOut = true, grammaticalFocus = "ja.rareru_readings", ruleText = "Here 見られます means 'can be seen' (potential). 見させられます is causative-passive, and 見ました is simple past.") {
-                option(id = 2050002008, text = "Potential ('can see')", correct = true)
+            challenge(id = 660001002, lessonId = 16049, type = ChallengeType.SELECT, question = "Choose the potential form in 'この部屋から海が___。' ('The sea can be seen from this room.')", orderIndex = 6, heldOut = true, grammaticalFocus = "ja.rareru_readings", ruleText = "Here 見られます means 'can be seen' (potential). 見させられます is causative-passive, and 見ました is simple past.") {
+                option(id = 2050002008, text = "見られます", correct = true)
                 option(id = 2050002009, text = "見させられます", correct = false, errorTag = "WRONG_FORM")
                 option(id = 2050002010, text = "見ました", correct = false, errorTag = "WRONG_TENSE")
             }

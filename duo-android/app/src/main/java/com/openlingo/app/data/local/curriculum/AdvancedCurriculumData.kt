@@ -4,8 +4,8 @@ import com.openlingo.app.data.local.models.ChallengeType
 object AdvancedCurriculumData {
     val spanishAdvancedUnits: List<UnitPayload> = listOf(
         unit(id = 15, courseId = 1, title = "Unit 6: Home & Furniture", description = "Describe your home: rooms, furniture, and sizes", orderIndex = 5) {
-            lesson(id = 110, title = "Lesson 10: Rooms of the House", orderIndex = 0)
-            lesson(id = 111, title = "Lesson 11: Furniture", orderIndex = 1)
+            lesson(id = 110, title = "Lesson 11: Rooms of the House", orderIndex = 0)
+            lesson(id = 111, title = "Lesson 12: Furniture", orderIndex = 1)
             challenge(id = 1030, lessonId = 110, type = ChallengeType.SELECT, question = "Which one means 'The bedroom'?", audioSrc = "asset:///audio/es/el_dormitorio.ogg", orderIndex = 0, ruleText = "A bedroom is el dormitorio in Spain and la alcoba in Latin America: the same room, named with either word, so both are answered by the same English side. The clip says el dormitorio, the form offered here.") {
                 option(id = 10101, text = "El dormitorio", romaji = "el dormitˈorio", correct = true, audioSrc = "asset:///audio/es/el_dormitorio.ogg")
                 option(id = 10102, text = "La cocina", correct = false)
@@ -97,8 +97,8 @@ object AdvancedCurriculumData {
             }
         },
         unit(id = 16, courseId = 1, title = "Unit 7: Shopping & Money", description = "Buy clothes and ask prices: cuánto cuesta, barato, caro", orderIndex = 6) {
-            lesson(id = 112, title = "Lesson 12: At the Store", orderIndex = 0)
-            lesson(id = 113, title = "Lesson 13: Prices & Clothing", orderIndex = 1)
+            lesson(id = 112, title = "Lesson 13: At the Store", orderIndex = 0)
+            lesson(id = 113, title = "Lesson 14: Prices & Clothing", orderIndex = 1)
             challenge(id = 1036, lessonId = 112, type = ChallengeType.SELECT, question = "How do you ask 'How much does it cost'?", audioSrc = "asset:///audio/es/cuanto_cuesta.ogg", orderIndex = 0) {
                 option(id = 10126, text = "¿Cuánto cuesta?", romaji = "kuuanto kˈuesta", correct = true, audioSrc = "asset:///audio/es/cuanto_cuesta.ogg")
                 option(id = 10127, text = "¿Dónde está?", correct = false)
@@ -127,6 +127,7 @@ object AdvancedCurriculumData {
             challenge(id = 1040, lessonId = 113, type = ChallengeType.WORD_BANK, question = "Assemble: 'I buy shoes'", orderIndex = 1, grammaticalFocus = "es.present_person", ruleText = "Present -ar: yo compro, tú compras, él compra, nosotros compramos, ellos compran.\nAfter 'yo' the ending is always -o, so neither compramos nor compra can follow it.") {
                 option(id = 10143, text = "Yo", correct = true)
                 option(id = 10144, text = "compro", correct = true)
+                option(id = 10145, text = "zapatos", correct = true)
                 option(id = 10146, text = "compramos", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 10147, text = "compra", correct = false, errorTag = "WRONG_PERSON")
             }
@@ -184,8 +185,8 @@ object AdvancedCurriculumData {
             }
         },
         unit(id = 17, courseId = 1, title = "Unit 8: Health & Body", description = "Talk about your body and when you feel unwell", orderIndex = 7) {
-            lesson(id = 114, title = "Lesson 14: My Body", orderIndex = 0)
-            lesson(id = 115, title = "Lesson 15: When You Feel Unwell", orderIndex = 1)
+            lesson(id = 114, title = "Lesson 15: My Body", orderIndex = 0)
+            lesson(id = 115, title = "Lesson 16: When You Feel Unwell", orderIndex = 1)
             challenge(id = 1042, lessonId = 114, type = ChallengeType.SELECT, question = "Which one means 'The head'?", audioSrc = "asset:///audio/es/la_cabeza.ogg", orderIndex = 0) {
                 option(id = 10151, text = "La cabeza", romaji = "la kabhˈeza", correct = true, audioSrc = "asset:///audio/es/la_cabeza.ogg")
                 option(id = 10152, text = "El ojo", correct = false)
@@ -211,7 +212,7 @@ object AdvancedCurriculumData {
                 option(id = 10166, text = "Descansar", correct = false)
                 option(id = 10167, text = "Tomar medicina", correct = false)
             }
-            challenge(id = 1046, lessonId = 115, type = ChallengeType.WORD_BANK, question = "Assemble: 'I take the medicine'", orderIndex = 1, grammaticalFocus = "es.present_person", ruleText = "Present -er/-ir: yo tomo, tú tomas, él toma, nosotros tomamos, ellos toman.\nAfter 'yo' the ending is always -o, so neither tomamos nor toman can follow it.") {
+            challenge(id = 1046, lessonId = 115, type = ChallengeType.WORD_BANK, question = "Assemble: 'I take the medicine'", orderIndex = 1, grammaticalFocus = "es.present_person", ruleText = "Present -ar: yo tomo, tú tomas, él toma, nosotros tomamos, ellos toman.\nAfter 'yo' the ending is always -o, so neither tomamos nor toman can follow it.") {
                 option(id = 10168, text = "Yo", correct = true)
                 option(id = 10169, text = "tomo", correct = true)
                 option(id = 10170, text = "la", correct = true)
@@ -274,8 +275,8 @@ object AdvancedCurriculumData {
     )
     val japaneseAdvancedUnits: List<UnitPayload> = listOf(
         unit(id = 24, courseId = 2, title = "Unit 5: Numbers & Counters", description = "Count people, books, and money: 人, 冊, 円", orderIndex = 4) {
-            lesson(id = 207, title = "Lesson 8: Counting People", orderIndex = 0)
-            lesson(id = 208, title = "Lesson 9: Counting Things & Money", orderIndex = 1)
+            lesson(id = 207, title = "Lesson 12: Counting People", orderIndex = 0)
+            lesson(id = 208, title = "Lesson 13: Counting Things & Money", orderIndex = 1)
             challenge(id = 20251, lessonId = 207, type = ChallengeType.INTRO, question = "One person", orderIndex = 0) {
                 option(id = 300241, text = "一人", romaji = "Hitori", correct = true)
             }
@@ -349,8 +350,8 @@ object AdvancedCurriculumData {
             }
         },
         unit(id = 25, courseId = 2, title = "Unit 6: Katakana Travel & Food", description = "Travel and restaurant Katakana: 駅, 空港, 寿司, ピザ", orderIndex = 5) {
-            lesson(id = 209, title = "Lesson 10: Travel in Katakana", orderIndex = 0)
-            lesson(id = 210, title = "Lesson 11: Food in Katakana", orderIndex = 1)
+            lesson(id = 209, title = "Lesson 14: Travel in Katakana", orderIndex = 0)
+            lesson(id = 210, title = "Lesson 15: Food in Katakana", orderIndex = 1)
             challenge(id = 2031, lessonId = 209, type = ChallengeType.SELECT, question = "What is 'Station' in Katakana?", audioSrc = "asset:///audio/ja/eki.ogg", orderIndex = 0) {
                 option(id = 20107, text = "駅", romaji = "Eki", correct = true, audioSrc = "asset:///audio/ja/eki.ogg")
                 option(id = 20108, text = "バス", romaji = "Busu", correct = false)
@@ -429,8 +430,8 @@ object AdvancedCurriculumData {
             }
         },
         unit(id = 26, courseId = 2, title = "Unit 7: Kanji Nature & Time", description = "First Kanji: 山, 川, 雨, 火, 日, 月, 時間", orderIndex = 6) {
-            lesson(id = 211, title = "Lesson 12: Nature Kanji", orderIndex = 0)
-            lesson(id = 212, title = "Lesson 13: Time Kanji", orderIndex = 1)
+            lesson(id = 211, title = "Lesson 16: Nature Kanji", orderIndex = 0)
+            lesson(id = 212, title = "Lesson 17: Time Kanji", orderIndex = 1)
             challenge(id = 2037, lessonId = 211, type = ChallengeType.SELECT, question = "What does 山 (yama) mean?", audioSrc = "asset:///audio/ja/yama.ogg", orderIndex = 0) {
                 option(id = 20131, text = "Mountain", correct = true)
                 option(id = 20132, text = "River", correct = false)
@@ -512,8 +513,8 @@ object AdvancedCurriculumData {
             }
         },
         unit(id = 27, courseId = 2, title = "Unit 8: N5 Politeness", description = "Polite conversation: names, gratitude, requests, 大丈夫, どうも", orderIndex = 7) {
-            lesson(id = 213, title = "Lesson 14: Polite Questions", orderIndex = 0)
-            lesson(id = 214, title = "Lesson 15: Everyday Politeness", orderIndex = 1)
+            lesson(id = 213, title = "Lesson 18: Polite Questions", orderIndex = 0)
+            lesson(id = 214, title = "Lesson 19: Everyday Politeness", orderIndex = 1)
             challenge(id = 2043, lessonId = 213, type = ChallengeType.SELECT, question = "How do you ask 'What is your name'?", audioSrc = "asset:///audio/ja/onamae.ogg", orderIndex = 0) {
                 option(id = 20154, text = "お名前は何ですか", romaji = "Onamae wa nan desu ka", correct = true, audioSrc = "asset:///audio/ja/onamae.ogg")
                 option(id = 20155, text = "何人ですか", romaji = "Nannin desu ka", correct = false)

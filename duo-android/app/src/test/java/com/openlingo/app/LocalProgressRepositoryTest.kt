@@ -1174,4 +1174,49 @@ class LocalProgressRepositoryTest {
         assertTrue(result.isSuccess)
         assertEquals(14, db.vocabScheduleDao().getTotalCount())
     }
+
+    @Test
+    fun `reseed deletes removed curriculum rows and their progress and mistakes`() = runTest {
+        repository.initializeIfNeeded()
+        val staleId = 999_888_777
+        db.lessonDao().insertChallenges(
+            listOf(
+                ChallengeEntity(
+                    id = staleId,
+                    lessonId = 100,
+                    type = ChallengeType.SELECT,
+                    question = "Stale removed challenge",
+                    orderIndex = 999,
+                )
+            )
+        )
+        db.challengeProgressDao().markChallengeCompleted(
+            ChallengeProgressEntity(userId = "guest_local", challengeId = staleId, completed = true, synced = false)
+        )
+        db.mistakeDao().upsertMistake(
+            MistakeEntity(challengeId = staleId, lessonId = 100, timestamp = 1234L)
+        )
+
+        repository.initializeIfNeeded()
+
+        assertNull("stale challenge row should be cleared on reseed", db.lessonDao().getChallengeById(staleId))
+        assertFalse(staleId in db.challengeProgressDao().getCompletedChallengeIdsDirect("guest_local"))
+        assertTrue(db.mistakeDao().getAllMistakesDirect().none { it.challengeId == staleId })
+    }
+
+    @Test
+    fun `backup import refreshes stale active streak into repairable brokenStreak`() = runTest {
+        repository.initializeIfNeeded()
+        val staleDate = java.time.LocalDate.now().minusDays(4).toString()
+        val exported = repository.exportBackupJson()
+        val staleBackup = exported
+            .replace(Regex("\"streak\"\\s*:\\s*\\d+"), "\"streak\":7")
+            .replace(Regex("\"brokenStreak\"\\s*:\\s*\\d+"), "\"brokenStreak\":0")
+            .replace(Regex("\"lastActiveDate\"\\s*:\\s*\"[^\"]+\""), "\"lastActiveDate\":\"$staleDate\"")
+
+        assertTrue(repository.importBackupJson(staleBackup).isSuccess)
+        val restored = repository.getUserProgressDirect()!!
+        assertEquals(0, restored.streak)
+        assertEquals(7, restored.brokenStreak)
+    }
 }

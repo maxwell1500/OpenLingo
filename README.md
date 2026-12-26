@@ -4,7 +4,7 @@
 
 OpenLingo is a 100% free, open-source, native Android app for learning Castilian Spanish (Spain; CEFR A1–B2 foundation), Latin American Spanish (Mexico; CEFR A1–B2 foundation) and Japanese (standard Tokyo; JLPT N5–N2 foundation) — an offline-first, privacy-respecting Duolingo alternative with FSRS-4.5 spaced repetition and bundled Kokoro-82M speech audio. There is no account, no ads, no billing, no tracking, and no `INTERNET` permission at all. Your progress lives entirely on your device — and a chill capybara keeps you company along the way.
 
-**Website:** [maxwell1500.github.io/OpenLingo](https://maxwell1500.github.io/OpenLingo/) · **Download APK:** [Latest GitHub Release](https://github.com/maxwell1500/OpenLingo/releases/latest) · **Current release:** `v1.17.0` (`versionName 1.17.0`, `versionCode 42`) — [GitHub release](https://github.com/maxwell1500/OpenLingo/releases/tag/v1.17.0), signed APK 146,063,781 bytes (~139.3 MiB), SHA-256 `315ce43bea15f6115b80aa19041291523f7a3783243e1458f137c5f13af062e8`. Latest full suite: **395 tests / 53 XML suites / 0 failures**, `:app:lintDebug` **0 errors**.
+**Website:** [maxwell1500.github.io/OpenLingo](https://maxwell1500.github.io/OpenLingo/) · **Download APK:** [Latest GitHub Release](https://github.com/maxwell1500/OpenLingo/releases/latest) · **Current release:** `v1.18.0` (`versionName 1.18.0`, `versionCode 43`) — [GitHub release](https://github.com/maxwell1500/OpenLingo/releases/tag/v1.18.0), signed APK 146,080,165 bytes (~139.3 MiB), SHA-256 `545baaecf9887aeff58bc94e767a8e9555888c73c79dd5ba63d20c06b68c8975`. Latest full suite: **401 tests / 53 XML suites / 0 failures**, `:app:lintDebug` **0 errors**.
 
 <p align="center">
   <img src="duo-android/fastlane/metadata/android/en-US/images/phoneScreenshots/1_map.png" width="22%" alt="Lesson map" />
@@ -192,8 +192,8 @@ This is the portability mechanism that replaces any server-side sync.
 | `PRIVACY.md` | Permissions, local storage, system-backup disclosure | **Current** |
 | `../ROADMAP.md` (workspace root) | Earlier overhaul and audit ledger (last updated 2026-12-11) | **Historical** — superseded by `HANDOFF.md` and `docs/audit-*.md` |
 | `../AUDIT_FOLLOWUP_PLAN.md` (workspace root) | Earlier 12-finding audit plan (last updated 2026-12-11) | **Historical** — superseded by `HANDOFF.md` and `docs/audit-*.md` |
-| `duo-android/fastlane/metadata/android/en-US/` | Store copy, screenshots and changelogs (versionCodes 1, 2, 6–42) | **Current** at v1.17.0 |
-| `duo-android/dist/fdroid/com.openlingo.app.yml` | F-Droid build recipe | **Current** at 1.17.0 / code 42; `fdroid lint` clean; MR !62695 closed on the six-month policy, resubmit after 2027-03-15 (not resubmitted in Phase 5) |
+| `duo-android/fastlane/metadata/android/en-US/` | Store copy, screenshots and changelogs (versionCodes 1, 2, 6–43) | **Current** at v1.18.0 |
+| `duo-android/dist/fdroid/com.openlingo.app.yml` | F-Droid build recipe | **Current** at 1.18.0 / code 43; `fdroid lint` clean; MR !62695 closed on the six-month policy, resubmit after 2027-03-15 (not resubmitted in Phase 5) |
 | `duo-android/docs/GRAMMAR_TEACHING_SPEC.md`, `duo-android/docs/AUDIT_*.md`, `duo-android/docs/CURRICULUM_B1_N4_ROADMAP.md` | Historical workstream and audit snapshots | **Historical** — numbers frozen at their dates |
 | `../OverHaul.md`, `../.scratch/audit_*.md` | Pre-overhaul source audits | **Historical** |
 | `docs/content-sourcing.md`, `docs/kokoro-tts.md` | Attribution record and TTS evaluation | **Historical by design** |
@@ -211,10 +211,10 @@ This is the portability mechanism that replaces any server-side sync.
 
 Start with [HANDOFF.md](HANDOFF.md) for the full zero-context summary. Key facts:
 
-- Release tag `v1.17.0`, versionCode 42; signed APK asset `OpenLingo-1.17.0.apk` (146,063,781 bytes, SHA-256 `315ce43bea15f6115b80aa19041291523f7a3783243e1458f137c5f13af062e8`), cert `CN=OpenLingo, O=OpenLingo FOSS`. Documentation may have later doc-only commits.
-- From `duo-android/`, run `cmd.exe /c gradlew.bat :app:testDebugUnitTest --rerun-tasks`; expect 395 tests, 53 XML suites (52 source test files), 0 failures/errors/skipped. Read totals from `app/build/test-results/testDebugUnitTest/`, not the console. CI runs `:app:lintDebug` (0 errors), Japanese content QA and Spanish content QA; the Kokoro G2P test stays a local check.
+- Release tag `v1.18.0`, versionCode 43; signed APK asset `OpenLingo-1.18.0.apk` (146,080,165 bytes, SHA-256 `545baaecf9887aeff58bc94e767a8e9555888c73c79dd5ba63d20c06b68c8975`), cert `CN=OpenLingo, O=OpenLingo FOSS`. Documentation may have later doc-only commits.
+- From `duo-android/`, run `cmd.exe /c gradlew.bat :app:testDebugUnitTest --rerun-tasks`; expect 401 tests, 53 XML suites (52 source test files), 0 failures/errors/skipped. Read totals from `app/build/test-results/testDebugUnitTest/`, not the console. CI runs `:app:lintDebug` (0 errors), Japanese content QA and Spanish content QA; the Kokoro G2P test stays a local check.
 - From `duo-android/`, `cmd.exe /c gradlew.bat :app:assembleRelease` requires the gitignored `keystore.properties`; a debug-signed release is only possible with explicit `-PallowDebugSigning`.
-- Corpus contract: 81 units / 1,844 lessons / 26,982 challenges (26,790 on lesson paths + 192 held-out checkpoint items) / 267 passages / 35 dialogues; Spanish A1–B2 through 4,503 taught lemmas / 18 B2 passages, and Japanese N5–N2 through 3,298 cumulative lemmas / 2 N2 passages (N3 16 passages; N2 2 passages), with 395 tests / 53 XML suites.
+- Corpus contract: 81 units / 1,843 lessons / 27,018 challenges (26,826 on lesson paths + 192 held-out checkpoint items) / 267 passages / 35 dialogues; Spanish A1–B2 through 4,503 taught lemmas / 18 B2 passages, and Japanese N5–N2 through 3,298 cumulative lemmas / 2 N2 passages (N3 16 passages; N2 2 passages), with 401 tests / 53 XML suites.
 - Still open / deferred: F-Droid resubmission after 2027-03-15 (not sent in this pass), physical-device smoke and spoken TalkBack walkthrough, Kokoro G2P in CI, and unchanged `es_mx` example clip duplication (shared by design to stay under the 145 MiB APK budget). All 29 B1/B2 embedding-flag questions were manually triaged as passage-supported with no answer-key changes; the heuristic remains non-gating. See `docs/audit-final-2026-12-18.md`, `docs/remediation-2026-12-18.md`, `docs/ux-remediation-2026-12-18.md` and `docs/fluency-roadmap.md`.
 
 ## Privacy

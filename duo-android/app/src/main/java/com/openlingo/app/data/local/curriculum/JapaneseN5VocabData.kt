@@ -74,7 +74,7 @@ object JapaneseN5VocabData {
 ここ|ここ|here|pron|ja_vocab_49.ogg
 そこ|そこ|there|pron|ja_vocab_50.ogg
 あそこ|あそこ|over there|pron|ja_vocab_51.ogg
-どこ|doko|where|pron|ja_vocab_52.ogg
+どこ|どこ|where|pron|ja_vocab_52.ogg
 こちら|こちら|this way|phrase|ja_vocab_53.ogg
 そちら|そちら|that way|phrase|ja_vocab_54.ogg
 あちら|あちら|that way over there|phrase|ja_vocab_55.ogg

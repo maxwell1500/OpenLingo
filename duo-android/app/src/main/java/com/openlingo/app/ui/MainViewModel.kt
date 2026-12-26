@@ -37,6 +37,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     /** One-shot ticket letting a killed process reopen the lesson/checkpoint it died in. */
     private val resumeStore = ResumeSessionStore(application)
     private var resumeChecked = false
+    private var applyingPlacement = false
 
 
     private val _activeScreen = MutableStateFlow<ActiveScreen>(ActiveScreen.LessonMap)
@@ -95,6 +96,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun closeUnitVocabulary() {
+        audioPlayer.stopVoice()
         _activeScreen.value = ActiveScreen.LessonMap
     }
 
@@ -103,6 +105,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun closeGrammarDrills() {
+        audioPlayer.stopVoice()
         _activeScreen.value = ActiveScreen.LessonMap
     }
 
@@ -111,6 +114,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun closeSpeakingPractice() {
+        audioPlayer.stopVoice()
         _activeScreen.value = ActiveScreen.LessonMap
     }
 
@@ -119,6 +123,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun closeWritingPractice() {
+        audioPlayer.stopVoice()
         _activeScreen.value = ActiveScreen.LessonMap
     }
 
@@ -127,6 +132,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun closeListeningPractice() {
+        audioPlayer.stopVoice()
         _activeScreen.value = ActiveScreen.LessonMap
     }
 
@@ -135,6 +141,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun closeDialoguePractice() {
+        audioPlayer.stopVoice()
         _activeScreen.value = ActiveScreen.LessonMap
     }
 
@@ -143,6 +150,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun closeSkillCheck() {
+        audioPlayer.stopVoice()
         _activeScreen.value = ActiveScreen.LessonMap
     }
 
@@ -151,6 +159,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun closeLevelSkillCheck() {
+        audioPlayer.stopVoice()
         _activeScreen.value = ActiveScreen.LessonMap
     }
 
@@ -224,16 +233,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun resetAllProgress() {
         viewModelScope.launch {
             repository.resetAllProgress()
+            refreshProfileStats()
             _activeScreen.value = ActiveScreen.LessonMap
             com.openlingo.app.widget.OpenLingoWidgetProvider.updateAll(getApplication())
         }
     }
 
     fun openSettings() {
+        audioPlayer.stopVoice()
         _activeScreen.value = ActiveScreen.Settings
     }
 
     fun closeSettings() {
+        audioPlayer.stopVoice()
         _activeScreen.value = ActiveScreen.LessonMap
     }
     fun exportBackup(onResult: (String) -> Unit) {
@@ -247,6 +259,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             val result = repository.importBackupJson(jsonString)
             if (result.isSuccess) {
+                if (repository.getUserProgressDirect()?.activeCourseId != 2 && _currentTab.value is MainTab.Characters) {
+                    _currentTab.value = MainTab.Learn
+                }
                 refreshProfileStats()
                 com.openlingo.app.widget.OpenLingoWidgetProvider.updateAll(getApplication())
             }
@@ -255,6 +270,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun switchCourse(courseId: Int) {
+        audioPlayer.stopVoice()
         viewModelScope.launch {
             repository.switchCourse(courseId)
             _currentTab.value = MainTab.Learn
@@ -263,6 +279,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun selectTab(tab: MainTab) {
+        audioPlayer.stopVoice()
         _currentTab.value = tab
         if (tab is MainTab.Profile) refreshProfileStats()
         if (_activeScreen.value !is ActiveScreen.Exercise && _activeScreen.value !is ActiveScreen.CharacterDrawing) {
@@ -302,6 +319,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
     fun exitCharacterDrawing() {
+        audioPlayer.stopVoice()
         _activeScreen.value = ActiveScreen.LessonMap
     }
     fun resetCharacterDrawing() {
@@ -374,10 +392,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 _placementError.value = "No questions are available for this level right now"
                 return@launch
             }
-            val heldOut = repository.getHeldOutChallengesForUnits(unitIds).shuffled()
+            val heldOut = repository.getHeldOutChallengesForUnits(unitIds)
+                .filter { it.challenge.type != ChallengeType.INTRO }
+                .shuffled()
             val heldOutIds = heldOut.map { it.challenge.id }.toSet()
             val taught = repository.getChallengesForUnits(unitIds)
-                .filterNot { it.challenge.id in heldOutIds }
+                .filter { it.challenge.type != ChallengeType.INTRO && it.challenge.id !in heldOutIds }
                 .shuffled()
             if (heldOut.isEmpty() && taught.isEmpty()) {
                 session.isInCheckpoint = false
@@ -479,7 +499,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val bands = placementBands(courseId)
         // Each band's full pool, shuffled once so the within-band order is random.
         val pools = bands.map { (level, _) ->
-            repository.getChallengesForUnits(getUnitIdsForLevel(courseId, level)).shuffled()
+            repository.getChallengesForUnits(getUnitIdsForLevel(courseId, level))
+                .filter { it.challenge.type != ChallengeType.INTRO }
+                .shuffled()
         }
         // Allocation per band: start at the quota, then push any deficit to the
         // harder bands' surplus so the run never backfills from an easier band.
@@ -509,25 +531,30 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      * unlock and the screen can never disagree about what the score earned.
      */
     fun applyPlacementScore(correct: Int, total: Int) {
+        if (applyingPlacement) return
+        applyingPlacement = true
         val courseId = session.checkpointCourseId
-        // Leave the result screen before writing, so a second Done tap cannot apply twice.
-        _activeScreen.value = ActiveScreen.LessonMap
         viewModelScope.launch {
-            val outcome = placementOutcome(courseId, correct, total)
-            if (outcome.units.isNotEmpty()) {
-                repository.completeChallengesUpToUnit(outcome.units)
-            }
-            if (outcome.label == "A2" || outcome.label == "N4") {
-                val bypassedBand = if (courseId == 2) "N5" else "A1"
-                val userId = userProgress.value?.userId ?: "guest_local"
-                repository.saveCheckpointScore(userId, courseId, bypassedBand, correct, total)
-                if (courseId == 2) {
+            try {
+                val outcome = placementOutcome(courseId, correct, total)
+                if (outcome.units.isNotEmpty()) {
+                    repository.completeChallengesUpToUnit(outcome.units)
+                }
+                if (outcome.label == "A2" || outcome.label == "N4") {
+                    val bypassedBand = if (courseId == 2) "N5" else "A1"
+                    val userId = userProgress.value?.userId ?: "guest_local"
+                    repository.saveCheckpointScore(userId, courseId, bypassedBand, correct, total)
+                }
+                if (courseId == 2 && (outcome.label == "N4" || outcome.label == "mid-N5")) {
                     repository.recordKanaMasteryForLesson(200)
                     repository.recordKanaMasteryForLesson(201)
                 }
+                repository.setOnboardingSeen()
+                refreshProfileStats()
+                _activeScreen.value = ActiveScreen.LessonMap
+            } finally {
+                applyingPlacement = false
             }
-            repository.setOnboardingSeen()
-            refreshProfileStats()
         }
     }
 
@@ -697,6 +724,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun selectPairTile(optionId: Int) {
         val current = _activeScreen.value as? ActiveScreen.Exercise ?: return
         if (current.feedback != null) return
+        if (session.gradingChallengeId == current.currentChallenge.challenge.id) return
         if (current.matchedPairIds.contains(optionId)) return
 
         val option = current.currentChallenge.options.find { it.id == optionId }
@@ -724,35 +752,60 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         // The board's pairs are the authored consecutive pairs, so the pairing is
         // positional over the id-ascending board — see MatchPairs, and why `id xor 1`
         // could never clear the first and last tile of a board authored from an odd id.
+        val isPlacement = session.isInCheckpoint && session.checkpointLevel == "Placement"
         val options = current.currentChallenge.options
         if (MatchPairs.isPair(options, firstId, optionId)) {
+            val challengeId = current.currentChallenge.challenge.id
             if (hapticsOn()) com.openlingo.app.feedback.Haptics.tick(getApplication())
             val nextMatched = current.matchedPairIds + setOf(firstId, optionId)
             val allMatched = MatchPairs.isComplete(options, nextMatched)
-            _activeScreen.value = current.copy(
+            val updatedScreen = current.copy(
                 selectedPairFirstId = null,
                 matchedPairIds = nextMatched,
                 pairMissHint = null,
-                feedback = if (allMatched) FeedbackState.Correct(pointsGained = 10, combo = 0) else null,
+                feedback = null,
             )
+            _activeScreen.value = updatedScreen
             if (allMatched) {
-                // The board grades itself, so it tallies here too: the answer is
-                // already known to be correct, and the score must not wait on the
-                // write below — the learner can hit CONTINUE before it lands.
-                session.recordCheckpointAnswer(current.currentChallenge.challenge.id, isCorrect = true)
-                viewModelScope.launch {
-                    // Placement is practice: isPractice keeps this write free of the
-                    // completion / XP / quest / streak side effects, exactly as the
-                    // CHECK path does for every other exercise type.
-                    repository.submitAnswer(
-                        current.currentChallenge.challenge.id,
-                        isCorrect = true,
-                        isPractice = session.isInPracticeSession,
-                    )
+                session.gradingChallengeId = challengeId
+                session.gradingJob?.cancel()
+                session.gradingJob = viewModelScope.launch {
+                    try {
+                        val result = repository.submitAnswer(
+                            challengeId,
+                            isCorrect = true,
+                            isPractice = session.isInPracticeSession,
+                            isPlacement = isPlacement,
+                        )
+                        session.recordCheckpointAnswer(challengeId, isCorrect = true)
+                        val pointsGained = (result as? AnswerResult.Correct)?.pointsGained ?: 0
+                        val streakRepaired = (result as? AnswerResult.Correct)?.streakRepaired ?: false
+                        session.pointsAccumulated += pointsGained
+                        if (pointsGained > 0) {
+                            session.combo += 1
+                        }
+                        if (soundOn()) audioPlayer.playCorrectSound()
+                        if (hapticsOn()) com.openlingo.app.feedback.Haptics.correct(getApplication())
+                        if (streakRepaired) {
+                            android.widget.Toast.makeText(
+                                getApplication(),
+                                "Streak repaired! 🔥",
+                                android.widget.Toast.LENGTH_LONG,
+                            ).show()
+                        }
+                        applyFeedback(
+                            updatedScreen,
+                            FeedbackState.Correct(
+                                pointsGained = pointsGained,
+                                combo = session.combo,
+                                streakRepaired = streakRepaired,
+                            ),
+                        )
+                        com.openlingo.app.widget.OpenLingoWidgetProvider.updateAll(getApplication())
+                    } finally {
+                        if (session.gradingChallengeId == challengeId) session.gradingChallengeId = -1
+                    }
                 }
-                if (soundOn()) audioPlayer.playCorrectSound()
-                if (hapticsOn()) com.openlingo.app.feedback.Haptics.correct(getApplication())
-                session.pointsAccumulated += 10
             }
         } else {
             if (hapticsOn()) com.openlingo.app.feedback.Haptics.incorrect(getApplication())
@@ -779,6 +832,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         current.currentChallenge.challenge.id,
                         isCorrect = false,
                         isPractice = session.isInPracticeSession,
+                        isPlacement = isPlacement,
                     )
                 }
             }
@@ -839,9 +893,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         // so it writes nothing at all. No streak, no XP, no completion and no
         // mistake — the screen only has to offer CONTINUE, which advances the lesson.
         if (challenge.type == ChallengeType.INTRO) {
-            _activeScreen.value = current.copy(
-                feedback = FeedbackState.Intro,
-            )
+            advanceFromExercise(current)
             return
         }
         if (session.gradingChallengeId == challenge.id) return
@@ -988,9 +1040,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 // carry forever. Only a real checkpoint is persisted.
                 if (level != "Placement") {
                     repository.saveCheckpointScore(userId, courseId, level, correct, total)
-                }
-                if (missedIds.isNotEmpty()) {
-                    repository.queueMistakes(missedIds)
+                    if (missedIds.isNotEmpty()) {
+                        repository.queueMistakes(missedIds)
+                    }
                 }
                 com.openlingo.app.widget.OpenLingoWidgetProvider.updateAll(getApplication())
             }

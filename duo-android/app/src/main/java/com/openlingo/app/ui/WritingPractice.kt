@@ -44,7 +44,8 @@ object WritingPractice {
     )
 
     fun normalize(text: String): String {
-        val decomposed = Normalizer.normalize(text.lowercase(Locale.ROOT), Normalizer.Form.NFD)
+        val folded = Normalizer.normalize(text, Normalizer.Form.NFKC)
+        val decomposed = Normalizer.normalize(folded.lowercase(Locale.ROOT), Normalizer.Form.NFD)
         val stripped = buildString {
             for ((index, ch) in decomposed.withIndex()) {
                 if (Character.getType(ch) == Character.NON_SPACING_MARK.toInt()) {
@@ -61,8 +62,9 @@ object WritingPractice {
             }
         }
         return stripped
+            .replace(Regex("[。、？！「」『』・…〜]"), "")
             .replace(Regex("[¿¡!?.,;:\"'()\\[\\]]"), " ")
-            .replace(Regex("\\s+"), " ")
+            .replace(Regex("[\\s\\u3000]+"), " ")
             .trim()
     }
 

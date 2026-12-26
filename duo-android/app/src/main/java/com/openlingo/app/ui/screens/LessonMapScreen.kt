@@ -167,7 +167,9 @@ internal fun LessonMapScreen(
     }
     // Scroll once to the unit containing the next uncompleted lesson when entering the map,
     // waiting for the saved completion history so a cold start does not land on the first unit.
+    val unitsMatchCourse = sortedUnits.isNotEmpty() && sortedUnits.first().unit.courseId == courseId
     androidx.compose.runtime.LaunchedEffect(courseId, sortedUnits, completedLessonIds, brokenStreak, progressLoaded) {
+        if (!unitsMatchCourse) return@LaunchedEffect
         if (!shouldColdStartScroll(initialScrollDone, progressLoaded, sortedUnits.isEmpty())) return@LaunchedEffect
         initialScrollDone = true
         // Keep the map focused on the main course path; supplemental reading/

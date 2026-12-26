@@ -41,4 +41,10 @@ interface CourseDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertLessons(lessons: List<LessonEntity>)
+
+    @Query("DELETE FROM lessons")
+    suspend fun clearLessons()
+
+    @Query("DELETE FROM units")
+    suspend fun clearUnits()
 }

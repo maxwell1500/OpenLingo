@@ -5004,7 +5004,7 @@ object SpanishB2StretchVocabData {
                 option(id = 1800002427, text = "juramento", correct = false, audioSrc = "asset:///audio/es/vocab_juramento.ogg")
                 option(id = 1800002428, text = "longitud", correct = true, audioSrc = "asset:///audio/es/vocab_longitud.ogg")
             }
-            challenge(id = 620001211, lessonId = 15078, type = ChallengeType.SELECT, question = "Which noun names the most widely spoken variety of Chinese (or a small citrus fruit)?", orderIndex = 11) {
+            challenge(id = 620001211, lessonId = 15078, type = ChallengeType.SELECT, question = "Which noun names the most widely spoken variety of Chinese?", orderIndex = 11) {
                 option(id = 1800002429, text = "jirafa", correct = false, audioSrc = "asset:///audio/es/vocab_jirafa.ogg")
                 option(id = 1800002430, text = "juramento", correct = false, audioSrc = "asset:///audio/es/vocab_juramento.ogg")
                 option(id = 1800002431, text = "mandarín", correct = true, audioSrc = "asset:///audio/es/vocab_mandariin.ogg")
@@ -7902,7 +7902,7 @@ object SpanishB2StretchVocabData {
                 option(id = 1800005033, text = "se cepillo", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 1800005034, text = "te cepillo", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 620003009, lessonId = 15124, type = ChallengeType.SELECT, question = "Complete: 'Me sorprendió que no ___ el aviso.'", orderIndex = 7, heldOut = true, grammaticalFocus = "es.subjunctive.past_perfect", ruleText = "After past sorprendió que, an earlier action takes pluperfect subjunctive: hubieran visto. habían visto is indicative, ver is the infinitive, and hubieras visto is tú.") {
+            challenge(id = 620003009, lessonId = 15124, type = ChallengeType.SELECT, question = "Complete: 'Me sorprendió que ellos no ___ el aviso.'", orderIndex = 7, heldOut = true, grammaticalFocus = "es.subjunctive.past_perfect", ruleText = "After past sorprendió que, an earlier action takes pluperfect subjunctive: hubieran visto. habían visto is indicative, ver is the infinitive, and hubieras visto is tú.") {
                 option(id = 1800005036, text = "hubieran visto", correct = true)
                 option(id = 1800005037, text = "habían visto", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 1800005038, text = "ver", correct = false, errorTag = "WRONG_FORM")

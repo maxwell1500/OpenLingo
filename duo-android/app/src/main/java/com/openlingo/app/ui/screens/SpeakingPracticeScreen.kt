@@ -17,8 +17,12 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -56,6 +60,7 @@ fun SpeakingPracticeScreen(
     onPlayVoice: (String, String?) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    onStopVoice: () -> Unit = {},
 ) {
     val context = LocalContext.current
     var index by remember { mutableIntStateOf(0) }
@@ -139,6 +144,9 @@ fun SpeakingPracticeScreen(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.surfaceVariant)
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
@@ -223,7 +231,10 @@ fun SpeakingPracticeScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Button(
-                    onClick = { onPlayVoice(current.audioSrc ?: "", current.sentence) },
+                    onClick = {
+                        stopPlayer()
+                        onPlayVoice(current.audioSrc ?: "", current.sentence)
+                    },
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(14.dp),
                 ) {
@@ -258,6 +269,7 @@ fun SpeakingPracticeScreen(
                     val file = recordedFile
                     if (file != null && file.exists()) {
                         runCatching {
+                            onStopVoice()
                             stopPlayer()
                             val mp = MediaPlayer()
                             mp.setDataSource(file.absolutePath)
