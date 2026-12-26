@@ -67,7 +67,7 @@ object SpanishReadingA1A2Data {
                     title = "Mi familia",
                     body = "Me llamo Luis y tengo una familia pequeña. Vivo con mi madre, mi padre y mi hermana. Mi hermana se llama Marta y tiene diez años. Los domingos comemos juntos en casa. Somos muy felices.",
                     questions = listOf(
-                        Question("Who does Luis live with?", "His parents and sister", listOf("His grandparents", "His brother and aunt")),
+                        Question("Who does Luis live with?", "His parents and sister", listOf("His grandparents", "His older brother and aunt")),
                         Question("How old is Marta?", "Ten", listOf("Twelve", "Eight")),
                         Question("When does the family eat together?", "On Sundays", listOf("On Mondays", "On Saturdays")),
                     ),
@@ -85,7 +85,7 @@ object SpanishReadingA1A2Data {
                     title = "En el café",
                     body = "Hoy estoy en un café con mi amigo. Yo pido un café con leche y un pan. Mi amigo pide un vaso de agua y una manzana. La cuenta es barata. El camarero es muy amable. Después vamos al parque.",
                     questions = listOf(
-                        Question("What does the speaker order?", "Coffee with milk and bread", listOf("Water and an apple", "Tea and a cake")),
+                        Question("What does the speaker order?", "Coffee with milk and bread", listOf("Cold water and a fresh apple", "Tea and a cake")),
                         Question("What does the friend order?", "Water and an apple", listOf("Coffee and bread", "Milk and fruit")),
                         Question("Where do they go after the café?", "To the park", listOf("To the station", "To the market")),
                     ),
@@ -105,7 +105,7 @@ object SpanishReadingA1A2Data {
                     questions = listOf(
                         Question("What time does the speaker get up?", "At seven", listOf("At eight", "At nine")),
                         Question("How does the speaker go to work?", "By bus", listOf("By train", "On foot")),
-                        Question("What does the speaker do in the afternoon?", "Reads a book and talks with family", listOf("Cooks and cleans the house", "Works and studies Spanish")),
+                        Question("What does the speaker do in the afternoon?", "Reads a book and talks with family", listOf("Cooks dinner and cleans the whole house", "Works and studies Spanish")),
                     ),
                 ),
             ),
@@ -122,7 +122,7 @@ object SpanishReadingA1A2Data {
                     body = "Vivo en una ciudad pequeña. Mi casa está cerca de la estación. Al lado hay un mercado y una farmacia. Para ir al centro, voy todo recto y giro a la derecha. El museo está delante del parque.",
                     questions = listOf(
                         Question("Where is the speaker's house?", "Near the station", listOf("Next to the museum", "Behind the market")),
-                        Question("What is next to the house?", "A market and a pharmacy", listOf("A park and a school", "A station and a café")),
+                        Question("What is next to the house?", "A market and a pharmacy", listOf("A park and a school", "A train station and a small café")),
                         Question("How do you get to the centre?", "Go straight and turn right", listOf("Turn left and go straight", "Go back and turn right")),
                     ),
                 ),

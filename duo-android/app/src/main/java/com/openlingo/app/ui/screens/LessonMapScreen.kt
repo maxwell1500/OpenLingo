@@ -241,7 +241,7 @@ internal fun LessonMapScreen(
                         color = Color(0xFFC0392B),
                     )
                     Text(
-                        text = "Replay the first lesson to earn it back — no tap-to-fix.",
+                        text = "Get any lesson question right to earn it back — no tap-to-fix.",
                         fontSize = 13.sp,
                         color = MaterialTheme.colorScheme.onSurface,
                     )

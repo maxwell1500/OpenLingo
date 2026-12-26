@@ -1450,6 +1450,16 @@ object JapaneseN3VocabData {
                 option(id = 1500000712, text = "Ban bicycles", correct = false)
                 option(id = 1500000713, text = "Rent bicycles to visiting tourists hourly", correct = false)
             }
+            challenge(id = 560001000, lessonId = 13022, type = ChallengeType.SELECT, question = "Choose the polite conditional for 'if you have time, let's talk'.", orderIndex = 12, heldOut = true, grammaticalFocus = "ja.conditional_nara", ruleText = "Context-based 'if it is the case that...' takes 〜なら: あるなら. あると marks automatic consequence, and あります is a statement.") {
+                option(id = 1500002000, text = "あるなら", correct = true)
+                option(id = 1500002001, text = "あると", correct = false, errorTag = "WRONG_FORM")
+                option(id = 1500002002, text = "あります", correct = false, errorTag = "WRONG_REGISTER")
+            }
+            challenge(id = 560001001, lessonId = 13022, type = ChallengeType.SELECT, question = "Complete: '明日の天気は晴れだと ___。' ('I think tomorrow's weather will be sunny.')", orderIndex = 13, heldOut = true, grammaticalFocus = "ja.think", ruleText = "Stating your opinion politely uses 〜と思います: 思います. 思った is plain past, and 思いましょう means 'let's think'.") {
+                option(id = 1500002004, text = "思います", correct = true)
+                option(id = 1500002005, text = "思った", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 1500002006, text = "思いましょう", correct = false, errorTag = "WRONG_FORM")
+            }
             passage(id = 32000001, title = "環境問題", body = "近年、環境問題への関心が高まっています。空気や水を汚すと、人の健康だけでなく、動物や植物の生活にも悪影響が出ます。都市では交通量が多く、排気ガスが問題になっています。一方で、市民がごみを分別したり、自転車を使ったりする小さな行動も大切です。将来の世代のために、自然を守る努力を続ける必要があります。一人ひとりの行動が、地球の未来を左右します。", orderIndex = 0, lessonId = 13022, audioSrc = "asset:///audio/ja/ja_n3_passage_32000001.ogg")
             passage(id = 32000002, title = "健康的な生活", body = "健康な生活を送るためには、食事と運動の両方が大切だと思います。野菜や魚を中心とした食事は体に良いとされています。また、毎日少し歩く習慣も、病気を予防する効果があります。忙しい人でも、階段を使うなど、生活の中で工夫できます。良い習慣を続けることが、長く元気でいる秘訣だと思います。規則正しい生活は、仕事や勉強の効率も高めてくれます。", orderIndex = 1, lessonId = 13022, audioSrc = "asset:///audio/ja/ja_n3_passage_32000002.ogg")
             passage(id = 32000003, title = "図書館の利用", body = "町の図書館は、静かに勉強できる場所として学生に人気があります。閲覧室の席は朝から埋まってしまうことも少なくありません。最近は、インターネットで本を予約し、窓口で受け取る人も増えました。図書館では、読書会や講演会などの行事も開かれています。地域の人たちが集まり、学ぶ機会として大切な役割を果たしています。", orderIndex = 2, lessonId = 13022, audioSrc = "asset:///audio/ja/ja_n3_passage_32000003.ogg")
@@ -2896,6 +2906,16 @@ object JapaneseN3VocabData {
                 option(id = 1500001425, text = "Residents discussing priorities", correct = true)
                 option(id = 1500001426, text = "Building a large shopping mall downtown", correct = false)
                 option(id = 1500001427, text = "Planting trees", correct = false)
+            }
+            challenge(id = 560001002, lessonId = 13045, type = ChallengeType.SELECT, question = "Choose the verb when someone politely receives help from a friend: '私は友達に手伝って ___。'", orderIndex = 12, heldOut = true, grammaticalFocus = "ja.giving_receiving", ruleText = "Receiving a favour takes 〜てもらいました. あげました means giving to someone else, and くれる has the giver as subject.") {
+                option(id = 1500002008, text = "もらいました", correct = true)
+                option(id = 1500002009, text = "あげました", correct = false, errorTag = "WRONG_FORM")
+                option(id = 1500002010, text = "くれる", correct = false, errorTag = "WRONG_REGISTER")
+            }
+            challenge(id = 560001003, lessonId = 13045, type = ChallengeType.SELECT, question = "Choose the potential form of 書く ('can write').", orderIndex = 13, heldOut = true, grammaticalFocus = "ja.potential", ruleText = "Godan potential changes く → ける: 書ける. 書く is the dictionary form, and 書いた is past tense.") {
+                option(id = 1500002012, text = "書ける", correct = true)
+                option(id = 1500002013, text = "書く", correct = false, errorTag = "WRONG_FORM")
+                option(id = 1500002014, text = "書いた", correct = false, errorTag = "WRONG_TENSE")
             }
             passage(id = 32000005, title = "新しい仕事", body = "父は長年勤めた会社を辞め、新しい仕事を始めました。最初は不安もありましたが、仲間に相談しながら仕事を覚え、今では責任ある立場を任されています。新しい環境に慣れるまでには時間がかかりますが、挑戦する気持ちが大切だと父は言います。家族も応援していて、週末には一緒に散歩を楽しむ時間が増えました。新しい挑戦は、視野を広げてくれると思います。", orderIndex = 0, lessonId = 13045, audioSrc = "asset:///audio/ja/ja_n3_passage_32000005.ogg")
             passage(id = 32000006, title = "地域の祭り", body = "毎年秋になると、地域の祭りが開かれます。神社には屋台が並び、地元の特産品を売る店も出ます。子どもたちが太鼓をたたいたり、踊ったりする姿は、訪れた人を楽しませます。祭りは、普段は会わない近所の人と話す機会にもなります。地域のつながりを深める大切な行事です。祭りの準備には、若い人から高齢者まで参加します。", orderIndex = 1, lessonId = 13045, audioSrc = "asset:///audio/ja/ja_n3_passage_32000006.ogg")

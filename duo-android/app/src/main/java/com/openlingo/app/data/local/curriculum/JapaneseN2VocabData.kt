@@ -962,6 +962,26 @@ object JapaneseN2VocabData {
                 option(id = 2100000416, text = "International staff eventually leave the company", correct = false)
                 option(id = 2100000417, text = "Every small mistake is strictly punished in public", correct = false)
             }
+            challenge(id = 680001000, lessonId = 17012, type = ChallengeType.SELECT, question = "Choose the honorific (尊敬語) verb: 'The director looked at the report.'", orderIndex = 6, heldOut = true, grammaticalFocus = "ja.keigo_honorific", ruleText = "Honorific substitute for 見る is ご覧になりました. 見ました is neutral polite, and 拝見しました is humble (謙譲語).") {
+                option(id = 2100001000, text = "ご覧になりました", correct = true)
+                option(id = 2100001001, text = "見ました", correct = false, errorTag = "WRONG_REGISTER")
+                option(id = 2100001002, text = "拝見しました", correct = false, errorTag = "WRONG_REGISTER")
+            }
+            challenge(id = 680001001, lessonId = 17012, type = ChallengeType.SELECT, question = "Choose the humble (謙譲語) expression: 'I will visit your office tomorrow.'", orderIndex = 7, heldOut = true, grammaticalFocus = "ja.keigo_humble", ruleText = "Humble substitute for 行く/訪問する is 伺います. いらっしゃいます is honorific, and 行きました is neutral past.") {
+                option(id = 2100001004, text = "伺います", correct = true)
+                option(id = 2100001005, text = "いらっしゃいます", correct = false, errorTag = "WRONG_REGISTER")
+                option(id = 2100001006, text = "行きました", correct = false, errorTag = "WRONG_TENSE")
+            }
+            challenge(id = 680001002, lessonId = 17012, type = ChallengeType.SELECT, question = "Choose the polite obligation: 'We must confirm the contract in writing.'", orderIndex = 8, heldOut = true, grammaticalFocus = "ja.necessity", ruleText = "Formal obligation uses 〜なければなりません: 確認しなければなりません. 確認してもいいです gives permission, and 確認しました is past.") {
+                option(id = 2100001008, text = "確認しなければなりません", correct = true)
+                option(id = 2100001009, text = "確認してもいいです", correct = false, errorTag = "WRONG_FORM")
+                option(id = 2100001010, text = "確認しました", correct = false, errorTag = "WRONG_TENSE")
+            }
+            challenge(id = 680001003, lessonId = 17012, type = ChallengeType.SELECT, question = "Choose the polite volitional proposal: 'Let's discuss it calmly.'", orderIndex = 9, heldOut = true, grammaticalFocus = "ja.volition_polite", ruleText = "Formal proposal uses 〜ましょう: 話し合いましょう. 話し合おう is plain casual, and 話し合いました is past.") {
+                option(id = 2100001012, text = "話し合いましょう", correct = true)
+                option(id = 2100001013, text = "話し合おう", correct = false, errorTag = "WRONG_REGISTER")
+                option(id = 2100001014, text = "話し合いました", correct = false, errorTag = "WRONG_TENSE")
+            }
             passage(id = 34000001, title = "都市の交通と暮らし", body = "都市の交通をどのように改善するかは、住民の暮らしに直接関わる重要な課題です。自動車の利用が増えると移動は便利になりますが、渋滞や大気の汚れ、騒音といった問題も深刻になります。そこで多くの都市では、電車やバスなどの公共交通を充実させるとともに、歩行者や自転車が安全に移動できる道を整備しています。さらに、駅の近くに住宅や店を集め、車を使わなくても生活できる街づくりを進めている例もあります。一方で、新しい路線を作るには多額の費用と時間がかかるため、住民の意見を丁寧に聞きながら計画を進める必要があります。便利さだけでなく、高齢者や子育て中の家族にとって使いやすいかどうかという視点も欠かせません。交通の仕組みを考えることは、未来の都市の姿を選ぶことにつながっているのです。", orderIndex = 0, lessonId = 17012, audioSrc = "asset:///audio/ja/ja_n2_passage_34000001.ogg")
             passage(id = 34000002, title = "異文化コミュニケーション", body = "異なる文化を持つ人々が一緒に働く場面では、言葉の意味だけでなく、相手の習慣や考え方を理解しようとする姿勢が大切です。たとえば、会議で意見をはっきり述べることを重視する文化もあれば、相手に遠慮して間接的に伝えることを好む文化もあります。自分の常識だけで相手を判断すると、誤解が生まれやすくなります。コミュニケーションを円滑にするには、分からないことを素直に質問し、相手の説明を最後まで聞くことが役立ちます。また、決めた内容は口頭だけで済ませず、文書に残して確認し合うと、後で認識の違いが起きたときにも役に立ちます。失敗を責めるのではなく、どうすれば次にうまく伝えられるかを話し合える職場では、外国人も含めたチーム全体の力が高まっていくでしょう。", orderIndex = 1, lessonId = 17012, audioSrc = "asset:///audio/ja/ja_n2_passage_34000002.ogg")
             }

@@ -2014,6 +2014,16 @@ object JapaneseN3GrowthVocabData {
                 option(id = 2050000792, text = "To carry more souvenirs", correct = false)
                 option(id = 2050000793, text = "To avoid drinking water", correct = false)
             }
+            challenge(id = 660001000, lessonId = 16024, type = ChallengeType.SELECT, question = "Complete: '先生に質問して ___ いいですか。' ('May I ask the teacher a question?')", orderIndex = 6, heldOut = true, grammaticalFocus = "ja.permission", ruleText = "Asking permission uses 〜てもいいですか: も. ば is conditional, and たら is a different conditional form.") {
+                option(id = 2050002000, text = "も", correct = true)
+                option(id = 2050002001, text = "ば", correct = false, errorTag = "WRONG_FORM")
+                option(id = 2050002002, text = "たら", correct = false, errorTag = "WRONG_FORM")
+            }
+            challenge(id = 660001001, lessonId = 16024, type = ChallengeType.SELECT, question = "Complete: '日本へ ___ ことがありますか。' ('Have you ever gone to Japan?')", orderIndex = 7, heldOut = true, grammaticalFocus = "ja.experience", ruleText = "Experience uses plain past + ことがある: 行った. 行く is non-past, and 行きます is polite non-past.") {
+                option(id = 2050002004, text = "行った", correct = true)
+                option(id = 2050002005, text = "行く", correct = false, errorTag = "WRONG_FORM")
+                option(id = 2050002006, text = "行きます", correct = false, errorTag = "WRONG_REGISTER")
+            }
             passage(id = 33000005, title = "日本語の勉強", body = "日本語を勉強している留学生の中には、毎日新しい単語を覚えるよりも、好きな本や記事を読むことを大切にしている人が多いそうです。知らない言葉が出てきても、すぐに辞書を引かず、前後の文から意味を想像してみると記憶に残りやすくなります。また、覚えた表現を友達との会話で使うと、間違いを直してもらえるだけでなく、自分の言葉で伝える自信にもつながります。先生は、間違いを恐れずに話し続けることが上達への近道だと話しています。", orderIndex = 0, lessonId = 16024, audioSrc = "asset:///audio/ja/ja_n3c_passage_33000005.ogg")
             passage(id = 33000006, title = "地域の祭り", body = "地域の祭りは、古い伝統を次の世代に伝える大切な機会です。祭りの準備は数か月前から始まり、大人も子どもも一緒に飾りを作ったり、食べ物を用意したりします。最近では、外国から来た住民もボランティアとして参加し、自分の国の料理を屋台で売ることも増えました。祭りの当日は、道が人でいっぱいになりますが、ゴミを減らすためにマイボトルを持ってくる人も増えています。こうした交流を通して、住民同士のつながりが強くなっていくのです。", orderIndex = 1, lessonId = 16024, audioSrc = "asset:///audio/ja/ja_n3c_passage_33000006.ogg")
             },
@@ -3624,6 +3634,16 @@ object JapaneseN3GrowthVocabData {
                 option(id = 2050001585, text = "To remember the content and choose the next book better", correct = true)
                 option(id = 2050001586, text = "To avoid needing to read any other books later on", correct = false)
                 option(id = 2050001587, text = "To sell detailed reading summaries to classmates at school", correct = false)
+            }
+            challenge(id = 660001002, lessonId = 16049, type = ChallengeType.SELECT, question = "Choose the reading of られる in 'この部屋から海が見られます。'", orderIndex = 6, heldOut = true, grammaticalFocus = "ja.rareru_readings", ruleText = "Here 見られます means 'can be seen' (potential). 見させられます is causative-passive, and 見ました is simple past.") {
+                option(id = 2050002008, text = "Potential ('can see')", correct = true)
+                option(id = 2050002009, text = "見させられます", correct = false, errorTag = "WRONG_FORM")
+                option(id = 2050002010, text = "見ました", correct = false, errorTag = "WRONG_TENSE")
+            }
+            challenge(id = 660001003, lessonId = 16049, type = ChallengeType.SELECT, question = "Choose the causative-progressive: 'The coach is having them run.'", orderIndex = 7, heldOut = true, grammaticalFocus = "ja.causative_teiru", ruleText = "Causative + ています = 〜させています: 走らせています. 走っています is non-causative, and 走らせました is past.") {
+                option(id = 2050002012, text = "走らせています", correct = true)
+                option(id = 2050002013, text = "走っています", correct = false, errorTag = "WRONG_FORM")
+                option(id = 2050002014, text = "走らせました", correct = false, errorTag = "WRONG_TENSE")
             }
             passage(id = 33000007, title = "仕事と休み", body = "働きすぎると、集中力が落ちるだけでなく、体調を崩しやすくなります。最近の調査によると、短い休憩を意識的に取る人のほうが、長時間続けて作業する人よりも間違いが少ないという結果が出ました。会社によっては、昼休みに散歩をする時間を設けたり、週に一度早く帰る日を決めたりしています。また、仕事の内容を同僚と相談して優先順位を決めることも、無理な負担を減らす方法の一つです。休むことは怠けることではなく、よい仕事を続けるための準備だと考えられています。", orderIndex = 0, lessonId = 16049, audioSrc = "asset:///audio/ja/ja_n3c_passage_33000007.ogg")
             passage(id = 33000008, title = "本を選ぶ楽しさ", body = "書店に入ると、たくさんの本の中から何を読むか迷ってしまいます。そんなときは、表紙や題名だけで決めず、最初の数ページを読んでみるとよいでしょう。文章の調子が自分に合うかどうかは、短い部分でも意外に分かります。友達にすすめられた本を読むのも楽しいですが、時には普段選ばない分野に挑戦すると、新しい考え方に出会えます。読んだ感想をノートに少し書いておくと、後で内容を思い出しやすくなり、次の本を選ぶときの参考にもなります。", orderIndex = 1, lessonId = 16049, audioSrc = "asset:///audio/ja/ja_n3c_passage_33000008.ogg")

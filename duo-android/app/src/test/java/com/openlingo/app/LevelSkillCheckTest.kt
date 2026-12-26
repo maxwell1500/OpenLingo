@@ -102,7 +102,7 @@ class LevelSkillCheckTest {
 
     @Test
     fun `reading choices are shuffled without changing the correct answer`() {
-        val sourceAnswers = DialogueCatalog.all
+        val sourceAnswers = DialogueCatalog.forCourse(1)
             .flatMap { it.questions }
             .associate { it.prompt to it.options[it.correctIndex] }
         val check = LevelSkillCheck.build(words, dictionary, courseId = 1, band = "A1", random = Random(0))

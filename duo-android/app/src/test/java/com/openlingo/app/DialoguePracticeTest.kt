@@ -12,8 +12,8 @@ class DialoguePracticeTest {
 
     @Test
     fun `dialogue catalog covers all three courses with unique ids`() {
-        assertEquals(23, DialogueCatalog.all.size)
-        assertEquals(23, DialogueCatalog.all.map { it.id }.toSet().size)
+        assertEquals(35, DialogueCatalog.all.size)
+        assertEquals(35, DialogueCatalog.all.map { it.id }.toSet().size)
         assertEquals(12, DialogueCatalog.forCourse(1).size)
         assertEquals(12, DialogueCatalog.forCourse(3).size)
         assertEquals(11, DialogueCatalog.forCourse(2).size)
@@ -25,6 +25,7 @@ class DialoguePracticeTest {
         val bands = mapOf(
             1 to listOf("A1", "A2", "B1", "B2"),
             2 to listOf("N5", "N4", "N3", "N2"),
+            3 to listOf("A1", "A2", "B1", "B2"),
         )
         bands.forEach { (courseId, levels) ->
             levels.forEach { band ->

@@ -2581,6 +2581,16 @@ object JapaneseN3ExtensionVocabData {
                 option(id = 1701001016, text = "Win every debate without changing your own view", correct = false)
                 option(id = 1701001017, text = "Avoid asking questions", correct = false)
             }
+            challenge(id = 570002000, lessonId = 13631, type = ChallengeType.SELECT, question = "Complete: 'この漢字は ___ ことができます。' ('I can read this kanji.')", orderIndex = 6, heldOut = true, grammaticalFocus = "ja.ability_polite", ruleText = "ことができる attaches to the dictionary form: 読む. 読んで is the te-form, and 読みました is polite past.") {
+                option(id = 1701003000, text = "読む", correct = true)
+                option(id = 1701003001, text = "読んで", correct = false, errorTag = "WRONG_FORM")
+                option(id = 1701003002, text = "読みました", correct = false, errorTag = "WRONG_TENSE")
+            }
+            challenge(id = 570002001, lessonId = 13631, type = ChallengeType.SELECT, question = "Complete: 'もっと ___、合格できますよ。' ('If you study more, you can pass.')", orderIndex = 7, heldOut = true, grammaticalFocus = "ja.conditional_ba", ruleText = "Conditional 〜ば for する is すれば. して is the te-form, and しましょう means 'let's do'.") {
+                option(id = 1701003004, text = "すれば", correct = true)
+                option(id = 1701003005, text = "して", correct = false, errorTag = "WRONG_FORM")
+                option(id = 1701003006, text = "しましょう", correct = false, errorTag = "WRONG_REGISTER")
+            }
             passage(id = 33000001, title = "ボランティア活動", body = "最近、地域のボランティア活動に参加する人が増えています。活動の内容はさまざまで、お年寄りの話し相手になったり、公園の掃除をしたり、子どもに勉強を教えたりします。ボランティアはお金をもらう仕事ではありませんが、地域の人と知り合う機会になり、生活にやりがいを感じることができます。ただ、専門家は、ボランティアだけに頼るのではなく、行政のサービスと協力して活動を続けることが大切だと言っています。一人が月に一度でも参加すれば、地域はもっと住みやすくなるでしょう。", orderIndex = 0, lessonId = 13631, audioSrc = "asset:///audio/ja/ja_n3b_passage_33000001.ogg")
             passage(id = 33000002, title = "科学と情報", body = "インターネットで情報を調べることは便利ですが、すべてが正しいとは限りません。科学者は、観察や実験をして、結果が本当に正しいかどうかを確かめます。また、間違いが見つかったときは、それを認めてやり直すことも大切にしています。私たちも、驚くようなニュースを読んだときは、誰が書いたのか、ほかに証拠があるかを考える必要があります。学校で議論の方法を学ぶと、自分の意見を冷静に説明し、相手の考えも尊重できるようになります。情報をうのみにしない習慣が、よりよい社会を作る第一歩になるでしょう。", orderIndex = 1, lessonId = 13631, audioSrc = "asset:///audio/ja/ja_n3b_passage_33000002.ogg")
             },
@@ -4646,6 +4656,16 @@ object JapaneseN3ExtensionVocabData {
                 option(id = 1701002033, text = "Split it into short sessions and alternate subjects", correct = true)
                 option(id = 1701002034, text = "Study only one subject for days", correct = false)
                 option(id = 1701002035, text = "Avoid making any plan", correct = false)
+            }
+            challenge(id = 570002002, lessonId = 13663, type = ChallengeType.SELECT, question = "Choose the passive-with-agent particle: '先生 ___ ほめられました。'", orderIndex = 6, heldOut = true, grammaticalFocus = "ja.passive_particles", ruleText = "In passive sentences, the agent is marked by に: に. を marks direct objects, and へ marks direction.") {
+                option(id = 1701003008, text = "に", correct = true)
+                option(id = 1701003009, text = "を", correct = false, errorTag = "WRONG_FORM")
+                option(id = 1701003010, text = "へ", correct = false, errorTag = "WRONG_FORM")
+            }
+            challenge(id = 570002003, lessonId = 13663, type = ChallengeType.SELECT, question = "Choose the polite request: 'Please wait a moment.'", orderIndex = 7, heldOut = true, grammaticalFocus = "ja.request_polite", ruleText = "Polite request uses te-form + ください: 待ってください. 待ちます is a plain statement, and 待つ is casual dictionary form.") {
+                option(id = 1701003012, text = "待ってください", correct = true)
+                option(id = 1701003013, text = "待ちます", correct = false, errorTag = "WRONG_FORM")
+                option(id = 1701003014, text = "待つ", correct = false, errorTag = "WRONG_REGISTER")
             }
             passage(id = 33000003, title = "交渉と協力", body = "仕事でも家庭でも、相手と意見が違うときには話し合いが必要です。よい交渉の第一歩は、自分の要求だけを押しつけるのではなく、相手が何を必要としているかを聞くことです。そして、感情をぶつける代わりに、具体的な事実をもとに解決策を考えます。あらかじめ別の案を用意しておくと、話し合いが行き詰まったときにも役立ちます。交渉が成功したかどうかは、勝ち負けだけでは決まりません。お互いが納得し、今後も協力できる関係を築けるかどうかが大切です。話し合いを重ねることで、日常生活の人間関係も穏やかになっていくでしょう。", orderIndex = 0, lessonId = 13663, audioSrc = "asset:///audio/ja/ja_n3b_passage_33000003.ogg")
             passage(id = 33000004, title = "記憶と勉強", body = "長い時間続けて勉強しても、覚えられるとは限りません。記憶の研究によると、少しずつ間を空けて復習し、教科書を見ないで思い出す練習をすると、知識は長く残りやすくなります。また、間違えた問題を直すことは失敗ではなく、理解を深める大切な機会です。寝る前に今日覚えたことを短く確認し、十分に睡眠をとることも効果的です。勉強の計画を立てるときは、短い時間に分けて、別の科目を交互に学ぶとよいそうです。大切なのは、やみくもに努力するのではなく、自分に合った方法を見つけて続けることです。", orderIndex = 1, lessonId = 13663, audioSrc = "asset:///audio/ja/ja_n3b_passage_33000004.ogg")

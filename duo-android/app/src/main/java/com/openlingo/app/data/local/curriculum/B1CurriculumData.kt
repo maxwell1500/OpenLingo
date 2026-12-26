@@ -618,6 +618,18 @@ object B1CurriculumData {
                 option(id = 700252, text = "As soon as the news arrives", correct = false)
                 option(id = 700253, text = "Because they like the water", correct = false)
             }
+            challenge(id = 99500, lessonId = 602, type = ChallengeType.SELECT, question = "Complete: 'Dudo que ella ___ hoy.'", orderIndex = 6, heldOut = true, grammaticalFocus = "es.subjunctive.emotion_doubt", ruleText = "Doubt triggers the present subjunctive: dude que / dudo que + venga. viene is indicative, venir is the infinitive, and vengas belongs to tú.") {
+                option(id = 995000, text = "venga", correct = true)
+                option(id = 995001, text = "viene", correct = false, errorTag = "WRONG_FORM")
+                option(id = 995002, text = "venir", correct = false, errorTag = "WRONG_FORM")
+                option(id = 995003, text = "vengas", correct = false, errorTag = "WRONG_PERSON")
+            }
+            challenge(id = 99501, lessonId = 602, type = ChallengeType.SELECT, question = "Complete: 'Me alegra que tú ___ venido.'", orderIndex = 7, heldOut = true, grammaticalFocus = "es.subjunctive.emotion_doubt", ruleText = "Emotion + past completed action takes present perfect subjunctive: hayas venido. has is indicative, haber is the infinitive, and haya is for él/ella/usted.") {
+                option(id = 995004, text = "hayas", correct = true)
+                option(id = 995005, text = "has", correct = false, errorTag = "WRONG_FORM")
+                option(id = 995006, text = "haber", correct = false, errorTag = "WRONG_FORM")
+                option(id = 995007, text = "haya", correct = false, errorTag = "WRONG_PERSON")
+            }
         },
         unit(id = 33, courseId = 1, title = "Unit 14: Object Pronouns & Reflexive Verbs", description = "lo veo, me gusta, me levanto — habla, no hables", orderIndex = 13) {
             lesson(id = 603, title = "Lesson 29: Him, Her, It", orderIndex = 0)
@@ -792,6 +804,18 @@ object B1CurriculumData {
                 option(id = 700662, text = "No decir eso, por favor", correct = false, errorTag = "WRONG_FORM")
                 option(id = 700663, text = "No digo eso, por favor", correct = false, errorTag = "WRONG_PERSON")
             }
+            challenge(id = 99502, lessonId = 606, type = ChallengeType.SELECT, question = "Choose the polite negative tú command: 'Don't talk now.'", orderIndex = 7, heldOut = true, grammaticalFocus = "es.imperative.negative", ruleText = "Negative tú commands use the present subjunctive: No hables. No habla uses the affirmative/indicative form, No hablar uses the infinitive, and No hable is usted.") {
+                option(id = 995008, text = "No hables", correct = true)
+                option(id = 995009, text = "No habla", correct = false, errorTag = "WRONG_FORM")
+                option(id = 995010, text = "No hablar", correct = false, errorTag = "WRONG_FORM")
+                option(id = 995011, text = "No hable", correct = false, errorTag = "WRONG_PERSON")
+            }
+            challenge(id = 99503, lessonId = 606, type = ChallengeType.SELECT, question = "Choose the irregular affirmative tú command: 'Put the keys here.'", orderIndex = 8, heldOut = true, grammaticalFocus = "es.imperative.irregular", ruleText = "poner has an irregular affirmative tú command: pon. pone is the present indicative, poner is the infinitive, and pones is tú indicative.") {
+                option(id = 995012, text = "pon", correct = true)
+                option(id = 995013, text = "pone", correct = false, errorTag = "WRONG_FORM")
+                option(id = 995014, text = "poner", correct = false, errorTag = "WRONG_FORM")
+                option(id = 995015, text = "pones", correct = false, errorTag = "WRONG_PERSON")
+            }
         },
         unit(id = 34, courseId = 1, title = "Unit 15: Imperfect & Pluperfect Subjunctive", description = "hubiera, hubiese — what was not, and might have been", orderIndex = 14) {
             lesson(id = 700, title = "Lesson 33: If I Had Known", orderIndex = 0)
@@ -931,6 +955,18 @@ object B1CurriculumData {
                 option(id = 800261, text = "Because the recipient lost the letter", correct = false)
                 option(id = 800262, text = "Because the writer sent it to the wrong address", correct = false)
                 option(id = 800263, text = "Because the recipient refused to answer", correct = false)
+            }
+            challenge(id = 99504, lessonId = 702, type = ChallengeType.SELECT, question = "Complete: 'Si yo ___ más tiempo, aprendería francés.'", orderIndex = 7, heldOut = true, grammaticalFocus = "es.unreal_past", ruleText = "An unlikely present condition uses si + imperfect subjunctive: tuviera. tengo is present indicative, tener is the infinitive, and tuvieras is tú.") {
+                option(id = 995016, text = "tuviera", correct = true)
+                option(id = 995017, text = "tengo", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 995018, text = "tener", correct = false, errorTag = "WRONG_FORM")
+                option(id = 995019, text = "tuvieras", correct = false, errorTag = "WRONG_PERSON")
+            }
+            challenge(id = 99505, lessonId = 702, type = ChallengeType.SELECT, question = "Complete: 'Si hubieras salido antes, ___ llegado a tiempo.'", orderIndex = 8, heldOut = true, grammaticalFocus = "es.conditional.unreal_past", ruleText = "The result clause of a past unreal condition uses the conditional perfect: habrías llegado. has is present perfect, haber is the infinitive, and habría is yo/él/ella/usted.") {
+                option(id = 995020, text = "habrías", correct = true)
+                option(id = 995021, text = "has", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 995022, text = "haber", correct = false, errorTag = "WRONG_FORM")
+                option(id = 995023, text = "habría", correct = false, errorTag = "WRONG_PERSON")
             }
         },
         unit(id = 35, courseId = 1, title = "Unit 16: Reported Speech and por/para", description = "dijo que — and the two prepositions that never mean the same thing", orderIndex = 15) {
@@ -1083,6 +1119,17 @@ object B1CurriculumData {
                 option(id = 800561, text = "Para eso no pude venir", correct = false, errorTag = "WRONG_FORM")
                 option(id = 800562, text = "Por esos no pude venir", correct = false, errorTag = "WRONG_FORM")
                 option(id = 800563, text = "Por eso no pudimos venir", correct = false, errorTag = "WRONG_PERSON")
+            }
+            challenge(id = 99506, lessonId = 705, type = ChallengeType.SELECT, question = "Complete: 'Gracias ___ tu ayuda.'", orderIndex = 7, heldOut = true, grammaticalFocus = "es.por_para", ruleText = "Cause or reason ('thanks for') takes por. para marks recipient or goal, and de does not express gratitude here.") {
+                option(id = 995024, text = "por", correct = true)
+                option(id = 995025, text = "para", correct = false, errorTag = "WRONG_FORM")
+                option(id = 995026, text = "de", correct = false, errorTag = "WRONG_FORM")
+            }
+            challenge(id = 99507, lessonId = 705, type = ChallengeType.SELECT, question = "Complete: 'Marta dijo que ella ___ cansada ese día.'", orderIndex = 8, heldOut = true, grammaticalFocus = "es.reported_speech.backshift", ruleText = "After past dijo que, present estoy/está shifts back to imperfect estaba. está is unshifted present, estar is the infinitive, and estabas is tú.") {
+                option(id = 995028, text = "estaba", correct = true)
+                option(id = 995029, text = "está", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 995030, text = "estar", correct = false, errorTag = "WRONG_FORM")
+                option(id = 995031, text = "estabas", correct = false, errorTag = "WRONG_PERSON")
             }
         },
     ) + SpanishVocabularyCurriculumData.spanishVocabularyUnits

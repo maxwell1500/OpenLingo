@@ -114,16 +114,23 @@ object LatinAmericanSpanishData {
         source.challenges.forEach { challenge ->
             val rawOptions = optionsByChallenge[challenge.id].orEmpty()
             val preserveBillete = rawOptions.any { it.text.contains("boleto", ignoreCase = true) } ||
-                challenge.ruleText.orEmpty().contains("boleto", ignoreCase = true)
+                challenge.ruleText.orEmpty().contains("boleto", ignoreCase = true) ||
+                challenge.exampleSentence.orEmpty().contains("contiene billetes", ignoreCase = true)
             val ctx = Ctx(challengeId = challenge.id, preserveBillete = preserveBillete)
 
             val newQuestion = mx(challenge.question, ctx)
-            val newRule = if (challenge.id == 70015) RULE_70015
-            else if (challenge.id == 80024) RULE_80024
-            else if (challenge.id == 93380) challenge.ruleText
-            else mx(challenge.ruleText.orEmpty(), ctx).takeIf { challenge.ruleText != null }
-            val newAccepted = if (challenge.id == 80042) "tomó"
-            else challenge.acceptedAnswers?.split('|')?.joinToString("|") { mx(it, ctx) }
+            val newRule = when (challenge.id) {
+                70015 -> RULE_70015
+                80024 -> RULE_80024
+                93380 -> challenge.ruleText
+                91480 -> "The clip says El refrigerador está en la cocina. El refrigerador está en la cocina. is the answer. El refrigerador está en el cocina does not agree in gender with the noun/article. Los refrigerador está en la cocina does not agree in number with the noun/article. El refrigerador está en las cocina does not agree in number with the noun/article."
+                else -> mx(challenge.ruleText.orEmpty(), ctx).takeIf { challenge.ruleText != null }
+            }
+            val newAccepted = when (challenge.id) {
+                80042 -> "tomó"
+                91400 -> "refrigerador|refri"
+                else -> challenge.acceptedAnswers?.split('|')?.joinToString("|") { mx(it, ctx) }
+            }
 
             val newOptions = rawOptions.map { option ->
                 var text = mx(option.text, ctx)
@@ -156,6 +163,18 @@ object LatinAmericanSpanishData {
                     challenge.id == 9300024 && option.text == "os" && option.correct -> {
                         text = "les"
                     }
+                    challenge.id == 91480 && option.text == "La nevera está en la cocina." -> {
+                        text = "El refrigerador está en la cocina."
+                    }
+                    challenge.id == 91480 && option.text == "La nevera está en el cocina" -> {
+                        text = "El refrigerador está en el cocina"
+                    }
+                    challenge.id == 91480 && option.text == "Las nevera está en la cocina" -> {
+                        text = "Los refrigerador está en la cocina"
+                    }
+                    challenge.id == 91480 && option.text == "La nevera está en las cocina" -> {
+                        text = "El refrigerador está en las cocina"
+                    }
                     challenge.id == 94400 && option.text == "hacéis" -> {
                         text = "hacían"
                         tag = "WRONG_TENSE"
@@ -169,6 +188,8 @@ object LatinAmericanSpanishData {
                     correct = correct,
                     romaji = if (changed) null else option.romaji,
                     audioSrc = when {
+                        challenge.id == 91480 && option.text == "La nevera está en la cocina." ->
+                            "asset:///audio/es_mx/listen_20091480.ogg"
                         option.audioSrc?.contains("/vocab_") == true ||
                             option.audioSrc in setOf(
                                 "asset:///audio/es/manual_vocab_908000.ogg",
@@ -196,7 +217,11 @@ object LatinAmericanSpanishData {
                 newOptions.filter { it.correct }.map { it.text }
             val acceptedChanged = newAccepted != challenge.acceptedAnswers
             val questionChanged = newQuestion != challenge.question
-            val newAudio = if (questionChanged || correctChanged || acceptedChanged) null else mxAudioSrc(challenge.audioSrc)
+            val newAudio = when {
+                challenge.id == 91480 -> "asset:///audio/es_mx/listen_20091480.ogg"
+                questionChanged || correctChanged || acceptedChanged -> null
+                else -> mxAudioSrc(challenge.audioSrc)
+            }
             val newRomaji = if (questionChanged || correctChanged) null else challenge.romaji
             val newExampleSentence = challenge.exampleSentence?.let { mx(it, ctx) }
             // Unchanged example text reuses the bundled Castilian example clip;
@@ -252,7 +277,24 @@ object LatinAmericanSpanishData {
         "zumo" to "jugo",
         "zumos" to "jugos",
         "aparcamiento" to "estacionamiento",
+        "aparcamientos" to "estacionamientos",
         "aparcar" to "estacionar",
+        "ascensor" to "elevador",
+        "chaval" to "chavo",
+        "jersey" to "suéter",
+        "una tostada" to "un pan tostado",
+        "tostada" to "pan tostado",
+        "una nevera nueva" to "un refrigerador nuevo",
+        "una nevera" to "un refrigerador",
+        "la nevera" to "el refrigerador",
+        "frigorífico" to "refrigerador",
+        "nevera" to "refrigerador",
+        "bolígrafo" to "pluma",
+        "bañador" to "traje de baño",
+        "melocotón" to "durazno",
+        "furgoneta" to "camioneta",
+        "bocadillo" to "torta",
+        "bocadillos" to "tortas",
         "patatas" to "papas",
         "patata" to "papa",
         "chaqueta" to "chamarra",
@@ -294,6 +336,7 @@ object LatinAmericanSpanishData {
         "conduzco" to "manejo",
         "conduces" to "manejas",
         "conduce" to "maneja",
+        "condujo" to "manejó",
         "vosotros" to "ustedes",
         "vosotras" to "ustedes",
         "vuestro" to "su",

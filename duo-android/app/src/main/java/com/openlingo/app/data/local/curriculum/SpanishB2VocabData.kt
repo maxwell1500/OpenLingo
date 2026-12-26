@@ -73,7 +73,7 @@ object SpanishB2VocabData {
                 option(id = 1400000012, text = "recoger", correct = true, audioSrc = "asset:///audio/es/manual_vocab_949200.ogg")
                 option(id = 1400000013, text = "dibujo", correct = false, audioSrc = "asset:///audio/es/vocab_dibujo.ogg")
             }
-            challenge(id = 520000010, lessonId = 12000, type = ChallengeType.SELECT, question = "Which word means 'chocolate'?", orderIndex = 10) {
+            challenge(id = 520000010, lessonId = 12000, type = ChallengeType.SELECT, question = "Which word names a sweet brown confection made from cacao?", orderIndex = 10) {
                 option(id = 1400000014, text = "dibujo", correct = false, audioSrc = "asset:///audio/es/vocab_dibujo.ogg")
                 option(id = 1400000015, text = "estudio", correct = false, audioSrc = "asset:///audio/es/vocab_estudio.ogg")
                 option(id = 1400000016, text = "chocolate", correct = true, audioSrc = "asset:///audio/es/vocab_chocolate.ogg")
@@ -132,7 +132,7 @@ object SpanishB2VocabData {
                 option(id = 1400000041, text = "pasta", correct = false, audioSrc = "asset:///audio/es/vocab_pasta.ogg")
                 option(id = 1400000042, text = "patio", correct = false, audioSrc = "asset:///audio/es/vocab_patio.ogg")
             }
-            challenge(id = 520000025, lessonId = 12001, type = ChallengeType.SELECT, question = "Which word means 'pasta'?", orderIndex = 9) {
+            challenge(id = 520000025, lessonId = 12001, type = ChallengeType.SELECT, question = "Which word names Italian wheat dishes like spaghetti or macaroni?", orderIndex = 9) {
                 option(id = 1400000043, text = "patio", correct = false, audioSrc = "asset:///audio/es/vocab_patio.ogg")
                 option(id = 1400000044, text = "pasta", correct = true, audioSrc = "asset:///audio/es/vocab_pasta.ogg")
                 option(id = 1400000045, text = "salchicha", correct = false, audioSrc = "asset:///audio/es/vocab_salchicha.ogg")
@@ -216,7 +216,7 @@ object SpanishB2VocabData {
                 option(id = 1400000085, text = "secretario", correct = true, audioSrc = "asset:///audio/es/vocab_secretario.ogg")
                 option(id = 1400000086, text = "seda", correct = false, audioSrc = "asset:///audio/es/vocab_seda.ogg")
             }
-            challenge(id = 520000045, lessonId = 12002, type = ChallengeType.SELECT, question = "Which word means 'sector'?", orderIndex = 13) {
+            challenge(id = 520000045, lessonId = 12002, type = ChallengeType.SELECT, question = "Which word names a distinct branch or area of the economy or society?", orderIndex = 13) {
                 option(id = 1400000087, text = "seda", correct = false, audioSrc = "asset:///audio/es/vocab_seda.ogg")
                 option(id = 1400000088, text = "selva", correct = false, audioSrc = "asset:///audio/es/vocab_selva.ogg")
                 option(id = 1400000089, text = "sector", correct = true, audioSrc = "asset:///audio/es/vocab_sector.ogg")
@@ -836,7 +836,7 @@ object SpanishB2VocabData {
                 option(id = 1400000393, text = "tornado", correct = false, audioSrc = "asset:///audio/es/vocab_tornado.ogg")
                 option(id = 1400000394, text = "torneo", correct = false, audioSrc = "asset:///audio/es/vocab_torneo.ogg")
             }
-            challenge(id = 520000201, lessonId = 12012, type = ChallengeType.SELECT, question = "Which word means 'tornado'?", orderIndex = 9) {
+            challenge(id = 520000201, lessonId = 12012, type = ChallengeType.SELECT, question = "Which word names a violently rotating column of wind touching the ground?", orderIndex = 9) {
                 option(id = 1400000395, text = "torneo", correct = false, audioSrc = "asset:///audio/es/vocab_torneo.ogg")
                 option(id = 1400000396, text = "tornado", correct = true, audioSrc = "asset:///audio/es/vocab_tornado.ogg")
                 option(id = 1400000397, text = "torre", correct = false, audioSrc = "asset:///audio/es/vocab_torre.ogg")
@@ -1181,7 +1181,7 @@ object SpanishB2VocabData {
                 option(id = 1400000568, text = "virtud", correct = false, audioSrc = "asset:///audio/es/vocab_virtud.ogg")
                 option(id = 1400000569, text = "videojuego", correct = true, audioSrc = "asset:///audio/es/vocab_videojuego.ogg")
             }
-            challenge(id = 520000286, lessonId = 12017, type = ChallengeType.SELECT, question = "Which word means 'violin'?", orderIndex = 14) {
+            challenge(id = 520000286, lessonId = 12017, type = ChallengeType.SELECT, question = "Which word names a small four-stringed orchestral instrument played with a bow?", orderIndex = 14) {
                 option(id = 1400000570, text = "violín", correct = true, audioSrc = "asset:///audio/es/vocab_violiin.ogg")
                 option(id = 1400000571, text = "verja", correct = false, audioSrc = "asset:///audio/es/vocab_verja.ogg")
                 option(id = 1400000572, text = "virtud", correct = false, audioSrc = "asset:///audio/es/vocab_virtud.ogg")
@@ -1363,7 +1363,7 @@ object SpanishB2VocabData {
                 option(id = 1400000658, text = "casual", correct = false, audioSrc = "asset:///audio/es/vocab_casual.ogg")
                 option(id = 1400000659, text = "celoso", correct = false, audioSrc = "asset:///audio/es/vocab_celoso.ogg")
             }
-            challenge(id = 520000332, lessonId = 12020, type = ChallengeType.SELECT, question = "Which word means 'casual'?", orderIndex = 12) {
+            challenge(id = 520000332, lessonId = 12020, type = ChallengeType.SELECT, question = "Which adjective describes relaxed, informal dress or an unplanned event?", orderIndex = 12) {
                 option(id = 1400000660, text = "celoso", correct = false, audioSrc = "asset:///audio/es/vocab_celoso.ogg")
                 option(id = 1400000661, text = "casual", correct = true, audioSrc = "asset:///audio/es/vocab_casual.ogg")
                 option(id = 1400000662, text = "cierto", correct = false, audioSrc = "asset:///audio/es/vocab_cierto.ogg")
@@ -1545,12 +1545,12 @@ object SpanishB2VocabData {
                 option(id = 1400000748, text = "fiel", correct = true, audioSrc = "asset:///audio/es/vocab_fiel.ogg")
                 option(id = 1400000749, text = "formidable", correct = false, audioSrc = "asset:///audio/es/vocab_formidable.ogg")
             }
-            challenge(id = 520000378, lessonId = 12023, type = ChallengeType.SELECT, question = "Which word means 'flexible'?", orderIndex = 10) {
+            challenge(id = 520000378, lessonId = 12023, type = ChallengeType.SELECT, question = "Which adjective describes something able to bend or adapt easily?", orderIndex = 10) {
                 option(id = 1400000750, text = "formidable", correct = false, audioSrc = "asset:///audio/es/vocab_formidable.ogg")
                 option(id = 1400000751, text = "frecuente", correct = false, audioSrc = "asset:///audio/es/vocab_frecuente.ogg")
                 option(id = 1400000752, text = "flexible", correct = true, audioSrc = "asset:///audio/es/vocab_flexible.ogg")
             }
-            challenge(id = 520000379, lessonId = 12023, type = ChallengeType.SELECT, question = "Which word means 'formidable'?", orderIndex = 11) {
+            challenge(id = 520000379, lessonId = 12023, type = ChallengeType.SELECT, question = "Which adjective describes something impressive, daunting, or remarkably strong?", orderIndex = 11) {
                 option(id = 1400000753, text = "formidable", correct = true, audioSrc = "asset:///audio/es/vocab_formidable.ogg")
                 option(id = 1400000754, text = "frecuente", correct = false, audioSrc = "asset:///audio/es/vocab_frecuente.ogg")
                 option(id = 1400000755, text = "generoso", correct = false, audioSrc = "asset:///audio/es/vocab_generoso.ogg")
@@ -1737,7 +1737,7 @@ object SpanishB2VocabData {
                 option(id = 1400000844, text = "nervioso", correct = true, audioSrc = "asset:///audio/es/vocab_nervioso.ogg")
                 option(id = 1400000845, text = "paciente", correct = false, audioSrc = "asset:///audio/es/vocab_paciente.ogg")
             }
-            challenge(id = 520000426, lessonId = 12026, type = ChallengeType.SELECT, question = "Which word means 'normal'?", orderIndex = 10) {
+            challenge(id = 520000426, lessonId = 12026, type = ChallengeType.SELECT, question = "Which adjective describes what is usual, typical, or expected?", orderIndex = 10) {
                 option(id = 1400000846, text = "paciente", correct = false, audioSrc = "asset:///audio/es/vocab_paciente.ogg")
                 option(id = 1400000847, text = "perezoso", correct = false, audioSrc = "asset:///audio/es/vocab_perezoso.ogg")
                 option(id = 1400000848, text = "normal", correct = true, audioSrc = "asset:///audio/es/vocab_normal.ogg")
@@ -1840,7 +1840,7 @@ object SpanishB2VocabData {
             challenge(id = 520000450, lessonId = 12028, type = ChallengeType.INTRO, question = "romantic", orderIndex = 2, exampleSentence = SpanishExampleSentences.forLemma("romántico"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("romántico")) {
                 option(id = 1400000898, text = "romántico", correct = true, audioSrc = "asset:///audio/es/vocab_romaantico.ogg")
             }
-            challenge(id = 520000451, lessonId = 12028, type = ChallengeType.SELECT, question = "Which word means 'real'?", orderIndex = 3) {
+            challenge(id = 520000451, lessonId = 12028, type = ChallengeType.SELECT, question = "Which adjective describes something genuine and existing in fact, not imaginary?", orderIndex = 3) {
                 option(id = 1400000899, text = "real", correct = true, audioSrc = "asset:///audio/es/vocab_real.ogg")
                 option(id = 1400000900, text = "recio", correct = false, audioSrc = "asset:///audio/es/vocab_recio.ogg")
                 option(id = 1400000901, text = "romántico", correct = false, audioSrc = "asset:///audio/es/vocab_romaantico.ogg")
@@ -1899,6 +1899,17 @@ object SpanishB2VocabData {
                 option(id = 1400000932, text = "Independence and responsibility", correct = true)
                 option(id = 1400000933, text = "How to drive", correct = false)
                 option(id = 1400000934, text = "How to cook professionally in busy kitchens", correct = false)
+            }
+            challenge(id = 520001000, lessonId = 12029, type = ChallengeType.SELECT, question = "Complete: 'Te llamo ___ llegue a casa.'", orderIndex = 9, heldOut = true, grammaticalFocus = "es.connectives", ruleText = "Future-time clauses use en cuanto + subjunctive. aunque means although, and porque introduces a cause.") {
+                option(id = 1400002000, text = "en cuanto", correct = true)
+                option(id = 1400002001, text = "aunque", correct = false, errorTag = "WRONG_FORM")
+                option(id = 1400002002, text = "porque", correct = false, errorTag = "WRONG_FORM")
+            }
+            challenge(id = 520001001, lessonId = 12029, type = ChallengeType.SELECT, question = "Complete: 'No creo que ___ una solución sencilla.'", orderIndex = 10, heldOut = true, grammaticalFocus = "es.subjunctive.emotion_doubt", ruleText = "Negated belief (no creo que) triggers the subjunctive: exista. existe is indicative, existir is the infinitive, and existas is tú.") {
+                option(id = 1400002004, text = "exista", correct = true)
+                option(id = 1400002005, text = "existe", correct = false, errorTag = "WRONG_FORM")
+                option(id = 1400002006, text = "existir", correct = false, errorTag = "WRONG_FORM")
+                option(id = 1400002007, text = "existas", correct = false, errorTag = "WRONG_PERSON")
             }
             passage(id = 930001, title = "Trabajar desde casa", body = "En los últimos años, muchas personas han cambiado su forma de trabajar. Antes, la mayoría iba cada día a una oficina y pasaba mucho tiempo en el transporte. Ahora, algunos profesionales pueden trabajar desde casa varios días por semana. Esta opción ofrece ventajas claras: se ahorra tiempo, se reduce el ruido y es más fácil concentrarse en las tareas importantes. Sin embargo, también tiene inconvenientes. Algunas personas se sienten solas, mezclan el tiempo de trabajo con el descanso y echan de menos las conversaciones con sus compañeros. Para evitar estos problemas, conviene crear un espacio tranquilo, seguir un horario fijo y salir a pasear entre las tareas. Las empresas, por su parte, deben acordar objetivos claros y reunirse con frecuencia para mantener el contacto. En resumen, trabajar desde casa puede funcionar muy bien cuando hay disciplina, confianza y comunicación constante entre todas las personas. Muchas empresas han descubierto que la confianza aumenta cuando los equipos pueden elegir dónde concentrarse mejor. Con reuniones cortas por videollamada y mensajes claros, los compañeros siguen muy unidos aunque trabajen en ciudades distintas durante toda la semana.", orderIndex = 0, lessonId = 12029, audioSrc = "asset:///audio/es/passage_930001.ogg")
             passage(id = 930002, title = "Proteger el medio ambiente", body = "El cuidado del medio ambiente se ha convertido en una preocupación importante para muchas comunidades. El aire, el agua y los bosques necesitan protección porque las personas dependen de ellos para vivir con salud. En las ciudades, el tráfico y la industria pueden contaminar el aire, por eso cada vez hay más carriles para bicicletas y zonas verdes. En el campo, es necesario cuidar los ríos y evitar el uso excesivo de productos químicos en la agricultura. Los pequeños gestos también cuentan: reciclar la basura, ahorrar agua y energía, y comprar productos locales ayudan a reducir el daño. Además, la educación ambiental enseña a los niños a respetar la naturaleza desde pequeños. Los gobiernos deben crear normas claras, pero la responsabilidad es de todas las personas. Si cada comunidad protege su entorno hoy, las generaciones futuras podrán disfrutar de un mundo más limpio y equilibrado. Las familias también pueden participar plantando árboles, cuidando los espacios comunes y hablando con los vecinos sobre las normas del barrio. Cuando muchas personas cambian un hábito pequeño cada semana, el efecto acumulado es grande y visible en parques, calles y ríos de toda la región durante los años siguientes.", orderIndex = 1, lessonId = 12029, audioSrc = "asset:///audio/es/passage_930002.ogg")
@@ -2028,7 +2039,7 @@ object SpanishB2VocabData {
                 option(id = 1400000976, text = "terrible", correct = false, audioSrc = "asset:///audio/es/vocab_terrible.ogg")
                 option(id = 1400000977, text = "tímido", correct = false, audioSrc = "asset:///audio/es/vocab_tiimido.ogg")
             }
-            challenge(id = 520000488, lessonId = 12031, type = ChallengeType.SELECT, question = "Which word means 'terrible'?", orderIndex = 9) {
+            challenge(id = 520000488, lessonId = 12031, type = ChallengeType.SELECT, question = "Which adjective describes something extremely bad, awful, or frightening?", orderIndex = 9) {
                 option(id = 1400000978, text = "tonto", correct = false, audioSrc = "asset:///audio/es/vocab_tonto.ogg")
                 option(id = 1400000979, text = "terrible", correct = true, audioSrc = "asset:///audio/es/vocab_terrible.ogg")
                 option(id = 1400000980, text = "tímido", correct = false, audioSrc = "asset:///audio/es/vocab_tiimido.ogg")
@@ -2053,7 +2064,7 @@ object SpanishB2VocabData {
                 option(id = 1400000991, text = "vivo", correct = false, audioSrc = "asset:///audio/es/legacy_95700_vivo.ogg")
                 option(id = 1400000992, text = "vigoroso", correct = true, audioSrc = "asset:///audio/es/vocab_vigoroso.ogg")
             }
-            challenge(id = 520000493, lessonId = 12031, type = ChallengeType.SELECT, question = "Which word means 'visible'?", orderIndex = 14) {
+            challenge(id = 520000493, lessonId = 12031, type = ChallengeType.SELECT, question = "Which adjective describes something that can be seen with the eye?", orderIndex = 14) {
                 option(id = 1400000993, text = "visible", correct = true, audioSrc = "asset:///audio/es/vocab_visible.ogg")
                 option(id = 1400000994, text = "tenso", correct = false, audioSrc = "asset:///audio/es/vocab_tenso.ogg")
                 option(id = 1400000995, text = "vivo", correct = false, audioSrc = "asset:///audio/es/legacy_95700_vivo.ogg")
@@ -2737,7 +2748,7 @@ object SpanishB2VocabData {
                 option(id = 1400001331, text = "libre", correct = true, audioSrc = "asset:///audio/es/vocab_libre.ogg")
                 option(id = 1400001332, text = "idea", correct = false, audioSrc = "asset:///audio/es/vocab_idea.ogg")
             }
-            challenge(id = 520000665, lessonId = 12042, type = ChallengeType.SELECT, question = "Which word means 'idea'?", orderIndex = 10) {
+            challenge(id = 520000665, lessonId = 12042, type = ChallengeType.SELECT, question = "Which noun names a thought, plan, or suggestion formed in the mind?", orderIndex = 10) {
                 option(id = 1400001333, text = "calma", correct = false, audioSrc = "asset:///audio/es/vocab_calma.ogg")
                 option(id = 1400001334, text = "experiencia", correct = false, audioSrc = "asset:///audio/es/vocab_experiencia.ogg")
                 option(id = 1400001335, text = "idea", correct = true, audioSrc = "asset:///audio/es/vocab_idea.ogg")
@@ -3008,7 +3019,7 @@ object SpanishB2VocabData {
                 option(id = 1400001468, text = "anfitrión", correct = true, audioSrc = "asset:///audio/es/vocab_anfitrioon.ogg")
                 option(id = 1400001469, text = "álbum", correct = false, audioSrc = "asset:///audio/es/vocab_aalbum.ogg")
             }
-            challenge(id = 520000732, lessonId = 12046, type = ChallengeType.SELECT, question = "Which word means 'album'?", orderIndex = 13) {
+            challenge(id = 520000732, lessonId = 12046, type = ChallengeType.SELECT, question = "Which noun names a collection of recorded songs or mounted photographs?", orderIndex = 13) {
                 option(id = 1400001470, text = "ceremonia", correct = false, audioSrc = "asset:///audio/es/vocab_ceremonia.ogg")
                 option(id = 1400001471, text = "esfuerzo", correct = false, audioSrc = "asset:///audio/es/vocab_esfuerzo.ogg")
                 option(id = 1400001472, text = "álbum", correct = true, audioSrc = "asset:///audio/es/vocab_aalbum.ogg")
@@ -3067,12 +3078,12 @@ object SpanishB2VocabData {
                 option(id = 1400001497, text = "cultural", correct = false, audioSrc = "asset:///audio/es/vocab_cultural.ogg")
                 option(id = 1400001498, text = "local", correct = false, audioSrc = "asset:///audio/es/vocab_local.ogg")
             }
-            challenge(id = 520000747, lessonId = 12047, type = ChallengeType.SELECT, question = "Which word means 'cultural'?", orderIndex = 12) {
+            challenge(id = 520000747, lessonId = 12047, type = ChallengeType.SELECT, question = "Which adjective relates to the arts, customs, and traditions of a society?", orderIndex = 12) {
                 option(id = 1400001499, text = "local", correct = false, audioSrc = "asset:///audio/es/vocab_local.ogg")
                 option(id = 1400001500, text = "cultural", correct = true, audioSrc = "asset:///audio/es/vocab_cultural.ogg")
                 option(id = 1400001501, text = "turismo", correct = false, audioSrc = "asset:///audio/es/vocab_turismo.ogg")
             }
-            challenge(id = 520000748, lessonId = 12047, type = ChallengeType.SELECT, question = "Which word means 'local'?", orderIndex = 13) {
+            challenge(id = 520000748, lessonId = 12047, type = ChallengeType.SELECT, question = "Which adjective refers to a nearby neighbourhood, town, or specific area?", orderIndex = 13) {
                 option(id = 1400001502, text = "turismo", correct = false, audioSrc = "asset:///audio/es/vocab_turismo.ogg")
                 option(id = 1400001503, text = "típico", correct = false, audioSrc = "asset:///audio/es/vocab_tiipico.ogg")
                 option(id = 1400001504, text = "local", correct = true, audioSrc = "asset:///audio/es/vocab_local.ogg")
@@ -3323,7 +3334,7 @@ object SpanishB2VocabData {
                 option(id = 1400001625, text = "embargo", correct = false, audioSrc = "asset:///audio/es/vocab_embargo.ogg")
                 option(id = 1400001626, text = "hecho", correct = false, audioSrc = "asset:///audio/es/vocab_hecho.ogg")
             }
-            challenge(id = 520000811, lessonId = 12051, type = ChallengeType.SELECT, question = "Which word means 'embargo (in sin embargo)'?", orderIndex = 12) {
+            challenge(id = 520000811, lessonId = 12051, type = ChallengeType.SELECT, question = "Which noun is used in 'sin ___' to mean 'however' or 'nevertheless'?", orderIndex = 12) {
                 option(id = 1400001627, text = "hecho", correct = false, audioSrc = "asset:///audio/es/vocab_hecho.ogg")
                 option(id = 1400001628, text = "embargo", correct = true, audioSrc = "asset:///audio/es/vocab_embargo.ogg")
                 option(id = 1400001629, text = "partir", correct = false, audioSrc = "asset:///audio/es/vocab_partir.ogg")
@@ -3446,7 +3457,7 @@ object SpanishB2VocabData {
                 option(id = 1400001686, text = "internet", correct = false, audioSrc = "asset:///audio/es/vocab_internet.ogg")
                 option(id = 1400001687, text = "recepcionista", correct = true, audioSrc = "asset:///audio/es/vocab_recepcionista.ogg")
             }
-            challenge(id = 520000842, lessonId = 12053, type = ChallengeType.SELECT, question = "Which word means 'internet'?", orderIndex = 11) {
+            challenge(id = 520000842, lessonId = 12053, type = ChallengeType.SELECT, question = "Which noun names the global network connecting computers worldwide?", orderIndex = 11) {
                 option(id = 1400001688, text = "internet", correct = true, audioSrc = "asset:///audio/es/vocab_internet.ogg")
                 option(id = 1400001689, text = "aparcamiento", correct = false, audioSrc = "asset:///audio/es/vocab_aparcamiento.ogg")
                 option(id = 1400001690, text = "artesano", correct = false, audioSrc = "asset:///audio/es/vocab_artesano.ogg")
@@ -3530,7 +3541,7 @@ object SpanishB2VocabData {
                 option(id = 1400001730, text = "dinamizar", correct = false, audioSrc = "asset:///audio/es/vocab_dinamizar.ogg")
                 option(id = 1400001731, text = "musical", correct = false, audioSrc = "asset:///audio/es/vocab_musical.ogg")
             }
-            challenge(id = 520000862, lessonId = 12054, type = ChallengeType.SELECT, question = "Which word means 'musical'?", orderIndex = 15) {
+            challenge(id = 520000862, lessonId = 12054, type = ChallengeType.SELECT, question = "Which adjective describes something related to melodies, songs, or performance?", orderIndex = 15) {
                 option(id = 1400001732, text = "dinamizar", correct = false, audioSrc = "asset:///audio/es/vocab_dinamizar.ogg")
                 option(id = 1400001733, text = "musical", correct = true, audioSrc = "asset:///audio/es/vocab_musical.ogg")
                 option(id = 1400001734, text = "gastronomía", correct = false, audioSrc = "asset:///audio/es/vocab_gastronomiia.ogg")
@@ -3717,7 +3728,7 @@ object SpanishB2VocabData {
                 option(id = 1400001823, text = "repente", correct = false, audioSrc = "asset:///audio/es/vocab_repente.ogg")
                 option(id = 1400001824, text = "caldo", correct = true, audioSrc = "asset:///audio/es/vocab_caldo.ogg")
             }
-            challenge(id = 520000909, lessonId = 12057, type = ChallengeType.SELECT, question = "Which word means 'gas'?", orderIndex = 14) {
+            challenge(id = 520000909, lessonId = 12057, type = ChallengeType.SELECT, question = "Which noun names a fluid fuel or air-like substance with no fixed shape?", orderIndex = 14) {
                 option(id = 1400001825, text = "gas", correct = true, audioSrc = "asset:///audio/es/vocab_gas.ogg")
                 option(id = 1400001826, text = "cruasán", correct = false, audioSrc = "asset:///audio/es/vocab_cruasaan.ogg")
                 option(id = 1400001827, text = "repente", correct = false, audioSrc = "asset:///audio/es/vocab_repente.ogg")
@@ -3785,6 +3796,17 @@ object SpanishB2VocabData {
                 option(id = 1400001861, text = "To choose priorities fairly", correct = true)
                 option(id = 1400001862, text = "To avoid all change", correct = false)
                 option(id = 1400001863, text = "To build more offices", correct = false)
+            }
+            challenge(id = 520001002, lessonId = 12059, type = ChallengeType.SELECT, question = "Complete: 'El informe fue revisado ___ el director.'", orderIndex = 9, heldOut = true, grammaticalFocus = "es.por_para", ruleText = "The agent in a passive sentence is introduced by por. para marks recipient or purpose, and hacia marks direction.") {
+                option(id = 1400002008, text = "por", correct = true)
+                option(id = 1400002009, text = "para", correct = false, errorTag = "WRONG_FORM")
+                option(id = 1400002010, text = "hacia", correct = false, errorTag = "WRONG_FORM")
+            }
+            challenge(id = 520001003, lessonId = 12059, type = ChallengeType.SELECT, question = "Complete: 'Si hubiera ahorrado, ya ___ una casa.'", orderIndex = 10, heldOut = true, grammaticalFocus = "es.conditional.unreal_past", ruleText = "A past condition with a present result takes the simple conditional: tendría. tengo is present, tener is the infinitive, and tendrías is tú.") {
+                option(id = 1400002012, text = "tendría", correct = true)
+                option(id = 1400002013, text = "tengo", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 1400002014, text = "tener", correct = false, errorTag = "WRONG_FORM")
+                option(id = 1400002015, text = "tendrías", correct = false, errorTag = "WRONG_PERSON")
             }
             passage(id = 930004, title = "Viajar con poco dinero", body = "Viajar no tiene por qué ser caro si se planifica con cuidado. Una persona con poco presupuesto puede elegir destinos cercanos, reservar el alojamiento con tiempo y viajar fuera de temporada alta. Dormir en albergues o en habitaciones sencillas permite ahorrar mucho dinero, y cocinar algunas comidas en lugar de comer siempre en restaurantes ayuda todavía más. Caminar por la ciudad es una excelente manera de conocerla sin gastar en transporte. Además, muchos museos y parques son gratuitos o tienen descuentos para estudiantes y jóvenes. Lo más importante es tener una actitud flexible: a veces surge un problema, como un retraso o un cambio de planes, y hay que adaptarse sin perder el humor. Con paciencia y creatividad, viajar con poco dinero puede ser una experiencia rica, llena de encuentros interesantes y recuerdos inolvidables para toda la vida. Quien viaja con poco dinero aprende a observar con más atención, a conversar con la gente local y a valorar las experiencias sencillas. Una comida compartida, un paseo al amanecer o una conversación en un mercado pueden enseñar más que cualquier visita organizada y cara. Estos momentos humildes terminan siendo, con el tiempo, los recuerdos más queridos del viaje completo.", orderIndex = 0, lessonId = 12059, audioSrc = "asset:///audio/es/passage_930004.ogg")
             passage(id = 930005, title = "Una alimentación equilibrada", body = "Una alimentación equilibrada es fundamental para mantener una buena salud. El cuerpo necesita proteínas, vitaminas y minerales, que se encuentran en alimentos variados como las verduras, las frutas, los cereales y las legumbres. Comer demasiado rápido o saltarse comidas puede afectar a la energía y a la concentración durante el día. Por eso, los especialistas recomiendan hacer tres comidas principales y beber suficiente agua. También es importante reducir el consumo de azúcar y sal, porque su exceso aumenta el riesgo de enfermedades. Cocinar en casa permite controlar los ingredientes y descubrir sabores nuevos. Compartir las comidas con la familia o con amigos hace además que el momento de comer sea más agradable. Con hábitos sencillos y constantes, cualquier persona puede sentirse mejor, tener más energía y cuidar su salud durante muchos años. Los hábitos saludables no exigen sacrificios imposibles; basta con cocinar más en casa, caminar a diario y dormir lo suficiente cada noche. Con el tiempo, el cuerpo responde con más energía, mejor concentración y un ánimo mucho más estable para estudiantes, trabajadores y familias ocupadas en cualquier ciudad.", orderIndex = 1, lessonId = 12059, audioSrc = "asset:///audio/es/passage_930005.ogg")

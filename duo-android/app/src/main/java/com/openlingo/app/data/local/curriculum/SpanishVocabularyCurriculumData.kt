@@ -353,7 +353,7 @@ object SpanishVocabularyCurriculumData {
                 option(id = 927602, text = "quedas", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 927603, text = "quedamos", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 91400, lessonId = 901, type = ChallengeType.FILL_BLANK, question = "Guardo la leche en la ___ para que no se estropee.", orderIndex = 20, grammaticalFocus = "es.vocab.everyday_life", acceptedAnswers = "nevera|frigorífico", ruleText = "The cold cupboard is la nevera in Spain and el frigorífico in Latin America; el frigorífico is also understood in Spain, so both fill the slot. nevera is the answer. neveras does not agree in number with the noun/article. nevar is a form of the word that cannot fill the slot. estropiar is a form of the word that cannot fill the slot.") {
+            challenge(id = 91400, lessonId = 901, type = ChallengeType.FILL_BLANK, question = "Guardo la leche en la ___ para que no se estropee.", orderIndex = 20, grammaticalFocus = "es.vocab.everyday_life", acceptedAnswers = "nevera|frigorífico", ruleText = "The fridge is la nevera or el frigorífico in Spain, and el refrigerador in Latin America. nevera is the answer. neveras does not agree in number with the noun/article. nevar is a form of the word that cannot fill the slot. estropiar is a form of the word that cannot fill the slot.") {
                 option(id = 928000, text = "nevera", correct = true)
                 option(id = 928001, text = "neveras", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 928002, text = "nevar", correct = false, errorTag = "WRONG_FORM")
@@ -588,6 +588,17 @@ object SpanishVocabularyCurriculumData {
                 option(id = 950401, text = "In cash", correct = false)
                 option(id = 950402, text = "With a voucher", correct = false)
                 option(id = 950403, text = "The speaker does not say", correct = false)
+            }
+            challenge(id = 99600, lessonId = 902, type = ChallengeType.SELECT, question = "Complete: 'En casa, las ___ están limpias.'", orderIndex = 27, heldOut = true, grammaticalFocus = "es.vocab.everyday_life", ruleText = "las requires a feminine plural noun: ventanas. ventana is singular, and ventano is not a standard feminine plural form.") {
+                option(id = 1020000, text = "ventanas", correct = true)
+                option(id = 1020001, text = "ventana", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 1020002, text = "ventano", correct = false, errorTag = "WRONG_GENDER")
+            }
+            challenge(id = 99601, lessonId = 902, type = ChallengeType.SELECT, question = "Complete: 'Mi hermano siempre ___ la mesa antes de cenar.'", orderIndex = 28, heldOut = true, grammaticalFocus = "es.vocab.everyday_life", ruleText = "mi hermano (él) takes present pone: poner la mesa. pongo is yo, pones is tú, and ponen is ellos.") {
+                option(id = 1020004, text = "pone", correct = true)
+                option(id = 1020005, text = "pongo", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 1020006, text = "pones", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 1020007, text = "ponen", correct = false, errorTag = "WRONG_PERSON")
             }
         },
         unit(id = 37, courseId = 1, title = "Unit 18: Out in the World", description = "Getting around, the city, and the working week", orderIndex = 17) {
@@ -1192,6 +1203,17 @@ object SpanishVocabularyCurriculumData {
                 option(id = 1011901, text = "vives", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 1011902, text = "vivía", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 1011903, text = "viví", correct = false, errorTag = "WRONG_TENSE")
+            }
+            challenge(id = 99602, lessonId = 906, type = ChallengeType.SELECT, question = "Complete: 'Nuestro vuelo ___ a las ocho en punto.'", orderIndex = 10, heldOut = true, grammaticalFocus = "es.vocab.travel", ruleText = "nuestro vuelo (singular) takes sale. salgo is yo, sales is tú, and salen is plural.") {
+                option(id = 1020008, text = "sale", correct = true)
+                option(id = 1020009, text = "salgo", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 1020010, text = "sales", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 1020011, text = "salen", correct = false, errorTag = "WRONG_PERSON")
+            }
+            challenge(id = 99603, lessonId = 906, type = ChallengeType.SELECT, question = "Complete: 'Compré dos ___ de ida y vuelta.'", orderIndex = 11, heldOut = true, grammaticalFocus = "es.vocab.travel", ruleText = "After dos the noun must be plural: pasajes. pasaje is singular, and pasaja is wrong gender.") {
+                option(id = 1020012, text = "pasajes", correct = true)
+                option(id = 1020013, text = "pasaje", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 1020014, text = "pasaja", correct = false, errorTag = "WRONG_GENDER")
             }
         },
     ).withLegacyIntroAudio().withManualVocabularyAudio()

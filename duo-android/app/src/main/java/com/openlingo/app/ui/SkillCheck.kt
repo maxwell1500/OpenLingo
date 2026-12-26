@@ -68,6 +68,7 @@ object SkillCheck {
     fun grade(question: SkillCheckQuestion, input: String): WritingGrade {
         val normalized = WritingPractice.normalize(input)
         if (normalized.isEmpty()) return WritingGrade.EMPTY
-        return if (normalized in question.accepted) WritingGrade.CORRECT else WritingGrade.WRONG
+        val stripped = if (question.kind == SkillCheckKind.WRITING) WritingPractice.stripArticle(normalized) else normalized
+        return if (normalized in question.accepted || stripped in question.accepted) WritingGrade.CORRECT else WritingGrade.WRONG
     }
 }

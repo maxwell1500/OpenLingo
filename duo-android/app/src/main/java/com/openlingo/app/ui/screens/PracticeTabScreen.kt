@@ -54,6 +54,7 @@ fun PracticeTabScreen(
     onClearAllMistakes: () -> Unit = {},
     courseComplete: Boolean = false,
     vocabList: List<com.openlingo.app.data.local.entities.VocabScheduleEntity> = emptyList(),
+    allVocabList: List<com.openlingo.app.data.local.entities.VocabScheduleEntity> = vocabList,
     dueVocabCount: Int = 0,
     onReviewVocab: (com.openlingo.app.data.local.entities.VocabScheduleEntity, Int) -> Unit = { _, _ -> },
     unlockedWords: List<com.openlingo.app.ui.UnitWord> = emptyList(),
@@ -73,6 +74,7 @@ fun PracticeTabScreen(
     modifier: Modifier = Modifier,
 ) {
     var showFlashcards by remember { mutableStateOf(false) }
+    var studyAllFlashcards by remember { mutableStateOf(false) }
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
@@ -432,7 +434,10 @@ fun PracticeTabScreen(
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { showFlashcards = true },
+                    .clickable {
+                        studyAllFlashcards = false
+                        showFlashcards = true
+                    },
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 border = androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFF3D7EA6)),
@@ -478,10 +483,25 @@ fun PracticeTabScreen(
                             }
                         }
                         Text(
-                            text = fsrsBannerSummary(vocabList.size, dueVocabCount),
+                            text = fsrsBannerSummary(allVocabList.size, dueVocabCount),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
+                        if (dueVocabCount > 0 && allVocabList.size > dueVocabCount) {
+                            androidx.compose.material3.TextButton(
+                                onClick = {
+                                    studyAllFlashcards = true
+                                    showFlashcards = true
+                                },
+                                contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
+                            ) {
+                                Text(
+                                    text = "Practice all ${allVocabList.size} cards",
+                                    fontSize = 12.sp,
+                                    color = Color(0xFF3D7EA6),
+                                )
+                            }
+                        }
                     }
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
@@ -579,11 +599,14 @@ fun PracticeTabScreen(
     }
     if (showFlashcards) {
         VocabFlashcardsDialog(
-            vocabList = vocabList,
+            vocabList = if (studyAllFlashcards) allVocabList else vocabList,
             unlockedWords = unlockedWords,
             onPlayVoice = onPlayVoice,
             onReviewVocab = onReviewVocab,
-            onDismiss = { showFlashcards = false },
+            onDismiss = {
+                showFlashcards = false
+                studyAllFlashcards = false
+            },
             showRomaji = showRomaji,
             showRomajiToggle = courseId == 2,
             onToggleRomaji = onToggleRomaji,

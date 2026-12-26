@@ -157,14 +157,15 @@ object LevelSkillCheck {
             speaking = emptyList(),
         )
 
-    fun gradeTyped(accepted: Set<String>, input: String): WritingGrade {
+    fun gradeTyped(accepted: Set<String>, input: String, allowArticleStrip: Boolean = true): WritingGrade {
         val normalized = WritingPractice.normalize(input)
         if (normalized.isEmpty()) return WritingGrade.EMPTY
-        return if (normalized in accepted) WritingGrade.CORRECT else WritingGrade.WRONG
+        val stripped = if (allowArticleStrip) WritingPractice.stripArticle(normalized) else normalized
+        return if (normalized in accepted || stripped in accepted) WritingGrade.CORRECT else WritingGrade.WRONG
     }
 
     fun gradeListening(question: LevelListeningQuestion, input: String): WritingGrade =
-        gradeTyped(setOf(WritingPractice.normalize(question.sentence)), input)
+        gradeTyped(setOf(WritingPractice.normalize(question.sentence)), input, allowArticleStrip = false)
 
     fun percent(correct: Int, total: Int): Int = if (total > 0) (correct * 100) / total else 0
 

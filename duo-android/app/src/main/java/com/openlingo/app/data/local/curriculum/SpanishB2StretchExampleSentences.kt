@@ -470,7 +470,7 @@ transportar|El conductor del camión fue detenido por transportar madera ilegal.
 adaptar|Él se esforzó para adaptar su personalidad al nuevo ambiente.
 adversidad|Ella sigue sonriendo aún en la cara de la adversidad.
 asistencia|Sami le habló a Layla de sus faltas de asistencia.
-boli|Este boli no pinta; tiene la tinta totalmente seca.
+boli|En verano siempre compro un boli de fresa después del colegio.
 casamiento|Quiero participarlos a todos en la noticia de mi casamiento.
 coco|¿Sabe igual el agua de coco enlatada que la natural?
 completar|Acabo de completar mi álbum de la Copa del Mundo.

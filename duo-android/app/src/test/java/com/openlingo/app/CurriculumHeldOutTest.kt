@@ -114,7 +114,9 @@ class CurriculumHeldOutTest {
 
     @Test
     fun `held-out items are reachable by a checkpoint and leave their lesson intact`() {
-        val baseCheckpointUnits = (10..33).toSet() + setOf(40, 41, 42, 43)
+        val baseCheckpointUnits = (10..37).toSet() +
+            setOf(40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58) +
+            (60..65).toSet()
         val checkpointUnits = baseCheckpointUnits + baseCheckpointUnits.map { it + 1000 }
         val unitOfLesson = allPayloads
             .flatMap { payload -> payload.lessons.map { it.id to payload.unit.id } }
@@ -157,9 +159,12 @@ class CurriculumHeldOutTest {
         val empty = mapOf(
             "A1" to (10..17).toList(),
             "A2" to listOf(18, 19),
-            "B1" to listOf(30, 31),
+            "B1" to (30..37).toList(),
+            "B2" to listOf(50, 51, 54, 55, 60, 61, 62, 63, 64, 65),
             "N5" to (20..27).toList(),
-            "N4" to listOf(28, 29, 40, 41),
+            "N4" to listOf(28, 29, 40, 41, 42, 43, 44, 45, 46, 47),
+            "N3" to listOf(48, 49, 52, 53, 56, 57),
+            "N2" to listOf(58),
         )
             .filterValues { units -> units.none { it in heldOutUnits } }
             .keys

@@ -445,6 +445,17 @@ object JapaneseN4CurriculumData {
                 option(id = 6310022, text = "この店は毎日掃除します", romaji = "kono mise wa mainichi souji shimasu", correct = false, errorTag = "WRONG_FORM")
                 option(id = 6310023, text = "この店は毎日掃除されます", romaji = "kono mise wa mainichi souji saremasu", correct = false, errorTag = "WRONG_FORM")
             }
+            challenge(id = 66000, lessonId = 408, type = ChallengeType.SELECT, question = "Choose the passive form of 食べる ('to be eaten').", orderIndex = 6, heldOut = true, grammaticalFocus = "ja.passive_formation", ruleText = "Ichidan verbs add -られる for passive: 食べられる. 食べる is the dictionary form, 食べて is the te-form, and 食べさせた is causative past.") {
+                option(id = 7510000, text = "食べられる", correct = true)
+                option(id = 7510001, text = "食べる", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7510002, text = "食べて", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7510003, text = "食べさせた", correct = false, errorTag = "WRONG_TENSE")
+            }
+            challenge(id = 66001, lessonId = 408, type = ChallengeType.SELECT, question = "Complete: '雨に ___ 困りました。' ('I was troubled by the rain.')", orderIndex = 7, heldOut = true, grammaticalFocus = "ja.passive_teiru", ruleText = "Passive action affecting the speaker takes passive te-form: 降られて. 降ります is active polite, and 降った is active plain past.") {
+                option(id = 7510004, text = "降られて", correct = true)
+                option(id = 7510005, text = "降ります", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7510006, text = "降った", correct = false, errorTag = "WRONG_TENSE")
+            }
         },
         unit(id = 43, courseId = 2, title = "Unit 14: The Causative (使役) and Relative Clauses (修飾節)", description = "Make someone do it: 〜させる, the する and 来る irregulars, させる + ている — then the clause that modifies a noun: 〜た人, 〜ている人, 〜ない人, and the plain form + の", orderIndex = 13) {
             lesson(id = 409, title = "Lesson 29: Making Someone Do", orderIndex = 0)
@@ -586,6 +597,17 @@ object JapaneseN4CurriculumData {
                 option(id = 6310062, text = "あそこにいた人は留学生です", romaji = "asoko ni ita hito wa ryugakusei desu", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 6310063, text = "あそこにいます人は留学生です", romaji = "asoko ni imasu hito wa ryugakusei desu", correct = false, errorTag = "WRONG_FORM")
             }
+            challenge(id = 66002, lessonId = 412, type = ChallengeType.SELECT, question = "Choose the causative form of 行く ('to make someone go').", orderIndex = 6, heldOut = true, grammaticalFocus = "ja.causative_formation", ruleText = "Godan 行く changes く → かせて/かせる: 行かせる. 行く is the dictionary form, 行きます is polite non-causative, and 行った is past.") {
+                option(id = 7510008, text = "行かせる", correct = true)
+                option(id = 7510009, text = "行く", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7510010, text = "行きます", correct = false, errorTag = "WRONG_REGISTER")
+                option(id = 7510011, text = "行った", correct = false, errorTag = "WRONG_TENSE")
+            }
+            challenge(id = 66003, lessonId = 412, type = ChallengeType.SELECT, question = "Choose the noun-modifying clause: 'the book I read yesterday'.", orderIndex = 7, heldOut = true, grammaticalFocus = "ja.relative_clause", ruleText = "Relative clauses place the plain past verb directly before the noun: 読んだ本. 読みました本 uses polite form inside a clause, and 読む本 is non-past.") {
+                option(id = 7510012, text = "読んだ本", correct = true)
+                option(id = 7510013, text = "読みました本", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7510014, text = "読む本", correct = false, errorTag = "WRONG_TENSE")
+            }
         },
         unit(id = 44, courseId = 2, title = "Unit 15: Conditionals & Proposals", description = "Say 'if' the way Japanese actually divides it: 〜たら, 〜なら and 〜ば, what 〜と refuses to do, and propose a plan with 〜ましょう", orderIndex = 14) {
             lesson(id = 800, title = "Lesson 33: If It Happens", orderIndex = 0)
@@ -700,6 +722,16 @@ object JapaneseN4CurriculumData {
                 option(id = 6410008, text = "あしたは一緒に映画を見ません。", romaji = "ashita wa isshoni eiga o mimasen", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 6410009, text = "あしたは一緒に映画を見た。", romaji = "ashita wa isshoni eiga o mita", correct = false, errorTag = "WRONG_TENSE")
             }
+            challenge(id = 66004, lessonId = 802, type = ChallengeType.SELECT, question = "Complete: '駅に ___、電話してください。' ('When you arrive at the station...')", orderIndex = 8, heldOut = true, grammaticalFocus = "ja.conditional_tara", ruleText = "〜たら attaches to plain past: 着いたら. 着く is plain non-past, and 着きました is polite past.") {
+                option(id = 7510016, text = "着いたら", correct = true)
+                option(id = 7510017, text = "着く", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7510018, text = "着きました", correct = false, errorTag = "WRONG_REGISTER")
+            }
+            challenge(id = 66005, lessonId = 802, type = ChallengeType.SELECT, question = "Choose the polite volitional: 'Let's take a break.'", orderIndex = 9, heldOut = true, grammaticalFocus = "ja.volition_polite", ruleText = "Polite 'let's' uses 〜ましょう: 休みましょう. 休もう is plain casual, and 休みました is polite past.") {
+                option(id = 7510020, text = "休みましょう", correct = true)
+                option(id = 7510021, text = "休もう", correct = false, errorTag = "WRONG_REGISTER")
+                option(id = 7510022, text = "休みました", correct = false, errorTag = "WRONG_TENSE")
+            }
         },
         unit(id = 45, courseId = 2, title = "Unit 16: Keigo & Three られる", description = "A first, small set of 尊敬語 and 謙譲語 with the honorific お〜になる, and the rule that tells the passive, the potential and 得る apart", orderIndex = 15) {
             lesson(id = 803, title = "Lesson 36: Lifting the Other Person", orderIndex = 0)
@@ -802,6 +834,16 @@ object JapaneseN4CurriculumData {
                 option(id = 6410016, text = "この部屋は毎日掃除されています。", romaji = "kono heya wa mainichi souji sareteimasu", correct = true)
                 option(id = 6410017, text = "この部屋は毎日掃除されます。", romaji = "kono heya wa mainichi souji saremasu", correct = false, errorTag = "WRONG_FORM")
                 option(id = 6410018, text = "この部屋は毎日掃除していません。", romaji = "kono heya wa mainichi souji shiteimasen", correct = false, errorTag = "WRONG_TENSE")
+            }
+            challenge(id = 66006, lessonId = 805, type = ChallengeType.SELECT, question = "Choose the honorific (尊敬語) for 'the teacher is waiting'.", orderIndex = 9, heldOut = true, grammaticalFocus = "ja.keigo_honorific", ruleText = "Honorific pattern お +ます-stem + になる: お待ちになります. 待ちます is neutral polite, and お待ちします is humble (謙譲語).") {
+                option(id = 7510024, text = "お待ちになります", correct = true)
+                option(id = 7510025, text = "待ちます", correct = false, errorTag = "WRONG_REGISTER")
+                option(id = 7510026, text = "お待ちします", correct = false, errorTag = "WRONG_REGISTER")
+            }
+            challenge(id = 66007, lessonId = 805, type = ChallengeType.SELECT, question = "Choose the humble (謙譲語) form when referring to your own action of 'saying'.", orderIndex = 10, heldOut = true, grammaticalFocus = "ja.keigo_humble", ruleText = "Humble substitute for 言う is 申します. おっしゃいます is honorific (for someone else), and 言いました is neutral past.") {
+                option(id = 7510028, text = "申します", correct = true)
+                option(id = 7510029, text = "おっしゃいます", correct = false, errorTag = "WRONG_REGISTER")
+                option(id = 7510030, text = "言いました", correct = false, errorTag = "WRONG_TENSE")
             }
         },
         unit(id = 46, courseId = 2, title = "Unit 17: Shopping, Money & the Home", description = "The everyday N4 nouns of the two places a learner spends money and time: the shop, the till, and the flat", orderIndex = 16) {
@@ -1134,6 +1176,16 @@ object JapaneseN4CurriculumData {
                 option(id = 6500247, text = "台所", romaji = "daidokoro", correct = false, errorTag = "UNRELATED")
                 option(id = 6500248, text = "洗面所", romaji = "senmenjo", correct = false, errorTag = "UNRELATED")
                 option(id = 6500249, text = "寝室", romaji = "shinshitsu", correct = false, errorTag = "UNRELATED")
+            }
+            challenge(id = 66008, lessonId = 852, type = ChallengeType.SELECT, question = "Complete: '靴を ___ なりません。' ('You must take off your shoes.')", orderIndex = 11, heldOut = true, grammaticalFocus = "ja.necessity", ruleText = "Obligation uses 〜なければなりません: 脱がなければ. 脱いでも is permission/concession, and 脱ぎました is past.") {
+                option(id = 7510032, text = "脱がなければ", correct = true)
+                option(id = 7510033, text = "脱いでも", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7510034, text = "脱ぎました", correct = false, errorTag = "WRONG_TENSE")
+            }
+            challenge(id = 66009, lessonId = 852, type = ChallengeType.SELECT, question = "Complete: 'ここに ___ いいですか。' ('May I sit here?')", orderIndex = 12, heldOut = true, grammaticalFocus = "ja.permission", ruleText = "Permission asks 〜てもいいですか: 座っても. 座れば is conditional, and 座りました is past.") {
+                option(id = 7510036, text = "座っても", correct = true)
+                option(id = 7510037, text = "座れば", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7510038, text = "座りました", correct = false, errorTag = "WRONG_TENSE")
             }
         },
         unit(id = 47, courseId = 2, title = "Unit 18: Getting Around & Going to Work", description = "The N4 nouns of a commute: the ticket, the platform, the office, and the people in it", orderIndex = 17) {
@@ -1472,6 +1524,16 @@ object JapaneseN4CurriculumData {
                 option(id = 7500391, text = "歩きます", romaji = "arukimasu", correct = false, errorTag = "WRONG_FORM")
                 option(id = 7500392, text = "歩いた", romaji = "aruita", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 7500393, text = "歩く", romaji = "aruku", correct = false, errorTag = "WRONG_FORM")
+            }
+            challenge(id = 66010, lessonId = 856, type = ChallengeType.SELECT, question = "Complete: '富士山に ___ ことがあります。' ('I have climbed Mt. Fuji.')", orderIndex = 10, heldOut = true, grammaticalFocus = "ja.experience", ruleText = "Past experience uses plain past + ことがあります: 登った. 登る expresses occasional habit, and 登りました is polite past.") {
+                option(id = 7510040, text = "登った", correct = true)
+                option(id = 7510041, text = "登る", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7510042, text = "登りました", correct = false, errorTag = "WRONG_REGISTER")
+            }
+            challenge(id = 66011, lessonId = 856, type = ChallengeType.SELECT, question = "Complete: '時間が ___、早く出発しましょう。' ('If there is no time...')", orderIndex = 11, heldOut = true, grammaticalFocus = "ja.conditional_ba", ruleText = "Negative conditional uses 〜なければ: なければ. ないです is polite negative sentence-ending, and ありません is polite negative.") {
+                option(id = 7510044, text = "なければ", correct = true)
+                option(id = 7510045, text = "ないです", correct = false, errorTag = "WRONG_REGISTER")
+                option(id = 7510046, text = "ありません", correct = false, errorTag = "WRONG_FORM")
             }
         },
     )

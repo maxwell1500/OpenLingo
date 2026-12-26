@@ -107,7 +107,7 @@ object WritingPractice {
                 (unit == null || (prompt.unitTitle ?: prompt.lessonTitle) == unit)
         }
 
-    private fun stripArticle(text: String): String = text.replace(leadingArticleRegex, "")
+    internal fun stripArticle(text: String): String = text.replace(leadingArticleRegex, "")
 
     private fun stripDakuten(text: String): String =
         buildString {

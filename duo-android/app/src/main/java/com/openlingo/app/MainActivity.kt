@@ -242,6 +242,7 @@ class MainActivity : ComponentActivity() {
                                             onClearAllMistakes = viewModel::clearAllMistakes,
                                             courseComplete = courseComplete,
                                             vocabList = dueVocab.ifEmpty { allVocab },
+                                            allVocabList = allVocab,
                                             dueVocabCount = dueVocabCount,
                                             onReviewVocab = viewModel::reviewVocab,
                                             unlockedWords = unlockedWords,

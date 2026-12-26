@@ -61,8 +61,10 @@ internal fun LessonCompleteScreen(
         }
     }
     // Trophy pop-in with a bouncy spring.
+    var trophyArrived by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { trophyArrived = true }
     val trophyScale by animateFloatAsState(
-        targetValue = 1f,
+        targetValue = if (trophyArrived) 1f else 0.3f,
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
             stiffness = Spring.StiffnessLow,

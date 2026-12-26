@@ -133,7 +133,7 @@ object SpanishB2ExtensionVocabData {
                 option(id = 1450000044, text = "esperanto", correct = false, audioSrc = "asset:///audio/es/vocab_esperanto.ogg")
                 option(id = 1450000045, text = "vacación", correct = false, audioSrc = "asset:///audio/es/vocab_vacacioon.ogg")
             }
-            challenge(id = 581000026, lessonId = 12501, type = ChallengeType.SELECT, question = "Which word means 'Esperanto'?", orderIndex = 10) {
+            challenge(id = 581000026, lessonId = 12501, type = ChallengeType.SELECT, question = "Which noun names the constructed international auxiliary language created by Zamenhof?", orderIndex = 10) {
                 option(id = 1450000046, text = "allá", correct = false, audioSrc = "asset:///audio/es/vocab_allaa.ogg")
                 option(id = 1450000047, text = "esperanto", correct = true, audioSrc = "asset:///audio/es/vocab_esperanto.ogg")
                 option(id = 1450000048, text = "vacación", correct = false, audioSrc = "asset:///audio/es/vocab_vacacioon.ogg")
@@ -153,7 +153,7 @@ object SpanishB2ExtensionVocabData {
                 option(id = 1450000056, text = "tenis", correct = true, audioSrc = "asset:///audio/es/vocab_tenis.ogg")
                 option(id = 1450000057, text = "vacación", correct = false, audioSrc = "asset:///audio/es/vocab_vacacioon.ogg")
             }
-            challenge(id = 581000030, lessonId = 12501, type = ChallengeType.SELECT, question = "Which word means 'doctor'?", orderIndex = 14) {
+            challenge(id = 581000030, lessonId = 12501, type = ChallengeType.SELECT, question = "Which noun names a qualified medical practitioner who treats patients?", orderIndex = 14) {
                 option(id = 1450000058, text = "allá", correct = false, audioSrc = "asset:///audio/es/vocab_allaa.ogg")
                 option(id = 1450000059, text = "doctor", correct = true, audioSrc = "asset:///audio/es/vocab_doctor.ogg")
                 option(id = 1450000060, text = "vacación", correct = false, audioSrc = "asset:///audio/es/vocab_vacacioon.ogg")
@@ -207,7 +207,7 @@ object SpanishB2ExtensionVocabData {
                 option(id = 1450000082, text = "respetar", correct = true, audioSrc = "asset:///audio/es/vocab_respetar.ogg")
                 option(id = 1450000083, text = "suceder", correct = false, audioSrc = "asset:///audio/es/vocab_suceder.ogg")
             }
-            challenge(id = 581000044, lessonId = 12502, type = ChallengeType.SELECT, question = "Which word means 'piano'?", orderIndex = 12) {
+            challenge(id = 581000044, lessonId = 12502, type = ChallengeType.SELECT, question = "Which noun names a large keyboard instrument with hammers striking strings?", orderIndex = 12) {
                 option(id = 1450000084, text = "frente", correct = false, audioSrc = "asset:///audio/es/vocab_frente.ogg")
                 option(id = 1450000085, text = "piano", correct = true, audioSrc = "asset:///audio/es/vocab_piano.ogg")
                 option(id = 1450000086, text = "suceder", correct = false, audioSrc = "asset:///audio/es/vocab_suceder.ogg")
@@ -704,7 +704,7 @@ object SpanishB2ExtensionVocabData {
                 option(id = 1450000329, text = "ocupar", correct = false, audioSrc = "asset:///audio/es/vocab_ocupar.ogg")
                 option(id = 1450000330, text = "religión", correct = false, audioSrc = "asset:///audio/es/vocab_religioon.ogg")
             }
-            challenge(id = 581000169, lessonId = 12510, type = ChallengeType.SELECT, question = "Which word means 'religion'?", orderIndex = 9) {
+            challenge(id = 581000169, lessonId = 12510, type = ChallengeType.SELECT, question = "Which noun names an organised system of faith, worship, and moral beliefs?", orderIndex = 9) {
                 option(id = 1450000331, text = "matrimonio", correct = false, audioSrc = "asset:///audio/es/vocab_matrimonio.ogg")
                 option(id = 1450000332, text = "ocupar", correct = false, audioSrc = "asset:///audio/es/vocab_ocupar.ogg")
                 option(id = 1450000333, text = "religión", correct = true, audioSrc = "asset:///audio/es/vocab_religioon.ogg")
@@ -921,7 +921,7 @@ object SpanishB2ExtensionVocabData {
                 option(id = 1450000440, text = "gallina", correct = false, audioSrc = "asset:///audio/es/vocab_gallina.ogg")
                 option(id = 1450000441, text = "toalla", correct = true, audioSrc = "asset:///audio/es/vocab_toalla.ogg")
             }
-            challenge(id = 581000222, lessonId = 12513, type = ChallengeType.SELECT, question = "Which word means 'golf'?", orderIndex = 14) {
+            challenge(id = 581000222, lessonId = 12513, type = ChallengeType.SELECT, question = "Which noun names the outdoor sport of hitting a small ball into holes with clubs?", orderIndex = 14) {
                 option(id = 1450000442, text = "caballero", correct = false, audioSrc = "asset:///audio/es/vocab_caballero.ogg")
                 option(id = 1450000443, text = "gallina", correct = false, audioSrc = "asset:///audio/es/vocab_gallina.ogg")
                 option(id = 1450000444, text = "golf", correct = true, audioSrc = "asset:///audio/es/vocab_golf.ogg")
@@ -1034,7 +1034,7 @@ object SpanishB2ExtensionVocabData {
                 option(id = 1450000495, text = "intento", correct = false, audioSrc = "asset:///audio/es/vocab_intento.ogg")
                 option(id = 1450000496, text = "victoria", correct = false, audioSrc = "asset:///audio/es/vocab_victoria.ogg")
             }
-            challenge(id = 581000251, lessonId = 12515, type = ChallengeType.SELECT, question = "Which word means 'cancer'?", orderIndex = 11) {
+            challenge(id = 581000251, lessonId = 12515, type = ChallengeType.SELECT, question = "Which noun names a serious disease caused by uncontrolled cell growth?", orderIndex = 11) {
                 option(id = 1450000497, text = "cáncer", correct = true, audioSrc = "asset:///audio/es/vocab_caancer.ogg")
                 option(id = 1450000498, text = "intento", correct = false, audioSrc = "asset:///audio/es/vocab_intento.ogg")
                 option(id = 1450000499, text = "victoria", correct = false, audioSrc = "asset:///audio/es/vocab_victoria.ogg")
@@ -1103,7 +1103,7 @@ object SpanishB2ExtensionVocabData {
                 option(id = 1450000530, text = "espada", correct = true, audioSrc = "asset:///audio/es/vocab_espada.ogg")
                 option(id = 1450000531, text = "marchar", correct = false, audioSrc = "asset:///audio/es/vocab_marchar.ogg")
             }
-            challenge(id = 581000268, lessonId = 12516, type = ChallengeType.SELECT, question = "Which word means 'kilo'?", orderIndex = 12) {
+            challenge(id = 581000268, lessonId = 12516, type = ChallengeType.SELECT, question = "Which noun names the metric unit of mass equal to 1,000 grams?", orderIndex = 12) {
                 option(id = 1450000532, text = "batalla", correct = false, audioSrc = "asset:///audio/es/vocab_batalla.ogg")
                 option(id = 1450000533, text = "kilo", correct = true, audioSrc = "asset:///audio/es/vocab_kilo.ogg")
                 option(id = 1450000534, text = "marchar", correct = false, audioSrc = "asset:///audio/es/vocab_marchar.ogg")
@@ -1285,7 +1285,7 @@ object SpanishB2ExtensionVocabData {
                 option(id = 1450000620, text = "fracaso", correct = true, audioSrc = "asset:///audio/es/vocab_fracaso.ogg")
                 option(id = 1450000621, text = "metal", correct = false, audioSrc = "asset:///audio/es/vocab_metal.ogg")
             }
-            challenge(id = 581000314, lessonId = 12519, type = ChallengeType.SELECT, question = "Which word means 'metal'?", orderIndex = 10) {
+            challenge(id = 581000314, lessonId = 12519, type = ChallengeType.SELECT, question = "Which noun names a hard, shiny element such as iron, copper, or gold?", orderIndex = 10) {
                 option(id = 1450000622, text = "enfadar", correct = false, audioSrc = "asset:///audio/es/vocab_enfadar.ogg")
                 option(id = 1450000623, text = "fracaso", correct = false, audioSrc = "asset:///audio/es/vocab_fracaso.ogg")
                 option(id = 1450000624, text = "metal", correct = true, audioSrc = "asset:///audio/es/vocab_metal.ogg")
@@ -1477,7 +1477,7 @@ object SpanishB2ExtensionVocabData {
                 option(id = 1450000716, text = "medir", correct = true, audioSrc = "asset:///audio/es/vocab_medir.ogg")
                 option(id = 1450000717, text = "uña", correct = false, audioSrc = "asset:///audio/es/vocab_unna.ogg")
             }
-            challenge(id = 581000362, lessonId = 12522, type = ChallengeType.SELECT, question = "Which word means 'base'?", orderIndex = 10) {
+            challenge(id = 581000362, lessonId = 12522, type = ChallengeType.SELECT, question = "Which noun names the bottom support or foundation of an object or argument?", orderIndex = 10) {
                 option(id = 1450000718, text = "base", correct = true, audioSrc = "asset:///audio/es/vocab_base.ogg")
                 option(id = 1450000719, text = "medir", correct = false, audioSrc = "asset:///audio/es/vocab_medir.ogg")
                 option(id = 1450000720, text = "uña", correct = false, audioSrc = "asset:///audio/es/vocab_unna.ogg")
@@ -1546,7 +1546,7 @@ object SpanishB2ExtensionVocabData {
                 option(id = 1450000751, text = "enamorar", correct = false, audioSrc = "asset:///audio/es/vocab_enamorar.ogg")
                 option(id = 1450000752, text = "perfectamente", correct = true, audioSrc = "asset:///audio/es/vocab_perfectamente.ogg")
             }
-            challenge(id = 581000379, lessonId = 12523, type = ChallengeType.SELECT, question = "Which word means 'web'?", orderIndex = 11) {
+            challenge(id = 581000379, lessonId = 12523, type = ChallengeType.SELECT, question = "Which noun names the interconnected system of online pages viewed in a browser?", orderIndex = 11) {
                 option(id = 1450000753, text = "construcción", correct = false, audioSrc = "asset:///audio/es/vocab_construccioon.ogg")
                 option(id = 1450000754, text = "enamorar", correct = false, audioSrc = "asset:///audio/es/vocab_enamorar.ogg")
                 option(id = 1450000755, text = "web", correct = true, audioSrc = "asset:///audio/es/vocab_web.ogg")
@@ -1664,6 +1664,17 @@ object SpanishB2ExtensionVocabData {
                 option(id = 1450000815, text = "Learning to debate respectfully", correct = true)
                 option(id = 1450000816, text = "Avoiding all questions", correct = false)
                 option(id = 1450000817, text = "Memorising answers without evidence", correct = false)
+            }
+            challenge(id = 581001000, lessonId = 12525, type = ChallengeType.SELECT, question = "Complete: 'A pesar de la lluvia, ___ al parque.'", orderIndex = 6, heldOut = true, grammaticalFocus = "es.connectives", ruleText = "A pesar de takes a contrast outcome in the same sentence: seguimos yendo. sin embargo and por eso cannot follow the comma as the main verb phrase here.") {
+                option(id = 1450002000, text = "salimos", correct = true)
+                option(id = 1450002001, text = "sin embargo", correct = false, errorTag = "WRONG_FORM")
+                option(id = 1450002002, text = "por eso", correct = false, errorTag = "WRONG_FORM")
+            }
+            challenge(id = 581001001, lessonId = 12525, type = ChallengeType.SELECT, question = "Complete: 'Le pedí que ___ el contrato antes del viernes.'", orderIndex = 7, heldOut = true, grammaticalFocus = "es.reported_speech.command", ruleText = "A past request (pedí que) uses the imperfect subjunctive: enviara. envía is present indicative, enviar is the infinitive, and enviaras is tú.") {
+                option(id = 1450002004, text = "enviara", correct = true)
+                option(id = 1450002005, text = "envía", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 1450002006, text = "enviar", correct = false, errorTag = "WRONG_FORM")
+                option(id = 1450002007, text = "enviaras", correct = false, errorTag = "WRONG_PERSON")
             }
             passage(id = 930007, title = "El voluntariado y la comunidad", body = "El voluntariado es una de las formas más valiosas de participar en la vida de una comunidad. Cada semana, miles de personas dedican parte de su tiempo libre a acompañar a personas mayores, cuidar jardines públicos, enseñar a leer a niños o colaborar en bancos de alimentos. Aunque muchas veces no reciben dinero a cambio, obtienen algo igualmente importante: la satisfacción de sentirse útiles y de conocer a vecinos que, de otro modo, quizá nunca habrían conocido. Además, el trabajo voluntario fortalece los lazos sociales. Cuando varias generaciones comparten una misma actividad, aprenden a escucharse y a valorar puntos de vista diferentes. Las asociaciones locales suelen subrayar que no hace falta una gran experiencia previa para empezar; lo esencial es la constancia y la disposición a colaborar. En momentos difíciles, como una catástrofe natural o una crisis económica, la solidaridad de los voluntarios resulta especialmente importante. Sin embargo, los expertos advierten de que el voluntariado no debe sustituir la responsabilidad de las instituciones públicas, sino complementarla. Si cada persona aporta aunque sea una hora al mes, el efecto colectivo será enorme y las ciudades serán más humanas, más seguras y más acogedoras para todos.", orderIndex = 0, lessonId = 12525, audioSrc = "asset:///audio/es/passage_930007.ogg")
             passage(id = 930008, title = "La ciencia y el pensamiento crítico", body = "La ciencia no es solamente un conjunto de datos y fórmulas; es sobre todo una manera de pensar. Ante una noticia sorprendente o una promesa milagrosa, el pensamiento crítico invita a preguntar quién lo afirma, qué pruebas existen y cómo se han obtenido. Este hábito resulta cada vez más necesario en la era de internet, cuando una misma información puede difundirse en segundos por miles de dispositivos. Los científicos utilizan la observación, la experimentación y la revisión de los resultados para comprobar sus hipótesis. También aceptan la posibilidad de equivocarse, porque reconocer un error es una parte valiosa del proceso. En la vida diaria, aplicar esta actitud no significa desconfiar de todo, sino distinguir entre una opinión y una evidencia comprobada. Por ejemplo, antes de compartir un consejo sobre salud, conviene comprobar si procede de una institución reconocida o de una fuente fiable. Las escuelas que enseñan a debatir con respeto fomentan estudiantes más curiosos y responsables. Una sociedad que valora la educación científica está mejor preparada para afrontar retos como el cambio climático, las enfermedades o las nuevas tecnologías. En definitiva, aprender a hacerse buenas preguntas protege nuestra libertad de criterio y nos permite colaborar en decisiones colectivas con mayor confianza.", orderIndex = 1, lessonId = 12525, audioSrc = "asset:///audio/es/passage_930008.ogg")
@@ -2197,7 +2208,7 @@ object SpanishB2ExtensionVocabData {
                 option(id = 1450001066, text = "ingreso", correct = false, audioSrc = "asset:///audio/es/vocab_ingreso.ogg")
                 option(id = 1450001067, text = "instrucción", correct = true, audioSrc = "asset:///audio/es/vocab_instruccioon.ogg")
             }
-            challenge(id = 581000532, lessonId = 12533, type = ChallengeType.SELECT, question = "Which word means 'version'?", orderIndex = 14) {
+            challenge(id = 581000532, lessonId = 12533, type = ChallengeType.SELECT, question = "Which noun names a particular form, edition, or adaptation of a text or software?", orderIndex = 14) {
                 option(id = 1450001068, text = "esquiar", correct = false, audioSrc = "asset:///audio/es/vocab_esquiar.ogg")
                 option(id = 1450001069, text = "ingreso", correct = false, audioSrc = "asset:///audio/es/vocab_ingreso.ogg")
                 option(id = 1450001070, text = "versión", correct = true, audioSrc = "asset:///audio/es/vocab_versioon.ogg")
@@ -2807,7 +2818,7 @@ object SpanishB2ExtensionVocabData {
             challenge(id = 581000685, lessonId = 12543, type = ChallengeType.INTRO, question = "puppy", orderIndex = 7, exampleSentence = SpanishExampleSentences.forLemma("cachorro"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("cachorro")) {
                 option(id = 1450001369, text = "cachorro", correct = true, audioSrc = "asset:///audio/es/vocab_cachorro.ogg")
             }
-            challenge(id = 581000686, lessonId = 12543, type = ChallengeType.SELECT, question = "Which word means 'mosquito'?", orderIndex = 8) {
+            challenge(id = 581000686, lessonId = 12543, type = ChallengeType.SELECT, question = "Which noun names a small flying insect whose bite leaves an itchy bump?", orderIndex = 8) {
                 option(id = 1450001370, text = "mosquito", correct = true, audioSrc = "asset:///audio/es/vocab_mosquito.ogg")
                 option(id = 1450001371, text = "navegar", correct = false, audioSrc = "asset:///audio/es/vocab_navegar.ogg")
                 option(id = 1450001372, text = "provincia", correct = false, audioSrc = "asset:///audio/es/vocab_provincia.ogg")
@@ -2960,7 +2971,7 @@ object SpanishB2ExtensionVocabData {
                 option(id = 1450001447, text = "existencia", correct = false, audioSrc = "asset:///audio/es/vocab_existencia.ogg")
                 option(id = 1450001448, text = "vengar", correct = true, audioSrc = "asset:///audio/es/vocab_vengar.ogg")
             }
-            challenge(id = 581000723, lessonId = 12545, type = ChallengeType.SELECT, question = "Which word means 'virus'?", orderIndex = 13) {
+            challenge(id = 581000723, lessonId = 12545, type = ChallengeType.SELECT, question = "Which noun names a microscopic infectious agent that multiplies inside host cells?", orderIndex = 13) {
                 option(id = 1450001449, text = "campaña", correct = false, audioSrc = "asset:///audio/es/vocab_campanna.ogg")
                 option(id = 1450001450, text = "existencia", correct = false, audioSrc = "asset:///audio/es/vocab_existencia.ogg")
                 option(id = 1450001451, text = "virus", correct = true, audioSrc = "asset:///audio/es/vocab_virus.ogg")
@@ -3073,7 +3084,7 @@ object SpanishB2ExtensionVocabData {
                 option(id = 1450001502, text = "defecto", correct = true, audioSrc = "asset:///audio/es/vocab_defecto.ogg")
                 option(id = 1450001503, text = "explosión", correct = false, audioSrc = "asset:///audio/es/vocab_explosioon.ogg")
             }
-            challenge(id = 581000752, lessonId = 12547, type = ChallengeType.SELECT, question = "Which word means 'explosion'?", orderIndex = 10) {
+            challenge(id = 581000752, lessonId = 12547, type = ChallengeType.SELECT, question = "Which noun names a sudden, violent burst of energy accompanied by a loud blast?", orderIndex = 10) {
                 option(id = 1450001504, text = "combustible", correct = false, audioSrc = "asset:///audio/es/vocab_combustible.ogg")
                 option(id = 1450001505, text = "defecto", correct = false, audioSrc = "asset:///audio/es/vocab_defecto.ogg")
                 option(id = 1450001506, text = "explosión", correct = true, audioSrc = "asset:///audio/es/vocab_explosioon.ogg")
@@ -3196,7 +3207,7 @@ object SpanishB2ExtensionVocabData {
                 option(id = 1450001563, text = "caída", correct = false, audioSrc = "asset:///audio/es/vocab_caiida.ogg")
                 option(id = 1450001564, text = "sencillamente", correct = true, audioSrc = "asset:///audio/es/vocab_sencillamente.ogg")
             }
-            challenge(id = 581000783, lessonId = 12549, type = ChallengeType.SELECT, question = "Which word means 'cadaver'?", orderIndex = 9) {
+            challenge(id = 581000783, lessonId = 12549, type = ChallengeType.SELECT, question = "Which noun names a dead human body, especially in a medical or legal context?", orderIndex = 9) {
                 option(id = 1450001565, text = "cadáver", correct = true, audioSrc = "asset:///audio/es/vocab_cadaaver.ogg")
                 option(id = 1450001566, text = "caída", correct = false, audioSrc = "asset:///audio/es/vocab_caiida.ogg")
                 option(id = 1450001567, text = "sencillamente", correct = false, audioSrc = "asset:///audio/es/vocab_sencillamente.ogg")
@@ -3226,7 +3237,7 @@ object SpanishB2ExtensionVocabData {
                 option(id = 1450001581, text = "lidiar", correct = true, audioSrc = "asset:///audio/es/vocab_lidiar.ogg")
                 option(id = 1450001582, text = "sencillamente", correct = false, audioSrc = "asset:///audio/es/vocab_sencillamente.ogg")
             }
-            challenge(id = 581000789, lessonId = 12549, type = ChallengeType.SELECT, question = "Which word means 'mate'?", orderIndex = 15) {
+            challenge(id = 581000789, lessonId = 12549, type = ChallengeType.SELECT, question = "Which noun names the traditional South American herbal infusion drunk with a bombilla?", orderIndex = 15) {
                 option(id = 1450001583, text = "cadáver", correct = false, audioSrc = "asset:///audio/es/vocab_cadaaver.ogg")
                 option(id = 1450001584, text = "mate", correct = true, audioSrc = "asset:///audio/es/vocab_mate.ogg")
                 option(id = 1450001585, text = "sencillamente", correct = false, audioSrc = "asset:///audio/es/vocab_sencillamente.ogg")
@@ -3324,6 +3335,18 @@ object SpanishB2ExtensionVocabData {
                 option(id = 1450001633, text = "Their understanding often becomes deeper", correct = true)
                 option(id = 1450001634, text = "The topic should be abandoned", correct = false)
                 option(id = 1450001635, text = "Memory disappears completely", correct = false)
+            }
+            challenge(id = 581001002, lessonId = 12551, type = ChallengeType.SELECT, question = "Complete: 'Antes de que ___ el curso, entrega el proyecto.'", orderIndex = 6, heldOut = true, grammaticalFocus = "es.subjunctive.purpose_concession", ruleText = "antes de que always takes the subjunctive: termine. termina is indicative, terminar is the infinitive, and termines is tú.") {
+                option(id = 1450002008, text = "termine", correct = true)
+                option(id = 1450002009, text = "termina", correct = false, errorTag = "WRONG_FORM")
+                option(id = 1450002010, text = "terminar", correct = false, errorTag = "WRONG_FORM")
+                option(id = 1450002011, text = "termines", correct = false, errorTag = "WRONG_PERSON")
+            }
+            challenge(id = 581001003, lessonId = 12551, type = ChallengeType.SELECT, question = "Complete: 'Ojalá ___ el tiempo mañana.'", orderIndex = 7, heldOut = true, grammaticalFocus = "es.subjunctive.wants", ruleText = "ojalá expressing a hope about the near future triggers present subjunctive: mejore. mejora is indicative, mejorar is the infinitive, and mejores is tú.") {
+                option(id = 1450002012, text = "mejore", correct = true)
+                option(id = 1450002013, text = "mejora", correct = false, errorTag = "WRONG_FORM")
+                option(id = 1450002014, text = "mejorar", correct = false, errorTag = "WRONG_FORM")
+                option(id = 1450002015, text = "mejores", correct = false, errorTag = "WRONG_PERSON")
             }
             passage(id = 930009, title = "El arte de negociar", body = "Negociar no se limita a los empresarios o a los políticos; casi cualquier persona debe llegar a acuerdos en su trabajo, en su familia o en su comunidad. El primer paso de una buena negociación consiste en escuchar con atención lo que la otra parte necesita y explicar con claridad los propios intereses. Cuando las dos partes comprenden las razones del otro, resulta más sencillo encontrar soluciones que beneficien a todos. Los especialistas recomiendan separar las personas del problema y centrarse en datos concretos, sin recurrir a insultos ni acusaciones. Asimismo, es útil preparar alternativas antes de sentarse a conversar, de modo que una negativa no cierre todas las puertas. La paciencia y el respeto igualan la confianza necesaria para mantener relaciones duraderas. En cambio, la presión excesiva o las promesas imposibles suelen destruir la credibilidad. Una negociación satisfactoria no siempre significa que todos consigan todo lo que querían, pero sí que las partes sienten que han sido escuchadas y que el resultado es razonable. En una discusión cotidiana, preguntar «¿qué te parece si probamos otra opción?» puede abrir un camino mucho más constructivo que imponer una decisión. En definitiva, saber negociar con honestidad es una habilidad práctica que mejora la convivencia en cualquier ámbito de la vida.", orderIndex = 0, lessonId = 12551, audioSrc = "asset:///audio/es/passage_930009.ogg")
             passage(id = 930010, title = "La memoria y el aprendizaje", body = "Estudiar durante muchas horas seguidas no siempre garantiza que aprendamos mejor. Los investigadores de la memoria han descubierto que el cerebro recuerda con más facilidad la información que repasa de forma espaciada y activa. En lugar de releer apuntes una y otra vez, conviene intentar recordar lo aprendido sin mirar, explicar el tema con las propias palabras y responder preguntas prácticas. Dormir lo suficiente también es fundamental, porque durante el sueño el cerebro consolida los recuerdos del día. Por otra parte, cometer errores mientras se practica no es una señal de fracaso: al corregir un error, la comprensión suele volverse más profunda y duradera. Los expertos recomiendan distribuir el estudio en sesiones cortas, alternar los temas y relacionar la materia nueva con experiencias cotidianas. Un calendario realista y un ambiente tranquilo ayudan a mantener la concentración y reducen la ansiedad antes de los exámenes. En definitiva, aprender de manera eficaz exige más estrategia que esfuerzo ciego; pequeñas mejoras en el método pueden marcar una gran diferencia en los resultados. La constancia, además, transforma una práctica difícil en un hábito cómodo que acompaña a la persona durante toda su vida.", orderIndex = 1, lessonId = 12551, audioSrc = "asset:///audio/es/passage_930010.ogg")
