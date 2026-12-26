@@ -35,9 +35,9 @@ RepoType: git
 Repo: https://github.com/maxwell1500/OpenLingo.git
 
 Builds:
-  - versionName: '1.18.0'
-    versionCode: 43
-    commit: 2c06f7c1978ea075077f9d3ea0573f3ae085dcfe
+  - versionName: '1.19.0'
+    versionCode: 44
+    commit: 9d385b5d4e6177f1fc3eb2d6da0fea452bf9e91f
     subdir: duo-android
     # F-Droid removes gradlew during its source scan. Its gradle-fdroid command
     # selects verified Gradle 9.6.0 from AGP 9.4.0 and assembles the release.
@@ -49,8 +49,8 @@ Builds:
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
 
-CurrentVersion: '1.18.0'
-CurrentVersionCode: 43
+CurrentVersion: '1.19.0'
+CurrentVersionCode: 44
 
 MaintainerNotes: |-
   Signing: -PallowDebugSigning is mandatory, not a shortcut.
