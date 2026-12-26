@@ -2,6 +2,10 @@ package com.openlingo.app.ui.screens
 
 import android.Manifest
 import android.content.pm.PackageManager
+import java.io.IOException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -41,6 +45,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -77,10 +83,47 @@ internal fun SettingsScreen(
     onBack: () -> Unit,
 ) {
     var showResetConfirm by remember { androidx.compose.runtime.mutableStateOf(false) }
-    var showImportDialog by remember { androidx.compose.runtime.mutableStateOf(false) }
+    var showImportDialog by rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
     var importJsonText by remember { androidx.compose.runtime.mutableStateOf("") }
+    var importing by remember { mutableStateOf(false) }
+    var importError by remember { mutableStateOf<String?>(null) }
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
+    val scope = rememberCoroutineScope()
+    val finishImport: (Boolean) -> Unit = { success ->
+        importing = false
+        if (success) {
+            android.widget.Toast.makeText(context, "Progress restored", android.widget.Toast.LENGTH_SHORT).show()
+            showImportDialog = false
+            importJsonText = ""
+        } else {
+            importError = "Couldn't restore this backup. Check that it was exported from OpenLingo."
+        }
+    }
+    val chooseBackup = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            importing = true
+            importError = null
+            scope.launch {
+                try {
+                    val json = withContext(Dispatchers.IO) {
+                        context.contentResolver.openInputStream(uri)?.use { it.readBackupText() }
+                            ?: throw IOException("Document stream unavailable")
+                    }
+                    onImportBackup(json, finishImport)
+                } catch (_: BackupFileTooLargeException) {
+                    importing = false
+                    importError = "This backup file is too large."
+                } catch (_: IOException) {
+                    importing = false
+                    importError = "Couldn't read this file. Choose an OpenLingo JSON backup."
+                } catch (_: SecurityException) {
+                    importing = false
+                    importError = "Couldn't access this file. Choose it again or paste the backup text."
+                }
+            }
+        }
+    }
     val notificationsAllowed = remember { StreakReminderScheduler.notificationsAllowed(context) }
     var remindersEnabled by remember {
         androidx.compose.runtime.mutableStateOf(
@@ -338,7 +381,10 @@ internal fun SettingsScreen(
                 Text(text = "📤 Export", fontWeight = FontWeight.Bold)
             }
             OutlinedButton(
-                onClick = { showImportDialog = true },
+                onClick = {
+                    importError = null
+                    showImportDialog = true
+                },
                 modifier = Modifier.weight(1f).height(48.dp),
                 shape = RoundedCornerShape(12.dp),
             ) {
@@ -422,42 +468,53 @@ internal fun SettingsScreen(
 
     if (showImportDialog) {
         androidx.compose.material3.AlertDialog(
-            onDismissRequest = { showImportDialog = false },
+            onDismissRequest = { if (!importing) showImportDialog = false },
             title = { Text(text = "Import Backup") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Paste your OpenLingo backup JSON below to restore your XP, streak, and completed lessons.",
+                        text = "Choose a backup file or paste your backup JSON. Restoring replaces the progress on this device.",
                         style = MaterialTheme.typography.bodySmall,
                     )
+                    OutlinedButton(
+                        onClick = {
+                            try {
+                                chooseBackup.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
+                            } catch (_: android.content.ActivityNotFoundException) {
+                                importError = "No file picker is available. You can still paste your backup JSON."
+                            }
+                        },
+                        enabled = !importing,
+                    ) {
+                        Text("Choose file and restore")
+                    }
                     androidx.compose.material3.OutlinedTextField(
                         value = importJsonText,
-                        onValueChange = { importJsonText = it },
-                        placeholder = { Text("{ \"version\": 2, ... }") },
-                        modifier = Modifier.fillMaxWidth().height(140.dp),
+                        onValueChange = { importJsonText = it; importError = null },
+                        label = { Text("Backup JSON") },
+                        enabled = !importing,
+                        modifier = Modifier.fillMaxWidth().height(112.dp),
                     )
+                    val error = importError
+                    if (error != null) Text(error, color = MaterialTheme.colorScheme.error)
+                    if (importing) Text("Restoring backup…")
                 }
             },
             confirmButton = {
                 Button(
                     onClick = {
-                        onImportBackup(importJsonText) { success ->
-                            if (success) {
-                                android.widget.Toast.makeText(context, "Progress restored! 🎉", android.widget.Toast.LENGTH_SHORT).show()
-                                showImportDialog = false
-                                importJsonText = ""
-                            } else {
-                                android.widget.Toast.makeText(context, "Invalid backup JSON ❌", android.widget.Toast.LENGTH_SHORT).show()
-                            }
-                        }
+                        importing = true
+                        importError = null
+                        onImportBackup(importJsonText, finishImport)
                     },
+                    enabled = !importing && importJsonText.isNotBlank(),
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E9E6B)),
                 ) {
-                    Text(text = "RESTORE", fontWeight = FontWeight.Bold)
+                    Text(text = "Restore pasted text", fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showImportDialog = false }) { Text(text = "CANCEL") }
+                TextButton(onClick = { showImportDialog = false }, enabled = !importing) { Text(text = "Cancel") }
             },
         )
     }

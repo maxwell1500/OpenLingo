@@ -78,7 +78,7 @@ OpenLingo opens no network connection and does not contact another app on its ow
 OpenLingo has no cloud sync and no account, so if you want to keep or move your progress, you do it explicitly:
 
 - **Export** (Settings) — the app serialises your full progress to a readable JSON document and hands it to Android's share sheet as plain text. Your device then asks *you* which app to send it to — a notes app, an email app, a messaging app, or nothing at all. OpenLingo does not choose a destination, does not upload it, and never sees where it goes.
-- **Import** (Settings) — you paste that JSON backup into the import box yourself, and the app restores it.
+- **Import** (Settings) — you choose a JSON backup through Android’s file picker or paste its contents yourself. OpenLingo reads the file you selected to restore progress on this device; it does not upload the backup.
 
 If you exported a backup and sent it somewhere, that copy is now under the control of whatever app you chose, governed by *that* app's privacy policy. We never receive it, cannot see it, and cannot delete it for you. Any backup you no longer want is yours to remove — from that destination, and from your device's storage.
 

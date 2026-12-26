@@ -177,7 +177,7 @@ For each new release: tag it, add a `Builds` entry with the full 40-character so
 There is no cloud account and no device sync service. Instead, Settings offers:
 
 - **Export** — shares a pretty-printed JSON document of your full progress (as text through Android's share sheet): points, streak, preferences, your daily goal, completed challenges, kana mastery, mistakes, daily activity, checkpoint scores, and the whole FSRS review schedule
-- **Import** — paste that JSON back (e.g. on a new device) to restore your progress.
+- **Import** — choose the saved JSON file or paste its contents to restore your progress. Restoring replaces the progress on the current device.
 
 This is the portability mechanism that replaces any server-side sync.
 
