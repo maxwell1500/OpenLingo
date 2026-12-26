@@ -2,7 +2,8 @@ package com.openlingo.app.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
@@ -10,13 +11,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -27,13 +29,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.openlingo.app.data.local.entities.CourseEntity
 import com.openlingo.app.data.local.entities.UserProgressEntity
-import com.openlingo.app.data.repository.LocalProgressRepository
 import com.openlingo.app.ui.MainTab
 
 @Composable
@@ -49,85 +53,35 @@ internal fun OpenLingoBottomNavigationBar(
         border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .navigationBarsPadding()
-                .padding(vertical = 8.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly,
+            modifier = Modifier.fillMaxWidth().navigationBarsPadding().selectableGroup().padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // 1. Learn Tab
-            val isLearn = currentTab is MainTab.Learn
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier
-                    .clickable { onSelectTab(MainTab.Learn) }
-                    .padding(horizontal = 20.dp, vertical = 4.dp),
-            ) {
-                Text(text = "🏠", fontSize = 22.sp)
-                Text(
-                    text = "Learn",
-                    fontSize = 12.sp,
-                    fontWeight = if (isLearn) FontWeight.Bold else FontWeight.Medium,
-                    color = if (isLearn) Color(0xFF2E9E6B) else MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+            val tabs = buildList<Triple<MainTab, String, String>> {
+                add(Triple(MainTab.Learn, "🏠", "Learn"))
+                if (isJapanese) add(Triple(MainTab.Characters, "あ", "Characters"))
+                add(Triple(MainTab.Practice, "🏋️", "Practice"))
+                add(Triple(MainTab.Profile, "👤", "Profile"))
             }
-
-            // 2. Characters Tab (Japanese only)
-            if (isJapanese) {
-                val isChars = currentTab is MainTab.Characters
+            tabs.forEach { (tab, icon, label) ->
+                val selected = currentTab == tab
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
                     modifier = Modifier
-                        .clickable { onSelectTab(MainTab.Characters) }
-                        .padding(horizontal = 20.dp, vertical = 4.dp),
+                        .weight(1f)
+                        .heightIn(min = 48.dp)
+                        .selectable(selected = selected, role = Role.Tab, onClick = { onSelectTab(tab) })
+                        .padding(horizontal = 2.dp, vertical = 4.dp),
                 ) {
+                    Text(icon, fontSize = 22.sp, modifier = Modifier.clearAndSetSemantics { })
                     Text(
-                        text = "あ",
-                        fontSize = 22.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = if (isChars) Color(0xFF3D7EA6) else MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Text(
-                        text = "Characters",
+                        text = label,
                         fontSize = 12.sp,
-                        fontWeight = if (isChars) FontWeight.Bold else FontWeight.Medium,
-                        color = if (isChars) Color(0xFF3D7EA6) else MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                        color = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-            }
-
-            // 3. Practice / Dumbbell Tab
-            val isPractice = currentTab is MainTab.Practice
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier
-                    .clickable { onSelectTab(MainTab.Practice) }
-                    .padding(horizontal = 20.dp, vertical = 4.dp),
-            ) {
-                Text(text = "🏋️", fontSize = 22.sp)
-                Text(
-                    text = "Practice",
-                    fontSize = 12.sp,
-                    fontWeight = if (isPractice) FontWeight.Bold else FontWeight.Medium,
-                    color = if (isPractice) Color(0xFF3D7EA6) else MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            // 4. Profile Tab
-            val isProfile = currentTab is MainTab.Profile
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier
-                    .clickable { onSelectTab(MainTab.Profile) }
-                    .padding(horizontal = 20.dp, vertical = 4.dp),
-            ) {
-                Text(text = "👤", fontSize = 22.sp)
-                Text(
-                    text = "Profile",
-                    fontSize = 12.sp,
-                    fontWeight = if (isProfile) FontWeight.Bold else FontWeight.Medium,
-                    color = if (isProfile) Color(0xFF3D7EA6) else MaterialTheme.colorScheme.onSurfaceVariant,
-                )
             }
         }
     }
@@ -144,6 +98,7 @@ internal fun OpenLingoTopAppBar(
     onStartMistakePractice: () -> Unit,
     onOpenSettings: () -> Unit,
 ) {
+    val colors = MaterialTheme.colorScheme
     val activeCourseId = userProgress?.activeCourseId ?: 1
     val points = userProgress?.points ?: 0
     val streak = userProgress?.streak ?: 0
@@ -161,7 +116,7 @@ internal fun OpenLingoTopAppBar(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Row(
-                modifier = Modifier.weight(1f).horizontalScroll(rememberScrollState()),
+                modifier = Modifier.weight(1f).horizontalScroll(rememberScrollState()).selectableGroup(),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 courses.forEach { course ->
@@ -169,22 +124,24 @@ internal fun OpenLingoTopAppBar(
                     Box(
                         modifier = Modifier
                             .background(
-                                color = if (isSelected) Color(0xFFE5F5FF) else MaterialTheme.colorScheme.surfaceVariant,
+                                color = if (isSelected) colors.primaryContainer else colors.surfaceVariant,
                                 shape = RoundedCornerShape(12.dp),
                             )
                             .border(
                                 width = if (isSelected) 2.dp else 1.dp,
-                                color = if (isSelected) Color(0xFF3D7EA6) else MaterialTheme.colorScheme.outlineVariant,
+                                color = if (isSelected) colors.onPrimaryContainer else colors.outlineVariant,
                                 shape = RoundedCornerShape(12.dp),
                             )
-                            .clickable { onSelectCourse(course.id) }
+                            .selectable(selected = isSelected, role = Role.Tab, onClick = { onSelectCourse(course.id) })
+                            .heightIn(min = 48.dp)
                             .padding(horizontal = 8.dp, vertical = 5.dp),
+                        contentAlignment = Alignment.Center,
                     ) {
                         Text(
                             text = "${course.imageSrc} ${course.title}",
                             fontSize = 12.sp,
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                            color = if (isSelected) Color(0xFF1899D6) else MaterialTheme.colorScheme.onSurface,
+                            color = if (isSelected) colors.onPrimaryContainer else colors.onSurfaceVariant,
                         )
                     }
                 }
@@ -204,7 +161,7 @@ internal fun OpenLingoTopAppBar(
                     Text(
                         text = "$streak",
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFFE67E22),
+                        color = colors.onSurface,
                         fontSize = 15.sp,
                     )
                 }
@@ -216,19 +173,15 @@ internal fun OpenLingoTopAppBar(
                     Text(
                         text = "$points",
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFFE8A93C),
+                        color = colors.onSurface,
                         fontSize = 15.sp,
                     )
                 }
 
-                // Settings gear
-                Box(
-                    modifier = Modifier
-                        .background(Color(0xFFF0F0F0), CircleShape)
-                        .clickable(onClick = onOpenSettings)
-                        .padding(horizontal = 6.dp, vertical = 4.dp),
-                ) {
-                    Text(text = "⚙️", fontSize = 14.sp)
+                IconButton(onClick = onOpenSettings) {
+                    Text("⚙️", fontSize = 18.sp, modifier = Modifier.clearAndSetSemantics {
+                        contentDescription = "Settings"
+                    })
                 }
             }
         }
