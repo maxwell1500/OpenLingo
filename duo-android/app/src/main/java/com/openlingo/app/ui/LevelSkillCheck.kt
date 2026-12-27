@@ -2,6 +2,7 @@ package com.openlingo.app.ui
 
 import com.openlingo.app.dictionary.Dictionary
 import com.openlingo.app.domain.LevelStars
+import java.util.Locale
 import kotlin.random.Random
 
 /** One reading-comprehension question sampled from a dialogue. */
@@ -103,19 +104,20 @@ object LevelSkillCheck {
 
         val listPrompts = ListeningPractice.prompts(eligibleWords, dictionary)
             .filter { it.sentence != it.term }
+            .shuffled(random)
         val usedTerms = mutableSetOf<String>()
         val listening = mutableListOf<LevelListeningQuestion>()
         for (prompt in listPrompts) {
             if (listening.size >= 6) break
-            if (usedTerms.add(prompt.term.trim().lowercase())) {
+            if (usedTerms.add(prompt.term.trim().lowercase(Locale.ROOT))) {
                 listening += LevelListeningQuestion(prompt.term, prompt.sentence, prompt.audioSrc)
             }
         }
 
         val writing = mutableListOf<LevelWritingQuestion>()
-        for (prompt in WritingPractice.prompts(eligibleWords, dictionary)) {
+        for (prompt in WritingPractice.prompts(eligibleWords, dictionary).shuffled(random)) {
             if (writing.size >= 6) break
-            if (usedTerms.add(prompt.term.trim().lowercase())) {
+            if (usedTerms.add(prompt.term.trim().lowercase(Locale.ROOT))) {
                 writing += LevelWritingQuestion(prompt.term, prompt.gloss, prompt.audioSrc, prompt.accepted)
             }
         }
@@ -160,8 +162,13 @@ object LevelSkillCheck {
     fun gradeTyped(accepted: Set<String>, input: String, allowArticleStrip: Boolean = true): WritingGrade {
         val normalized = WritingPractice.normalize(input)
         if (normalized.isEmpty()) return WritingGrade.EMPTY
-        val stripped = if (allowArticleStrip) WritingPractice.stripArticle(normalized) else normalized
-        return if (normalized in accepted || stripped in accepted) WritingGrade.CORRECT else WritingGrade.WRONG
+        if (normalized in accepted) return WritingGrade.CORRECT
+        if (allowArticleStrip && !WritingPractice.hasLeadingArticle(normalized)) {
+            if (accepted.any { WritingPractice.stripArticle(it) == normalized }) {
+                return WritingGrade.CORRECT
+            }
+        }
+        return WritingGrade.WRONG
     }
 
     fun gradeListening(question: LevelListeningQuestion, input: String): WritingGrade =

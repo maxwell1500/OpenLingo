@@ -119,4 +119,26 @@ class FsrsSchedulerTest {
         // (10 - d) factor is zero there and difficulty sticks forever.
         assertTrue(scheduled.difficulty < 10.0)
     }
+
+    @Test
+    fun `repeated Easy reviews never overflow due and cap interval at 36500 days`() {
+        val oneDayMs = 86_400_000L
+        val maxIntervalMs = 36_500L * oneDayMs
+        var now = 1_700_000_000_000L
+        var card = baseItem
+
+        repeat(50) { step ->
+            val scheduled = FsrsScheduler.schedule(card, FsrsScheduler.RATING_EASY, now)
+            assertTrue("due overflowed negative on step $step: ${scheduled.due}", scheduled.due > 0L)
+            assertTrue("due moved backward on step $step: ${scheduled.due} < $now", scheduled.due >= now)
+            assertTrue(
+                "interval exceeded 36500 days on step $step: ${(scheduled.due - now) / oneDayMs} days",
+                scheduled.due - now <= maxIntervalMs,
+            )
+            assertTrue("stability non-finite on step $step: ${scheduled.stability}", scheduled.stability.isFinite() && scheduled.stability > 0.0)
+            assertTrue("difficulty out of bounds on step $step: ${scheduled.difficulty}", scheduled.difficulty.isFinite() && scheduled.difficulty in 1.0..10.0)
+            card = scheduled
+            now = scheduled.due
+        }
+    }
 }

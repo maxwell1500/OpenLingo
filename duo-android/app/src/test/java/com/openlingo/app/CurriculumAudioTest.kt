@@ -36,7 +36,7 @@ class CurriculumAudioTest {
         Triple(6400067, "社長がお昼を食べます。", "shachou ga ohiru o tabemasu"),
         Triple(6400068, "社長がお昼を食べなさいます。", "shachou ga ohiru o tabenasaimasu"),
         Triple(6400069, "部長が契約書をお読みになります。", "buchou ga keiyakusho o oyomi ni narimasu"),
-        Triple(6400071, "部長が契約書をお読みます。", "bucho ga keiyakusho o oyomimasu"),
+        Triple(6400071, "部長が契約書をお読みます。", "buchou ga keiyakusho o oyomimasu"),
         Triple(6400076, "ご覧になる", "goran ni naru"),
         Triple(6400109, "私はその映画を見られます。", "watashi wa sono eiga o miraremasu"),
         Triple(6500061, "定休日", "teikyuubi"),

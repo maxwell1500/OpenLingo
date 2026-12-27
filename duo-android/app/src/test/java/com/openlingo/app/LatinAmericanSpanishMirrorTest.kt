@@ -59,12 +59,18 @@ class LatinAmericanSpanishMirrorTest {
                 payload.passages.forEach { add(it.title); add(it.body) }
                 payload.challenges.forEach { c ->
                     add(c.question)
+                    c.exampleSentence?.let { add(it) }
                     c.ruleText?.let { add(it) }
                     c.acceptedAnswers?.let { add(it) }
                 }
                 payload.options.forEach { add(it.text) }
             }
         }.joinToString("\n")
+
+        // Explicit paradigm chart and valid Mexican meaning ("duties") are excluded from single-word scans.
+        val scannedText = allText
+            .replace("me, te, le, nos, os, les", "", ignoreCase = true)
+            .replace("la pesada carga de sus deberes", "", ignoreCase = true)
 
         val forbidden = listOf(
             "vosotros", "vosotras", "vuestro", "vuestra", "habéis", "hacéis", "estéis", "estáis",
@@ -73,11 +79,14 @@ class LatinAmericanSpanishMirrorTest {
             "coche", "coches", "ordenador", "ordenadores", "móvil", "móviles", "zumo",
             "aparcar", "aparcamiento", "patata", "patatas", "gafas", "chaqueta",
             "camarero", "camarera", "euro", "euros", "coger", "cogió", "cogería", "cogiera",
+            "os", "se os", "mirad", "contestad", "comíais", "deberíais", "podáis", "comáis",
+            "visteis", "comisteis", "dejéis", "creéis", "seguís", "cogeré", "cojas",
+            "tostadas", "deberes", "chándal", "guay",
         )
         forbidden.forEach { word ->
             assertFalse(
                 "Castilian marker '$word' survived in the Latin American mirror",
-                Regex("(?i)(?<![\\p{L}\\p{N}])" + Regex.escape(word) + "(?![\\p{L}\\p{N}])").containsMatchIn(allText),
+                Regex("(?i)(?<![\\p{L}\\p{N}])" + Regex.escape(word) + "(?![\\p{L}\\p{N}])").containsMatchIn(scannedText),
             )
         }
         // Contrastive billete/boleto lesson stays intentional.
@@ -108,6 +117,11 @@ class LatinAmericanSpanishMirrorTest {
                 "mirrored vocabulary option ${option.id} (${option.text}) lacks es_mx audio: $src",
                 src != null && src.startsWith("asset:///audio/es_mx/") && src.endsWith(".ogg"),
             )
+            val relative = src!!.removePrefix("asset:///audio/")
+            assertTrue(
+                "mirrored vocabulary option ${option.id} points to missing asset $relative",
+                relative in AudioAssets.available,
+            )
         }
         val passages = latin.flatMap { it.passages }
         assertEquals("mirrored graded passage count", 102, passages.size)
@@ -116,6 +130,11 @@ class LatinAmericanSpanishMirrorTest {
             assertTrue(
                 "mirrored passage ${passage.id} lacks es_mx audio: $src",
                 src != null && src.startsWith("asset:///audio/es_mx/") && src.endsWith(".ogg"),
+            )
+            val relative = src!!.removePrefix("asset:///audio/")
+            assertTrue(
+                "mirrored passage ${passage.id} points to missing asset $relative",
+                relative in AudioAssets.available,
             )
         }
     }
@@ -144,6 +163,8 @@ class LatinAmericanSpanishMirrorTest {
             val src = c.exampleAudioSrc
             if (src == null || !src.startsWith("asset:///audio/es_mx/example_") || !src.endsWith(".ogg")) {
                 "challenge ${c.id}: $src"
+            } else if (src.removePrefix("asset:///audio/") !in AudioAssets.available) {
+                "challenge ${c.id}: missing asset $src"
             } else {
                 null
             }
@@ -185,5 +206,34 @@ class LatinAmericanSpanishMirrorTest {
                 allText.contains(phrase, ignoreCase = true),
             )
         }
+    }
+
+    @Test
+    fun `mirror post-transform ruleText and question sanity checks pass`() {
+        val challenges = latin.flatMap { it.challenges }
+        val dupRefrigerador = challenges.filter {
+            it.ruleText?.contains("el refrigerador or el refrigerador", ignoreCase = true) == true
+        }.map { it.id }
+        assertEquals(
+            "mirrored ruleText repeats 'el refrigerador or el refrigerador': $dupRefrigerador",
+            emptyList<Int>(),
+            dupRefrigerador,
+        )
+
+        val c94400 = challenges.firstOrNull { it.id == 94400 + LatinAmericanSpanishData.CHALLENGE_OFFSET }
+        requireNotNull(c94400) { "missing mirrored challenge 94400" }
+        val hacenCount = Regex("(?i)\\bhacen\\b").findAll(c94400.ruleText.orEmpty()).count()
+        assertTrue(
+            "mirrored challenge 94400 ruleText duplicated 'hacen' after mx(): ${c94400.ruleText}",
+            hacenCount <= 1,
+        )
+
+        val c91400 = challenges.firstOrNull { it.id == 91400 + LatinAmericanSpanishData.CHALLENGE_OFFSET }
+        requireNotNull(c91400) { "missing mirrored challenge 91400" }
+        val acceptsRefrigerador = c91400.acceptedAnswers.orEmpty().contains("refrigerador", ignoreCase = true)
+        assertFalse(
+            "mirrored challenge 91400 pairs feminine blank 'la ___' with masculine refrigerador: ${c91400.question}",
+            acceptsRefrigerador && c91400.question.contains("la ___", ignoreCase = true),
+        )
     }
 }

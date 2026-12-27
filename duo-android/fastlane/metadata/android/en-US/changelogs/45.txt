@@ -1,0 +1,3 @@
+- Room v19->v20: secondary indices on 7 tables, isolated Course 3 es_mx vocab_schedule, FSRS cap, westbound streak fix, backup validation & file-picker import.
+- Fixed dark-mode contrast, TalkBack labels & 48dp targets, back-exit confirmation, AudioPlayer AudioFocus/NOISY/TTS, wrong-gender article grading, StructureDrill diacritics, alarms & widget refresh.
+- Fixed Japanese dakuten, readings, 77 romaji leaks, 23 examples, es_mx rules & 321 clips.

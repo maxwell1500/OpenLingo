@@ -160,6 +160,72 @@ class MigrationTest {
     }
 
     /**
+     * Minimal v19 fixture for MIGRATION_19_20 in isolation: the 7 tables that
+     * receive secondary indices, with all columns present at schema v19.
+     */
+    private fun createV19Database() {
+        val db = SQLiteDatabase.openOrCreateDatabase(dbFile, null)
+        db.use {
+            it.execSQL("CREATE TABLE IF NOT EXISTS `units` (`id` INTEGER NOT NULL, `courseId` INTEGER NOT NULL, `title` TEXT NOT NULL, `description` TEXT NOT NULL, `orderIndex` INTEGER NOT NULL, `lastSynced` INTEGER NOT NULL, PRIMARY KEY(`id`))")
+            it.execSQL("CREATE TABLE IF NOT EXISTS `lessons` (`id` INTEGER NOT NULL, `unitId` INTEGER NOT NULL, `title` TEXT NOT NULL, `orderIndex` INTEGER NOT NULL, `lastSynced` INTEGER NOT NULL, PRIMARY KEY(`id`))")
+            it.execSQL("CREATE TABLE IF NOT EXISTS `challenges` (`id` INTEGER NOT NULL, `lessonId` INTEGER NOT NULL, `type` TEXT NOT NULL, `question` TEXT NOT NULL, `romaji` TEXT, `orderIndex` INTEGER NOT NULL, `audioSrc` TEXT, `lastSynced` INTEGER NOT NULL, `grammaticalFocus` TEXT, `ruleText` TEXT, `acceptedAnswers` TEXT, `heldOut` INTEGER NOT NULL DEFAULT 0, `passageId` INTEGER, `exampleSentence` TEXT, `exampleAudioSrc` TEXT, PRIMARY KEY(`id`))")
+            it.execSQL("CREATE TABLE IF NOT EXISTS `challenge_options` (`id` INTEGER NOT NULL, `challengeId` INTEGER NOT NULL, `text` TEXT NOT NULL, `correct` INTEGER NOT NULL, `romaji` TEXT, `imageSrc` TEXT, `audioSrc` TEXT, `lastSynced` INTEGER NOT NULL, `errorTag` TEXT, PRIMARY KEY(`id`))")
+            it.execSQL("CREATE TABLE IF NOT EXISTS `mistakes` (`challengeId` INTEGER NOT NULL, `lessonId` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL, PRIMARY KEY(`challengeId`))")
+            it.execSQL("CREATE TABLE IF NOT EXISTS `checkpoint_scores` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `userId` TEXT NOT NULL, `courseId` INTEGER NOT NULL, `level` TEXT NOT NULL, `correct` INTEGER NOT NULL, `total` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL)")
+            it.execSQL("CREATE TABLE IF NOT EXISTS `vocab_schedule` (`id` TEXT NOT NULL, `language` TEXT NOT NULL, `foreign` TEXT NOT NULL, `romaji` TEXT, `translation` TEXT NOT NULL, `audioSrc` TEXT, `category` TEXT NOT NULL, `difficulty` REAL NOT NULL, `stability` REAL NOT NULL, `reps` INTEGER NOT NULL, `lapses` INTEGER NOT NULL, `state` INTEGER NOT NULL, `lastReview` INTEGER NOT NULL, `due` INTEGER NOT NULL, PRIMARY KEY(`id`))")
+            it.version = 19
+        }
+    }
+
+    @Test
+    fun `MIGRATION_19_20 creates secondary indices on all queried tables`() {
+        createV19Database()
+        val helper = FrameworkSQLiteOpenHelperFactory().create(
+            SupportSQLiteOpenHelper.Configuration
+                .builder(ApplicationProvider.getApplicationContext())
+                .name(dbName)
+                .callback(
+                    object : SupportSQLiteOpenHelper.Callback(19) {
+                        override fun onCreate(db: SupportSQLiteDatabase) = Unit
+                        override fun onUpgrade(db: SupportSQLiteDatabase, oldVersion: Int, newVersion: Int) = Unit
+                    },
+                )
+                .build(),
+        )
+        val migrated = helper.writableDatabase
+        try {
+            OpenLingoDatabase.MIGRATION_19_20.migrate(migrated)
+
+            val indexedTables = mutableSetOf<String>()
+            migrated.query(
+                "SELECT `tbl_name`, `name` FROM `sqlite_master` " +
+                    "WHERE `type` = 'index' AND `name` NOT LIKE 'sqlite_autoindex_%'"
+            ).use { cursor ->
+                while (cursor.moveToNext()) {
+                    indexedTables += cursor.getString(0)
+                }
+            }
+
+            val expectedTables = setOf(
+                "challenges",
+                "challenge_options",
+                "lessons",
+                "units",
+                "mistakes",
+                "checkpoint_scores",
+                "vocab_schedule",
+            )
+            val missing = expectedTables - indexedTables
+            assertTrue(
+                "MIGRATION_19_20 missing secondary indices on tables: $missing (found: $indexedTables)",
+                missing.isEmpty(),
+            )
+        } finally {
+            helper.close()
+        }
+    }
+
+    /**
      * Minimal v17 fixture for MIGRATION_17_18 in isolation: only the columns the
      * migration touches. It predates first-class reading passages.
      */
@@ -330,7 +396,7 @@ class MigrationTest {
      * it were dropped from `addMigrations`, or if its column name drifted.
      */
     @Test
-    fun `a real v14 database upgrades to v19 and keeps the learner's data`() = runTest {
+    fun `a real v14 database upgrades to v20 and keeps the learner's data`() = runTest {
         createV14Database()
 
         val db = Room.databaseBuilder(
@@ -344,12 +410,13 @@ class MigrationTest {
                 OpenLingoDatabase.MIGRATION_16_17,
                 OpenLingoDatabase.MIGRATION_17_18,
                 OpenLingoDatabase.MIGRATION_18_19,
+                OpenLingoDatabase.MIGRATION_19_20,
             )
             .allowMainThreadQueries()
             .build()
 
         try {
-            assertEquals(19, db.openHelper.readableDatabase.version)
+            assertEquals(20, db.openHelper.readableDatabase.version)
             assertNull(
                 "fresh challenges must have no reading passage link",
                 db.lessonDao().getChallengeById(2001)!!.passageId,
@@ -525,11 +592,11 @@ class MigrationTest {
     }
 
     @Test
-    fun `a real v12 database upgrades to v19 and keeps the learner's data`() = runTest {
+    fun `a real v12 database upgrades to v20 and keeps the learner's data`() = runTest {
         createV12Database()
 
-        // Opening runs MIGRATION_12_13, MIGRATION_13_14 then MIGRATION_14_15,
-        // then validates the resulting schema against every v15 entity. A bad
+        // Opening runs MIGRATION_12_13 through MIGRATION_19_20,
+        // then validates the resulting schema against every v20 entity. A bad
         // migration throws here.
         val db = Room.databaseBuilder(
             ApplicationProvider.getApplicationContext(),
@@ -544,12 +611,13 @@ class MigrationTest {
                 OpenLingoDatabase.MIGRATION_16_17,
                 OpenLingoDatabase.MIGRATION_17_18,
                 OpenLingoDatabase.MIGRATION_18_19,
+                OpenLingoDatabase.MIGRATION_19_20,
             )
             .allowMainThreadQueries()
             .build()
 
         try {
-            assertEquals(19, db.openHelper.readableDatabase.version)
+            assertEquals(20, db.openHelper.readableDatabase.version)
 
             // Pre-upgrade rows survived the ALTER TABLE chain untouched.
             val challenge = db.lessonDao().getChallengeById(1001)

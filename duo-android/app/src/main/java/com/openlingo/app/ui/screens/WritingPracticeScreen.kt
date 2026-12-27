@@ -5,8 +5,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -34,6 +36,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
@@ -41,6 +46,7 @@ import androidx.compose.ui.unit.sp
 import com.openlingo.app.ui.WritingGrade
 import com.openlingo.app.ui.WritingPractice
 import com.openlingo.app.ui.WritingPrompt
+import com.openlingo.app.ui.theme.isDark
 
 /**
  * Offline typed production practice: see the English gloss and type the target
@@ -54,6 +60,11 @@ fun WritingPracticeScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val isDark = MaterialTheme.colorScheme.isDark
+    val accentBlue = if (isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
+    val accentGreen = if (isDark) Color(0xFF5FE09B) else Color(0xFF2E9E6B)
+    val accentAmber = if (isDark) Color(0xFFE9C46A) else Color(0xFF8C6B1F)
+    val accentRed = if (isDark) Color(0xFFFF8A8A) else Color(0xFFC0392B)
     var index by remember { mutableIntStateOf(0) }
     var input by remember { mutableStateOf("") }
     var grade by remember { mutableStateOf<WritingGrade?>(null) }
@@ -62,13 +73,17 @@ fun WritingPracticeScreen(
     var completed by remember { mutableStateOf(false) }
     var selectedLevel by remember { mutableStateOf<String?>(null) }
     var selectedUnit by remember { mutableStateOf<String?>(null) }
-    val levels = prompts.mapNotNull { it.level }.distinct()
-    val units = prompts
-        .filter { selectedLevel == null || it.level == selectedLevel }
-        .mapNotNull { it.unitTitle ?: it.lessonTitle }
-        .filter { it.isNotBlank() }
-        .distinct()
-    val visiblePrompts = WritingPractice.filterPrompts(prompts, selectedLevel, selectedUnit)
+    val levels = remember(prompts) { prompts.mapNotNull { it.level }.distinct() }
+    val units = remember(prompts, selectedLevel) {
+        prompts
+            .filter { selectedLevel == null || it.level == selectedLevel }
+            .mapNotNull { it.unitTitle ?: it.lessonTitle }
+            .filter { it.isNotBlank() }
+            .distinct()
+    }
+    val visiblePrompts = remember(prompts, selectedLevel, selectedUnit) {
+        WritingPractice.filterPrompts(prompts, selectedLevel, selectedUnit)
+    }
     val current = visiblePrompts.getOrNull(index.coerceIn(0, (visiblePrompts.size - 1).coerceAtLeast(0)))
 
     fun resetProgress() {
@@ -108,15 +123,19 @@ fun WritingPracticeScreen(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                text = "← Practice",
+            Box(
                 modifier = Modifier
-                    .clickable { onBack() }
-                    .padding(vertical = 6.dp),
-                color = Color(0xFF3D7EA6),
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 15.sp,
-            )
+                    .defaultMinSize(minHeight = 48.dp)
+                    .clickable(role = Role.Button, onClick = onBack),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Text(
+                    text = "← Practice",
+                    color = accentBlue,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 15.sp,
+                )
+            }
             Text(
                 text = "Writing practice",
                 style = MaterialTheme.typography.titleLarge,
@@ -239,7 +258,7 @@ fun WritingPracticeScreen(
                         text = "WRITE THIS IN THE TARGET LANGUAGE",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF3D7EA6),
+                        color = accentBlue,
                     )
                     val link = listOfNotNull(
                         current.level,
@@ -281,13 +300,15 @@ fun WritingPracticeScreen(
                 },
                 label = { Text("Type your answer") },
                 singleLine = true,
-                enabled = grade != WritingGrade.CORRECT,
+                enabled = grade != WritingGrade.CORRECT && !revealed,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(
                     onDone = {
-                        val feedback = WritingPractice.evaluate(current, input)
-                        grade = feedback.grade
-                        hint = feedback.hint
+                        if (grade != WritingGrade.CORRECT && !revealed) {
+                            val feedback = WritingPractice.evaluate(current, input)
+                            grade = feedback.grade
+                            hint = feedback.hint
+                        }
                     },
                 ),
                 modifier = Modifier.fillMaxWidth(),
@@ -303,7 +324,7 @@ fun WritingPracticeScreen(
                         grade = feedback.grade
                         hint = feedback.hint
                     },
-                    enabled = grade != WritingGrade.CORRECT,
+                    enabled = grade != WritingGrade.CORRECT && !revealed,
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(14.dp),
                 ) {
@@ -311,24 +332,24 @@ fun WritingPracticeScreen(
                 }
                 Button(
                     onClick = { revealed = true; grade = WritingGrade.WRONG; hint = null },
-                    enabled = grade != WritingGrade.CORRECT,
+                    enabled = grade != WritingGrade.CORRECT && !revealed,
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(14.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8C6B1F)),
                 ) {
-                    Text("Show answer")
+                    Text("Show answer", color = Color.White)
                 }
             }
 
             when (grade) {
                 WritingGrade.CORRECT -> Text(
                     text = "✓ Correct!",
-                    color = Color(0xFF2E9E6B),
+                    color = accentGreen,
                     fontWeight = FontWeight.Bold,
                 )
                 WritingGrade.EMPTY -> Text(
                     text = "Type an answer first.",
-                    color = Color(0xFF8C6B1F),
+                    color = accentAmber,
                     fontSize = 13.sp,
                 )
                 WritingGrade.WRONG -> Text(
@@ -337,7 +358,7 @@ fun WritingPracticeScreen(
                     } else {
                         hint ?: "Not quite — check spelling and accents, then try again."
                     },
-                    color = Color(0xFFC0392B),
+                    color = accentRed,
                     fontSize = 14.sp,
                 )
                 null -> Unit
@@ -378,16 +399,20 @@ fun WritingPracticeScreen(
 @Composable
 private fun WritingFilterChip(label: String, selected: Boolean, onClick: () -> Unit) {
     Surface(
-        modifier = Modifier.clickable { onClick() },
+        modifier = Modifier
+            .defaultMinSize(minHeight = 48.dp)
+            .clickable(role = Role.Tab, onClick = onClick)
+            .semantics { this.selected = selected },
         shape = RoundedCornerShape(12.dp),
         color = if (selected) Color(0xFF3D7EA6) else MaterialTheme.colorScheme.surface,
     ) {
-        Text(
-            text = label,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-            color = if (selected) Color.White else MaterialTheme.colorScheme.onSurface,
-            fontSize = 13.sp,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-        )
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+            Text(
+                text = label,
+                color = if (selected) Color.White else MaterialTheme.colorScheme.onSurface,
+                fontSize = 13.sp,
+                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+            )
+        }
     }
 }

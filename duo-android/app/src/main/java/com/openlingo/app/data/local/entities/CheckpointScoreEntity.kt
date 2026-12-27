@@ -1,9 +1,13 @@
 package com.openlingo.app.data.local.entities
 
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.PrimaryKey
 
-@Entity(tableName = "checkpoint_scores")
+@Entity(
+    tableName = "checkpoint_scores",
+    indices = [Index(value = ["userId", "courseId", "level"])],
+)
 data class CheckpointScoreEntity(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val userId: String,

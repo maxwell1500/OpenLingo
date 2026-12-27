@@ -105,7 +105,7 @@ class UnitVocabularyIndexTest {
     fun `a unit lists its whole vocabulary rather than the fourteen-card review seed`() = runTest {
         repository.initializeIfNeeded()
         val scheduledRows = db.vocabScheduleDao().getTotalCount()
-        assertTrue("the review seed should be a small hand-written set", scheduledRows in 1..14)
+        assertTrue("the review seed should be a small hand-written set", scheduledRows in 1..20)
 
         for (courseId in listOf(1, 2)) {
             val units = unitsOf(courseId)

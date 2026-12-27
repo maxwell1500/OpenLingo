@@ -28,14 +28,6 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
-import com.openlingo.app.data.local.models.BackupJson
-import com.openlingo.app.data.local.models.CharacterMasteryBackup
-import com.openlingo.app.data.local.models.DailyActivityBackup
-import com.openlingo.app.data.local.models.MistakeBackup
-import com.openlingo.app.data.local.models.OpenLingoBackup
-import com.openlingo.app.data.local.models.UserProgressBackup
-import com.openlingo.app.data.local.models.CheckpointScoreBackup
-import com.openlingo.app.data.local.models.VocabScheduleBackup
 import com.openlingo.app.data.local.models.ChallengeType
 import com.openlingo.app.data.local.curriculum.AdvancedCurriculumData
 import com.openlingo.app.data.local.curriculum.B1CurriculumData
@@ -130,6 +122,23 @@ class LocalProgressRepository(
         const val SKILL_CHECK_LEVEL = "SKILLS"
         /** SQLite before 3.32 allows 999 bind variables per query; stay well under it. */
         private const val SQL_IN_CHUNK = 500
+        /** Keyset page sizes kept well under Android's 2 MB CursorWindow limit. */
+        private const val CHALLENGE_PAGE_SIZE = 500
+        private const val OPTION_PAGE_SIZE = 2000
+
+        /** Maps a course ID to its `vocab_schedule.language` key. */
+        fun languageForCourse(courseId: Int): String = when (courseId) {
+            2 -> "ja"
+            3 -> "es_mx"
+            else -> "es"
+        }
+
+        private fun courseIdForLanguage(language: String): Int? = when (language) {
+            "es" -> 1
+            "ja" -> 2
+            "es_mx" -> 3
+            else -> null
+        }
     }
 
     private val courseDao = database.courseDao()
@@ -248,8 +257,15 @@ class LocalProgressRepository(
         challengeProgressDao.getCompletedLessonIdsDirect(GUEST_USER_ID).size
     }
 
+    suspend fun getCompletedLessonCountForCourse(courseId: Int): Int = withContext(Dispatchers.IO) {
+        challengeProgressDao.getCompletedLessonIdsForCourseDirect(GUEST_USER_ID, courseId).size
+    }
+
     fun getCompletedLessonIds(): Flow<List<Int>> =
         challengeProgressDao.getCompletedLessonIds(GUEST_USER_ID).flowOn(Dispatchers.IO)
+
+    fun getCompletedLessonIdsForCourse(courseId: Int): Flow<List<Int>> =
+        challengeProgressDao.getCompletedLessonIdsForCourse(GUEST_USER_ID, courseId).flowOn(Dispatchers.IO)
 
     fun getUnitsWithLessonsForCourse(courseId: Int): Flow<List<UnitWithLessons>> =
         courseDao.getUnitsWithLessonsForCourse(courseId).flowOn(Dispatchers.IO)
@@ -259,6 +275,9 @@ class LocalProgressRepository(
 
     fun getCompletedChallengeIds(): Flow<List<Int>> =
         challengeProgressDao.getCompletedChallengeIds(GUEST_USER_ID).flowOn(Dispatchers.IO)
+
+    fun getCompletedChallengeIdsForCourse(courseId: Int): Flow<List<Int>> =
+        challengeProgressDao.getCompletedChallengeIdsForCourse(GUEST_USER_ID, courseId).flowOn(Dispatchers.IO)
 
     suspend fun getChallengesForLesson(lessonId: Int): List<ChallengeWithOptions> =
         withContext(Dispatchers.IO) {
@@ -350,78 +369,89 @@ class LocalProgressRepository(
         isPlacement: Boolean = false,
     ): AnswerResult =
         withContext(Dispatchers.IO) {
-            val user = userProgressDao.getUserProgressDirect(GUEST_USER_ID)
-                ?: UserProgressEntity(userId = GUEST_USER_ID, activeCourseId = 1, points = 0)
+            database.withTransaction {
+                val user = userProgressDao.getUserProgressDirect(GUEST_USER_ID)
+                    ?: UserProgressEntity(userId = GUEST_USER_ID, activeCourseId = 1, points = 0)
 
-            val challenge = lessonDao.getChallengeById(challengeId)
-            if (!isPlacement) {
-                challenge?.let { c ->
-                    val typeName = c.type.rawValue
-                    val updated = exerciseTypeStatsDao.recordAttempt(typeName, if (isCorrect) 1 else 0)
-                    if (updated == 0) {
-                        exerciseTypeStatsDao.upsertStats(
-                            ExerciseTypeStatsEntity(
-                                type = typeName,
-                                attempts = 1,
-                                correct = if (isCorrect) 1 else 0,
+                val challenge = lessonDao.getChallengeById(challengeId)
+                if (!isPlacement) {
+                    challenge?.let { c ->
+                        val typeName = c.type.rawValue
+                        val updated = exerciseTypeStatsDao.recordAttempt(typeName, if (isCorrect) 1 else 0)
+                        if (updated == 0) {
+                            exerciseTypeStatsDao.upsertStats(
+                                ExerciseTypeStatsEntity(
+                                    type = typeName,
+                                    attempts = 1,
+                                    correct = if (isCorrect) 1 else 0,
+                                )
+                            )
+                        }
+                    }
+                }
+
+                if (isCorrect) {
+                    if (!isPractice) {
+                        markChallengeCompletedOnce(challengeId)
+                        challenge?.let { queueVocabCard(it) }
+                    }
+                    // Answered right: clear any pending mistake for this challenge.
+                    mistakeDao.clearMistake(challengeId)
+                    val todayDate = java.time.LocalDate.now()
+                    val today = todayDate.toString()
+                    var streakRepaired = false
+                    if (!isPractice) {
+                        userProgressDao.addPoints(GUEST_USER_ID, POINTS_PER_CHALLENGE)
+                        dailyActivityDao.addXp(today, POINTS_PER_CHALLENGE)
+                        val newPoints = user.points + POINTS_PER_CHALLENGE
+                        if (user.brokenStreak > 0) {
+                            userProgressDao.updateStreak(GUEST_USER_ID, user.brokenStreak + 1, today)
+                            userProgressDao.setBrokenStreak(GUEST_USER_ID, 0)
+                            streakRepaired = true
+                        } else {
+                            val lastActive = runCatching { java.time.LocalDate.parse(user.lastActiveDate) }.getOrNull()
+                            val isFutureDate = lastActive != null && lastActive.isAfter(todayDate)
+                            if (isFutureDate) {
+                                // Westbound timezone / clock rollback: preserve existing streak as same-day.
+                                if (user.streak == 0) {
+                                    userProgressDao.updateStreak(GUEST_USER_ID, 1, user.lastActiveDate)
+                                }
+                            } else if (user.lastActiveDate != today || user.streak == 0) {
+                                val consecutive = lastActive?.plusDays(1) == todayDate
+                                val nextStreak = when {
+                                    user.streak == 0 -> 1
+                                    user.lastActiveDate == today -> user.streak
+                                    consecutive -> user.streak + 1
+                                    else -> 1
+                                }
+                                userProgressDao.updateStreak(GUEST_USER_ID, nextStreak, today)
+                            }
+                        }
+                        AnswerResult.Correct(
+                            pointsGained = POINTS_PER_CHALLENGE,
+                            totalPoints = newPoints,
+                            streakRepaired = streakRepaired,
+                        )
+                    } else {
+                        AnswerResult.Correct(
+                            pointsGained = 0,
+                            totalPoints = user.points,
+                            streakRepaired = false,
+                        )
+                    }
+                } else {
+                    // Record the miss for review — skip during placement tests so an
+                    // unplaced learner isn't buried in mistakes from higher bands.
+                    if (!isPlacement && (challenge != null || !isPractice)) {
+                        mistakeDao.upsertMistake(
+                            MistakeEntity(
+                                challengeId = challengeId,
+                                lessonId = challenge?.lessonId ?: 0,
                             )
                         )
                     }
+                    AnswerResult.Incorrect
                 }
-            }
-
-            if (isCorrect) {
-                if (!isPractice) {
-                    markChallengeCompletedOnce(challengeId)
-                    challenge?.let { queueVocabCard(it) }
-                }
-                // Answered right: clear any pending mistake for this challenge.
-                mistakeDao.clearMistake(challengeId)
-                val today = java.time.LocalDate.now().toString()
-                var streakRepaired = false
-                if (!isPractice) {
-                    userProgressDao.addPoints(GUEST_USER_ID, POINTS_PER_CHALLENGE)
-                    dailyActivityDao.addXp(today, POINTS_PER_CHALLENGE)
-                    val newPoints = user.points + POINTS_PER_CHALLENGE
-                    if (user.brokenStreak > 0) {
-                        userProgressDao.updateStreak(GUEST_USER_ID, user.brokenStreak + 1, today)
-                        userProgressDao.setBrokenStreak(GUEST_USER_ID, 0)
-                        streakRepaired = true
-                    } else if (user.lastActiveDate != today || user.streak == 0) {
-                        val lastActive = runCatching { java.time.LocalDate.parse(user.lastActiveDate) }.getOrNull()
-                        val consecutive = lastActive?.plusDays(1)?.toString() == today
-                        val nextStreak = when {
-                            user.streak == 0 -> 1
-                            user.lastActiveDate == today -> user.streak
-                            consecutive -> user.streak + 1
-                            else -> 1
-                        }
-                        userProgressDao.updateStreak(GUEST_USER_ID, nextStreak, today)
-                    }
-                    AnswerResult.Correct(
-                        pointsGained = POINTS_PER_CHALLENGE,
-                        totalPoints = newPoints,
-                        streakRepaired = streakRepaired,
-                    )
-                } else {
-                    AnswerResult.Correct(
-                        pointsGained = 0,
-                        totalPoints = user.points,
-                        streakRepaired = false,
-                    )
-                }
-            } else {
-                // Record the miss for review — skip during placement tests so an
-                // unplaced learner isn't buried in mistakes from higher bands.
-                if (!isPlacement && (challenge != null || !isPractice)) {
-                    mistakeDao.upsertMistake(
-                        MistakeEntity(
-                            challengeId = challengeId,
-                            lessonId = challenge?.lessonId ?: 0,
-                        )
-                    )
-                }
-                AnswerResult.Incorrect
             }
         }
 
@@ -543,40 +573,55 @@ class LocalProgressRepository(
     }
 
     /**
-     * Reconciles stored review cards on a curriculum reseed:
+     * Reconciles stored review cards on a curriculum reseed, scoped per language
+     * so Course 1 never overwrites Course 3's `audio/es_mx/` clips (or vice versa):
      * 1. Merges/re-keys legacy slug IDs (e.g. "es:buenos_dias") into canonical
-     *    literal IDs ("es:buenos días") so answering them doesn't create duplicates.
-     * 2. Refreshes stale/deleted audioSrc pointers from the freshly seeded dictionary.
+     *    literal IDs ("es:buenos días"), keeping the row with higher `reps`
+     *    (tie-breaking on later `lastReview`).
+     * 2. Refreshes stale/deleted audioSrc pointers from the freshly seeded
+     *    course-scoped dictionary.
      */
     private suspend fun reconcileVocabScheduleOnUpgrade() {
-        val existing = vocabScheduleDao.getAllVocabDirect()
-        if (existing.isEmpty()) return
-        val dict = DictionaryIndex.build(
-            challenges = lessonDao.getAllChallenges(),
-            options = lessonDao.getAllOptions(),
-            vocab = emptyList(),
-        )
-        val byId = existing.associateBy { it.id }.toMutableMap()
-        for (card in existing) {
-            val canonicalId = vocabCardId(card.language, card.foreign)
-            val refreshedAudio = dict.lookup(card.foreign)?.audioSrc ?: card.audioSrc
-            if (canonicalId != card.id) {
-                vocabScheduleDao.deleteById(card.id)
-                byId.remove(card.id)
-                val target = byId[canonicalId]
-                if (target == null) {
-                    val migrated = card.copy(id = canonicalId, audioSrc = refreshedAudio)
-                    vocabScheduleDao.upsertAll(listOf(migrated))
-                    byId[canonicalId] = migrated
-                } else if (refreshedAudio != target.audioSrc) {
-                    val updated = target.copy(audioSrc = refreshedAudio)
-                    vocabScheduleDao.update(updated)
-                    byId[canonicalId] = updated
+        val existingByLanguage = vocabScheduleDao.getAllVocabDirect().groupBy { it.language }
+        if (existingByLanguage.isEmpty()) return
+
+        for ((language, cards) in existingByLanguage) {
+            val courseId = courseIdForLanguage(language)
+            val dict = if (courseId != null) {
+                DictionaryIndex.build(
+                    challenges = loadAllChallengesPaged(courseId),
+                    options = loadAllOptionsPaged(courseId),
+                    vocab = emptyList(),
+                    language = language,
+                )
+            } else {
+                Dictionary.EMPTY
+            }
+
+            val grouped = cards.groupBy { vocabCardId(it.language, it.foreign) }
+            for ((canonicalId, group) in grouped) {
+                val winner = group.maxWith(
+                    compareBy<VocabScheduleEntity>(
+                        { it.reps },
+                        { it.lastReview },
+                        { if (it.id == canonicalId) 1 else 0 },
+                    )
+                )
+                val refreshedAudio = dict.lookup(winner.foreign)?.audioSrc ?: winner.audioSrc
+
+                val toDelete = group.filter { it.id != canonicalId }
+                for (stale in toDelete) {
+                    vocabScheduleDao.deleteById(stale.id)
                 }
-            } else if (refreshedAudio != card.audioSrc) {
-                val updated = card.copy(audioSrc = refreshedAudio)
-                vocabScheduleDao.update(updated)
-                byId[canonicalId] = updated
+
+                val hasCanonical = group.any { it.id == canonicalId }
+                if (!hasCanonical || winner.id != canonicalId) {
+                    vocabScheduleDao.upsertAll(
+                        listOf(winner.copy(id = canonicalId, audioSrc = refreshedAudio))
+                    )
+                } else if (refreshedAudio != winner.audioSrc) {
+                    vocabScheduleDao.update(winner.copy(audioSrc = refreshedAudio))
+                }
             }
         }
     }
@@ -645,7 +690,7 @@ class LocalProgressRepository(
             ?: AnswerGrader.acceptedVariants(challenge.acceptedAnswers).firstOrNull()
             ?: return
         val courseId = lessonDao.getCourseIdForLesson(challenge.lessonId) ?: return
-        val language = if (courseId == 2) "ja" else "es"
+        val language = languageForCourse(courseId)
         val id = vocabCardId(language, foreign)
         if (vocabScheduleDao.getVocabById(id) != null) return
         vocabScheduleDao.insertAll(
@@ -974,6 +1019,12 @@ class LocalProgressRepository(
             VocabScheduleEntity(vocabCardId("es", "Un café, por favor"), "es", "Un café, por favor", null, "A coffee, please", "asset:///audio/es/un_cafe_por_favor.ogg", "Food & Dining"),
             VocabScheduleEntity(vocabCardId("es", "La cuenta, por favor"), "es", "La cuenta, por favor", null, "The bill, please", "asset:///audio/es/la_cuenta.ogg", "Food & Dining"),
             VocabScheduleEntity(vocabCardId("es", "Yo hablo español"), "es", "Yo hablo español", null, "I speak Spanish", "asset:///audio/es/yo_hablo_espanol.ogg", "Action Verbs"),
+            VocabScheduleEntity(vocabCardId("es_mx", "Hola"), "es_mx", "Hola", null, "Hello", "asset:///audio/es_mx/vocab_hola.ogg", "Spanish Essentials"),
+            VocabScheduleEntity(vocabCardId("es_mx", "Buenos días"), "es_mx", "Buenos días", null, "Good morning", "asset:///audio/es_mx/vocab_buenos_diias.ogg", "Spanish Essentials"),
+            VocabScheduleEntity(vocabCardId("es_mx", "Gracias"), "es_mx", "Gracias", null, "Thank you", "asset:///audio/es_mx/vocab_gracias.ogg", "Spanish Essentials"),
+            VocabScheduleEntity(vocabCardId("es_mx", "Por favor"), "es_mx", "Por favor", null, "Please", "asset:///audio/es_mx/vocab_por_favor.ogg", "Spanish Essentials"),
+            VocabScheduleEntity(vocabCardId("es_mx", "Café"), "es_mx", "Café", null, "Coffee", "asset:///audio/es_mx/vocab_cafee.ogg", "Food & Dining"),
+            VocabScheduleEntity(vocabCardId("es_mx", "Agua"), "es_mx", "Agua", null, "Water", "asset:///audio/es_mx/vocab_agua.ogg", "Food & Dining"),
             VocabScheduleEntity(vocabCardId("ja", "こんにちは"), "ja", "こんにちは", "Konnichiwa", "Hello / Good day", "asset:///audio/ja/konnichiwa.ogg", "Japanese Greetings"),
             VocabScheduleEntity(vocabCardId("ja", "おはようございます"), "ja", "おはようございます", "Ohayou gozaimasu", "Good morning", "asset:///audio/ja/ohayou.ogg", "Japanese Greetings"),
             VocabScheduleEntity(vocabCardId("ja", "お水"), "ja", "お水", "Mizu", "Water", "asset:///audio/ja/mizu.ogg", "Food & Refreshments"),
@@ -1002,20 +1053,60 @@ class LocalProgressRepository(
 
     /**
      * WI-11: builds the offline dictionary from the tables that are already
-     * here — every seeded challenge with its options, plus the FSRS vocabulary
+     * here — seeded challenges with their options, plus the FSRS vocabulary
      * the Practice tab reviews.
      *
-     * Three flat reads, once, off the main thread. Nothing here writes, so a
-     * lookup can never touch the mistakes table, the challenge-progress table
-     * or the exercise-type stats: reading a definition is study, not an
-     * attempt.
+     * When [courseId] is provided, only that course's challenges, options, and
+     * matching `vocab_schedule` language are indexed so Course 1 and Course 3
+     * never overwrite each other's regional audio.
      */
-    suspend fun loadDictionary(): Dictionary = withContext(Dispatchers.IO) {
+    suspend fun loadDictionary(courseId: Int? = null): Dictionary = withContext(Dispatchers.IO) {
+        val language = courseId?.let(::languageForCourse)
+        val vocab = if (language != null) {
+            vocabScheduleDao.getVocabForLanguageDirect(language)
+        } else {
+            vocabScheduleDao.getAllVocabDirect()
+        }
         DictionaryIndex.build(
-            challenges = lessonDao.getAllChallenges(),
-            options = lessonDao.getAllOptions(),
-            vocab = vocabScheduleDao.getAllVocabDirect(),
+            challenges = loadAllChallengesPaged(courseId),
+            options = loadAllOptionsPaged(courseId),
+            vocab = vocab,
+            language = language,
         )
+    }
+
+    private suspend fun loadAllChallengesPaged(courseId: Int? = null): List<ChallengeEntity> {
+        val all = ArrayList<ChallengeEntity>()
+        var afterId = Int.MIN_VALUE
+        while (true) {
+            val page = if (courseId != null) {
+                lessonDao.getChallengesForCoursePage(courseId, afterId, CHALLENGE_PAGE_SIZE)
+            } else {
+                lessonDao.getChallengesPage(afterId, CHALLENGE_PAGE_SIZE)
+            }
+            if (page.isEmpty()) break
+            all.addAll(page)
+            if (page.size < CHALLENGE_PAGE_SIZE) break
+            afterId = page.last().id
+        }
+        return all
+    }
+
+    private suspend fun loadAllOptionsPaged(courseId: Int? = null): List<ChallengeOptionEntity> {
+        val all = ArrayList<ChallengeOptionEntity>()
+        var afterId = Int.MIN_VALUE
+        while (true) {
+            val page = if (courseId != null) {
+                lessonDao.getOptionsForCoursePage(courseId, afterId, OPTION_PAGE_SIZE)
+            } else {
+                lessonDao.getOptionsPage(afterId, OPTION_PAGE_SIZE)
+            }
+            if (page.isEmpty()) break
+            all.addAll(page)
+            if (page.size < OPTION_PAGE_SIZE) break
+            afterId = page.last().id
+        }
+        return all
     }
 
     suspend fun reviewVocab(item: VocabScheduleEntity, rating: Int) = withContext(Dispatchers.IO) {

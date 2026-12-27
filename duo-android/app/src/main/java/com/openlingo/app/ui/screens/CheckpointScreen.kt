@@ -1,6 +1,5 @@
 package com.openlingo.app.ui.screens
 
-
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -12,11 +11,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -50,11 +51,12 @@ internal fun CheckpointScreen(
 ) {
     val percent = if (total > 0) (correct * 100) / total else 0
     val missed = total - correct
+    val reduceMotion = rememberReduceMotion()
 
-    var trophyArrived by remember { mutableStateOf(false) }
+    var trophyArrived by remember { mutableStateOf(reduceMotion) }
     LaunchedEffect(Unit) { trophyArrived = true }
     val trophyScale by animateFloatAsState(
-        targetValue = if (trophyArrived) 1f else 0.3f,
+        targetValue = if (trophyArrived || reduceMotion) 1f else 0.3f,
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
             stiffness = Spring.StiffnessLow,
@@ -68,6 +70,7 @@ internal fun CheckpointScreen(
                 .fillMaxSize()
                 .statusBarsPadding()
                 .navigationBarsPadding()
+                .verticalScroll(rememberScrollState())
                 .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,

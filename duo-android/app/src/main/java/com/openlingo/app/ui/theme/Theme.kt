@@ -1,11 +1,17 @@
 package com.openlingo.app.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+
+val ColorScheme.isDark: Boolean
+    get() = background.luminance() < 0.5f
 
 val OpenLingoGreen = Color(0xFF2E9E6B)
 val OpenLingoBlue = Color(0xFF3D7EA6)
@@ -40,64 +46,42 @@ enum class ThemeMode {
     }
 }
 
-private val LightColorScheme = lightColorScheme(
-    primary = OpenLingoGreen,
-    onPrimary = Color.White,
-    secondary = OpenLingoBlue,
-    onSecondary = Color.White,
-    tertiary = OpenLingoYellow,
-    background = Color.White,
-    surface = Color.White,
-    surfaceVariant = Color(0xFFF7F7F7),
-    onSurface = Color(0xFF4B4B4B),
-    onBackground = Color(0xFF4B4B4B),
-)
-
-private val DarkColorScheme = darkColorScheme(
-    primary = OpenLingoGreen,
-    onPrimary = Color.White,
-    secondary = OpenLingoBlue,
-    onSecondary = Color.White,
-    tertiary = OpenLingoYellow,
-    background = Color(0xFF131F24),
-    surface = Color(0xFF1A2A30),
-    surfaceVariant = Color(0xFF243640),
-    onSurface = Color(0xFFE5E5E5),
-    onBackground = Color(0xFFE5E5E5),
-)
-
 @Composable
 fun OpenLingoTheme(
     accent: ThemeAccent = ThemeAccent.TEAL,
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
-    val light = lightColorScheme(
-        primary = accent.primaryColor,
-        onPrimary = Color.White,
-        secondary = accent.secondaryColor,
-        onSecondary = Color.White,
-        tertiary = OpenLingoYellow,
-        background = Color.White,
-        surface = Color.White,
-        surfaceVariant = Color(0xFFF7F7F7),
-        onSurfaceVariant = Color(0xFF777777),
-        onSurface = Color(0xFF4B4B4B),
-        onBackground = Color(0xFF4B4B4B),
-    )
-    val dark = darkColorScheme(
-        primary = accent.primaryColor,
-        onPrimary = Color.White,
-        secondary = accent.secondaryColor,
-        onSecondary = Color.White,
-        tertiary = OpenLingoYellow,
-        background = Color(0xFF131F24),
-        surface = Color(0xFF1A2A30),
-        surfaceVariant = Color(0xFF243640),
-        onSurfaceVariant = Color(0xFFAAB4C0),
-        onSurface = Color(0xFFE5E5E5),
-        onBackground = Color(0xFFE5E5E5),
-    )
+    val light = remember(accent) {
+        lightColorScheme(
+            primary = accent.primaryColor,
+            onPrimary = Color.White,
+            secondary = accent.secondaryColor,
+            onSecondary = Color.White,
+            tertiary = OpenLingoYellow,
+            background = Color.White,
+            surface = Color.White,
+            surfaceVariant = Color(0xFFF7F7F7),
+            onSurfaceVariant = Color(0xFF777777),
+            onSurface = Color(0xFF4B4B4B),
+            onBackground = Color(0xFF4B4B4B),
+        )
+    }
+    val dark = remember(accent) {
+        darkColorScheme(
+            primary = accent.primaryColor,
+            onPrimary = Color.White,
+            secondary = accent.secondaryColor,
+            onSecondary = Color.White,
+            tertiary = OpenLingoYellow,
+            background = Color(0xFF131F24),
+            surface = Color(0xFF1A2A30),
+            surfaceVariant = Color(0xFF243640),
+            onSurfaceVariant = Color(0xFFAAB4C0),
+            onSurface = Color(0xFFE5E5E5),
+            onBackground = Color(0xFFE5E5E5),
+        )
+    }
     MaterialTheme(
         colorScheme = if (darkTheme) dark else light,
         content = content,

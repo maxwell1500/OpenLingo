@@ -3,8 +3,10 @@ package com.openlingo.app.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -32,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
@@ -39,6 +42,7 @@ import androidx.compose.ui.unit.sp
 import com.openlingo.app.ui.ListeningPractice
 import com.openlingo.app.ui.ListeningPrompt
 import com.openlingo.app.ui.WritingGrade
+import com.openlingo.app.ui.theme.isDark
 
 /**
  * Offline listening dictation: play a bundled sentence clip (or TTS fallback),
@@ -51,6 +55,11 @@ fun ListeningPracticeScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val isDark = MaterialTheme.colorScheme.isDark
+    val accentBlue = if (isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
+    val accentAmber = if (isDark) Color(0xFFE9C46A) else Color(0xFF8C6B1F)
+    val accentGreen = if (isDark) Color(0xFF5FE09B) else Color(0xFF2E9E6B)
+    val accentRed = if (isDark) Color(0xFFFF8A8A) else Color(0xFFC0392B)
     var index by remember { mutableIntStateOf(0) }
     var input by remember { mutableStateOf("") }
     var grade by remember { mutableStateOf<WritingGrade?>(null) }
@@ -93,15 +102,19 @@ fun ListeningPracticeScreen(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                text = "← Practice",
+            Box(
                 modifier = Modifier
-                    .clickable { onBack() }
-                    .padding(vertical = 6.dp),
-                color = Color(0xFF3D7EA6),
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 15.sp,
-            )
+                    .defaultMinSize(minHeight = 48.dp)
+                    .clickable(role = Role.Button, onClick = onBack),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Text(
+                    text = "← Practice",
+                    color = accentBlue,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 15.sp,
+                )
+            }
             Text(
                 text = "Listening practice",
                 style = MaterialTheme.typography.titleLarge,
@@ -181,7 +194,7 @@ fun ListeningPracticeScreen(
                         text = "LISTEN AND TYPE WHAT YOU HEAR",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF8C6B1F),
+                        color = accentAmber,
                     )
                     Text(
                         text = "Play the clip, then write the sentence you hear.",
@@ -205,10 +218,15 @@ fun ListeningPracticeScreen(
                     if (grade != null) grade = null
                 },
                 label = { Text("Type what you heard") },
-                enabled = grade != WritingGrade.CORRECT,
+                singleLine = true,
+                enabled = grade != WritingGrade.CORRECT && !revealed,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(
-                    onDone = { grade = ListeningPractice.grade(current, input) },
+                    onDone = {
+                        if (grade != WritingGrade.CORRECT && !revealed) {
+                            grade = ListeningPractice.grade(current, input)
+                        }
+                    },
                 ),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -219,7 +237,7 @@ fun ListeningPracticeScreen(
             ) {
                 Button(
                     onClick = { grade = ListeningPractice.grade(current, input) },
-                    enabled = grade != WritingGrade.CORRECT,
+                    enabled = grade != WritingGrade.CORRECT && !revealed,
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(14.dp),
                 ) {
@@ -227,24 +245,24 @@ fun ListeningPracticeScreen(
                 }
                 Button(
                     onClick = { revealed = true; grade = WritingGrade.WRONG },
-                    enabled = grade != WritingGrade.CORRECT,
+                    enabled = grade != WritingGrade.CORRECT && !revealed,
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(14.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8C6B1F)),
                 ) {
-                    Text("Show answer")
+                    Text("Show answer", color = Color.White)
                 }
             }
 
             when (grade) {
                 WritingGrade.CORRECT -> Text(
                     text = "✓ Correct!",
-                    color = Color(0xFF2E9E6B),
+                    color = accentGreen,
                     fontWeight = FontWeight.Bold,
                 )
                 WritingGrade.EMPTY -> Text(
                     text = "Type what you heard first.",
-                    color = Color(0xFF8C6B1F),
+                    color = accentAmber,
                     fontSize = 13.sp,
                 )
                 WritingGrade.WRONG -> Text(
@@ -253,7 +271,7 @@ fun ListeningPracticeScreen(
                     } else {
                         "Not quite — play it again and check the words you missed."
                     },
-                    color = Color(0xFFC0392B),
+                    color = accentRed,
                     fontSize = 14.sp,
                 )
                 null -> Unit

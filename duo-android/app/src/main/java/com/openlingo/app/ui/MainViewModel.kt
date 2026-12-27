@@ -52,6 +52,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val completedLessonIds get() = learnerState.completedLessonIds
     val courseComplete get() = learnerState.courseComplete
     val completedLessonCount get() = learnerState.completedLessonCount
+    val courseCompletedChallengeCount get() = learnerState.courseCompletedChallengeCount
     val masteredCharacters get() = learnerState.masteredCharacters
     val mistakes get() = learnerState.mistakes
     val exerciseTypeStats get() = learnerState.exerciseTypeStats
@@ -70,6 +71,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val skillCheckScore get() = learnerState.skillCheckScore
 
     private val session = ExerciseSession()
+
+    init {
+        audioPlayer.soundOn = ::soundOn
+    }
 
     private val _currentTab = MutableStateFlow<MainTab>(MainTab.Learn)
     val currentTab: StateFlow<MainTab> = _currentTab.asStateFlow()
@@ -197,7 +202,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         if (soundOn()) audioPlayer.playVoice(audioSrc, speed, fallbackText, lang)
     }
 
+    private fun autoPlayChallengeAudio(challenge: ChallengeWithOptions) {
+        val audio = challenge.challenge.audioSrc ?: return
+        val fallback = when (challenge.challenge.type) {
+            ChallengeType.STORY -> challenge.challenge.question.takeIf { it.isNotBlank() }
+                ?: challenge.options.firstOrNull { it.correct }?.text?.takeIf { it.isNotBlank() }
+            else -> challenge.options.firstOrNull { it.correct }?.text?.takeIf { it.isNotBlank() }
+                ?: challenge.challenge.question.takeIf { it.isNotBlank() }
+        }
+        playVoiceIfEnabled(audio, fallbackText = fallback)
+    }
+
     fun setSoundEnabled(enabled: Boolean) {
+        if (!enabled) audioPlayer.stopVoice()
         viewModelScope.launch { repository.setSoundEnabled(enabled) }
     }
 
@@ -232,6 +249,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun resetAllProgress() {
         viewModelScope.launch {
+            resumeStore.clear()
             repository.resetAllProgress()
             refreshProfileStats()
             _activeScreen.value = ActiveScreen.LessonMap
@@ -255,17 +273,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun importBackup(jsonString: String, onResult: (Boolean) -> Unit) {
+    fun importBackup(jsonString: String, onResult: (Boolean, String?) -> Unit) {
         viewModelScope.launch {
             val result = repository.importBackupJson(jsonString)
             if (result.isSuccess) {
+                resumeStore.clear()
                 if (repository.getUserProgressDirect()?.activeCourseId != 2 && _currentTab.value is MainTab.Characters) {
                     _currentTab.value = MainTab.Learn
                 }
                 refreshProfileStats()
                 com.openlingo.app.widget.OpenLingoWidgetProvider.updateAll(getApplication())
             }
-            onResult(result.isSuccess)
+            onResult(result.isSuccess, result.exceptionOrNull()?.message)
         }
     }
 
@@ -273,6 +292,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         audioPlayer.stopVoice()
         viewModelScope.launch {
             repository.switchCourse(courseId)
+            refreshProfileStats()
             _currentTab.value = MainTab.Learn
             _activeScreen.value = ActiveScreen.LessonMap
         }
@@ -384,6 +404,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         session.checkpointCorrect = 0
         session.checkpointMissedIds = emptyList()
         session.sessionStartJob?.cancel()
+        session.gradingJob?.cancel()
+        session.gradingJob = null
+        session.gradingChallengeId = -1
         session.sessionStartJob = viewModelScope.launch {
             // Determine unit IDs for this level
             val unitIds = getUnitIdsForLevel(resolvedCourseId, level)
@@ -414,7 +437,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             session.mistakes = 0
             session.combo = 0
             val firstChallenge = sample[0]
-            firstChallenge.challenge.audioSrc?.let { playVoiceIfEnabled(it) }
+            autoPlayChallengeAudio(firstChallenge)
             _activeScreen.value = ActiveScreen.Exercise(
                 lessonId = -1,
                 challengeIndex = 0,
@@ -451,6 +474,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         session.checkpointMissedIds = emptyList()
 
         session.sessionStartJob?.cancel()
+        session.gradingJob?.cancel()
+        session.gradingJob = null
+        session.gradingChallengeId = -1
         session.sessionStartJob = viewModelScope.launch {
             val sample = runCatching { samplePlacementChallenges(courseId) }.getOrElse {
                 // An unknown course — or a curriculum whose units no longer match
@@ -473,7 +499,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             session.mistakes = 0
             session.combo = 0
             val first = shuffledSample[0]
-            first.challenge.audioSrc?.let { playVoiceIfEnabled(it) }
+            autoPlayChallengeAudio(first)
             _activeScreen.value = ActiveScreen.Exercise(
                 lessonId = -1,
                 challengeIndex = 0,
@@ -551,6 +577,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
                 repository.setOnboardingSeen()
                 refreshProfileStats()
+                com.openlingo.app.widget.OpenLingoWidgetProvider.updateAll(getApplication())
                 _activeScreen.value = ActiveScreen.LessonMap
             } finally {
                 applyingPlacement = false
@@ -603,6 +630,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         session.isReviewingMistakes = false
         session.retryQueue.clear()
         session.sessionStartJob?.cancel()
+        session.gradingJob?.cancel()
+        session.gradingJob = null
+        session.gradingChallengeId = -1
         session.sessionStartJob = viewModelScope.launch {
             val challenges = repository.getChallengesForLesson(lessonId)
             if (challenges.isEmpty()) {
@@ -616,7 +646,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             session.mistakes = 0
             session.combo = 0
             val firstChallenge = shuffledChallenges[0]
-            firstChallenge.challenge.audioSrc?.let { playVoiceIfEnabled(it) }
+            autoPlayChallengeAudio(firstChallenge)
             _activeScreen.value = ActiveScreen.Exercise(
                 lessonId = lessonId,
                 challengeIndex = 0,
@@ -634,6 +664,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         session.isReviewingMistakes = false
         session.retryQueue.clear()
         session.sessionStartJob?.cancel()
+        session.gradingJob?.cancel()
+        session.gradingJob = null
+        session.gradingChallengeId = -1
         session.sessionStartJob = viewModelScope.launch {
             val challenges = repository.getMistakeChallenges(userProgress.value?.activeCourseId ?: 1)
             if (challenges.isNotEmpty()) {
@@ -644,7 +677,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 session.mistakes = 0
                 session.combo = 0
                 val firstChallenge = shuffledChallenges[0]
-                firstChallenge.challenge.audioSrc?.let { playVoiceIfEnabled(it) }
+                autoPlayChallengeAudio(firstChallenge)
                 _activeScreen.value = ActiveScreen.Exercise(
                     lessonId = -1,
                     challengeIndex = 0,
@@ -921,7 +954,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     session.recordCheckpointAnswer(current.currentChallenge.challenge.id, isCorrect = true)
                     if (soundOn()) audioPlayer.playCorrectSound()
                     session.pointsAccumulated += result.pointsGained
-                    session.combo += 1
+                    if (result.pointsGained > 0) {
+                        session.combo += 1
+                    }
                     if (result.streakRepaired) {
                         android.widget.Toast.makeText(
                             getApplication(),
@@ -998,7 +1033,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
         if (nextIndex < session.challenges.size) {
             val nextChallenge = session.challenges[nextIndex]
-            nextChallenge.challenge.audioSrc?.let { playVoiceIfEnabled(it) }
+            autoPlayChallengeAudio(nextChallenge)
             _activeScreen.value = ActiveScreen.Exercise(
                 lessonId = current.lessonId,
                 challengeIndex = nextIndex,
@@ -1067,7 +1102,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             session.isReviewingMistakes = true
             session.challenges = review
             val first = review.first()
-            first.challenge.audioSrc?.let { playVoiceIfEnabled(it) }
+            autoPlayChallengeAudio(first)
             _activeScreen.value = ActiveScreen.Exercise(
                 lessonId = current.lessonId,
                 challengeIndex = 0,
@@ -1142,6 +1177,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         // Deliberately leaving must not resurrect the session on next launch.
         resumeStore.clear()
         _activeScreen.value = ActiveScreen.LessonMap
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        audioPlayer.release()
     }
 
 }

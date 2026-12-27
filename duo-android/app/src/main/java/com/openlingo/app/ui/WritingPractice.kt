@@ -28,8 +28,8 @@ data class WritingFeedback(val grade: WritingGrade, val hint: String?)
  */
 object WritingPractice {
 
-    private val leadingArticles = listOf("el ", "la ", "los ", "las ", "un ", "una ")
-    private val leadingArticleRegex = Regex("^(el|la|los|las|un|una)\\s+")
+    private val leadingArticles = listOf("el ", "la ", "los ", "las ", "un ", "una ", "unos ", "unas ")
+    private val leadingArticleRegex = Regex("^(el|la|los|las|un|una|unos|unas)\\s+")
     private val dakutenFold = mapOf(
         'が' to 'か', 'ぎ' to 'き', 'ぐ' to 'く', 'げ' to 'け', 'ご' to 'こ',
         'ざ' to 'さ', 'じ' to 'し', 'ず' to 'す', 'ぜ' to 'せ', 'ぞ' to 'そ',
@@ -111,6 +111,8 @@ object WritingPractice {
 
     internal fun stripArticle(text: String): String = text.replace(leadingArticleRegex, "")
 
+    internal fun hasLeadingArticle(text: String): Boolean = leadingArticleRegex.containsMatchIn(text)
+
     private fun stripDakuten(text: String): String =
         buildString {
             text.forEach { ch ->
@@ -130,9 +132,18 @@ object WritingPractice {
     fun evaluate(prompt: WritingPrompt, input: String): WritingFeedback {
         val normalized = normalize(input)
         if (normalized.isEmpty()) return WritingFeedback(WritingGrade.EMPTY, "Type an answer first.")
-        val stripped = stripArticle(normalized)
-        if (normalized in prompt.accepted || stripped in prompt.accepted) {
+        // Only accept exact match (including the taught article) or bare noun when
+        // acceptedForms added the stripped form. Never strip an arbitrary wrong-gender
+        // article from user input to match the bare noun.
+        if (normalized in prompt.accepted) {
             return WritingFeedback(WritingGrade.CORRECT, null)
+        }
+        val stripped = stripArticle(normalized)
+        if (hasLeadingArticle(normalized) && stripped in prompt.accepted) {
+            return WritingFeedback(
+                WritingGrade.WRONG,
+                "Check the article and gender (el/la/los/las/un/una/unos/unas).",
+            )
         }
         // English meaning typed instead of the target-language word.
         val gloss = normalize(prompt.gloss)

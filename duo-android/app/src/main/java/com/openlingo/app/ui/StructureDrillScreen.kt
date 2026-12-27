@@ -10,8 +10,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.height
@@ -24,6 +27,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -43,9 +48,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -54,6 +65,7 @@ import com.openlingo.app.grammar.AnswerGrader
 import com.openlingo.app.grammar.ErrorHint
 import com.openlingo.app.grammar.drills.Paradigm
 import com.openlingo.app.grammar.drills.ParadigmEntry
+import com.openlingo.app.ui.theme.isDark
 
 /**
  * The generated conjugation drill: browse a paradigm, hear its forms, quiz on them.
@@ -82,16 +94,24 @@ fun StructureDrillScreen(
     var quizFocus by remember { mutableStateOf<String?>(null) }
     var selectedFocus by remember { mutableIntStateOf(0) }
 
-    Column(
+    Box(
         modifier = modifier
             .fillMaxSize()
-            .widthIn(max = 640.dp)
-            .statusBarsPadding()
-            .navigationBarsPadding()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .background(MaterialTheme.colorScheme.background),
+        contentAlignment = Alignment.TopCenter,
     ) {
+        Column(
+            modifier = Modifier
+                .fillMaxHeight()
+                .widthIn(max = 640.dp)
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .navigationBarsPadding()
+                .imePadding()
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
         DrillHeader(title = "Conjugation Drills", subtitle = unitTitle, onBack = onBack)
 
         val quiz = paradigms.firstOrNull { it.focus == quizFocus }
@@ -143,20 +163,29 @@ fun StructureDrillScreen(
             }
         }
         Spacer(modifier = Modifier.height(16.dp))
+        }
     }
 }
 
 /** The drill's chrome: a back arrow and what is being drilled, as on the vocabulary list. */
 @Composable
 private fun DrillHeader(title: String, subtitle: String, onBack: () -> Unit) {
+    val accentBlue = if (MaterialTheme.colorScheme.isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            text = "←",
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Bold,
-            color = Color(0xFF3D7EA6),
-            modifier = Modifier.clickable(onClick = onBack).padding(8.dp),
-        )
+        Box(
+            modifier = Modifier
+                .size(48.dp)
+                .clickable(role = Role.Button, onClick = onBack)
+                .semantics { contentDescription = "Back" },
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = "←",
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold,
+                color = accentBlue,
+            )
+        }
         Spacer(modifier = Modifier.width(4.dp))
         Column {
             Text(
@@ -185,11 +214,12 @@ private fun ParadigmTable(
     onPlayVoice: (String, String) -> Unit,
     onPractise: () -> Unit,
 ) {
+    val accentBlue = if (MaterialTheme.colorScheme.isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, Color(0xFFE5E5E5)),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -230,7 +260,7 @@ private fun ParadigmTable(
                         text = lemma,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF3D7EA6),
+                        color = accentBlue,
                     )
                 }
                 entries.forEach { entry -> ParadigmRow(entry = entry, onPlayVoice = onPlayVoice) }
@@ -242,6 +272,9 @@ private fun ParadigmTable(
 /** One row of the table: the slot it fills, the form that fills it, and a way to hear it. */
 @Composable
 private fun ParadigmRow(entry: ParadigmEntry, onPlayVoice: (String, String) -> Unit) {
+    val isDark = MaterialTheme.colorScheme.isDark
+    val accentBlue = if (isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
+    val audioBg = if (isDark) Color(0xFF1E3A50) else Color(0xFFE5F5FF)
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -253,7 +286,7 @@ private fun ParadigmRow(entry: ParadigmEntry, onPlayVoice: (String, String) -> U
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             if (!entry.romaji.isNullOrBlank()) {
-                Text(text = entry.romaji, fontSize = 12.sp, color = Color(0xFF3D7EA6))
+                Text(text = entry.romaji, fontSize = 12.sp, color = accentBlue)
             }
         }
         Spacer(modifier = Modifier.width(8.dp))
@@ -266,9 +299,10 @@ private fun ParadigmRow(entry: ParadigmEntry, onPlayVoice: (String, String) -> U
         Spacer(modifier = Modifier.width(8.dp))
         Box(
             modifier = Modifier
-                .size(40.dp)
-                .background(Color(0xFFE5F5FF), CircleShape)
-                .clickable { onPlayVoice(entry.audioSrc.orEmpty(), entry.form) },
+                .size(48.dp)
+                .background(audioBg, CircleShape)
+                .clickable(role = Role.Button) { onPlayVoice(entry.audioSrc.orEmpty(), entry.form) }
+                .semantics { contentDescription = "Play audio for ${entry.form}" },
             contentAlignment = Alignment.Center,
         ) {
             Text(text = "🔊", fontSize = 18.sp)
@@ -299,6 +333,8 @@ private fun ParadigmQuiz(
     var graded by remember { mutableStateOf(false) }
     var correctCount by remember { mutableIntStateOf(0) }
 
+    val isDark = MaterialTheme.colorScheme.isDark
+    val accentBlue = if (isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
     val entry = entries[index.coerceIn(entries.indices)]
     val isCorrect = graded && entry.accepts(typed)
     val missed = graded && !isCorrect
@@ -307,15 +343,34 @@ private fun ParadigmQuiz(
     } else {
         null
     }
+    val submitAnswer: () -> Unit = {
+        if (!graded && typed.isNotBlank()) {
+            graded = true
+            val correct = entry.accepts(typed)
+            if (correct) {
+                correctCount += 1
+                if (hapticsEnabled) Haptics.correct(context)
+            } else {
+                if (hapticsEnabled) Haptics.incorrect(context)
+            }
+        }
+    }
 
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            text = "←",
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Bold,
-            color = Color(0xFF3D7EA6),
-            modifier = Modifier.clickable(onClick = onExit).padding(8.dp),
-        )
+        Box(
+            modifier = Modifier
+                .size(48.dp)
+                .clickable(role = Role.Button, onClick = onExit)
+                .semantics { contentDescription = "Back to patterns" },
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = "←",
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold,
+                color = accentBlue,
+            )
+        }
         Spacer(modifier = Modifier.width(4.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
@@ -336,14 +391,14 @@ private fun ParadigmQuiz(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, Color(0xFFE5E5E5)),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             entry.lemma?.let {
-                Text(text = it, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color(0xFF3D7EA6))
+                Text(text = it, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = accentBlue)
             }
             Text(
-                text = promptWithBlank(entry.prompt),
+                text = promptWithBlank(entry.prompt, accentBlue),
                 style = MaterialTheme.typography.titleMedium,
                 lineHeight = 26.sp,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -353,6 +408,8 @@ private fun ParadigmQuiz(
                 onValueChange = { if (!graded) typed = it },
                 enabled = !graded,
                 singleLine = true,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { submitAnswer() }),
                 placeholder = { Text("Type the form") },
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -360,10 +417,22 @@ private fun ParadigmQuiz(
     }
 
     if (graded) {
+        val feedbackBg = when {
+            isCorrect && isDark -> Color(0xFF14351F)
+            isCorrect -> Color(0xFFD7FFB8)
+            isDark -> Color(0xFF3E181B)
+            else -> Color(0xFFFFDFE0)
+        }
+        val feedbackText = if (isDark) {
+            if (isCorrect) Color(0xFFC8F7CE) else Color(0xFFFFD0D0)
+        } else {
+            Color(0xFF1F2937)
+        }
+        val secondaryFeedbackText = if (isDark) Color(0xFFE5BABA) else Color(0xFF6B4B4B)
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(12.dp),
-            color = if (isCorrect) Color(0xFFD7FFB8) else Color(0xFFFFDFE0),
+            color = feedbackBg,
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -371,16 +440,17 @@ private fun ParadigmQuiz(
                         text = if (isCorrect) "✓ Correct!" else "✗ Correct answer: ${entry.form}",
                         fontSize = 16.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = Color(0xFF1F2937),
+                        color = feedbackText,
                         modifier = Modifier.weight(1f),
                     )
                     // Hearing the right form immediately is the point of a conjugation
                     // drill: the near-miss and the answer differ by one suffix.
                     Box(
                         modifier = Modifier
-                            .size(36.dp)
-                            .background(Color.White, CircleShape)
-                            .clickable { onPlayVoice(entry.audioSrc.orEmpty(), entry.form) },
+                            .size(48.dp)
+                            .background(if (isDark) MaterialTheme.colorScheme.surface else Color.White, CircleShape)
+                            .clickable(role = Role.Button) { onPlayVoice(entry.audioSrc.orEmpty(), entry.form) }
+                            .semantics { contentDescription = "Play audio for ${entry.form}" },
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(text = "🔊", fontSize = 16.sp)
@@ -397,7 +467,7 @@ private fun ParadigmQuiz(
                         text = typedWhy ?: ErrorHint.forTypedAnswer(typed, entry.form, entry.focus).orEmpty(),
                         style = MaterialTheme.typography.bodyMedium,
                         lineHeight = 18.sp,
-                        color = Color(0xFF1F2937),
+                        color = feedbackText,
                     )
                     entry.distractors.filter { it !== typedDistractor }.forEach { distractor ->
                         val why = ErrorHint.forChoice(
@@ -411,7 +481,7 @@ private fun ParadigmQuiz(
                                 text = "✗ $why",
                                 fontSize = 12.sp,
                                 lineHeight = 16.sp,
-                                color = Color(0xFF6B4B4B),
+                                color = secondaryFeedbackText,
                             )
                         }
                     }
@@ -431,14 +501,7 @@ private fun ParadigmQuiz(
                     onExit()
                 }
             } else {
-                graded = true
-                val correct = entry.accepts(typed)
-                if (correct) {
-                    correctCount += 1
-                    if (hapticsEnabled) Haptics.correct(context)
-                } else {
-                    if (hapticsEnabled) Haptics.incorrect(context)
-                }
+                submitAnswer()
             }
         },
         enabled = graded || typed.isNotBlank(),
@@ -448,8 +511,8 @@ private fun ParadigmQuiz(
         shape = RoundedCornerShape(12.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = Color(0xFF2E9E6B),
-            disabledContainerColor = Color(0xFFE5E5E5),
-            disabledContentColor = Color(0xFFAFAFAF),
+            disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
         ),
     ) {
         Text(
@@ -498,12 +561,18 @@ private fun ParadigmEmptyState() {
 private fun DrillChip(text: String, isSelected: Boolean, onClick: () -> Unit) {
     Box(
         modifier = Modifier
+            .defaultMinSize(minHeight = 48.dp)
             .background(
                 if (isSelected) Color(0xFF2E9E6B) else MaterialTheme.colorScheme.surfaceVariant,
                 RoundedCornerShape(10.dp),
             )
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Tab, onClick = onClick)
+            .semantics {
+                selected = isSelected
+                role = Role.Tab
+            }
             .padding(horizontal = 12.dp, vertical = 6.dp),
+        contentAlignment = Alignment.Center,
     ) {
         Text(
             text = text,
@@ -515,14 +584,14 @@ private fun DrillChip(text: String, isSelected: Boolean, onClick: () -> Unit) {
 }
 
 /** Renders the authored `___` run in the accent colour, as the lesson prompt does. */
-private fun promptWithBlank(prompt: String) = buildAnnotatedString {
+private fun promptWithBlank(prompt: String, blankColor: Color = Color(0xFF3D7EA6)) = buildAnnotatedString {
     val run = Regex("_{3,}").find(prompt)
     if (run == null) {
         append(prompt)
         return@buildAnnotatedString
     }
     append(prompt.substring(0, run.range.first))
-    withStyle(SpanStyle(color = Color(0xFF3D7EA6), fontWeight = FontWeight.Bold)) {
+    withStyle(SpanStyle(color = blankColor, fontWeight = FontWeight.Bold)) {
         append(BLANK_PLACEHOLDER)
     }
     append(prompt.substring(run.range.last + 1))

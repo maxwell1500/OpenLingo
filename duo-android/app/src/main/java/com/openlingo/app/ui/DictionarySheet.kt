@@ -1,9 +1,9 @@
 package com.openlingo.app.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -14,8 +14,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -28,6 +30,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -38,6 +45,7 @@ import com.openlingo.app.dictionary.Dictionary
 import com.openlingo.app.dictionary.DictionaryEntry
 import com.openlingo.app.dictionary.DictionaryIndex
 import com.openlingo.app.dictionary.NO_GLOSS_NOTICE
+import com.openlingo.app.ui.theme.isDark
 
 /**
  * WI-11: the offline definition sheet.
@@ -60,10 +68,15 @@ fun DictionarySheet(
     onPlayVoice: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val isDark = MaterialTheme.colorScheme.isDark
+    val accentBlue = if (isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
+    val audioBg = if (isDark) Color(0xFF1E3A50) else Color(0xFFE5F5FF)
+
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
                 .navigationBarsPadding()
                 .padding(horizontal = 24.dp)
                 .padding(bottom = 24.dp),
@@ -79,7 +92,7 @@ fun DictionarySheet(
                 Text(
                     text = entry.romaji,
                     style = MaterialTheme.typography.titleSmall,
-                    color = Color(0xFF3D7EA6),
+                    color = accentBlue,
                 )
             }
             FlowRow(
@@ -92,9 +105,10 @@ fun DictionarySheet(
                 entry.audioSrc?.let { src ->
                     Box(
                         modifier = Modifier
-                            .size(40.dp)
-                            .background(Color(0xFFE5F5FF), CircleShape)
-                            .clickable { onPlayVoice(src) },
+                            .size(48.dp)
+                            .background(audioBg, CircleShape)
+                            .clickable(role = Role.Button) { onPlayVoice(src) }
+                            .semantics { contentDescription = "Play audio for ${entry.term}" },
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(text = "🔊", fontSize = 18.sp)
@@ -105,7 +119,7 @@ fun DictionarySheet(
             Text(
                 text = entry.gloss ?: NO_GLOSS_NOTICE,
                 style = MaterialTheme.typography.titleMedium,
-                color = if (entry.gloss != null) MaterialTheme.colorScheme.onSurface else Color(0xFF8A8A8A),
+                color = if (entry.gloss != null) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
             entry.example?.let { example ->
@@ -114,7 +128,7 @@ fun DictionarySheet(
                     text = "IN A SENTENCE",
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF9A9A9A),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
                     text = example,
@@ -133,10 +147,10 @@ fun DictionarySheet(
             Text(
                 text = "Offline · from the exercises in this app",
                 style = MaterialTheme.typography.labelSmall,
-                color = Color(0xFFAAAAAA),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) {
-                Text(text = "Close", fontWeight = FontWeight.Bold, color = Color(0xFF3D7EA6))
+                Text(text = "Close", fontWeight = FontWeight.Bold, color = accentBlue)
             }
         }
     }
@@ -145,17 +159,18 @@ fun DictionarySheet(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FactChip(text: String) {
+    val isDark = MaterialTheme.colorScheme.isDark
     Surface(
         shape = RoundedCornerShape(8.dp),
-        color = Color(0xFFF0F7FF),
-        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFB8DCFF)),
+        color = if (isDark) Color(0xFF162B3D) else Color(0xFFF0F7FF),
+        border = androidx.compose.foundation.BorderStroke(1.dp, if (isDark) Color(0xFF2E5C85) else Color(0xFFB8DCFF)),
     ) {
         Text(
             text = text,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF1B6FB8),
+            color = if (isDark) Color(0xFF7CC0FA) else Color(0xFF1B6FB8),
         )
     }
 }
@@ -204,7 +219,35 @@ fun LookupText(
         fontWeight = fontWeight,
         lineHeight = lineHeight,
         onTextLayout = { layout.result = it },
-        modifier = modifier.pointerInput(text, dictionary, longPressOnly, preferWholeTerm) {
+        modifier = modifier
+            .semantics {
+                customActions = listOf(
+                    CustomAccessibilityAction(label = "Look up word definition") {
+                        val hit = if (preferWholeTerm) {
+                            dictionary.resolveTerm(text, 0)
+                        } else {
+                            dictionary.resolveTap(text, 0)
+                        }
+                        if (hit != null) {
+                            onLookup(hit.entry)
+                        } else {
+                            val tokens = DictionaryIndex.tokenize(text)
+                            val firstRange = tokens.firstOrNull()
+                            val word = firstRange?.let { text.substring(it.first, it.last + 1).trim() }
+                                ?.takeIf { w -> w.any { it.isLetterOrDigit() } }
+                                ?: text.trim()
+                            onLookup(
+                                DictionaryEntry(
+                                    term = word,
+                                    gloss = "No definition for \"$word\" in the app yet.",
+                                ),
+                            )
+                        }
+                        true
+                    },
+                )
+            }
+            .pointerInput(text, dictionary, longPressOnly, preferWholeTerm) {
             // detectTapGestures reports the position in its own coordinates,
             // which is exactly what TextLayoutResult.getOffsetForPosition wants.
             // Deciding *which* word was meant is resolveTap's job, not this

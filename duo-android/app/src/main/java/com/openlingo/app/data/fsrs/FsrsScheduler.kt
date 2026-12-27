@@ -30,6 +30,7 @@ object FsrsScheduler {
     const val RATING_EASY = 4
 
     const val AGAIN_INTERVAL_MS = 10L * 60_000L // 10-minute relearning step
+    const val MAX_INTERVAL_DAYS = 36_500.0
 
     private const val REQUEST_RETENTION = 0.90
     private const val ONE_DAY_MS = 24 * 60 * 60 * 1000L
@@ -77,19 +78,26 @@ object FsrsScheduler {
                 newState = 2 // Review
             }
         }
-        val safeStability = if (newStability.isFinite()) newStability else max(0.1, entity.stability)
-
-        val intervalDays = nextInterval(safeStability)
-        val intervalMs = (intervalDays * ONE_DAY_MS).toLong()
-        val dueTime = if (clampedRating == RATING_AGAIN) {
-            now + AGAIN_INTERVAL_MS
+        val safeStability = if (newStability.isFinite() && newStability > 0.0) {
+            min(MAX_INTERVAL_DAYS, newStability)
         } else {
-            now + max(60_000L, intervalMs)
+            entity.stability.takeIf { it.isFinite() && it > 0.0 }?.coerceAtMost(MAX_INTERVAL_DAYS) ?: 0.1
         }
 
+        val intervalDays = nextInterval(safeStability).coerceIn(1.0, MAX_INTERVAL_DAYS)
+        val intervalMs = (intervalDays * ONE_DAY_MS).coerceAtMost(Long.MAX_VALUE.toDouble()).toLong()
+        val deltaMs = if (clampedRating == RATING_AGAIN) {
+            AGAIN_INTERVAL_MS
+        } else {
+            max(60_000L, intervalMs)
+        }
+        val dueTime = if (now > Long.MAX_VALUE - deltaMs) Long.MAX_VALUE else now + deltaMs
+        val roundedDifficulty = (newDifficulty * 100.0).coerceIn(100.0, 1000.0).toLong() / 100.0
+        val roundedStability = (safeStability * 100.0).coerceIn(0.0, MAX_INTERVAL_DAYS * 100.0).toLong() / 100.0
+
         return entity.copy(
-            difficulty = (newDifficulty * 100.0).toLong() / 100.0,
-            stability = (safeStability * 100.0).toLong() / 100.0,
+            difficulty = roundedDifficulty,
+            stability = roundedStability,
             reps = entity.reps + 1,
             lapses = newLapses,
             state = newState,
@@ -141,7 +149,7 @@ object FsrsScheduler {
     private fun nextInterval(stability: Double): Double {
         // Inverse of R = (1 + t / (9S))^-1 is t = 9S(1/R - 1). Dividing by 9
         // instead (the old code) made every interval 81x too short.
-        val s = if (stability.isFinite()) max(0.1, stability) else 0.1
-        return max(1.0, 9.0 * s * ((1.0 / REQUEST_RETENTION) - 1.0))
+        val s = if (stability.isFinite()) max(0.1, min(MAX_INTERVAL_DAYS, stability)) else 0.1
+        return min(MAX_INTERVAL_DAYS, max(1.0, 9.0 * s * ((1.0 / REQUEST_RETENTION) - 1.0)))
     }
 }

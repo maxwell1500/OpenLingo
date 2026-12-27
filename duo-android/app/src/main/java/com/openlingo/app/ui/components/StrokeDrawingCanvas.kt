@@ -23,6 +23,8 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.openlingo.app.data.local.character.JapaneseCharacter
 import com.openlingo.app.data.local.character.StrokePoint
@@ -67,7 +69,7 @@ internal fun isStrokeTraceValid(
     width: Float,
     height: Float,
 ): Boolean {
-    if (userPoints.size < 4 || guidePoints.size < 2) return false
+    if (userPoints.size < 2 || guidePoints.size < 2) return false
     val guide = guidePoints.map { Offset(it.x * width, it.y * height) }
     val unit = minOf(width, height)
     val endTolerance = 0.15f * unit
@@ -93,10 +95,17 @@ fun StrokeDrawingCanvas(
     // Current finger drawing path
     val userPoints = remember(character.character, currentStrokeIndex) { mutableStateListOf<Offset>() }
 
+    val strokeDescription = if (currentStroke != null) {
+        "Stroke drawing canvas for ${character.character}. Stroke ${currentStrokeIndex + 1} of ${character.strokes.size}."
+    } else {
+        "Stroke drawing canvas for ${character.character}. All strokes completed."
+    }
+
     Box(
         modifier = modifier
             .fillMaxWidth()
             .aspectRatio(1f)
+            .semantics { contentDescription = strokeDescription }
             .clip(RoundedCornerShape(24.dp))
             .background(Color(0xFFFCFCFC))
             .border(2.dp, Color(0xFFE5E5E5), RoundedCornerShape(24.dp)),

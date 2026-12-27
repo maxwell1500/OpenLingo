@@ -120,12 +120,31 @@ def check_scope() -> list[str]:
 
 
 def check_vocabulary() -> list[str]:
-    """Reject native hiragana chōonpu in the learner-facing N5/N4 WORDS tables."""
+    """Validate kana readings across all 6 Japanese*VocabData.kt files and reject
+    native hiragana chōonpu in the learner-facing N5/N4 WORDS tables."""
     failures: list[str] = []
     curriculum = ROOT / "app/src/main/java/com/openlingo/app/data/local/curriculum"
-    for name in ("JapaneseN5VocabData.kt", "JapaneseN4VocabData.kt"):
+    vocab_files = (
+        "JapaneseN5VocabData.kt",
+        "JapaneseN4VocabData.kt",
+        "JapaneseN3VocabData.kt",
+        "JapaneseN3ExtensionVocabData.kt",
+        "JapaneseN3GrowthVocabData.kt",
+        "JapaneseN2VocabData.kt",
+    )
+    for name in vocab_files:
+        text = (curriculum / name).read_text(encoding="utf-8")
+        if name == "JapaneseN3VocabData.kt":
+            for line_number, line in enumerate(text.splitlines(), 1):
+                match = re.search(r'option\(id = \d+, text = "([^"]+)", romaji = "([^"]+)"', line)
+                if not match:
+                    continue
+                lemma, reading = match.group(1), match.group(2)
+                if not KANA_RE.match(reading):
+                    failures.append(f"{name}:{line_number}: non-kana reading {reading!r} for {lemma!r}")
+            continue
         active = False
-        for line_number, line in enumerate((curriculum / name).read_text(encoding="utf-8").splitlines(), 1):
+        for line_number, line in enumerate(text.splitlines(), 1):
             if "private val WORDS" in line:
                 active = True
                 continue
@@ -134,13 +153,36 @@ def check_vocabulary() -> list[str]:
             if not active or "|" not in line:
                 continue
             parts = line.split("|")
-            if len(parts) != 5:
+            if len(parts) < 2 or parts[0] == "lemma":
                 continue
             lemma, reading = parts[:2]
-            if not KATAKANA_RE.search(lemma) and (
-                HIRA_CHOUONPU_RE.search(lemma) or HIRA_CHOUONPU_RE.search(reading)
-            ):
-                failures.append(f"{name}:{line_number}: native hiragana chōonpu in {lemma!r}/{reading!r}")
+            if not KANA_RE.match(reading):
+                failures.append(f"{name}:{line_number}: non-kana reading {reading!r} for {lemma!r}")
+            if name in ("JapaneseN5VocabData.kt", "JapaneseN4VocabData.kt") and len(parts) == 5:
+                if not KATAKANA_RE.search(lemma) and (
+                    HIRA_CHOUONPU_RE.search(lemma) or HIRA_CHOUONPU_RE.search(reading)
+                ):
+                    failures.append(f"{name}:{line_number}: native hiragana chōonpu in {lemma!r}/{reading!r}")
+    return failures
+
+
+def check_word_banks() -> list[str]:
+    """Ensure every Japanese WORD_BANK challenge requires at least 2 correct tiles."""
+    failures: list[str] = []
+    curriculum = ROOT / "app/src/main/java/com/openlingo/app/data/local/curriculum"
+    for path in sorted(curriculum.glob("Japanese*.kt")):
+        text = path.read_text(encoding="utf-8")
+        for match in re.finditer(
+            r"challenge\(id = (\d+)[^)]*type = ChallengeType\.WORD_BANK[^)]*\)\s*\{([^}]*)\}",
+            text,
+            re.S,
+        ):
+            challenge_id, body = match.group(1), match.group(2)
+            correct_count = len(re.findall(r"correct = true", body))
+            if correct_count < 2:
+                failures.append(
+                    f"{path.name}: WORD_BANK challenge {challenge_id} has only {correct_count} correct tile(s) (minimum 2)"
+                )
     return failures
 
 
@@ -198,6 +240,9 @@ def check_examples() -> list[str]:
     counts = {"N5": 0, "N4": 0, "N3": 0, "N2": 0}
     seen_lemmas: set[str] = set()
     seen_files: dict[str, str] = {}
+    end_punct = set("。？！？」』）.!?")
+    kanji_re = re.compile(r"[\u4e00-\u9fff]")
+    kanji_overlap_warnings: list[str] = []
     for i, row in enumerate(rows):
         level, lemma = row.get("level", ""), row.get("lemma", "")
         sentence, sid, contributor, filename = (row.get(k, "") for k in ("sentence", "sentence_id", "contributor", "audio_file"))
@@ -213,6 +258,11 @@ def check_examples() -> list[str]:
             failures.append(f"Japanese example {lemma}: missing Tatoeba or OpenLingo attribution")
         if not 8 <= len(sentence) <= 48 or not JP_RE.search(sentence) or "\t" in sentence:
             failures.append(f"Japanese example {lemma}: invalid Japanese sentence shape")
+        if not sentence or sentence[-1] not in end_punct:
+            failures.append(f"Japanese example {lemma}: missing Japanese end punctuation in {sentence!r}")
+        lemma_kanji = set(kanji_re.findall(lemma))
+        if lemma_kanji and not (lemma_kanji & set(sentence)):
+            kanji_overlap_warnings.append(f"{level} {lemma}: {sentence}")
         if HIRA_CHOUONPU_RE.search(sentence) and sentence not in COLLOQUIAL_CHOUONPU:
             failures.append(f"Japanese example {lemma}: unapproved native hiragana chōonpu in sentence")
         if not re.fullmatch(r"ja_example_\d+\.ogg", filename):
@@ -229,6 +279,12 @@ def check_examples() -> list[str]:
     for level, floor in (("N5", 700), ("N4", 900), ("N3", 600), ("N2", 100)):
         if counts[level] < floor:
             failures.append(f"Japanese examples: {level} has {counts[level]} examples, below coverage floor {floor}")
+    if kanji_overlap_warnings:
+        print(f"WARN: {len(kanji_overlap_warnings)} Japanese example(s) have no kanji overlap with lemma (triage; may include kana/variant spellings or homophones):")
+        for w in kanji_overlap_warnings[:25]:
+            print(" !", w)
+        if len(kanji_overlap_warnings) > 25:
+            print(f" ! ... and {len(kanji_overlap_warnings) - 25} more")
     return failures
 
 
@@ -237,6 +293,7 @@ def main() -> int:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     failures = check_scope()
     failures += check_vocabulary()
+    failures += check_word_banks()
     failures += check_examples()
     failures += check_passages("ja_n5_passages.json", 20, 40, 120, set(range(20, 28)))
     failures += check_passages(

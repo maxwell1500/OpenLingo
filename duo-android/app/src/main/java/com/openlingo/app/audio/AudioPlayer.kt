@@ -1,46 +1,69 @@
 package com.openlingo.app.audio
 
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.media.AudioAttributes
 import android.media.AudioFormat
+import android.media.AudioManager
 import android.media.AudioTrack
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.speech.tts.TextToSpeech
 import androidx.annotation.OptIn
+import androidx.media3.common.AudioAttributes as Media3AudioAttributes
+import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
+import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
+import java.util.Collections
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.cancel
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlin.math.sin
+
 class AudioPlayer(private val context: Context) {
 
-    private val scope = CoroutineScope(Dispatchers.Default)
+    private val appContext = context.applicationContext
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    private val exoPlayer: ExoPlayer by lazy {
-        ExoPlayer.Builder(context).build().apply {
-            addListener(object : Player.Listener {
-                override fun onPlayerError(error: PlaybackException) {
-                    val fallback = currentClipFallback ?: return
-                    currentClipFallback = null
-                    android.os.Handler(android.os.Looper.getMainLooper()).post {
-                        speakText(fallback.first, fallback.second, fallback.third)
-                    }
-                }
+    /** Guard checked before asynchronous TTS fallbacks (onPlayerError, cold-start flush). */
+    @Volatile var soundOn: () -> Boolean = { true }
 
-                override fun onPlaybackStateChanged(playbackState: Int) {
-                    if (playbackState == Player.STATE_ENDED) {
-                        currentClipFallback = null
-                    }
-                }
-            })
+    private var exoPlayerInstance: ExoPlayer? = null
+    private val noisyReceiverRegistered = AtomicBoolean(false)
+    private val noisyReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (intent?.action == AudioManager.ACTION_AUDIO_BECOMING_NOISY) {
+                runOnMain { stopVoice() }
+            }
         }
     }
+
+    private val assetExistsCache = ConcurrentHashMap<String, Boolean>()
+    private val playGeneration = AtomicInteger(0)
+    private val ttsGeneration = AtomicInteger(0)
+
+    private class ActiveTrack(
+        val track: AudioTrack,
+        val released: AtomicBoolean = AtomicBoolean(false),
+    )
+
+    private val activeTracks: MutableSet<ActiveTrack> =
+        Collections.synchronizedSet(mutableSetOf())
 
     private var tts: TextToSpeech? = null
     @Volatile private var ttsReady = false
@@ -50,20 +73,109 @@ class AudioPlayer(private val context: Context) {
     @Volatile private var currentClipFallback: Triple<String, String, Float>? = null
 
     init {
+        initTts()
+    }
+
+    private inline fun runOnMain(crossinline block: () -> Unit) {
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            block()
+        } else {
+            mainHandler.post { block() }
+        }
+    }
+
+    private fun initTts() {
+        if (tts != null) return
+        val gen = ttsGeneration.incrementAndGet()
+        val initFailed = AtomicBoolean(false)
         try {
-            tts = TextToSpeech(context.applicationContext) { status ->
+            val created = TextToSpeech(appContext) { status ->
+                if (ttsGeneration.get() != gen) return@TextToSpeech
                 if (status == TextToSpeech.SUCCESS) {
                     ttsReady = true
-                    pendingSpeech?.let { pending ->
-                        pendingSpeech = null
-                        android.os.Handler(android.os.Looper.getMainLooper()).post {
-                            speakText(pending.first, pending.second, pending.third)
+                    val pending = pendingSpeech
+                    pendingSpeech = null
+                    if (pending != null && soundOn()) {
+                        runOnMain {
+                            if (soundOn()) {
+                                speakText(pending.first, pending.second, pending.third)
+                            }
                         }
                     }
+                } else {
+                    initFailed.set(true)
+                    val engine = tts
+                    tts = null
+                    ttsReady = false
+                    pendingSpeech = null
+                    runCatching { engine?.shutdown() }
                 }
             }
-        } catch (_: Exception) {}
+            if (initFailed.get() || ttsGeneration.get() != gen) {
+                runCatching { created.shutdown() }
+            } else {
+                tts = created
+            }
+        } catch (_: Exception) {
+            tts = null
+            ttsReady = false
+        }
     }
+
+    private fun registerNoisyReceiverIfNeeded() {
+        if (!noisyReceiverRegistered.compareAndSet(false, true)) return
+        val filter = IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY)
+        runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                appContext.registerReceiver(noisyReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
+            } else {
+                @Suppress("UnspecifiedRegisterReceiverFlag")
+                appContext.registerReceiver(noisyReceiver, filter)
+            }
+        }.onFailure {
+            noisyReceiverRegistered.set(false)
+        }
+    }
+
+    private fun unregisterNoisyReceiverIfNeeded() {
+        if (!noisyReceiverRegistered.compareAndSet(true, false)) return
+        runCatching { appContext.unregisterReceiver(noisyReceiver) }
+    }
+
+    private fun getOrCreateExoPlayer(): ExoPlayer {
+        exoPlayerInstance?.let { return it }
+        val audioAttributes = Media3AudioAttributes.Builder()
+            .setUsage(C.USAGE_MEDIA)
+            .setContentType(C.AUDIO_CONTENT_TYPE_SPEECH)
+            .build()
+        return ExoPlayer.Builder(appContext)
+            .setAudioAttributes(audioAttributes, /* handleAudioFocus = */ true)
+            .build()
+            .apply {
+                addListener(object : Player.Listener {
+                    override fun onPlayerError(error: PlaybackException) {
+                        val fallback = currentClipFallback ?: return
+                        currentClipFallback = null
+                        if (!soundOn()) return
+                        runOnMain {
+                            if (soundOn()) {
+                                speakText(fallback.first, fallback.second, fallback.third)
+                            }
+                        }
+                    }
+
+                    override fun onPlaybackStateChanged(playbackState: Int) {
+                        if (playbackState == Player.STATE_ENDED) {
+                            currentClipFallback = null
+                        }
+                    }
+                })
+            }.also {
+                exoPlayerInstance = it
+                registerNoisyReceiverIfNeeded()
+            }
+    }
+
     /**
      * Plays a speech/voice audio clip from a URL, local file path, or asset URI.
      */
@@ -74,54 +186,85 @@ class AudioPlayer(private val context: Context) {
         fallbackText: String? = null,
         languageCode: String,
     ) {
+        val clampedSpeed = speed.coerceIn(0.25f, 2.0f)
+        val gen = playGeneration.incrementAndGet()
         if (audioSource.isBlank()) {
             if (!fallbackText.isNullOrBlank()) {
-                speakText(fallbackText, languageCode, speed)
+                speakText(fallbackText, languageCode, clampedSpeed)
             }
             return
         }
         // Fail fast on missing bundled assets: ExoPlayer reports these
-        // asynchronously, so pre-check and fall back to TextToSpeech if needed.
+        // asynchronously, so pre-check off the main thread (cached) and fall back to TTS.
         if (audioSource.startsWith("asset:///")) {
             val assetPath = audioSource.removePrefix("asset:///")
-            val exists = runCatching {
-                context.assets.open(assetPath).close()
-                true
-            }.getOrDefault(false)
-            if (!exists) {
+            val cached = assetExistsCache[assetPath]
+            if (cached == null) {
+                scope.launch(Dispatchers.IO) {
+                    val exists = runCatching {
+                        appContext.assets.open(assetPath).close()
+                        true
+                    }.getOrDefault(false)
+                    assetExistsCache[assetPath] = exists
+                    if (playGeneration.get() != gen) return@launch
+                    runOnMain {
+                        if (playGeneration.get() != gen || !soundOn()) return@runOnMain
+                        if (exists) {
+                            startExoPlayback(audioSource, clampedSpeed, fallbackText, languageCode)
+                        } else if (!fallbackText.isNullOrBlank()) {
+                            speakText(fallbackText, languageCode, clampedSpeed)
+                        }
+                    }
+                }
+                return
+            }
+            if (!cached) {
                 if (!fallbackText.isNullOrBlank()) {
-                    speakText(fallbackText, languageCode, speed)
+                    speakText(fallbackText, languageCode, clampedSpeed)
                 }
                 return
             }
         }
+        runOnMain {
+            if (playGeneration.get() != gen) return@runOnMain
+            startExoPlayback(audioSource, clampedSpeed, fallbackText, languageCode)
+        }
+    }
+
+    private fun startExoPlayback(
+        audioSource: String,
+        clampedSpeed: Float,
+        fallbackText: String?,
+        languageCode: String,
+    ) {
         try {
             // A clip replacing a spoken word must silence it first.
             pendingSpeech = null
             currentClipFallback = if (!fallbackText.isNullOrBlank()) {
-                Triple(fallbackText, languageCode, speed)
+                Triple(fallbackText, languageCode, clampedSpeed)
             } else {
                 null
             }
             runCatching { tts?.stop() }
             val uri = when {
                 audioSource.startsWith("http://") ||
-                audioSource.startsWith("https://") ||
-                audioSource.startsWith("content://") ||
-                audioSource.startsWith("file://") ||
-                audioSource.startsWith("asset:///") -> android.net.Uri.parse(audioSource)
+                    audioSource.startsWith("https://") ||
+                    audioSource.startsWith("content://") ||
+                    audioSource.startsWith("file://") ||
+                    audioSource.startsWith("asset:///") -> android.net.Uri.parse(audioSource)
                 else -> android.net.Uri.parse("file://$audioSource")
             }
 
+            val player = getOrCreateExoPlayer()
             val mediaItem = MediaItem.fromUri(uri)
-            exoPlayer.setPlaybackParameters(androidx.media3.common.PlaybackParameters(speed))
-            exoPlayer.setMediaItem(mediaItem)
-            exoPlayer.prepare()
-            exoPlayer.play()
+            player.setPlaybackParameters(PlaybackParameters(clampedSpeed))
+            player.setMediaItem(mediaItem)
+            player.prepare()
+            player.play()
         } catch (e: Exception) {
             e.printStackTrace()
-            if (!fallbackText.isNullOrBlank()) {
-                speakText(fallbackText, languageCode, speed)
+            if (!fallbackText.isNullOrBlank() && soundOn()) {
+                speakText(fallbackText, languageCode, clampedSpeed)
             }
         }
     }
@@ -131,15 +274,21 @@ class AudioPlayer(private val context: Context) {
      * even when a specific sentence audio file is not bundled in assets.
      */
     fun speakText(text: String, languageCode: String, speed: Float = 1.0f) {
-        if (text.isBlank() || tts == null) return
+        if (text.isBlank()) return
+        val clampedSpeed = speed.coerceIn(0.25f, 2.0f)
+        if (tts == null) {
+            pendingSpeech = Triple(text, languageCode, clampedSpeed)
+            initTts()
+            return
+        }
         if (!ttsReady) {
-            pendingSpeech = Triple(text, languageCode, speed)
+            pendingSpeech = Triple(text, languageCode, clampedSpeed)
             return
         }
         try {
             // Speech replacing a clip must silence the clip first.
             currentClipFallback = null
-            runCatching { exoPlayer.stop() }
+            runOnMain { runCatching { exoPlayerInstance?.stop() } }
             val localeCandidates = when (languageCode.lowercase(Locale.ROOT)) {
                 "es-mx", "es_mx" -> listOf("es-MX", "es-US", "es-ES", "es")
                 "es", "es-es", "es_es", "spanish" -> listOf("es-ES", "es-MX", "es")
@@ -147,13 +296,16 @@ class AudioPlayer(private val context: Context) {
                 else -> listOf(Locale.getDefault().toLanguageTag())
             }
             val engine = tts ?: return
+            var matchedLocale = false
             for (tag in localeCandidates) {
                 val status = engine.setLanguage(Locale.forLanguageTag(tag))
                 if (status != TextToSpeech.LANG_MISSING_DATA && status != TextToSpeech.LANG_NOT_SUPPORTED) {
+                    matchedLocale = true
                     break
                 }
             }
-            engine.setSpeechRate(speed)
+            if (!matchedLocale) return
+            engine.setSpeechRate(clampedSpeed)
             engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "openlingo_tts_${System.currentTimeMillis()}")
         } catch (e: Exception) {
             e.printStackTrace()
@@ -161,14 +313,13 @@ class AudioPlayer(private val context: Context) {
     }
 
     fun stopVoice() {
+        playGeneration.incrementAndGet()
         pendingSpeech = null
         currentClipFallback = null
-        try {
-            exoPlayer.stop()
-        } catch (_: Exception) {}
-        try {
-            tts?.stop()
-        } catch (_: Exception) {}
+        runOnMain {
+            runCatching { exoPlayerInstance?.stop() }
+        }
+        runCatching { tts?.stop() }
     }
 
     /**
@@ -239,6 +390,7 @@ class AudioPlayer(private val context: Context) {
             }
         }
     }
+
     private fun generateTone(freq: Double, durationSec: Double, sampleRate: Int, volume: Double = 0.6): ShortArray {
         val numSamples = (durationSec * sampleRate).toInt()
         val buffer = ShortArray(numSamples)
@@ -255,14 +407,19 @@ class AudioPlayer(private val context: Context) {
         return buffer
     }
 
+    private fun releaseTrackOnce(entry: ActiveTrack) {
+        if (entry.released.compareAndSet(false, true)) {
+            activeTracks.remove(entry)
+            runCatching { entry.track.release() }
+        }
+    }
+
     private fun playPcm(buffer: ShortArray, sampleRate: Int) {
         // AudioTrack construction/playback throws on devices with no audio
         // output (some emulators, broken HALs) — chimes must never crash.
-        // Callback-driven release: sleeping here held a background thread for the
-        // whole chime and could stack several sleepers on rapid answers.
-        var audioTrack: AudioTrack? = null
+        var activeTrack: ActiveTrack? = null
         try {
-            audioTrack = AudioTrack.Builder()
+            val track = AudioTrack.Builder()
                 .setAudioAttributes(
                     AudioAttributes.Builder()
                         .setUsage(AudioAttributes.USAGE_GAME)
@@ -279,11 +436,13 @@ class AudioPlayer(private val context: Context) {
                 .setBufferSizeInBytes(buffer.size * 2)
                 .setTransferMode(AudioTrack.MODE_STATIC)
                 .build()
-            val track = audioTrack
+            val entry = ActiveTrack(track)
+            activeTrack = entry
+            activeTracks.add(entry)
             track.setPlaybackPositionUpdateListener(
                 object : AudioTrack.OnPlaybackPositionUpdateListener {
                     override fun onMarkerReached(t: AudioTrack) {
-                        t.release()
+                        releaseTrackOnce(entry)
                     }
 
                     override fun onPeriodicNotification(track: AudioTrack) = Unit
@@ -296,22 +455,32 @@ class AudioPlayer(private val context: Context) {
             // not have, so also release on a timer sized to the clip.
             scope.launch {
                 delay((buffer.size * 1000L / sampleRate) + 150L)
-                runCatching { track.release() }
+                releaseTrackOnce(entry)
             }
         } catch (_: Exception) {
             // Chimes are garnish — never crash for a beep.
-            runCatching { audioTrack?.release() }
+            activeTrack?.let(::releaseTrackOnce)
         }
     }
 
     /** Releases the native players; call when the owner is destroyed. */
     fun release() {
-        scope.cancel()
-        runCatching { exoPlayer.release() }
-        tts?.shutdown()
-        tts = null
+        playGeneration.incrementAndGet()
+        ttsGeneration.incrementAndGet()
         pendingSpeech = null
+        currentClipFallback = null
+        scope.coroutineContext.cancelChildren()
+        val tracksToRelease = synchronized(activeTracks) { activeTracks.toList() }
+        tracksToRelease.forEach(::releaseTrackOnce)
+        unregisterNoisyReceiverIfNeeded()
+        val player = exoPlayerInstance
+        exoPlayerInstance = null
+        if (player != null) {
+            runOnMain { runCatching { player.release() } }
+        }
+        val engine = tts
+        tts = null
         ttsReady = false
+        runCatching { engine?.shutdown() }
     }
-
 }

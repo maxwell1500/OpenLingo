@@ -27,7 +27,6 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.WindowInsets
@@ -56,8 +55,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
@@ -75,6 +78,7 @@ import com.openlingo.app.ui.ContentIssueReporter
 import com.openlingo.app.ui.ContentIssueTarget
 import com.openlingo.app.ui.FeedbackState
 import com.openlingo.app.ui.components.RuleCard
+import com.openlingo.app.ui.theme.isDark
 
 // -------------------------------------------------------------------------
 // Screen 2: Interactive Exercise Screen (Question, Options, Check, Feedback)
@@ -167,9 +171,13 @@ internal fun ExerciseScreen(
     // only thing left to pronounce is the correct answer, so the speaker falls
     // back to it through TTS instead of going silent on a blank src.
     val listenAudioSrc = challenge.audioSrc ?: listenAnswer?.audioSrc ?: ""
+    val isDark = MaterialTheme.colorScheme.isDark
+    val accentBlue = if (isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
     val reportIssueUrl = (exercise.feedback as? FeedbackState.Incorrect)?.let { feedback ->
         val selectedAnswer = when {
-            isWordBank -> options.filter { it.id in exercise.selectedWordTileIds }.joinToString(" ") { it.text }
+            isWordBank -> exercise.selectedWordTileIds
+                .mapNotNull { id -> options.find { it.id == id }?.text }
+                .joinToString(" ")
             isFillBlank -> exercise.typedAnswer
             else -> options.firstOrNull { it.id == exercise.selectedOptionId }?.text.orEmpty()
         }
@@ -204,25 +212,32 @@ internal fun ExerciseScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .statusBarsPadding()
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                        .padding(horizontal = 8.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Text(
-                        text = "✕",
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color(0xFFAFAFAF),
-                        modifier = Modifier.clickable(onClick = onExit).semantics { contentDescription = "Exit lesson" },
-                    )
+                    Box(
+                        modifier = Modifier
+                            .size(48.dp)
+                            .clickable(role = Role.Button, onClick = onExit)
+                            .semantics { contentDescription = "Exit lesson" },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = "✕",
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                     LinearProgressIndicator(
                         progress = { progressFraction },
                         modifier = Modifier
                             .weight(1f)
                             .height(12.dp)
-                            .background(Color(0xFFE5E5E5), RoundedCornerShape(6.dp)),
+                            .clip(RoundedCornerShape(6.dp)),
                         color = Color(0xFF2E9E6B),
-                        trackColor = Color(0xFFE5E5E5),
+                        trackColor = MaterialTheme.colorScheme.outlineVariant,
                     )
 
                     // Japanese-course chrome only: a Spanish lesson has no romaji
@@ -332,30 +347,39 @@ internal fun ExerciseScreen(
                     Text(
                         text = "Tap to listen • pick a speed to replay",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color(0xFF3D7EA6),
+                        color = accentBlue,
                         fontWeight = FontWeight.SemiBold,
                     )
                     if (exercise.feedback == null) {
-                        Text(
-                            text = "🔇 Can't listen right now? Skip",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontWeight = FontWeight.Medium,
+                        Box(
                             modifier = Modifier
-                                .clickable { onSkipListening(challenge.id) }
-                                .padding(vertical = 4.dp),
-                        )
+                                .defaultMinSize(minHeight = 48.dp)
+                                .clickable(role = Role.Button) { onSkipListening(challenge.id) }
+                                .padding(horizontal = 8.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                text = "🔇 Can't listen right now? Skip",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontWeight = FontWeight.Medium,
+                            )
+                        }
                     }
                 }
             } else if (challenge.type == ChallengeType.STORY) {
                 val passage = exercise.currentChallenge.passage
                 val storyAudioSrc = passage?.audioSrc ?: challenge.audioSrc
                 val storyFallback = passage?.body ?: challenge.question
+                val storyBg = if (isDark) Color(0xFF2C2618) else Color(0xFFFBF8EE)
+                val storyBorder = if (isDark) Color(0xFF6B5A32) else Color(0xFFE5D8B8)
+                val storyLabel = if (isDark) Color(0xFFF0C674) else Color(0xFF8C6B1F)
+                val storyBody = if (isDark) Color(0xFFF4EFE4) else Color(0xFF2C2C2C)
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFFFBF8EE)),
-                    border = androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFFE5D8B8)),
+                    colors = CardDefaults.cardColors(containerColor = storyBg),
+                    border = androidx.compose.foundation.BorderStroke(1.5.dp, storyBorder),
                 ) {
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Row(
@@ -363,10 +387,11 @@ internal fun ExerciseScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text(text = "STORY MODE", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color(0xFF8C6B1F))
+                            Text(text = "STORY MODE", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = storyLabel)
                             if (storyAudioSrc != null || passage != null) {
                                 AudioSpeakerButton(
                                     size = 36.dp,
+                                    contentDescription = "Play story audio",
                                     onClick = { onPlayVoice(storyAudioSrc ?: "", audioSpeed, storyFallback) },
                                 )
                             }
@@ -377,7 +402,7 @@ internal fun ExerciseScreen(
                                     text = passage.title,
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF8C6B1F),
+                                    color = storyLabel,
                                 )
                             }
                             LookupText(
@@ -385,17 +410,17 @@ internal fun ExerciseScreen(
                                 dictionary = promptDictionary,
                                 onLookup = onLookup,
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = Color(0xFF2C2C2C),
+                                color = storyBody,
                                 lineHeight = 22.sp,
                             )
-                            HorizontalDivider(color = Color(0xFFE5D8B8))
+                            HorizontalDivider(color = storyBorder)
                         }
                         LookupText(
                             text = challenge.question,
                             dictionary = promptDictionary,
                             onLookup = onLookup,
                             style = MaterialTheme.typography.bodyMedium,
-                            color = Color(0xFF2C2C2C),
+                            color = storyBody,
                             lineHeight = 22.sp,
                         )
                     }
@@ -463,15 +488,18 @@ internal fun ExerciseScreen(
                             Spacer(modifier = Modifier.height(6.dp))
                             Surface(
                                 shape = RoundedCornerShape(8.dp),
-                                color = Color(0xFFF0F7FF),
-                                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFB8DCFF)),
+                                color = if (isDark) Color(0xFF162B3D) else Color(0xFFF0F7FF),
+                                border = androidx.compose.foundation.BorderStroke(
+                                    1.dp,
+                                    if (isDark) Color(0xFF2E5C85) else Color(0xFFB8DCFF),
+                                ),
                             ) {
                                 Text(
                                     text = focus,
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF1B6FB8),
+                                    color = if (isDark) Color(0xFF7CC0FA) else Color(0xFF1B6FB8),
                                 )
                             }
                         }
@@ -527,17 +555,20 @@ internal fun ExerciseScreen(
 
             if (showRuleToggle) {
                 Surface(
-                    modifier = Modifier.clickable { ruleExpanded = true },
+                    modifier = Modifier
+                        .defaultMinSize(minHeight = 48.dp)
+                        .clickable(role = Role.Button) { ruleExpanded = true },
                     shape = RoundedCornerShape(10.dp),
                     color = MaterialTheme.colorScheme.secondaryContainer,
                 ) {
-                    Text(
-                        text = "💡 Show grammar rule",
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer,
-                    )
+                    Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                        Text(
+                            text = "💡 Show grammar rule",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        )
+                    }
                 }
             }
             if (showRuleCard) {
@@ -651,6 +682,7 @@ private fun IntroChallengeCard(
     // A kana card is short and is announced as a sound; anything longer is a
     // word. The same threshold sets the glyph size, so a two-kana digraph still
     // gets the large display treatment rather than being shrunk as a "word".
+    val isDark = MaterialTheme.colorScheme.isDark
     val isKana = glyph.trim().length in 1..2
     // The screen's body column scrolls, so this card needs no scroll of its own;
     // a nested same-axis scroller would eat the gesture the parent should get.
@@ -663,14 +695,14 @@ private fun IntroChallengeCard(
     ) {
         Surface(
             shape = RoundedCornerShape(999.dp),
-            color = Color(0xFFEAF7EF),
+            color = if (isDark) Color(0xFF14351F) else Color(0xFFEAF7EF),
         ) {
             Text(
                 text = if (isKana) "NEW SOUND" else "NEW WORD",
                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 5.dp),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF2E9E6B),
+                color = if (isDark) Color(0xFF5FE09B) else Color(0xFF2E9E6B),
             )
         }
 
@@ -679,7 +711,7 @@ private fun IntroChallengeCard(
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
-            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFEAEAEA)),
+            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         ) {
             Column(
                 modifier = Modifier
@@ -744,8 +776,11 @@ private fun IntroChallengeCard(
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(14.dp),
-                color = Color(0xFFF7FBF7),
-                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFCDE7D4)),
+                color = if (isDark) Color(0xFF172D20) else Color(0xFFF7FBF7),
+                border = androidx.compose.foundation.BorderStroke(
+                    1.dp,
+                    if (isDark) Color(0xFF2E6142) else Color(0xFFCDE7D4),
+                ),
             ) {
                 Row(
                     modifier = Modifier.padding(14.dp),
@@ -757,17 +792,18 @@ private fun IntroChallengeCard(
                             text = "EXAMPLE",
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF2E7D4F),
+                            color = if (isDark) Color(0xFF5FE09B) else Color(0xFF2E7D4F),
                         )
                         Text(
                             text = exampleSentence,
                             fontSize = 15.sp,
-                            color = Color(0xFF24422F),
+                            color = if (isDark) Color(0xFFDDF5E6) else Color(0xFF24422F),
                             lineHeight = 21.sp,
                         )
                     }
                     AudioSpeakerButton(
                         size = 36.dp,
+                        contentDescription = "Play example sentence audio",
                         onClick = onPlayExample,
                     )
                 }
@@ -782,8 +818,11 @@ private fun IntroChallengeCard(
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(14.dp),
-                color = Color(0xFFF2F8FD),
-                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFB8DCFF)),
+                color = if (isDark) Color(0xFF162B3D) else Color(0xFFF2F8FD),
+                border = androidx.compose.foundation.BorderStroke(
+                    1.dp,
+                    if (isDark) Color(0xFF2E5C85) else Color(0xFFB8DCFF),
+                ),
             ) {
                 Row(
                     modifier = Modifier.padding(14.dp),
@@ -793,7 +832,7 @@ private fun IntroChallengeCard(
                     Text(
                         text = ruleText,
                         fontSize = 14.sp,
-                        color = Color(0xFF1B4B6B),
+                        color = if (isDark) Color(0xFFE1EEF9) else Color(0xFF1B4B6B),
                         lineHeight = 20.sp,
                     )
                 }
@@ -822,8 +861,8 @@ private fun WordBankContent(
                 .fillMaxWidth()
                 .defaultMinSize(minHeight = 84.dp),
             shape = RoundedCornerShape(16.dp),
-            color = Color(0xFFFAFAFA),
-            border = androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFFE5E5E5)),
+            color = MaterialTheme.colorScheme.surfaceVariant,
+            border = androidx.compose.foundation.BorderStroke(1.5.dp, MaterialTheme.colorScheme.outlineVariant),
         ) {
             FlowRow(
                 modifier = Modifier.padding(12.dp),
@@ -834,7 +873,7 @@ private fun WordBankContent(
                     Text(
                         text = "Tap tiles below to build the sentence",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color(0xFFAFAFAF),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(8.dp),
                     )
                 } else {
@@ -856,7 +895,7 @@ private fun WordBankContent(
             }
         }
 
-        HorizontalDivider(color = Color(0xFFE5E5E5), thickness = 1.dp)
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant, thickness = 1.dp)
 
         // Available Word Bank Tiles
         FlowRow(
@@ -894,16 +933,26 @@ private fun WordTileChip(
     onClick: () -> Unit,
 ) {
     Surface(
-        modifier = Modifier.combinedClickable(
-            onClick = { if (!isPlaced) onClick() },
-            onLongClick = if (allowLookup) ({ dictionary.lookup(text)?.let(onLookup) }) else null,
-        ).semantics {
-            contentDescription = if (allowLookup) {
-                "Word tile $text; long press for a definition"
-            } else {
-                "Word tile $text"
-            }
-        },
+        modifier = Modifier
+            .defaultMinSize(minHeight = 48.dp)
+            .combinedClickable(
+                enabled = !isPlaced,
+                onClick = onClick,
+                onLongClick = if (allowLookup && !isPlaced) ({ dictionary.lookup(text)?.let(onLookup) }) else null,
+            )
+            .let { mod ->
+                if (isPlaced) {
+                    mod.clearAndSetSemantics {}
+                } else {
+                    mod.semantics {
+                        contentDescription = if (allowLookup) {
+                            "Word tile $text; long press for a definition"
+                        } else {
+                            "Word tile $text"
+                        }
+                    }
+                }
+            },
         shape = RoundedCornerShape(12.dp),
         color = if (isPlaced) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surface,
         shadowElevation = if (isPlaced) 0.dp else 2.dp,
@@ -945,17 +994,25 @@ private fun AssembledWordTileChip(
     onLookup: (com.openlingo.app.dictionary.DictionaryEntry) -> Unit,
     onClick: () -> Unit,
 ) {
+    val isDark = MaterialTheme.colorScheme.isDark
+    val tileBg = if (isDark) Color(0xFF1B3A50) else Color(0xFFE5F5FF)
+    val tileBorder = if (isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
+    val tileText = if (isDark) Color(0xFF8CD0FF) else Color(0xFF1899D6)
+    val tileRomaji = if (isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
     Surface(
-        modifier = Modifier.combinedClickable(
-            onClick = onClick,
-            onLongClick = if (allowLookup) ({ dictionary.lookup(text)?.let(onLookup) }) else null,
-        ).semantics { contentDescription = "Placed tile $text; tap to remove" },
+        modifier = Modifier
+            .defaultMinSize(minHeight = 48.dp)
+            .combinedClickable(
+                onClick = onClick,
+                onLongClick = if (allowLookup) ({ dictionary.lookup(text)?.let(onLookup) }) else null,
+            )
+            .semantics { contentDescription = "Placed tile $text; tap to remove" },
         shape = RoundedCornerShape(12.dp),
-        color = Color(0xFFE5F5FF),
+        color = tileBg,
         shadowElevation = 2.dp,
         border = androidx.compose.foundation.BorderStroke(
             width = 1.5.dp,
-            color = Color(0xFF3D7EA6),
+            color = tileBorder,
         ),
     ) {
         Column(
@@ -966,7 +1023,7 @@ private fun AssembledWordTileChip(
                 text = text,
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF1899D6),
+                color = tileText,
             )
 
             if (showRomaji && !romaji.isNullOrBlank()) {
@@ -974,7 +1031,7 @@ private fun AssembledWordTileChip(
                     text = romaji,
                     style = MaterialTheme.typography.labelSmall,
                     fontSize = 11.sp,
-                    color = Color(0xFF3D7EA6),
+                    color = tileRomaji,
                 )
             }
         }
@@ -994,6 +1051,9 @@ private fun MatchPairsContent(
     onLookup: (com.openlingo.app.dictionary.DictionaryEntry) -> Unit,
     onSelect: (Int) -> Unit,
 ) {
+    val isDark = MaterialTheme.colorScheme.isDark
+    val selectedBg = if (isDark) Color(0xFF1B3A50) else Color(0xFFDDF4FF)
+    val selectedBorder = if (isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
     Text(
         text = "Tap matching pairs to clear the board",
         style = MaterialTheme.typography.bodySmall,
@@ -1003,7 +1063,7 @@ private fun MatchPairsContent(
         Text(
             text = hint,
             style = MaterialTheme.typography.bodySmall,
-            color = Color(0xFFC0392B),
+            color = if (isDark) Color(0xFFFF8A8A) else Color(0xFFC0392B),
         )
         Spacer(modifier = Modifier.height(6.dp))
     }
@@ -1021,32 +1081,37 @@ private fun MatchPairsContent(
                     modifier = Modifier
                         .weight(1f)
                         .height(72.dp)
-                        .alpha(if (isMatched) 0.3f else 1f)
+                        .alpha(if (isMatched) 0.35f else 1f)
                         .combinedClickable(
-                            onClick = { if (!isMatched) onSelect(opt.id) },
-                            onLongClick = if (allowLookup) ({ dictionary.lookup(opt.text)?.let(onLookup) }) else null,
+                            enabled = !isMatched,
+                            onClick = { onSelect(opt.id) },
+                            onLongClick = if (allowLookup && !isMatched) ({ dictionary.lookup(opt.text)?.let(onLookup) }) else null,
                         )
                         .semantics {
-                            contentDescription = if (allowLookup) {
-                                "Match tile ${opt.text}; long press for a definition"
-                            } else {
-                                "Match tile ${opt.text}"
+                            selected = isSelected
+                            if (isMatched) {
+                                stateDescription = "Matched"
+                            }
+                            contentDescription = when {
+                                isMatched -> "Match tile ${opt.text}, matched"
+                                allowLookup -> "Match tile ${opt.text}; long press for a definition"
+                                else -> "Match tile ${opt.text}"
                             }
                         },
                     shape = RoundedCornerShape(14.dp),
                     colors = CardDefaults.cardColors(
                         containerColor = when {
-                            isMatched -> Color(0xFFE5E5E5)
-                            isSelected -> Color(0xFFDDF4FF)
+                            isMatched -> MaterialTheme.colorScheme.surfaceVariant
+                            isSelected -> selectedBg
                             else -> MaterialTheme.colorScheme.surface
                         },
                     ),
                     border = androidx.compose.foundation.BorderStroke(
                         width = 2.dp,
                         color = when {
-                            isMatched -> Color(0xFFCCCCCC)
-                            isSelected -> Color(0xFF3D7EA6)
-                            else -> Color(0xFFE5E5E5)
+                            isMatched -> MaterialTheme.colorScheme.outlineVariant
+                            isSelected -> selectedBorder
+                            else -> MaterialTheme.colorScheme.outlineVariant
                         },
                     ),
                 ) {
@@ -1056,13 +1121,13 @@ private fun MatchPairsContent(
                                 text = opt.text,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 16.sp,
-                                color = if (isMatched) Color(0xFF999999) else MaterialTheme.colorScheme.onSurface,
+                                color = if (isMatched) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
                             )
                             if (showRomaji && opt.romaji != null && !isMatched) {
                                 Text(
                                     text = opt.romaji,
                                     fontSize = 11.sp,
-                                    color = Color(0xFF3D7EA6),
+                                    color = selectedBorder,
                                 )
                             }
                         }
@@ -1078,16 +1143,25 @@ private fun MatchPairsContent(
 @Composable
 private fun AudioSpeakerButton(
     size: androidx.compose.ui.unit.Dp = 56.dp,
+    contentDescription: String = "Play audio",
     onClick: () -> Unit,
 ) {
+    val touchSize = if (size < 48.dp) 48.dp else size
     Box(
         modifier = Modifier
-            .size(size)
-            .background(Color(0xFF3D7EA6), CircleShape)
-            .clickable(onClick = onClick),
+            .size(touchSize)
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics { this.contentDescription = contentDescription },
         contentAlignment = Alignment.Center,
     ) {
-        Text(text = "🔊", fontSize = (size.value * 0.45).sp)
+        Box(
+            modifier = Modifier
+                .size(size)
+                .background(Color(0xFF3D7EA6), CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(text = "🔊", fontSize = (size.value * 0.45).sp)
+        }
     }
 }
 
@@ -1107,6 +1181,10 @@ private fun AudioSpeedSelector(
     onPlayAt: (Float) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val isDark = MaterialTheme.colorScheme.isDark
+    val labelColor = if (isDark) Color(0xFFFBBF24) else Color(0xFF8C6B1F)
+    val selectedBg = if (isDark) Color(0xFF5A4010) else Color(0xFFE8A93C)
+    val selectedText = if (isDark) Color(0xFFFDE68A) else Color(0xFF4A3206)
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -1116,7 +1194,7 @@ private fun AudioSpeedSelector(
             text = "SPEED",
             fontSize = 9.sp,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF8C6B1F),
+            color = labelColor,
         )
         // FlowRow, not Row: the three labels are fixed-width text, so at a large
         // font scale a plain Row would overflow its parent and clip. FlowRow
@@ -1129,24 +1207,31 @@ private fun AudioSpeedSelector(
             AUDIO_SPEEDS.forEach { speed ->
                 val isSelected = speed == selected
                 Surface(
-                    modifier = Modifier.clickable {
-                        onSelect(speed)
-                        onPlayAt(speed)
-                    },
+                    modifier = Modifier
+                        .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+                        .clickable(role = Role.Tab) {
+                            onSelect(speed)
+                            onPlayAt(speed)
+                        }
+                        .semantics {
+                            this.selected = isSelected
+                            contentDescription = "Playback speed ${speed}x"
+                        },
                     shape = RoundedCornerShape(8.dp),
-                    color = if (isSelected) Color(0xFFE8A93C) else MaterialTheme.colorScheme.surfaceVariant,
+                    color = if (isSelected) selectedBg else MaterialTheme.colorScheme.surfaceVariant,
                     border = androidx.compose.foundation.BorderStroke(
                         width = if (isSelected) 2.dp else 1.dp,
                         color = if (isSelected) Color(0xFFB8860B) else Color(0xFFE8A93C),
                     ),
                 ) {
-                    Text(
-                        text = "${speed}x",
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
-                        fontSize = 12.sp,
-                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                        color = Color(0xFF8C6B1F),
-                    )
+                    Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)) {
+                        Text(
+                            text = "${speed}x",
+                            fontSize = 12.sp,
+                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                            color = if (isSelected) selectedText else labelColor,
+                        )
+                    }
                 }
             }
         }
@@ -1169,14 +1254,26 @@ private fun OptionCard(
     onClick: () -> Unit,
     onAudioClick: () -> Unit,
 ) {
+    val isDark = MaterialTheme.colorScheme.isDark
+    val correctBg = if (isDark) Color(0xFF1B3A26) else Color(0xFFDDF4DD)
+    val correctText = if (isDark) Color(0xFFC8F7CE) else Color(0xFF2E7D32)
+    val wrongBg = if (isDark) Color(0xFF421C20) else Color(0xFFFBE0E0)
+    val wrongText = if (isDark) Color(0xFFFF8A8A) else Color(0xFFC0392B)
+    val selectedBg = if (isDark) Color(0xFF1B3A50) else Color(0xFFDDF4FF)
+    val selectedText = if (isDark) Color(0xFF8CD0FF) else Color(0xFF1899D6)
+    val selectedSub = if (isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
+    val audioBg = if (isDark) Color(0xFF1E3A50) else Color(0xFFE5F5FF)
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .combinedClickable(
+                enabled = !isChecked || allowLookup,
                 onClick = { if (!isChecked) onClick() },
                 onLongClick = if (allowLookup) ({ dictionary.lookup(text)?.let(onLookup) }) else null,
             )
             .semantics {
+                selected = isSelected
                 val answerState = when {
                     isCorrectAnswer -> "; correct answer"
                     isSelected && isChecked -> "; your incorrect answer"
@@ -1188,9 +1285,9 @@ private fun OptionCard(
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = when {
-                isCorrectAnswer -> Color(0xFFDDF4DD)
-                isSelected && isChecked -> Color(0xFFFBE0E0)
-                isSelected -> Color(0xFFDDF4FF)
+                isCorrectAnswer -> correctBg
+                isSelected && isChecked -> wrongBg
+                isSelected -> selectedBg
                 else -> MaterialTheme.colorScheme.surface
             },
         ),
@@ -1199,8 +1296,8 @@ private fun OptionCard(
             color = when {
                 isCorrectAnswer -> Color(0xFF2E9E6B)
                 isSelected && isChecked -> Color(0xFFC0392B)
-                isSelected -> Color(0xFF3D7EA6)
-                else -> Color(0xFFE5E5E5)
+                isSelected -> selectedSub
+                else -> MaterialTheme.colorScheme.outlineVariant
             },
         ),
     ) {
@@ -1217,6 +1314,7 @@ private fun OptionCard(
                     reading = romaji,
                     showRuby = true,
                     modifier = Modifier.weight(1f),
+                    rubyColor = selectedSub,
                     isSelected = isSelected,
                 )
             } else {
@@ -1226,9 +1324,9 @@ private fun OptionCard(
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                         color = when {
-                            isCorrectAnswer -> Color(0xFF2E7D32)
-                            isSelected && isChecked -> Color(0xFFC0392B)
-                            isSelected -> Color(0xFF1899D6)
+                            isCorrectAnswer -> correctText
+                            isSelected && isChecked -> wrongText
+                            isSelected -> selectedText
                             else -> MaterialTheme.colorScheme.onSurface
                         },
                     )
@@ -1238,11 +1336,11 @@ private fun OptionCard(
                             style = MaterialTheme.typography.bodySmall,
                             fontSize = 13.sp,
                             color = when {
-                            isCorrectAnswer -> Color(0xFF2E7D32)
-                            isSelected && isChecked -> Color(0xFFC0392B)
-                            isSelected -> Color(0xFF3D7EA6)
-                            else -> MaterialTheme.colorScheme.onSurfaceVariant
-                        },
+                                isCorrectAnswer -> correctText
+                                isSelected && isChecked -> wrongText
+                                isSelected -> selectedSub
+                                else -> MaterialTheme.colorScheme.onSurfaceVariant
+                            },
                         )
                     }
                 }
@@ -1250,9 +1348,9 @@ private fun OptionCard(
             if (hasAudio) {
                 Box(
                     modifier = Modifier
-                        .size(36.dp)
-                        .background(Color(0xFFE5F5FF), CircleShape)
-                        .clickable(onClick = onAudioClick)
+                        .size(48.dp)
+                        .background(audioBg, CircleShape)
+                        .clickable(role = Role.Button, onClick = onAudioClick)
                         .semantics { contentDescription = "Play audio for $text" },
                     contentAlignment = Alignment.Center,
                 ) {
@@ -1276,7 +1374,7 @@ internal fun shouldSuppressOptionRomaji(
     if (isChecked || challenge.type == ChallengeType.INTRO) return false
     if (challenge.type == ChallengeType.MATCH_PAIRS || challenge.type == ChallengeType.LISTEN) return true
     val q = challenge.question.lowercase()
-    if ("which kana" in q || "which kanji" in q || "in katakana" in q || "match each kana" in q) {
+    if ("which kana" in q || "which kanji" in q || "in katakana" in q || "in hiragana" in q || "match each kana" in q) {
         return true
     }
     // Pure kana multiple-choice (no kanji) should show just kana, not romaji underneath.

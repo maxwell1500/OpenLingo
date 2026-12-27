@@ -227,7 +227,7 @@ class DictionaryIndexTest {
     fun `a japanese entry carries the script and the reading the source gives it`() {
         val station = dictionary.lookup("駅")!!
         assertEquals("駅", station.term)
-        assertEquals("Eki", station.romaji)
+        assertEquals("えき", station.romaji)
     }
 
     /**

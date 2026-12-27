@@ -102,7 +102,7 @@ conejo|"Voy a sacar un conejo del sombrero." "Pago por ver."
 araña|¿Alguna vez has visto a una araña tejiendo su tela?
 bomba|Todos esperaban ansiosamente la noticia que cayó como una bomba.
 árabe|Esta frase se puede traducir de muchas maneras al árabe.
-superar|Le llevó a John unas dos semanas superar su enfermedad
+superar|Le llevó a John unas dos semanas superar su enfermedad.
 humanidad|Toda la humanidad sufrirá si se desata una guerra nuclear.
 actitud|No consigo comprender la actitud mental de un hombre así.
 trampa|Yo fui el único que no cayó en la trampa.

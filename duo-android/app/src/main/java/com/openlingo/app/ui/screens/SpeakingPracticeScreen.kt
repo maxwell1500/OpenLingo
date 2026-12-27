@@ -1,7 +1,6 @@
 package com.openlingo.app.ui.screens
 
 import android.Manifest
-import android.content.Context
 import android.content.pm.PackageManager
 import android.media.MediaPlayer
 import android.media.MediaRecorder
@@ -11,9 +10,11 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -36,17 +37,27 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.openlingo.app.ui.SpeakingPractice
 import com.openlingo.app.ui.SpeakingPrompt
+import com.openlingo.app.ui.theme.isDark
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 
 /**
@@ -63,6 +74,13 @@ fun SpeakingPracticeScreen(
     onStopVoice: () -> Unit = {},
 ) {
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val scope = rememberCoroutineScope()
+    val isDark = MaterialTheme.colorScheme.isDark
+    val accentBlue = if (isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
+    val accentGreen = if (isDark) Color(0xFF5FE09B) else Color(0xFF2E7D4F)
+    val errorColor = if (isDark) Color(0xFFFF8A8A) else Color(0xFFC0392B)
+
     var index by remember { mutableIntStateOf(0) }
     var isRecording by remember { mutableStateOf(false) }
     var recorder by remember { mutableStateOf<MediaRecorder?>(null) }
@@ -74,51 +92,69 @@ fun SpeakingPracticeScreen(
     val recordFile = remember { File(context.cacheDir, "speaking_practice.m4a") }
 
     fun stopPlayer() {
-        runCatching { player?.release() }
+        val active = player
         player = null
+        runCatching { active?.stop() }
+        runCatching { active?.release() }
     }
 
-    fun stopRecording() {
+    fun stopRecording(saveIfValid: Boolean = true) {
         val active = recorder
         recorder = null
         isRecording = false
         if (active != null) {
-            runCatching { active.stop() }
+            val stopSucceeded = runCatching { active.stop() }.isSuccess
             runCatching { active.release() }
-            if (recordFile.exists() && recordFile.length() > 0) {
-                recordedFile = recordFile
-            } else {
-                errorMessage = "Recording was too short."
+            if (saveIfValid) {
+                if (stopSucceeded && recordFile.exists() && recordFile.length() > 0) {
+                    recordedFile = recordFile
+                } else {
+                    recordedFile = null
+                    errorMessage = "Recording was too short."
+                }
             }
         }
     }
 
     fun startRecording() {
         stopPlayer()
-        stopRecording()
+        stopRecording(saveIfValid = false)
         errorMessage = null
         recordedFile = null
-        runCatching {
-            if (recordFile.exists()) recordFile.delete()
-            val created = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                MediaRecorder(context)
-            } else {
-                @Suppress("DEPRECATION")
-                MediaRecorder()
+        scope.launch {
+            val created = withContext(Dispatchers.IO) {
+                runCatching {
+                    if (recordFile.exists()) recordFile.delete()
+                    val rec = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                        MediaRecorder(context)
+                    } else {
+                        @Suppress("DEPRECATION")
+                        MediaRecorder()
+                    }
+                    rec.setAudioSource(MediaRecorder.AudioSource.MIC)
+                    rec.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
+                    rec.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
+                    rec.setOutputFile(recordFile.absolutePath)
+                    rec.prepare()
+                    rec
+                }
             }
-            created.setAudioSource(MediaRecorder.AudioSource.MIC)
-            created.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
-            created.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
-            created.setOutputFile(recordFile.absolutePath)
-            created.prepare()
-            created.start()
-            recorder = created
-            isRecording = true
-        }.onFailure {
-            errorMessage = "Could not start recording on this device."
-            runCatching { recorder?.release() }
-            recorder = null
-            isRecording = false
+            created.onSuccess { rec ->
+                runCatching {
+                    rec.start()
+                    recorder = rec
+                    isRecording = true
+                }.onFailure {
+                    runCatching { rec.release() }
+                    errorMessage = "Could not start recording on this device."
+                    recorder = null
+                    isRecording = false
+                }
+            }.onFailure {
+                errorMessage = "Could not start recording on this device."
+                recorder = null
+                isRecording = false
+            }
         }
     }
 
@@ -132,11 +168,18 @@ fun SpeakingPracticeScreen(
         }
     }
 
-    DisposableEffect(Unit) {
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP) {
+                stopRecording(saveIfValid = false)
+                stopPlayer()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
-            runCatching { recorder?.stop() }
-            runCatching { recorder?.release() }
-            runCatching { player?.release() }
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            stopRecording(saveIfValid = false)
+            stopPlayer()
         }
     }
 
@@ -155,15 +198,19 @@ fun SpeakingPracticeScreen(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                text = "← Practice",
+            Box(
                 modifier = Modifier
-                    .clickable { onBack() }
-                    .padding(vertical = 6.dp),
-                color = Color(0xFF3D7EA6),
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 15.sp,
-            )
+                    .defaultMinSize(minHeight = 48.dp)
+                    .clickable(role = Role.Button, onClick = onBack),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Text(
+                    text = "← Practice",
+                    color = accentBlue,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 15.sp,
+                )
+            }
             Text(
                 text = "Speaking practice",
                 style = MaterialTheme.typography.titleLarge,
@@ -202,7 +249,7 @@ fun SpeakingPracticeScreen(
                         text = "SAY THIS",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF2E7D4F),
+                        color = accentGreen,
                     )
                     Text(
                         text = current.sentence,
@@ -232,10 +279,11 @@ fun SpeakingPracticeScreen(
             ) {
                 Button(
                     onClick = {
+                        if (isRecording) stopRecording()
                         stopPlayer()
                         onPlayVoice(current.audioSrc ?: "", current.sentence)
                     },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).defaultMinSize(minHeight = 48.dp),
                     shape = RoundedCornerShape(14.dp),
                 ) {
                     Text("🔊 Listen")
@@ -254,13 +302,13 @@ fun SpeakingPracticeScreen(
                             permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
                         }
                     },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).defaultMinSize(minHeight = 48.dp),
                     shape = RoundedCornerShape(14.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = if (isRecording) Color(0xFFC0392B) else Color(0xFF2E9E6B),
                     ),
                 ) {
-                    Text(if (isRecording) "⏹ Stop" else "🎙 Record")
+                    Text(if (isRecording) "⏹ Stop" else "🎙 Record", color = Color.White)
                 }
             }
 
@@ -268,31 +316,54 @@ fun SpeakingPracticeScreen(
                 onClick = {
                     val file = recordedFile
                     if (file != null && file.exists()) {
-                        runCatching {
-                            onStopVoice()
-                            stopPlayer()
-                            val mp = MediaPlayer()
-                            mp.setDataSource(file.absolutePath)
-                            mp.prepare()
-                            mp.start()
-                            player = mp
-                        }.onFailure {
-                            errorMessage = "Could not play the recording."
+                        onStopVoice()
+                        stopPlayer()
+                        errorMessage = null
+                        scope.launch {
+                            val prepared = withContext(Dispatchers.IO) {
+                                runCatching {
+                                    val mp = MediaPlayer()
+                                    mp.setDataSource(file.absolutePath)
+                                    mp.prepare()
+                                    mp
+                                }
+                            }
+                            prepared.onSuccess { mp ->
+                                mp.setOnCompletionListener { completed ->
+                                    runCatching { completed.release() }
+                                    if (player === completed) player = null
+                                }
+                                mp.setOnErrorListener { errored, _, _ ->
+                                    runCatching { errored.release() }
+                                    if (player === errored) player = null
+                                    errorMessage = "Could not play the recording."
+                                    true
+                                }
+                                runCatching {
+                                    mp.start()
+                                    player = mp
+                                }.onFailure {
+                                    runCatching { mp.release() }
+                                    errorMessage = "Could not play the recording."
+                                }
+                            }.onFailure {
+                                errorMessage = "Could not play the recording."
+                            }
                         }
                     }
                 },
                 enabled = recordedFile != null && !isRecording,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp),
                 shape = RoundedCornerShape(14.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF3D7EA6)),
             ) {
-                Text("▶ Play my recording")
+                Text("▶ Play my recording", color = Color.White)
             }
 
             if (!errorMessage.isNullOrBlank()) {
                 Text(
                     text = errorMessage!!,
-                    color = Color(0xFFC0392B),
+                    color = errorColor,
                     fontSize = 13.sp,
                 )
             }
@@ -334,35 +405,43 @@ fun SpeakingPracticeScreen(
                     fontSize = 13.sp,
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    val hasPrev = index > 0
                     Surface(
-                        modifier = Modifier.clickable {
-                            if (index > 0) {
-                                if (isRecording) stopRecording()
+                        modifier = Modifier
+                            .defaultMinSize(minHeight = 48.dp)
+                            .alpha(if (hasPrev) 1f else 0.45f)
+                            .clickable(enabled = hasPrev, role = Role.Button) {
+                                if (isRecording) stopRecording(saveIfValid = false)
                                 index--
                                 recordedFile = null
                                 errorMessage = null
                                 stopPlayer()
-                            }
-                        },
+                            },
                         shape = RoundedCornerShape(12.dp),
                         color = MaterialTheme.colorScheme.surface,
                     ) {
-                        Text("Previous", modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
+                        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)) {
+                            Text("Previous")
+                        }
                     }
+                    val hasNext = index < prompts.size - 1
                     Surface(
-                        modifier = Modifier.clickable {
-                            if (index < prompts.size - 1) {
-                                if (isRecording) stopRecording()
+                        modifier = Modifier
+                            .defaultMinSize(minHeight = 48.dp)
+                            .alpha(if (hasNext) 1f else 0.45f)
+                            .clickable(enabled = hasNext, role = Role.Button) {
+                                if (isRecording) stopRecording(saveIfValid = false)
                                 index++
                                 recordedFile = null
                                 errorMessage = null
                                 stopPlayer()
-                            }
-                        },
+                            },
                         shape = RoundedCornerShape(12.dp),
                         color = MaterialTheme.colorScheme.surface,
                     ) {
-                        Text("Next", modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
+                        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)) {
+                            Text("Next")
+                        }
                     }
                 }
             }

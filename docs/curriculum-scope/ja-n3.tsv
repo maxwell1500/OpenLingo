@@ -131,11 +131,11 @@ lemma	gloss	part_of_speech
 火曜日	Tuesday	noun
 水曜日	Wednesday	noun
 木曜日	Thursday	noun
-きんようひ	Friday	noun
-どようひ	Saturday	noun
+きんようび	Friday	noun
+どようび	Saturday	noun
 日曜日	Sunday	noun
 しゅうまつ	weekend	noun
-たんじょうひ	birthday	noun
+たんじょうび	birthday	noun
 休み	holiday	noun
 なつやすみ	summer holiday	noun
 はるやすみ	spring holiday	noun

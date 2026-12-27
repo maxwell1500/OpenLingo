@@ -21,6 +21,7 @@ import kotlinx.coroutines.launch
 class DailyResetReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action != DailyResetScheduler.ACTION_DAILY_RESET) return
         val pendingResult = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {
@@ -54,13 +55,18 @@ object DailyResetScheduler {
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        // Next local midnight.
+        // Next local midnight. Only advance to the following day when the
+        // target timestamp has already passed so an early inexact trigger
+        // before midnight (e.g. 23:55) never skips a day.
+        val now = Calendar.getInstance()
         val midnight = Calendar.getInstance().apply {
-            add(Calendar.DAY_OF_YEAR, 1)
             set(Calendar.HOUR_OF_DAY, 0)
             set(Calendar.MINUTE, 0)
             set(Calendar.SECOND, 5)
             set(Calendar.MILLISECOND, 0)
+            if (timeInMillis <= now.timeInMillis) {
+                add(Calendar.DAY_OF_YEAR, 1)
+            }
         }.timeInMillis
 
         try {

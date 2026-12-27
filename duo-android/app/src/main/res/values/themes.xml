@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.OpenLingo" parent="android:Theme.Material.Light.NoActionBar" />
+    <color name="openlingo_window_bg">#FFFFFFFF</color>
+    <style name="Theme.OpenLingo" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/openlingo_window_bg</item>
+    </style>
 </resources>

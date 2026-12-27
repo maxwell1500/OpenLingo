@@ -1,5 +1,6 @@
 package com.openlingo.app
 
+import androidx.lifecycle.viewModelScope
 import androidx.test.core.app.ApplicationProvider
 import com.openlingo.app.data.local.OpenLingoDatabase
 import com.openlingo.app.data.local.entities.ChallengeEntity
@@ -23,6 +24,7 @@ import com.openlingo.app.ui.MainViewModel
 import com.openlingo.app.ui.MatchPairs
 import com.openlingo.app.ui.SessionLogic
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -82,15 +84,16 @@ class PlacementFlowTest {
     private lateinit var db: OpenLingoDatabase
     private lateinit var repository: LocalProgressRepository
     private lateinit var viewModel: MainViewModel
+    private val extraViewModels = mutableListOf<MainViewModel>()
 
     @Before
     fun setUp() = runBlocking<Unit> {
         Dispatchers.setMain(UnconfinedTestDispatcher())
         app = ApplicationProvider.getApplicationContext()
+        resetDatabaseSingleton()
+        deleteDatabaseFiles()
         db = app.database
         repository = app.repository
-        // The database file can outlive a test method, and the previous test may
-        // have replaced the corpus; every test starts from an empty one.
         withContext(Dispatchers.IO) { db.clearAllTables() }
         repository.initializeIfNeeded()
         repository.setSoundEnabled(false)
@@ -103,7 +106,33 @@ class PlacementFlowTest {
 
     @After
     fun tearDown() {
+        extraViewModels.forEach { it.viewModelScope.cancel() }
+        extraViewModels.clear()
+        if (::viewModel.isInitialized) {
+            viewModel.viewModelScope.cancel()
+        }
+        if (::db.isInitialized && db.isOpen) {
+            db.close()
+        }
+        resetDatabaseSingleton()
+        if (::app.isInitialized) {
+            deleteDatabaseFiles()
+        }
         Dispatchers.resetMain()
+    }
+
+    private fun resetDatabaseSingleton() {
+        val field = OpenLingoDatabase::class.java.getDeclaredField("INSTANCE")
+        field.isAccessible = true
+        field.set(null, null)
+    }
+
+    private fun deleteDatabaseFiles() {
+        val dbFile = app.getDatabasePath("openlingo_local.db")
+        listOf("", "-wal", "-shm").forEach { suffix ->
+            val file = java.io.File(dbFile.path + suffix)
+            if (file.exists()) file.delete()
+        }
     }
 
 
@@ -378,7 +407,7 @@ class PlacementFlowTest {
     fun `a placement start with no profile fails closed`() = runTest {
         // A fresh ViewModel has not collected userProgress yet, so the active
         // course is unknown. The old `?: 1` would have drawn the Spanish pool.
-        val fresh = MainViewModel(app)
+        val fresh = MainViewModel(app).also { extraViewModels.add(it) }
         assertNull(fresh.userProgress.value)
         fresh.startPlacementTest()
         assertTrue(

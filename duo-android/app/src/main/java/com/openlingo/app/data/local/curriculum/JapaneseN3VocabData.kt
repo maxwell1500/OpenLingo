@@ -2787,8 +2787,8 @@ object JapaneseN3VocabData {
             challenge(id = 560000677, lessonId = 13043, type = ChallengeType.INTRO, question = "detailed", orderIndex = 5) {
                 option(id = 1500001359, text = "詳しい", romaji = "くわしい", correct = true, audioSrc = "asset:///audio/ja/ja_n3_vocab_335.ogg")
             }
-            challenge(id = 560000678, lessonId = 13043, type = ChallengeType.INTRO, question = "daytime", orderIndex = 6) {
-                option(id = 1500001360, text = "日間", romaji = "にっかん", correct = true, audioSrc = "asset:///audio/ja/ja_n3_vocab_336.ogg")
+            challenge(id = 560000678, lessonId = 13043, type = ChallengeType.INTRO, question = "days (duration)", orderIndex = 6) {
+                option(id = 1500001360, text = "日間", romaji = "にちかん", correct = true, audioSrc = "asset:///audio/ja/ja_n3_vocab_336.ogg")
             }
             challenge(id = 560000679, lessonId = 13043, type = ChallengeType.INTRO, question = "to shine", orderIndex = 7) {
                 option(id = 1500001361, text = "輝く", romaji = "かがやく", correct = true, audioSrc = "asset:///audio/ja/ja_n3_vocab_337.ogg")
@@ -2814,17 +2814,17 @@ object JapaneseN3VocabData {
                 option(id = 1500001373, text = "詳しい", romaji = "くわしい", correct = false, audioSrc = "asset:///audio/ja/ja_n3_vocab_335.ogg")
             }
             challenge(id = 560000684, lessonId = 13043, type = ChallengeType.SELECT, question = "Which word means 'to match'?", orderIndex = 12) {
-                option(id = 1500001374, text = "日間", romaji = "にっかん", correct = false, audioSrc = "asset:///audio/ja/ja_n3_vocab_336.ogg")
+                option(id = 1500001374, text = "日間", romaji = "にちかん", correct = false, audioSrc = "asset:///audio/ja/ja_n3_vocab_336.ogg")
                 option(id = 1500001375, text = "合わせる", romaji = "あわせる", correct = true, audioSrc = "asset:///audio/ja/ja_n3_vocab_334.ogg")
                 option(id = 1500001376, text = "詳しい", romaji = "くわしい", correct = false, audioSrc = "asset:///audio/ja/ja_n3_vocab_335.ogg")
             }
             challenge(id = 560000685, lessonId = 13043, type = ChallengeType.SELECT, question = "Which word means 'detailed'?", orderIndex = 13) {
-                option(id = 1500001377, text = "日間", romaji = "にっかん", correct = false, audioSrc = "asset:///audio/ja/ja_n3_vocab_336.ogg")
+                option(id = 1500001377, text = "日間", romaji = "にちかん", correct = false, audioSrc = "asset:///audio/ja/ja_n3_vocab_336.ogg")
                 option(id = 1500001378, text = "輝く", romaji = "かがやく", correct = false, audioSrc = "asset:///audio/ja/ja_n3_vocab_337.ogg")
                 option(id = 1500001379, text = "詳しい", romaji = "くわしい", correct = true, audioSrc = "asset:///audio/ja/ja_n3_vocab_335.ogg")
             }
-            challenge(id = 560000686, lessonId = 13043, type = ChallengeType.SELECT, question = "Which word means 'daytime'?", orderIndex = 14) {
-                option(id = 1500001380, text = "日間", romaji = "にっかん", correct = true, audioSrc = "asset:///audio/ja/ja_n3_vocab_336.ogg")
+            challenge(id = 560000686, lessonId = 13043, type = ChallengeType.SELECT, question = "Which word means 'days (duration)'?", orderIndex = 14) {
+                option(id = 1500001380, text = "日間", romaji = "にちかん", correct = true, audioSrc = "asset:///audio/ja/ja_n3_vocab_336.ogg")
                 option(id = 1500001381, text = "描く", romaji = "えがく", correct = false, audioSrc = "asset:///audio/ja/ja_n3_vocab_330.ogg")
                 option(id = 1500001382, text = "輝く", romaji = "かがやく", correct = false, audioSrc = "asset:///audio/ja/ja_n3_vocab_337.ogg")
             }

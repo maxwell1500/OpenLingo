@@ -4,6 +4,8 @@ import com.openlingo.app.data.local.models.ChallengeType
 import com.openlingo.app.data.repository.ChallengeWithOptions
 import com.openlingo.app.grammar.AnswerGrader
 import com.openlingo.app.grammar.BlankPlaceholder
+import java.text.Normalizer
+import java.util.Locale
 
 /**
  * Turns the shipped curriculum into conjugation drills.
@@ -68,7 +70,7 @@ object StructureDrill {
             val entry = entryFor(challenge) ?: continue
             val entries = byFocus.getOrPut(entry.focus) { mutableListOf() }
             val existing = entries.indexOfFirst {
-                AnswerGrader.normalize(it.form) == AnswerGrader.normalize(entry.form)
+                normalizeKeepingDiacritics(it.form) == normalizeKeepingDiacritics(entry.form)
             }
             if (existing < 0) {
                 entries.add(entry)
@@ -175,17 +177,29 @@ object StructureDrill {
      * Every incorrect option that carries a curriculum `errorTag`, minus the one that is
      * simply the answer written differently.
      *
-     * Comparison goes through [AnswerGrader.normalize] so a distractor differing only by
-     * an accent or by an IME's full-width forms is not offered as a mistake the learner
-     * could not have made.
+     * Comparison uses [normalizeKeepingDiacritics] so full-width forms, casing, and extra
+     * whitespace collapse while Latin diacritics stay distinct — keeping accent contrasts
+     * like `hablo`/`habló`, `hablara`/`hablará`, and `hable`/`hablé` as valid distractors.
      */
     private fun distractorsFor(withOptions: ChallengeWithOptions, form: String): List<ParadigmDistractor> {
-        val answer = AnswerGrader.normalize(form)
+        val answer = normalizeKeepingDiacritics(form)
         return withOptions.options
             .filterNot { it.correct }
-            .filter { AnswerGrader.normalize(it.text) != answer }
+            .filter { normalizeKeepingDiacritics(it.text) != answer }
             .mapNotNull { option -> option.errorTag?.let { ParadigmDistractor(option.text, it) } }
     }
+
+    /**
+     * NFKC + whitespace collapse/trim + lowercase while preserving Latin diacritics,
+     * so `hablo` vs `habló`, `hablara` vs `hablará`, and `hable` vs `hablé` remain distinct.
+     */
+    private fun normalizeKeepingDiacritics(input: String): String =
+        Normalizer.normalize(input, Normalizer.Form.NFKC)
+            .replace('\u3000', ' ')
+            .trim()
+            .replace(WHITESPACE_RUN, " ")
+            .trimEnd('.', '!', '?', '…', '。', '！', '？')
+            .lowercase(Locale.ROOT)
 
     /**
      * True when [distractor] is another form of the same word: the tag names a
@@ -227,4 +241,5 @@ object StructureDrill {
     private val LEMMA = Regex("""form of (?:the verb )?(\S+?)(?=\s+(?:goes|belongs|fits|means)\b)""")
     private val QUOTED_SLOT = Regex("""(?:goes|belongs|fits|means)\s+(?:with\s+)?['"]([^'"]+)['"]""")
     private val BARE_SLOT = Regex("""(?:goes|belongs|fits)\s+with\s+(\S+)""")
+    private val WHITESPACE_RUN = Regex("\\s+")
 }

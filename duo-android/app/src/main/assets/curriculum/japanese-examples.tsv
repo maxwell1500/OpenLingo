@@ -131,12 +131,12 @@ N5	月曜日	8752767	bunbuku	トムって、毎週月曜日はいつもここに
 N5	火曜日	8831737	small_snow	今日は火曜日ね。魚を買いに行ってくるね。	ja_example_129.ogg
 N5	水曜日	11001321	small_snow	あそこの病院は水曜日と日曜日が休みです。	ja_example_130.ogg
 N5	木曜日	141826	bunbuku	先週の木曜日からずっと雨が降っている。	ja_example_131.ogg
-N5	きんようひ	9681804	small_snow	明君って毎週金曜日に弓道をするんだって。	ja_example_132.ogg
-N5	どようひ	9559322	Sim5634	先週土曜日に、いや、日曜日に行きました。	ja_example_133.ogg
+N5	きんようび	9681804	small_snow	明君って毎週金曜日に弓道をするんだって。	ja_example_132.ogg
+N5	どようび	9559322	Sim5634	先週土曜日に、いや、日曜日に行きました。	ja_example_133.ogg
 N5	日曜日	11001321	small_snow	あそこの病院は水曜日と日曜日が休みです。	ja_example_130.ogg
 N5	しゅうまつ	8866596	bunbuku	今度の週末、トムと釣りに行く予定なんだ。	ja_example_135.ogg
-N5	たんじょうひ	10736853	small_snow	365日いつだって、誰かの誕生日なんだ。	ja_example_61.ogg
-N5	休み	9553731	small_snow	「おやすみ、トム」「おやすみ、メアリー」	ja_example_137.ogg
+N5	たんじょうび	10736853	small_snow	365日いつだって、誰かの誕生日なんだ。	ja_example_61.ogg
+N5	休み	original	OpenLingo	今週の日曜日は学校が休みです。	ja_example_137.ogg
 N5	なつやすみ	187183	bunbuku	夏休みに彼の農場に行くのが楽しみでした。	ja_example_138.ogg
 N5	はるやすみ	155961	bunbuku	私は春休みの間仕事をするつもりです。	ja_example_139.ogg
 N5	ふゆやすみ	9590942	Sim5634	冬休みが終わっちゃうよおおおおおおおお。	ja_example_140.ogg
@@ -198,7 +198,7 @@ N5	昼ごはん	2110624	bunbuku	お昼ご飯を食べる場所が決めれない
 N5	晩ごはん	227833	bunbuku	おいしい晩御飯をありがとうございました。	ja_example_196.ogg
 N5	今週	3808439	tommy_san	この調子じゃ今週中に終わりそうにないね。	ja_example_197.ogg
 N5	何日	1207562	bunbuku	彼女は彼のセーターを何日もかけて編んだ。	ja_example_198.ogg
-N5	何時	10736853	small_snow	365日いつだって、誰かの誕生日なんだ。	ja_example_61.ogg
+N5	何時	original	OpenLingo	すみません、今何時ですか。	ja_example_3305.ogg
 N5	何分	476613	Scott	48時間を分に直すと何分ですか？	ja_example_200.ogg
 N5	なんさい	9595829	Sim5634	あなたの精神年齢は大体何歳くらいですか？	ja_example_201.ogg
 N5	何月	1147784	mookeee	あなたたちは何月生まれですか？	ja_example_202.ogg
@@ -409,7 +409,7 @@ N5	空	203603	arnab	ダチョウはカンガルーと同様空を飛べない。
 N5	天気	875456	thyc244	「いつ戻ってくるの?」「お天気次第だよ」	ja_example_407.ogg
 N5	雨	1077129	bunbuku	「雨はすぐやむかな」「やまないと思うよ」	ja_example_408.ogg
 N5	雪	220339	bunbuku	この冬は予想していたより雪が少なかった。	ja_example_409.ogg
-N5	風	234749	KK_kaku_	ああ、牛の乳はそんなふうに搾るのですか。	ja_example_410.ogg
+N5	風	original	OpenLingo	今日は冷たい風がつよく吹いています。	ja_example_3304.ogg
 N5	くも	225629	small_snow	クモはいつも自分たちの巣を３次元に織る。	ja_example_411.ogg
 N5	晴れ	1129894	bunbuku	ひょっとしたら明日は晴れるかもしれない。	ja_example_412.ogg
 N5	くもり	236745	e4zh1nmcz	曇りだったので、私は傘を持って行った。	ja_example_413.ogg
@@ -554,7 +554,7 @@ N5	そうじする	9041974	Ninja	トムに自分の部屋を掃除するよう�
 N5	りょうりする	90846	bunbuku	彼女は家族のために料理するのが好きです。	ja_example_552.ogg
 N5	べんきょうする	3659781	tommy_san	そんなこと考えてる暇があったら勉強しろ。	ja_example_553.ogg
 N5	はたらく	12703154	small_snow	40年間、医者として働いておられました。	ja_example_37.ogg
-N5	休む	9553731	small_snow	「おやすみ、トム」「おやすみ、メアリー」	ja_example_137.ogg
+N5	休む	original	OpenLingo	つかれたので、少しここで休むことにしました。	ja_example_3306.ogg
 N5	あそぶ	9686136	bunbuku	あいつと遊びに出かけても楽しくないんだ。	ja_example_556.ogg
 N5	うんどうする	8869434	mochico	健康のために、運動するようにしています。	ja_example_557.ogg
 N5	さんぽする	1757343	bunbuku	トムとメアリーは田舎道を長時間散歩した。	ja_example_558.ogg
@@ -688,7 +688,7 @@ N5	おす	11848400	small_snow	このボタンを押すと、窓は自動で開�
 N5	ひく	74696	fcbond	あなたの引いたカードは赤のマークですね。	ja_example_686.ogg
 N5	ひっぱる	2487699	tommy_san	トムはメアリーの髪の毛を引っ張っている。	ja_example_687.ogg
 N5	なげる	8887984	small_snow	トムが君の犬に何か投げるのを見たよ。	ja_example_688.ogg
-N5	うつ	936291	thyc244	トムが撃った弾は標的を2フィート外れた。	ja_example_689.ogg
+N5	うつ	original	OpenLingo	ともだちにメールをうつときは、ゆっくりかきます。	ja_example_689.ogg
 N5	さわる	1133016	marcelostockle	禁じられた蝿の容器を触っちゃいけません。	ja_example_690.ogg
 N5	かんじる	13865852	small_snow	いつもこんなふうに感じてるわけではない。	ja_example_691.ogg
 N5	しんじる	472771	maiya	あなたは本当に幽霊を信じているのですか？	ja_example_692.ogg
@@ -754,7 +754,7 @@ N5	さむい	13070441	Gardenia	この町の冬はとても寒く、毎年雪が�
 N5	つめたい	10557163	small_snow	あの子の手、大理石のように冷たかったわ。	ja_example_753.ogg
 N5	すずしい	226300	arnab	カナダの気候は、日本のそれより涼しい。	ja_example_754.ogg
 N5	はやい	11800991	bunbuku	あんなに速く走るなんて、僕には無理だよ。	ja_example_596.ogg
-N5	早い	11800991	bunbuku	あんなに速く走るなんて、僕には無理だよ。	ja_example_596.ogg
+N5	早い	original	OpenLingo	明日は早い電車で駅へ行きます。	ja_example_3307.ogg
 N5	おそい	236362	mookeee	「急げば急ぐほど遅くなる」は逆説である。	ja_example_624.ogg
 N5	多い	11030886	small_snow	このスマホゲーム、設定がムダに多いなぁ。	ja_example_758.ogg
 N5	少ない	230711	tommy__san	あの人は少なくとも60歳にはなっている。	ja_example_759.ogg
@@ -790,7 +790,7 @@ N5	あまり	11056123	bunbuku	あまりに広いホームセンターに圧倒�
 N5	ぜんぜん	2815709	tommy_san	「私のことまだ怒ってる？」「いや、全然」	ja_example_789.ogg
 N5	もっと	11819652	terrywallwork	「もっと気を付けなさい」「気を付けるよ」	ja_example_607.ogg
 N5	もっとも	193334	bunbuku	もっともやさしい問題から始めた方がいい。	ja_example_791.ogg
-N5	早く	11800991	bunbuku	あんなに速く走るなんて、僕には無理だよ。	ja_example_596.ogg
+N5	早く	original	OpenLingo	今朝はいつもより早くおきました。	ja_example_3308.ogg
 N5	おそく	236362	mookeee	「急げば急ぐほど遅くなる」は逆説である。	ja_example_624.ogg
 N5	遠く	10984951	small_snow	なんだか遠い昔のようで懐かしく感じます。	ja_example_748.ogg
 N5	ゆっくり	206081	mookeee	その老婦人はゆっくりと丘を歩いて登った。	ja_example_795.ogg
@@ -1156,7 +1156,7 @@ N4	そうぞう	13479083	Gardenia	創造力は新しいアイデアの実現に�
 N4	はんだん	179288	mookeee	空模様から判断すると明日は晴れるだろう。	ja_example_1155.ogg
 N4	せんたく	208591	Blanka_Meduzo	その赤ん坊が寝ている間に私は洗濯をした。	ja_example_1156.ogg
 N4	けってい	13479036	Gardenia	情報収集力は適切な意思決定に必要です。	ja_example_1157.ogg
-N4	かいけつ	873952	thyc244	この件はしばらく解決しないかもしれなし。	ja_example_1158.ogg
+N4	かいけつ	original	OpenLingo	この件はしばらく解決しないかもしれない。	ja_example_1158.ogg
 N4	せいこう	236187	mookeee	「彼は成功するだろうか」「どうも怪しい」	ja_example_1159.ogg
 N4	しっぱい	11467400	small_snow	お前なんかとよりを戻したのは失敗だった。	ja_example_1160.ogg
 N4	ちょうせん	13066057	Gardenia	彼は困難な目標に挑戦し、見事に達成した。	ja_example_1161.ogg
@@ -1719,7 +1719,7 @@ N4	くらべる	1484675	marshmallowcat	お前はカルキとチーズを比べ�
 N4	ちがえる	1172678	mookeee	彼は約束を違えるところを最も想像しがたい男だ。	ja_example_1718.ogg
 N4	たしかめる	10229632	bunbuku	ドアが開くかどうか自分で確かめてみろよ。	ja_example_1719.ogg
 N4	しらべなおす	original	OpenLingo	答えをもう一度調べ直しました。	ja_example_1720.ogg
-N4	治す	9698979	small_snow	お兄ちゃんに自転車を直してもらったんだ。	ja_example_672.ogg
+N4	治す	original	OpenLingo	薬を飲んで、早くかぜを治すつもりです。	ja_example_3309.ogg
 N4	ふやす	13146919	Gardenia	毎日日本語の文章を読んで語彙を増やす。	ja_example_1722.ogg
 N4	へらす	8856437	mochico	ごはんの量を減らさなければ、痩せません。	ja_example_1723.ogg
 N4	上げる	10950934	small_snow	あなたが着ていく服は、私が決めてあげる。	ja_example_435.ogg
@@ -1815,7 +1815,7 @@ N4	あやしい	236187	mookeee	「彼は成功するだろうか」「どうも�
 N4	くるしい	12825072	urro	人と関わることが、なぜこんなに苦しいのか。	ja_example_1814.ogg
 N4	にがい	214052	bunbuku	せきがひどかったので、苦い薬を飲んだ。	ja_example_1815.ogg
 N4	あまい	228193	small_snow	うちの者はどうも犬に少し甘すぎると思う。	ja_example_1816.ogg
-N4	辛い	13060876	Gardenia	もう二度と、あんな辛い思いはしたくない。	ja_example_1817.ogg
+N4	辛い	original	OpenLingo	このカレーはとても辛いですが、おいしいです。	ja_example_1817.ogg
 N4	しおからい	10175968	small_snow	これは甘すぎるし、あれは塩辛すぎる。	ja_example_1818.ogg
 N4	すっぱい	1762722	e4zh1nmcz	酸っぱい味を知らない人は甘味も知らない。	ja_example_1819.ogg
 N4	うすい	9254129	bunbuku	うちのお父さん、髪が薄くなってきてるんだ。	ja_example_1820.ogg
@@ -1946,7 +1946,7 @@ N4	ところが	3255231	tommy_san	このセーター、首のところがチク�
 N4	それなのに	original	OpenLingo	雨が降っていた。それなのに出かけました。	ja_example_1945.ogg
 N4	だから	124118	small_snow	「当たって砕けよ」が俺の持ち味だからね。	ja_example_1946.ogg
 N4	ですから	1326598	Scott	内緒にしておくれ、知れたら大変ですから。	ja_example_1947.ogg
-N4	したがって	233818	bunbuku	あなたが話をしたがっていたのは誰ですか。	ja_example_1948.ogg
+N4	したがって	original	OpenLingo	今日は雨です。したがって、試合は中止になりました。	ja_example_1948.ogg
 N4	そのため	10616215	bunbuku	そのためには特殊な工具が必要になります。	ja_example_1949.ogg
 N4	また	8002418	Ninja	10月に君らにまた会うのを待ちきれない。	ja_example_536.ogg
 N4	さらに	1254616	bunbuku	さらに多くのツバメを見ることができます。	ja_example_1951.ogg
@@ -1984,7 +1984,7 @@ N3	信ずる	472771	maiya	あなたは本当に幽霊を信じているのです
 N3	ずっと	162075	KK_kaku_	1985年からずっと東京に住んでいます。	ja_example_91.ogg
 N3	降る	9457860	bunbuku	お前、雨に降られなくてラッキーだったな。	ja_example_1486.ogg
 N3	出掛ける	11041764	small_snow	「お出かけですか？」「ちょっとそこまで」	ja_example_50.ogg
-N3	知れる	873952	thyc244	この件はしばらく解決しないかもしれなし。	ja_example_1158.ogg
+N3	知れる	original	OpenLingo	その秘密はすぐにみんなに知れるでしょう。	ja_example_3299.ogg
 N3	両親	8615735	small_snow	トムの両親はオーストラリアに引っ越した。	ja_example_16.ogg
 N3	美しい	231605	bunbuku	あなたは必ずその美しさに感動するだろう。	ja_example_218.ogg
 N3	立てる	876678	thyc244	お願いだから静かにして！音を立てないで。	ja_example_706.ogg
@@ -2043,7 +2043,7 @@ N3	連れる	2183192	bunbuku	この次は友達をみんな連れてきてくだ
 N3	野球	11726863	small_snow	ジリって、いっつも野球帽かぶってるんだ。	ja_example_548.ogg
 N3	父親	199821	bunbuku	トムは父親に映画に行ってもいいか尋ねた。	ja_example_2044.ogg
 N3	週間	14145285	octobaguette	ここ4週間くらい、百日咳が続いてるんだ。	ja_example_154.ogg
-N3	今年	9699039	Sim5634	トム。落ち着け。そんなことしちゃダメだ。	ja_example_2046.ogg
+N3	今年	original	OpenLingo	今年の夏は、とても暑くなるそうです。	ja_example_2046.ogg
 N3	金持ち	7824104	Ninja	トムはかつて今よりずっとお金持ちだった。	ja_example_2047.ogg
 N3	政府	74037	fcbond	政府が住民に問う一般投票を実施しました。	ja_example_1056.ogg
 N3	愛する	3371871	tommy_san	「愛してる」って訳したら意訳しすぎかな？	ja_example_2049.ogg
@@ -2064,7 +2064,7 @@ N3	理由	9227142	bunbuku	あいつらのケンカの理由なんて知らない
 N3	楽しむ	13178794	Gardenia	テーマパークで、童心に帰って楽しみたい。	ja_example_2064.ogg
 N3	女の子	1125238	bunbuku	あのちっちゃくてかわいい女の子を見てよ。	ja_example_725.ogg
 N3	無駄	2280705	tommy_san	あんなものを読んだのは時間の無駄だった。	ja_example_114.ogg
-N3	従う	233818	bunbuku	あなたが話をしたがっていたのは誰ですか。	ja_example_1948.ogg
+N3	従う	original	OpenLingo	みんなが学校の規則に従う必要があります。	ja_example_3301.ogg
 N3	無し	11455395	small_snow	この薬は、処方箋なしでは購入できません。	ja_example_1092.ogg
 N3	今夜	11627605	small_snow	「今夜、盆踊りに行くの？」「もちろん！」	ja_example_805.ogg
 N3	幸福	236298	mookeee	「私は幸福だわ」と彼女は心の中で思った。	ja_example_387.ogg
@@ -2152,7 +2152,7 @@ N3	収入	9420548	bunbuku	収入の範囲内でやっていかなきゃ駄目だ
 N3	図書	2662271	tommy_san	あ、そういえば明日図書館休みなんだった。	ja_example_97.ogg
 N3	中国	220495	mookeee	この鳥は日本にも中国にも生息していない。	ja_example_2153.ogg
 N3	態度	237150	bunbuku	「いやだ」ときっぱりした態度でこたえた。	ja_example_2154.ogg
-N3	滞在	12032381	ewanf	あなたは滞在しなければなりませんでした.	ja_example_2155.ogg
+N3	滞在	original	OpenLingo	あなたは滞在しなければなりませんでした。	ja_example_2155.ogg
 N3	冗談	10757834	Marshmallow	「ただの冗談だ」というのは、言い訳です。	ja_example_924.ogg
 N3	犯す	2117635	Blanka_Meduzo	あまり考えない者が、多くの過ちをおかす。	ja_example_2157.ogg
 N3	掃除	9041974	Ninja	トムに自分の部屋を掃除するように言った。	ja_example_551.ogg
@@ -2240,7 +2240,7 @@ N3	関心	3440948	tommy_san	どのようなテーマにご関心がおありで�
 N3	向こう	211485	small_snow	その騎士は勇敢と言うよりも向こう見ずだ。	ja_example_391.ogg
 N3	幸運	1015750	mookeee	私は幸運にも外国を旅することができた。	ja_example_2241.ogg
 N3	表わす	472810	maiya	地図上の赤い線は鉄道をあらわしています。	ja_example_2242.ogg
-N3	暫く	873952	thyc244	この件はしばらく解決しないかもしれなし。	ja_example_1158.ogg
+N3	暫く	original	OpenLingo	暫くここで静かに待っていてください。	ja_example_3300.ogg
 N3	助言	9035956	bunbuku	何かご助言していただけませんでしょうか？	ja_example_2244.ogg
 N3	迎える	3482185	tommy_san	2012年を迎える準備はできていますか？	ja_example_938.ogg
 N3	貧乏	11609730	small_snow	お前が思ってるほど、貧乏じゃないって。	ja_example_2246.ogg
@@ -2267,7 +2267,7 @@ N3	誇り	3450213	arnab	彼が自分の娘を誇りに思うのももっとも�
 N3	宜しい	236208	mookeee	「入ってよろしいですか」「はい、どうぞ」	ja_example_2267.ogg
 N3	昨晩	2619708	tommy_san	トムは昨晩3時間フランス語の勉強をした。	ja_example_2268.ogg
 N3	感情	13267538	chaarii_jpn	今、この瞬間にどんな感情を感じているか。	ja_example_1136.ogg
-N3	御座る	10022399	small_snow	「はい、どうぞ」「ありがとうございます」	ja_example_76.ogg
+N3	御座る	original	OpenLingo	「お手洗いはあちらに御座る」と武士が言った。	ja_example_3303.ogg
 N3	通う	10778457	raqreqentba	4月10日から仕事に通うことになります。	ja_example_942.ogg
 N3	希望	4211987	User66813	私たちにできるのは希望を持つことだけだ。	ja_example_2272.ogg
 N3	恐れる	13146619	Gardenia	エラーを恐れずにデバッグを積極的に行う。	ja_example_1838.ogg
@@ -2585,7 +2585,7 @@ N3	天然	1222013	mookeee	オーストラリアは天然資源に恵まれてい
 N3	問い	115293	bunbuku	彼は１０分で全部の問いの答えを出した。	ja_example_2585.ogg
 N3	同時	13492169	Gardenia	チャイムが鳴ると同時に、授業が始まった。	ja_example_2586.ogg
 N3	通り過ぎる	87823	mookeee	彼女は通り過ぎるときに必ず声をかけた。	ja_example_2587.ogg
-N3	退く	74723	fcbond	「どいてください」「やんのか？あんちゃん」	ja_example_2588.ogg
+N3	退く	original	OpenLingo	敵が近づいたので、兵士たちは後ろへ退きました。	ja_example_2588.ogg
 N3	特長	11056546	KK_kaku_	割と安いのもこの店の特長。	ja_example_2589.ogg
 N3	解ける	13294088	RaveRat	いったん絡まった糸はなかなかほどけない。	ja_example_2590.ogg
 N3	土地	518878	blay_paul	土地は一度もたがやされたことがなかった。	ja_example_2591.ogg
@@ -2714,7 +2714,7 @@ N3	食欲	2609233	tommy_san	トムは連日の猛暑で食欲をなくしてい�
 N3	食糧	78797	mookeee	踊りによってその食糧までの距離や方角を伝える。	ja_example_2714.ogg
 N3	署名	9773628	bunbuku	無理やりその用紙に署名させられたんだ。	ja_example_2715.ogg
 N3	処理	206471	bunbuku	その問題の処理に彼は頭を抱え込んでいる。	ja_example_2716.ogg
-N3	尻	12577489	small_snow	ジリは照れくさくて、その場を去った。	ja_example_2717.ogg
+N3	尻	original	OpenLingo	階段で滑って、尻を強く打ってしまいました。	ja_example_2717.ogg
 N3	印	183924	mookeee	感謝のしるしにこれをさし上げたいと存じます。	ja_example_2718.ogg
 N3	神経	87605	tommy__san	彼女は入試を前にして神経質になっていた。	ja_example_2719.ogg
 N3	人種	2844978	tommy_san	アメリカには様々な人種の人が住んでいる。	ja_example_2720.ogg
@@ -2765,7 +2765,7 @@ N3	一体	8916499	bunbuku	一体何でまたトムはそんなことしたんだ
 N3	一般	9836502	KK_kaku_	このイベントは一般公開されていません。	ja_example_2765.ogg
 N3	移動	11015050	bunbuku	体育館へ移動するから、廊下へ並んでくれ。	ja_example_2766.ogg
 N3	稲	190014	KK_kaku_	稲は雨の多い地域で作られる。	ja_example_2767.ogg
-N3	否	9559322	Sim5634	先週土曜日に、いや、日曜日に行きました。	ja_example_133.ogg
+N3	否	original	OpenLingo	その計画に賛成か否か、明日決めます。	ja_example_3311.ogg
 N3	祝い	10017251	small_snow	明日はイード・アル＝フィトルを祝います。	ja_example_2769.ogg
 N3	祝う	10017251	small_snow	明日はイード・アル＝フィトルを祝います。	ja_example_2769.ogg
 N3	訴える	1181484	bunbuku	彼は時計を盗んだという理由で私を訴えた。	ja_example_2771.ogg
@@ -2988,7 +2988,7 @@ N3	渦	original	OpenLingo	川の水が渦を巻いて流れています。	ja_ex
 N3	縁	10022350	small_snow	そんなことするんなら、友達の縁を切るよ。	ja_example_2988.ogg
 N3	尾	77603	mookeee	霊長類は尾の無いサルだけでなく人間も含む。	ja_example_2989.ogg
 N3	狩り	197180	small_snow	フクロウは昼間寝ていて夜間狩りをします。	ja_example_2990.ogg
-N3	癌	11469228	small_snow	「具合が悪いの？」「頭ががんがんするの」	ja_example_734.ogg
+N3	癌	original	OpenLingo	定期的な検査で癌を早く見つけることができます。	ja_example_3302.ogg
 N3	刊行	4211985	small_snow	ついに新しい小説が刊行された。	ja_example_2992.ogg
 N3	官僚	1219078	thyc244	その官僚は匿名を条件として記者に話をした。	ja_example_2993.ogg
 N3	築く	121250	mookeee	反逆者たちは道路にバリケードを築いた。	ja_example_2994.ogg
@@ -3073,7 +3073,7 @@ N3	鳴らす	11512900	bunbuku	トムはメアリーにクラクションを鳴�
 N3	縄	13542220	LeviHighway	一度ヘビに噛まれると、十年間井戸の縄も怖い。	ja_example_3073.ogg
 N3	日常	213995	tommy__san	せめて日常会話ができるくらいになりたい。	ja_example_907.ogg
 N3	日光	206987	bunbuku	その部屋には日光がさんさんと注いでいた。	ja_example_3010.ogg
-N3	抜く	2104113	shiruchi	先生が貸して貰った本を一気に読みぬいた。	ja_example_3076.ogg
+N3	抜く	original	OpenLingo	歯医者で痛い親知らずを抜いてもらいました。	ja_example_3076.ogg
 N3	抜ける	2390175	wakatyann630	イヤホンが抜けているのに気づかなかった。	ja_example_2072.ogg
 N3	濡らす	3402690	arnab	彼女は頬を涙でぬらしながらその歌を歌った。	ja_example_3078.ogg
 N3	鼠	198613	small_snow	ねずみがかじって壁に穴をあけちゃったの。	ja_example_339.ogg
@@ -3114,7 +3114,7 @@ N3	服装	8950243	bunbuku	トムもメアリーも、黒ずくめの服装だっ
 N3	含む	222873	Blanka_Meduzo	この価格には、物品税は含まれていません。	ja_example_965.ogg
 N3	含める	10094336	small_snow	その男の子を含め、６人が招待されました。	ja_example_642.ogg
 N3	双子	2252802	tommy_san	トムに双子のきょうだいがいるって本当？	ja_example_3116.ogg
-N3	打つ	936291	thyc244	トムが撃った弾は標的を2フィート外れた。	ja_example_689.ogg
+N3	打つ	original	OpenLingo	壁にくぎを打つときは気をつけてください。	ja_example_3310.ogg
 N3	物質	75123	fcbond	彼女は抗生物質貰って寝てりゃ治るだろ。	ja_example_3118.ogg
 N3	筆	9257766	small_snow	お父さんがね、新しい万年筆をくれたの。	ja_example_464.ogg
 N3	震える	13176085	Gardenia	発表のとき、緊張で声が震えてしまった。	ja_example_3120.ogg
@@ -3149,7 +3149,7 @@ N3	動揺	210803	mookeee	その交通事故の知らせに私は動揺した。	
 N3	脳	10303553	bunbuku	脳の検査をしてもらった方がいいですよ。	ja_example_3149.ogg
 N3	碑	220275	KK_kaku_	この道を行けば記念碑の所へ行けますよ。	ja_example_3150.ogg
 N3	保護	176006	bunbuku	鯨は保護されなければ、絶滅するだろう。	ja_example_3151.ogg
-N3	捲る	11047039	bunbuku	同じ調味料かけまくってたら、飽きてきた。	ja_example_3152.ogg
+N3	捲る	original	OpenLingo	絵本のページを一枚ずつ丁寧に捲りました。	ja_example_3152.ogg
 N3	弱まる	191117	KK_kaku_	委員会での彼の影響力は弱まっていった。	ja_example_3153.ogg
 N3	枠	4518826	aruhuredo	彼らはテープで枠を作りました。	ja_example_3154.ogg
 N3	指導	168230	tommy__san	指導者たちは会議のためにパリに集まった。	ja_example_3155.ogg
@@ -3217,7 +3217,7 @@ N2	一応	1114425	marcelostockle	一応聞きますが、なにをするつも�
 N2	一流	217384	bunbuku	こんな一流選手が相手では勝ち目がない。	ja_example_3217.ogg
 N2	一定	10362021	bunbuku	一定の条件付きで、彼の提案に賛成します。	ja_example_1173.ogg
 N2	移転	3398652	tommy_san	掲示板を新しいサーバーに移転しました。	ja_example_1572.ogg
-N2	炒る	13028735	small_snow	心配いりません。すべて順調です。	ja_example_3220.ogg
+N2	炒る	original	OpenLingo	フライパンでごまを弱火でじっくり炒ります。	ja_example_3220.ogg
 N2	入れ物	10811050	small_snow	ここに置いてたお菓子の入れ物、知らない？	ja_example_3221.ogg
 N2	引力	2497845	tommy_san	潮の満ち干は月の引力によって起こる。	ja_example_3222.ogg
 N2	承る	236221	mookeee	「伝言を承りましょうか」「いえ、結構です」	ja_example_3223.ogg

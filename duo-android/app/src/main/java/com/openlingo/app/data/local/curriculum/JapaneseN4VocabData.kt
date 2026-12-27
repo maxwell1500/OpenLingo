@@ -1013,7 +1013,7 @@ object JapaneseN4VocabData {
 くるしい|くるしい|painful|adj|ja_n4_vocab_999.ogg
 にがい|にがい|bitter|adj|ja_n4_vocab_1000.ogg
 あまい|あまい|sweet|adj|ja_n4_vocab_1001.ogg
-辛い|つらい|spicy|adj|ja_n4_vocab_1002.ogg
+辛い|からい|spicy|adj|ja_n4_vocab_1002.ogg
 しおからい|しおからい|salty|adj|ja_n4_vocab_1003.ogg
 すっぱい|すっぱい|sour|adj|ja_n4_vocab_1004.ogg
 うすい|うすい|thin or weak|adj|ja_n4_vocab_1005.ogg

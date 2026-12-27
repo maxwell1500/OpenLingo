@@ -17,6 +17,7 @@ Run from anywhere:
 """
 from __future__ import annotations
 
+import csv
 import pathlib
 import re
 import sys
@@ -182,6 +183,28 @@ DIALECT_MARKERS = {
 }
 DIALECT_RE = re.compile(r"\b(" + "|".join(re.escape(w) for w in DIALECT_MARKERS) + r")\b", re.IGNORECASE)
 VOSEO_RE = re.compile(r"\b(vos|tenés|podés|querés|sabés|hacés|decís|venís|andá|mirá|escuchá|hablá|comé|viví)\b", re.IGNORECASE)
+
+
+def check_example_punctuation() -> list[str]:
+    """Lightweight punctuation and balance triage on Spanish example sentences."""
+    path = SCOPE / "spanish-examples.tsv"
+    if not path.is_file():
+        return []
+    issues: list[str] = []
+    with path.open(encoding="utf-8", newline="") as stream:
+        for line_no, row in enumerate(csv.DictReader(stream, delimiter="\t"), 2):
+            sent = (row.get("sentence") or "").strip()
+            if not sent:
+                continue
+            if sent.count("¿") != sent.count("?"):
+                issues.append(f"line {line_no}: unbalanced ¿/? in {sent!r}")
+            if sent.count("¡") != sent.count("!"):
+                issues.append(f"line {line_no}: unbalanced ¡/! in {sent!r}")
+            if sent.endswith(","):
+                issues.append(f"line {line_no}: trailing comma in {sent!r}")
+            elif sent[-1] not in ".?!»\"'…)":
+                issues.append(f"line {line_no}: missing end punctuation in {sent!r}")
+    return issues
 
 
 def main() -> int:
@@ -435,6 +458,12 @@ def main() -> int:
                     f"      correct='{correct}' ({correct_best:.3f}) distractors={[(d, round(s, 3)) for d, s in zip(distractors, best_each[1:])]} margin={margin:.3f}"
                 )
     print(f"B1/B2 questions checked: {total_q}; flagged (correct not most similar): {flagged}; min margin {min_margin:.3f}")
+
+    print("\n=== Spanish example sentence punctuation (triage) ===")
+    punct_issues = check_example_punctuation()
+    for issue in punct_issues:
+        print("  " + issue)
+    print(f"Example punctuation flags: {len(punct_issues)}")
 
     hard_issues = lt_total + g_total + len(dialect_hits)
     tool_es.close()

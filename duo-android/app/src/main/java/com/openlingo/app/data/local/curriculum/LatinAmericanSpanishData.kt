@@ -34,7 +34,7 @@ object LatinAmericanSpanishData {
      */
     private fun mxAudioSrc(src: String?): String? = src?.let {
         val name = it.substringAfterLast("/")
-        if (name.startsWith("vocab_") || name.startsWith("passage_")) {
+        if (name.startsWith("vocab_") || name.startsWith("passage_") || name.startsWith("manual_vocab_")) {
             it.replaceFirst("asset:///audio/es/", "asset:///audio/es_mx/")
         } else {
             it
@@ -117,15 +117,24 @@ object LatinAmericanSpanishData {
             val rawOptions = optionsByChallenge[challenge.id].orEmpty()
             val preserveBillete = rawOptions.any { it.text.contains("boleto", ignoreCase = true) } ||
                 challenge.ruleText.orEmpty().contains("boleto", ignoreCase = true) ||
-                challenge.exampleSentence.orEmpty().contains("contiene billetes", ignoreCase = true)
+                challenge.exampleSentence.orEmpty().contains("contiene billetes", ignoreCase = true) ||
+                challenge.exampleSentence.orEmpty().contains("lotería", ignoreCase = true)
             val ctx = Ctx(challengeId = challenge.id, preserveBillete = preserveBillete)
 
-            val newQuestion = mx(challenge.question, ctx)
+            val newQuestion = when (challenge.id) {
+                91400 -> "Guardo la leche en el ___ para que no se estropee."
+                91460 -> mx(challenge.question, ctx).replace("un salón", "una sala")
+                else -> mx(challenge.question, ctx)
+            }
             val newRule = when (challenge.id) {
+                30004 -> RULE_30004
                 70015 -> RULE_70015
                 80024 -> RULE_80024
+                91400 -> RULE_91400
                 93380 -> challenge.ruleText
-                91480 -> "The clip says El refrigerador está en la cocina. El refrigerador está en la cocina. is the answer. El refrigerador está en el cocina does not agree in gender with the noun/article. Los refrigerador está en la cocina does not agree in number with the noun/article. El refrigerador está en las cocina does not agree in number with the noun/article."
+                91480 -> "The clip says El refrigerador está en la cocina. El refrigerador está en la cocina. is the answer. El refrigerador está en el cocina uses the wrong gender article for feminine cocina. Los refrigerador está en la cocina pairs a plural article with singular refrigerador. El refrigerador está en las cocina pairs a plural article with singular cocina."
+                94400 -> RULE_94400
+                in 9_300_028..9_300_037 -> RULE_FUTURE_MX
                 else -> mx(challenge.ruleText.orEmpty(), ctx).takeIf { challenge.ruleText != null }
             }
             val newAccepted = when (challenge.id) {
@@ -162,8 +171,14 @@ object LatinAmericanSpanishData {
                         text = "hemos"
                         tag = "WRONG_PERSON"
                     }
+                    challenge.id == 9300023 && option.text == "os" && !option.correct -> {
+                        text = "te"
+                    }
                     challenge.id == 9300024 && option.text == "os" && option.correct -> {
                         text = "les"
+                    }
+                    challenge.id == 91400 && option.id == 928001 -> {
+                        text = "refrigeradores"
                     }
                     challenge.id == 91480 && option.text == "La nevera está en la cocina." -> {
                         text = "El refrigerador está en la cocina."
@@ -203,10 +218,11 @@ object LatinAmericanSpanishData {
                                 "asset:///audio/es/manual_vocab_949200.ogg",
                                 "asset:///audio/es/manual_vocab_1007200.ogg",
                                 "asset:///audio/es/manual_vocab_1009200.ogg",
-                                "asset:///audio/es/manual_vocab_1011900.ogg",
                                 "asset:///audio/es/legacy_95700_vivo.ogg",
                             ) ->
                             vocabularyAudioSrcOriginal(text).replace("asset:///audio/es/", "asset:///audio/es_mx/")
+                        option.audioSrc?.contains("/manual_vocab_") == true ->
+                            option.audioSrc.replaceFirst("asset:///audio/es/", "asset:///audio/es_mx/")
                         !changed -> mxAudioSrc(option.audioSrc)
                         else -> null
                     },
@@ -269,6 +285,22 @@ object LatinAmericanSpanishData {
         "había olvidado el ordenador en casa. Como tenía que entregar un trabajo aquella tarde, le pidió a su compañera Clara que le prestara el suyo. Ella lo abrió" to
             "había olvidado la computadora en casa. Como tenía que entregar un trabajo aquella tarde, le pidió a su compañera Clara que le prestara la suya. Ella la abrió",
         "Contestad cuando se os llame por vuestro nombre." to "Contesten cuando se les llame por su nombre.",
+        "cogió un catarro" to "se resfrió",
+        "es mejor que cojas la baja." to "es mejor que pidas incapacidad.",
+        "No os comáis ningún bombón" to "No se coman ningún bombón",
+        "¿Cuántos malvaviscos os comisteis" to "¿Cuántos malvaviscos se comieron",
+        "No os dejéis arrastrar" to "No se dejen arrastrar",
+        "¿Y creéis de veras que os van a exonerar" to "¿Y creen de veras que los van a exonerar",
+        "¿Por qué os resulta tan difícil" to "¿Por qué les resulta tan difícil",
+        "No os voy a conceder" to "No les voy a conceder",
+        "¿Os van a convidar?" to "¿Los van a convidar?",
+        "¿No os enseñaron" to "¿No les enseñaron",
+        "con tostadas" to "con pan tostado",
+        "los deberes" to "la tarea",
+        "muchos deberes" to "mucha tarea",
+        "sus deberes" to "su tarea",
+        "El chándal está todo arrugado." to "Los pants están todos arrugados.",
+        "Qué guay" to "Qué genial",
         "he, has, ha, hemos, habéis, han" to "he, has, ha, hemos, han",
         "me, te, le, nos, os, les" to "me, te, le, nos, les",
     )
@@ -279,6 +311,7 @@ object LatinAmericanSpanishData {
         "un ordenador" to "una computadora",
         "del ordenador" to "de la computadora",
         "al ordenador" to "a la computadora",
+        "los ordenadores" to "las computadoras",
         "ordenadores" to "computadoras",
         "ordenador" to "computadora",
         "coche" to "carro",
@@ -383,7 +416,44 @@ object LatinAmericanSpanishData {
         "habláis" to "hablan",
         "venid" to "vengan",
         "escuchad" to "escuchen",
+        "comíais" to "comían",
+        "deberíais" to "deberían",
+        "podáis" to "puedan",
+        "comáis" to "coman",
+        "visteis" to "vieron",
+        "comisteis" to "comieron",
+        "dejéis" to "dejen",
+        "creéis" to "creen",
+        "seguís" to "siguen",
+        "mirad" to "miren",
+        "contestad" to "contesten",
+        "probad" to "prueben",
+        "cogeré" to "tomaré",
+        "cojas" to "pidas",
+        "tostadas" to "panes tostados",
+        "deberes" to "tarea",
+        "chándal" to "pants",
+        "guay" to "genial",
+        "piscina" to "alberca",
     )
+
+    private const val RULE_30004 =
+        "Regular preterite endings: -é, -aste, -ó, -amos, -aron.\n" +
+            "nosotros takes -amos, so hablamos. hablábamos is the imperfecto — a habit, not a completed event."
+
+    private const val RULE_FUTURE_MX =
+        "The future adds -é, -ás, -á, -emos, -án to the whole infinitive: hablaré, comerás, vivirá. " +
+            "The ending changes with the person, not the verb stem."
+
+    private const val RULE_91400 =
+        "The fridge is el refrigerador in Mexico (la nevera or el frigorífico in Spain). " +
+            "refrigerador is the answer. refrigeradores is plural, while el calls for a singular noun. " +
+            "nevar is a verb ('to snow'), not a noun for the blank. estropiar is a misspelling of estropear, not a noun for the blank."
+
+    private const val RULE_94400 =
+        "In Spain and Latin America the weather takes the third person singular of hacer, and a habit described for every winter is present: hace. " +
+            "hace is the answer. hacen is plural, but impersonal weather expressions are singular. hacerse is reflexive/infinitive and cannot fill the slot. " +
+            "hacían is imperfect plural, the wrong tense and number."
 
     private const val RULE_70015 =
         "The subjunctive plural of estar for ustedes is estén: it takes the -én ending where the present están takes -án.\n" +

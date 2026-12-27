@@ -1,16 +1,20 @@
 package com.openlingo.app.data.local.entities
 
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.PrimaryKey
 
 /**
  * Vocab item tracked via Free Spaced Repetition Scheduler (FSRS-4.5 inspired).
  * Fully client-side and offline.
  */
-@Entity(tableName = "vocab_schedule")
+@Entity(
+    tableName = "vocab_schedule",
+    indices = [Index(value = ["language", "due"])],
+)
 data class VocabScheduleEntity(
-    @PrimaryKey val id: String, // e.g. "es:hola" or "ja:こんにちは"
-    val language: String, // "es" or "ja"
+    @PrimaryKey val id: String, // e.g. "es:hola", "es_mx:hola", or "ja:こんにちは"
+    val language: String, // "es", "es_mx", or "ja"
     val foreign: String,
     val romaji: String? = null,
     val translation: String,

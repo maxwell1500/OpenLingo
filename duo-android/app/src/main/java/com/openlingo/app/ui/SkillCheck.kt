@@ -1,6 +1,7 @@
 package com.openlingo.app.ui
 
 import com.openlingo.app.dictionary.Dictionary
+import java.util.Locale
 
 enum class SkillCheckKind { WRITING, DICTATION }
 
@@ -45,7 +46,7 @@ object SkillCheck {
             var added = 0
             for (item in items) {
                 if (result.size >= max || added >= limit) break
-                val key = item.term.trim().lowercase()
+                val key = item.term.trim().lowercase(Locale.ROOT)
                 if (used.add(key)) {
                     result += item
                     added++
@@ -56,10 +57,10 @@ object SkillCheck {
         take(writing, half)
         take(listening, max - result.size)
         if (result.size < max) {
-            val remaining = (writing + listening).filter { it.term.trim().lowercase() !in used }
+            val remaining = (writing + listening).filter { it.term.trim().lowercase(Locale.ROOT) !in used }
             for (item in remaining) {
                 if (result.size >= max) break
-                if (used.add(item.term.trim().lowercase())) result += item
+                if (used.add(item.term.trim().lowercase(Locale.ROOT))) result += item
             }
         }
         return result.take(max)
@@ -68,7 +69,12 @@ object SkillCheck {
     fun grade(question: SkillCheckQuestion, input: String): WritingGrade {
         val normalized = WritingPractice.normalize(input)
         if (normalized.isEmpty()) return WritingGrade.EMPTY
-        val stripped = if (question.kind == SkillCheckKind.WRITING) WritingPractice.stripArticle(normalized) else normalized
-        return if (normalized in question.accepted || stripped in question.accepted) WritingGrade.CORRECT else WritingGrade.WRONG
+        if (normalized in question.accepted) return WritingGrade.CORRECT
+        if (question.kind == SkillCheckKind.WRITING && !WritingPractice.hasLeadingArticle(normalized)) {
+            if (question.accepted.any { WritingPractice.stripArticle(it) == normalized }) {
+                return WritingGrade.CORRECT
+            }
+        }
+        return WritingGrade.WRONG
     }
 }

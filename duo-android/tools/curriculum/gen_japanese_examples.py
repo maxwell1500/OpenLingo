@@ -132,6 +132,7 @@ def select_examples(input_path: Path) -> tuple[list[dict[str, str]], list[str]]:
     words = read_scope()
     readings = read_authored_readings()
     by_alias: dict[str, set[str]] = defaultdict(set)
+    by_kana_alias: dict[str, set[str]] = defaultdict(set)
     by_phrase: dict[int, dict[tuple[str, ...], set[str]]] = defaultdict(lambda: defaultdict(set))
     for lemma, _ in words:
         kana_only = all("ぁ" <= c <= "ゖ" or "ァ" <= c <= "ヶ" or c == "ー" for c in lemma)
@@ -141,14 +142,21 @@ def select_examples(input_path: Path) -> tuple[list[dict[str, str]], list[str]]:
         # safe enough for kana-authored headwords, but creates homophone false
         # positives for kanji (e.g. 木 "tree" matching 気 "mood").
         by_alias[norm(lemma)].add(lemma)
+        if kana_only:
+            by_kana_alias[norm(lemma)].add(lemma)
         tokens = list(tagger(lemma))
         if len(tokens) == 1:
             feature = tokens[0].feature
             for value in (tokens[0].surface, getattr(feature, "lemma", None)):
                 if value and value != "*":
-                    by_alias[norm(value.split("-")[0])].add(lemma)
+                    key = norm(value.split("-")[0])
+                    by_alias[key].add(lemma)
+                    if kana_only:
+                        by_kana_alias[key].add(lemma)
         if kana_only and readings.get(lemma):
-            by_alias[norm(readings[lemma])].add(lemma)
+            key = norm(readings[lemma])
+            by_alias[key].add(lemma)
+            by_kana_alias[key].add(lemma)
         if 1 < len(tokens) <= 6:
             for values in (
                 tuple(norm(token.surface) for token in tokens),
@@ -176,9 +184,14 @@ def select_examples(input_path: Path) -> tuple[list[dict[str, str]], list[str]]:
                 feature = token.feature
                 surfaces.append(norm(token.surface))
                 lemmas.append(norm((getattr(feature, "lemma", None) or token.surface).split("-")[0]))
-                for value in (token.surface, getattr(feature, "lemma", None), getattr(feature, "kana", None), getattr(feature, "pron", None)):
+                for value in (token.surface, getattr(feature, "lemma", None)):
                     if value and value != "*":
                         matched.update(by_alias.get(norm(value.split("-")[0]), ()))
+                # Only kana-authored lemmas may match reading-only fields; kanji
+                # headwords must match written surface/lemma to avoid homophones.
+                for value in (getattr(feature, "kana", None), getattr(feature, "pron", None)):
+                    if value and value != "*":
+                        matched.update(by_kana_alias.get(norm(value.split("-")[0]), ()))
             for size, phrases in by_phrase.items():
                 for start in range(len(tokens) - size + 1):
                     matched.update(phrases.get(tuple(surfaces[start:start + size]), ()))
@@ -227,6 +240,7 @@ def fill_missing(input_path: Path, missing: list[str]) -> dict[str, list[tuple[i
     aliases = read_aliases()
     targets = set(missing)
     by_alias: dict[str, set[str]] = defaultdict(set)
+    by_kana_alias: dict[str, set[str]] = defaultdict(set)
     exact_surface: dict[str, set[str]] = defaultdict(set)
     by_phrase: dict[int, dict[tuple[str, ...], set[str]]] = defaultdict(lambda: defaultdict(set))
     for lemma in missing:
@@ -239,12 +253,17 @@ def fill_missing(input_path: Path, missing: list[str]) -> dict[str, list[tuple[i
                     exact_surface[term].add(lemma)
                 continue
             by_alias[norm(term)].add(lemma)
+            if kana_only:
+                by_kana_alias[norm(term)].add(lemma)
             tokens = list(tagger(term))
             if len(tokens) == 1:
                 feature = tokens[0].feature
                 for value in (tokens[0].surface, getattr(feature, "lemma", None)):
                     if value and value != "*":
-                        by_alias[norm(value.split("-")[0])].add(lemma)
+                        key = norm(value.split("-")[0])
+                        by_alias[key].add(lemma)
+                        if kana_only:
+                            by_kana_alias[key].add(lemma)
             if 1 < len(tokens) <= 6:
                 for values in (
                     tuple(norm(token.surface) for token in tokens),
@@ -273,9 +292,12 @@ def fill_missing(input_path: Path, missing: list[str]) -> dict[str, list[tuple[i
                 surfaces.append(norm(token.surface))
                 lemmas.append(norm((getattr(feature, "lemma", None) or token.surface).split("-")[0]))
                 matched.update(exact_surface.get(token.surface, ()))
-                for value in (token.surface, getattr(feature, "lemma", None), getattr(feature, "kana", None), getattr(feature, "pron", None)):
+                for value in (token.surface, getattr(feature, "lemma", None)):
                     if value and value != "*":
                         matched.update(by_alias.get(norm(value.split("-")[0]), ()))
+                for value in (getattr(feature, "kana", None), getattr(feature, "pron", None)):
+                    if value and value != "*":
+                        matched.update(by_kana_alias.get(norm(value.split("-")[0]), ()))
             for size, phrases in by_phrase.items():
                 for start in range(len(tokens) - size + 1):
                     matched.update(phrases.get(tuple(surfaces[start:start + size]), ()))

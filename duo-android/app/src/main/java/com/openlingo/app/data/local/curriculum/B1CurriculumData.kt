@@ -272,7 +272,7 @@ object B1CurriculumData {
                 option(id = 501012, text = "Hablaré", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 501013, text = "Hablar", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 50202, lessonId = 303, type = ChallengeType.CONJUGATE, question = "Which conditional form of vivir goes with 'nosotros'?", audioSrc = "asset:///audio/es/viviriamos.ogg", orderIndex = 2, grammaticalFocus = "es.conditional.regular", ruleText = "The regular conditional keeps the infinitive whole: vivir + iríamos, so nosotros viviríamos.\nViviríais is vosotros and Viviremos is the future, a plan rather than a supposition; Vivíamos is the imperfecto.") {
+            challenge(id = 50202, lessonId = 303, type = ChallengeType.CONJUGATE, question = "Which conditional form of vivir goes with 'nosotros'?", audioSrc = "asset:///audio/es/viviriamos.ogg", orderIndex = 2, grammaticalFocus = "es.conditional.regular", ruleText = "The regular conditional keeps the infinitive whole: vivir + íamos, so nosotros viviríamos.\nViviríais is vosotros and Viviremos is the future, a plan rather than a supposition; Vivíamos is the imperfecto.") {
                 option(id = 501020, text = "viviríamos", romaji = "bibhirˈiamos", correct = true)
                 option(id = 501021, text = "viviríais", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 501022, text = "viviremos", correct = false, errorTag = "WRONG_TENSE")
@@ -661,7 +661,7 @@ object B1CurriculumData {
                 option(id = 700332, text = "La veo en el parque", correct = false, errorTag = "WRONG_FORM")
                 option(id = 700333, text = "Nos vemos en el parque", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 70034, lessonId = 603, type = ChallengeType.WORD_BANK, question = "Assemble: 'I buy the tickets'", audioSrc = "asset:///audio/es/compro_los_boletos.ogg", orderIndex = 4, grammaticalFocus = "es.object_pronoun.direct", ruleText = "The pronoun has to agree with the noun it stands in for, and los boletos is masculine plural, so the tiles assemble into compro los boletos.\nThe same ticket is el billete in Spain; los boletos is the usual form of that noun in Latin America.\nla is the feminine, so it cannot stand in for a masculine noun; lo is the singular, so it cannot stand in for a plural one; veo is the first person present, and the sentence is about the speaker buying rather than about the speaker seeing.") {
+            challenge(id = 70034, lessonId = 603, type = ChallengeType.WORD_BANK, question = "Assemble: 'I buy the tickets'", audioSrc = "asset:///audio/es/compro_los_boletos.ogg", orderIndex = 4, grammaticalFocus = "es.object_pronoun.direct", ruleText = "Here los is the masculine plural definite article agreeing with boletos (not a direct object pronoun, which would replace the noun, as in los compro): compro los boletos.\nThe same ticket is el billete in Spain; los boletos is the usual form of that noun in Latin America.\nla is feminine singular and cannot modify a masculine plural noun; lo is singular and cannot modify boletos; veo means 'I see' rather than 'I buy'.") {
                 option(id = 700340, text = "Compro", romaji = "kˈompro", correct = true)
                 option(id = 700341, text = "los", romaji = "los", correct = true)
                 option(id = 700342, text = "boletos", romaji = "bolˈetos", correct = true)
@@ -1046,7 +1046,7 @@ object B1CurriculumData {
                 option(id = 800430, text = "La maestra dijo que había terminado", romaji = "la maˈestra dˈijo kˈe abhˈia terminˈadho", correct = true)
                 option(id = 800431, text = "La maestra dijo que había terminar", correct = false, errorTag = "WRONG_FORM")
                 option(id = 800432, text = "Las maestras dijeron que había terminado", correct = false, errorTag = "WRONG_PERSON")
-                option(id = 800433, text = "La maestra dijo que había terminados", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 800433, text = "La maestra dijo que había terminados", correct = false, errorTag = "WRONG_FORM")
             }
             challenge(id = 80044, lessonId = 704, type = ChallengeType.SELECT, question = "He asked: 'Can I sit down?' Which Spanish reports it?", audioSrc = "asset:///audio/es/pregunto_si_podia_sentarme.ogg", orderIndex = 4, grammaticalFocus = "es.reported_speech.no_backshift", ruleText = "A reported question becomes an indirect question: it opens with si, loses the question mark, and the verb steps back: Preguntó si podía sentarme. (The original was already a polite present, so the imperfect is as far back as this form steps.)\nPreguntó que podía sentarme opens with que, which an indirect question cannot do; Preguntó si podían sentarme is plural, and the person asking is one; and Preguntó si poder sentarme puts the infinitive after si.") {
                 option(id = 800440, text = "Preguntó si podía sentarme", romaji = "preguntˈo si podhˈia sentˈarme", correct = true, audioSrc = "asset:///audio/es/pregunto_si_podia_sentarme.ogg")

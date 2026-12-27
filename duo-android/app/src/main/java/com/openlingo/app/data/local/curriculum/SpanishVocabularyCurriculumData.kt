@@ -341,49 +341,49 @@ object SpanishVocabularyCurriculumData {
                 option(id = 926802, text = "sabe", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 926803, text = "sabemos", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 91360, lessonId = 901, type = ChallengeType.CONJUGATE, question = "Which present form of abrir goes with 'nosotros'?", orderIndex = 18, grammaticalFocus = "es.vocab.everyday_life", ruleText = "abrir takes a regular -ir present, and nosotros keeps the infinitive stem: abrimos. abrimos is the answer. abro does not agree in number with the noun/article. abres does not agree in number with the noun/article. abre does not agree in number with the noun/article.") {
+            challenge(id = 91360, lessonId = 901, type = ChallengeType.CONJUGATE, question = "Which present form of abrir goes with 'nosotros'?", orderIndex = 18, grammaticalFocus = "es.vocab.everyday_life", ruleText = "abrir takes a regular -ir present, and nosotros keeps the infinitive stem: abrimos. abrimos is the answer. abro is for yo, abres is for tú, and abre is for él/ella/usted.") {
                 option(id = 927200, text = "abrimos", correct = true)
                 option(id = 927201, text = "abro", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 927202, text = "abres", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 927203, text = "abre", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 91380, lessonId = 901, type = ChallengeType.CONJUGATE, question = "Which present form of quedar goes with 'ellos'?", orderIndex = 19, grammaticalFocus = "es.vocab.everyday_life", ruleText = "quedar is a regular -ar verb, and ellos takes -n: quedan. quedan is the answer. quedo does not agree in number with the noun/article. quedas does not agree in number with the noun/article. quedamos does not agree in number with the noun/article.") {
+            challenge(id = 91380, lessonId = 901, type = ChallengeType.CONJUGATE, question = "Which present form of quedar goes with 'ellos'?", orderIndex = 19, grammaticalFocus = "es.vocab.everyday_life", ruleText = "quedar is a regular -ar verb, and ellos takes -n: quedan. quedan is the answer. quedo is for yo, quedas is for tú, and quedamos is for nosotros.") {
                 option(id = 927600, text = "quedan", correct = true)
                 option(id = 927601, text = "quedo", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 927602, text = "quedas", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 927603, text = "quedamos", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 91400, lessonId = 901, type = ChallengeType.FILL_BLANK, question = "Guardo la leche en la ___ para que no se estropee.", orderIndex = 20, grammaticalFocus = "es.vocab.everyday_life", acceptedAnswers = "nevera|frigorífico", ruleText = "The fridge is la nevera or el frigorífico in Spain, and el refrigerador in Latin America. nevera is the answer. neveras does not agree in number with the noun/article. nevar is a form of the word that cannot fill the slot. estropiar is a form of the word that cannot fill the slot.") {
+            challenge(id = 91400, lessonId = 901, type = ChallengeType.FILL_BLANK, question = "Guardo la leche en la ___ para que no se estropee.", orderIndex = 20, grammaticalFocus = "es.vocab.everyday_life", acceptedAnswers = "nevera|frigorífico", ruleText = "The fridge is la nevera or el frigorífico in Spain, and el refrigerador in Latin America. nevera is the answer. neveras is plural, while la calls for a singular noun. nevar is a verb ('to snow'), not a noun for the blank. estropiar is a misspelling of estropear, not a noun for the blank.") {
                 option(id = 928000, text = "nevera", correct = true)
                 option(id = 928001, text = "neveras", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 928002, text = "nevar", correct = false, errorTag = "WRONG_FORM")
                 option(id = 928003, text = "estropiar", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 91420, lessonId = 901, type = ChallengeType.FILL_BLANK, question = "Por la ventana entra ___ luz por la mañana.", orderIndex = 21, grammaticalFocus = "es.vocab.everyday_life", acceptedAnswers = "mucha|bastante", ruleText = "luz is feminine, so the word that measures it has to be feminine too: mucha or bastante. mucha is the answer. mucho does not agree in number with the noun/article. muchas does not agree in number with the noun/article. muy is a form of the word that cannot fill the slot.") {
+            challenge(id = 91420, lessonId = 901, type = ChallengeType.FILL_BLANK, question = "Por la ventana entra ___ luz por la mañana.", orderIndex = 21, grammaticalFocus = "es.vocab.everyday_life", acceptedAnswers = "mucha|bastante", ruleText = "luz is feminine singular, so the word that measures it has to be feminine singular too: mucha or bastante. mucha is the answer. mucho is masculine and does not agree in gender with luz. muchas is plural, while luz is singular. muy is an adverb and cannot modify a noun.") {
                 option(id = 928400, text = "mucha", correct = true)
                 option(id = 928401, text = "mucho", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 928402, text = "muchas", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 928403, text = "muy", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 91440, lessonId = 901, type = ChallengeType.FILL_BLANK, question = "¿Duermes con la ventana ___?", orderIndex = 22, grammaticalFocus = "es.vocab.everyday_life", acceptedAnswers = "abierta|cerrada", ruleText = "The window is one thing, so the adjective beside it is singular: abierta or cerrada. abierta is the answer. abiertas does not agree in number with the noun/article. abierto does not agree in number with the noun/article. abrir is a form of the word that cannot fill the slot.") {
+            challenge(id = 91440, lessonId = 901, type = ChallengeType.FILL_BLANK, question = "¿Duermes con la ventana ___?", orderIndex = 22, grammaticalFocus = "es.vocab.everyday_life", acceptedAnswers = "abierta|cerrada", ruleText = "la ventana is feminine singular, so the adjective beside it is feminine singular: abierta or cerrada. abierta is the answer. abiertas is plural, while ventana is singular. abierto is masculine and does not agree in gender with ventana. abrir is the infinitive, not an adjective.") {
                 option(id = 928800, text = "abierta", correct = true)
                 option(id = 928801, text = "abiertas", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 928802, text = "abierto", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 928803, text = "abrir", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 91460, lessonId = 901, type = ChallengeType.FILL_BLANK, question = "El piso tiene tres ___ y un salón.", orderIndex = 23, grammaticalFocus = "es.vocab.everyday_life", acceptedAnswers = "dormitorios|cuartos", ruleText = "The verb tiene says there is more than one, so the noun is plural: tres dormitorios. A room of any kind is un cuarto, and dormir is the verb. dormitorios is the answer. dormitorio does not agree in number with the noun/article. dormidas is a form of the word that cannot fill the slot. dormir is a form of the word that cannot fill the slot.") {
+            challenge(id = 91460, lessonId = 901, type = ChallengeType.FILL_BLANK, question = "El piso tiene tres ___ y un salón.", orderIndex = 23, grammaticalFocus = "es.vocab.everyday_life", acceptedAnswers = "dormitorios|cuartos", ruleText = "The number tres calls for a plural noun: tres dormitorios. A room of any kind is un cuarto, and dormir is the verb. dormitorios is the answer. dormitorio is singular and does not agree with tres. dormidas is an adjective/participle, not a noun. dormir is an infinitive verb and cannot fill the slot.") {
                 option(id = 929200, text = "dormitorios", correct = true)
                 option(id = 929201, text = "dormitorio", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 929202, text = "dormidas", correct = false, errorTag = "WRONG_FORM")
                 option(id = 929203, text = "dormir", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 91480, lessonId = 901, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/es/la_nevera_esta_en_la_cocina.ogg", orderIndex = 24, grammaticalFocus = "es.vocab.everyday_life", ruleText = "The clip says La nevera está en la cocina. La nevera está en la cocina. is the answer. La nevera está en el cocina does not agree in number with the noun/article. Las nevera está en la cocina does not agree in number with the noun/article. La nevera está en las cocina does not agree in number with the noun/article.") {
+            challenge(id = 91480, lessonId = 901, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/es/la_nevera_esta_en_la_cocina.ogg", orderIndex = 24, grammaticalFocus = "es.vocab.everyday_life", ruleText = "The clip says La nevera está en la cocina. La nevera está en la cocina. is the answer. La nevera está en el cocina uses the wrong gender article for feminine cocina. Las nevera está en la cocina pairs a plural article with singular nevera. La nevera está en las cocina pairs a plural article with singular cocina.") {
                 option(id = 929600, text = "La nevera está en la cocina.", romaji = "la nebhˈera estˈa en la kosˈina", correct = true, audioSrc = "asset:///audio/es/la_nevera_esta_en_la_cocina.ogg")
                 option(id = 929601, text = "La nevera está en el cocina", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 929602, text = "Las nevera está en la cocina", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 929603, text = "La nevera está en las cocina", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 91500, lessonId = 901, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/es/voy_a_limpiar_el_bano_y_el_pasillo.ogg", orderIndex = 25, grammaticalFocus = "es.vocab.everyday_life", ruleText = "The clip says Voy a limpiar el baño y el pasillo. Voy a limpiar el baño y el pasillo. is the answer. Voy a limpiar el baño y la pasillo does not agree in number with the noun/article. Voy a limpiar el baño y el pasillos does not agree in number with the noun/article. Voy a limpios el baño y el pasillo is a form of the word that cannot fill the slot.") {
+            challenge(id = 91500, lessonId = 901, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/es/voy_a_limpiar_el_bano_y_el_pasillo.ogg", orderIndex = 25, grammaticalFocus = "es.vocab.everyday_life", ruleText = "The clip says Voy a limpiar el baño y el pasillo. Voy a limpiar el baño y el pasillo. is the answer. Voy a limpiar el baño y la pasillo uses the wrong gender article for masculine pasillo. Voy a limpiar el baño y el pasillos pairs a singular article with plural pasillos. Voy a limpios el baño y el pasillo uses an adjective instead of the infinitive limpiar.") {
                 option(id = 930000, text = "Voy a limpiar el baño y el pasillo.", romaji = "bˈoi a limpˈiar el bˈaño y el pasˈiyo", correct = true, audioSrc = "asset:///audio/es/voy_a_limpiar_el_bano_y_el_pasillo.ogg")
                 option(id = 930001, text = "Voy a limpiar el baño y la pasillo", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 930002, text = "Voy a limpiar el baño y el pasillos", correct = false, errorTag = "WRONG_PERSON")
@@ -511,49 +511,49 @@ object SpanishVocabularyCurriculumData {
                 option(id = 945202, text = "una comida barato", correct = false, errorTag = "WRONG_FORM")
                 option(id = 945203, text = "un comida barata", correct = false, errorTag = "WRONG_GENDER")
             }
-            challenge(id = 92280, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'to order' (in a restaurant)?", orderIndex = 14, grammaticalFocus = "es.vocab.everyday_life", ruleText = "pedir is the answer. pides does not agree in number with the noun/article. pidió puts the verb in a tense the sentence does not ask for. pedirse is a form of the word that cannot fill the slot.") {
+            challenge(id = 92280, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'to order' (in a restaurant)?", orderIndex = 14, grammaticalFocus = "es.vocab.everyday_life", ruleText = "pedir is the answer. pides is the conjugated tú form, not the infinitive. pidió is the preterite form. pedirse is reflexive and does not mean 'to order' a meal.") {
                 option(id = 945600, text = "pedir", correct = true)
                 option(id = 945601, text = "pides", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 945602, text = "pidió", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 945603, text = "pedirse", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 92300, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'to try a dish'?", orderIndex = 15, grammaticalFocus = "es.vocab.everyday_life", ruleText = "probar is the answer. pruebo does not agree in number with the noun/article. probó puts the verb in a tense the sentence does not ask for. probarse is a form of the word that cannot fill the slot.") {
+            challenge(id = 92300, lessonId = 902, type = ChallengeType.SELECT, question = "Which one means 'to try a dish'?", orderIndex = 15, grammaticalFocus = "es.vocab.everyday_life", ruleText = "probar is the answer. pruebo is the conjugated yo form, not the infinitive. probó is the preterite form. probarse means 'to try on' (clothes), not to taste a dish.") {
                 option(id = 946000, text = "probar", correct = true)
                 option(id = 946001, text = "pruebo", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 946002, text = "probó", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 946003, text = "probarse", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 92320, lessonId = 902, type = ChallengeType.CONJUGATE, question = "Which present form of pedir goes with 'yo'?", orderIndex = 16, grammaticalFocus = "es.vocab.everyday_life", ruleText = "pedir changes e- to ie- in the present, and the yo form carries no accent: pido. pido is the answer. pides does not agree in number with the noun/article. pide does not agree in number with the noun/article. pedimos does not agree in number with the noun/article.") {
+            challenge(id = 92320, lessonId = 902, type = ChallengeType.CONJUGATE, question = "Which present form of pedir goes with 'yo'?", orderIndex = 16, grammaticalFocus = "es.vocab.everyday_life", ruleText = "pedir changes e to i in the present stem, and the yo form is pido. pido is the answer. pides is for tú, pide is for él/ella/usted, and pedimos is for nosotros.") {
                 option(id = 946400, text = "pido", correct = true)
                 option(id = 946401, text = "pides", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 946402, text = "pide", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 946403, text = "pedimos", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 92340, lessonId = 902, type = ChallengeType.CONJUGATE, question = "Which present form of probar goes with 'nosotros'?", orderIndex = 17, grammaticalFocus = "es.vocab.everyday_life", ruleText = "probar changes o- to ue- in the stressed syllable, but nosotros keeps the plain stem: probamos. probamos is the answer. probo does not agree in number with the noun/article. probas does not agree in number with the noun/article. prueba does not agree in number with the noun/article.") {
+            challenge(id = 92340, lessonId = 902, type = ChallengeType.CONJUGATE, question = "Which present form of probar goes with 'nosotros'?", orderIndex = 17, grammaticalFocus = "es.vocab.everyday_life", ruleText = "probar changes o to ue in stressed syllables, but nosotros keeps the plain stem: probamos. probamos is the answer. probo and probas are nonstandard forms missing the stem change, and prueba is for él/ella/usted.") {
                 option(id = 946800, text = "probamos", correct = true)
                 option(id = 946801, text = "probo", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 946802, text = "probas", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 946803, text = "prueba", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 92360, lessonId = 902, type = ChallengeType.CONJUGATE, question = "Which present form of volver goes with 'tú'?", orderIndex = 18, grammaticalFocus = "es.vocab.everyday_life", ruleText = "volver changes o- to ue- in the present, and the tú ending is -es: vuelves. vuelves is the answer. vuelvo does not agree in number with the noun/article. vuelve does not agree in number with the noun/article. volvemos does not agree in number with the noun/article.") {
+            challenge(id = 92360, lessonId = 902, type = ChallengeType.CONJUGATE, question = "Which present form of volver goes with 'tú'?", orderIndex = 18, grammaticalFocus = "es.vocab.everyday_life", ruleText = "volver changes o to ue in the present, and the tú ending is -es: vuelves. vuelves is the answer. vuelvo is for yo, vuelve is for él/ella/usted, and volvemos is for nosotros.") {
                 option(id = 947200, text = "vuelves", correct = true)
                 option(id = 947201, text = "vuelvo", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 947202, text = "vuelve", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 947203, text = "volvemos", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 92380, lessonId = 902, type = ChallengeType.CONJUGATE, question = "Which present form of servir goes with 'ellos'?", orderIndex = 19, grammaticalFocus = "es.vocab.everyday_life", ruleText = "servir changes e- to ie- in the present, and ellos takes -n: sirven. sirven is the answer. sirvo does not agree in number with the noun/article. sirves does not agree in number with the noun/article. servimos does not agree in number with the noun/article.") {
+            challenge(id = 92380, lessonId = 902, type = ChallengeType.CONJUGATE, question = "Which present form of servir goes with 'ellos'?", orderIndex = 19, grammaticalFocus = "es.vocab.everyday_life", ruleText = "servir changes e to i in the present stem, and ellos takes -n: sirven. sirven is the answer. sirvo is for yo, sirves is for tú, and servimos is for nosotros.") {
                 option(id = 947600, text = "sirven", correct = true)
                 option(id = 947601, text = "sirvo", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 947602, text = "sirves", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 947603, text = "servimos", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 92400, lessonId = 902, type = ChallengeType.FILL_BLANK, question = "¿___ carne, Marta?", orderIndex = 20, grammaticalFocus = "es.vocab.everyday_life", acceptedAnswers = "comes", ruleText = "The question is put to Marta as tú, so the second person singular comes is the answer. como is the yo form, comió is the preterite, and comerse is the infinitive. comes is the answer. como does not agree in number with the noun/article. comió puts the verb in a tense the sentence does not ask for. comerse is a form of the word that cannot fill the slot.") {
+            challenge(id = 92400, lessonId = 902, type = ChallengeType.FILL_BLANK, question = "¿___ carne, Marta?", orderIndex = 20, grammaticalFocus = "es.vocab.everyday_life", acceptedAnswers = "comes", ruleText = "The question is put to Marta as tú, so the second person singular comes is the answer. como is the yo form, comió is the preterite, and comerse is the infinitive.") {
                 option(id = 948000, text = "comes", correct = true)
                 option(id = 948001, text = "como", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 948002, text = "comió", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 948003, text = "comerse", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 92420, lessonId = 902, type = ChallengeType.FILL_BLANK, question = "¿Me ___ la sal, por favor?", orderIndex = 21, grammaticalFocus = "es.vocab.everyday_life", acceptedAnswers = "pasa|pásame", ruleText = "A request to a waiter is for the salt to be passed, and the verb is pasar. The two accepted spellings are the plain pasa and the attached pásame, which Spanish writes with an accent because the stress moves onto me. pasa is the answer. pase is a form of the word that cannot fill the slot. pasas does not agree in number with the noun/article. pasar is a form of the word that cannot fill the slot.") {
+            challenge(id = 92420, lessonId = 902, type = ChallengeType.FILL_BLANK, question = "¿Me ___ la sal, por favor?", orderIndex = 21, grammaticalFocus = "es.vocab.everyday_life", acceptedAnswers = "pasa|pásame", ruleText = "A polite request to a waiter uses the usted form pasa (or the imperative pásame, with an accent because the stress stays on pá-). pase is the subjunctive, pasas is the familiar tú form, and pasar is the infinitive.") {
                 option(id = 948400, text = "pasa", correct = true)
                 option(id = 948401, text = "pase", correct = false, errorTag = "WRONG_FORM")
                 option(id = 948402, text = "pasas", correct = false, errorTag = "WRONG_PERSON")
@@ -565,19 +565,19 @@ object SpanishVocabularyCurriculumData {
                 option(id = 948802, text = "sabroso", correct = false, errorTag = "WRONG_FORM")
                 option(id = 948803, text = "sabrosura", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 92460, lessonId = 902, type = ChallengeType.FILL_BLANK, question = "Vamos a ___ la mesa en cuanto terminemos.", orderIndex = 23, grammaticalFocus = "es.vocab.everyday_life", acceptedAnswers = "recoger|levantar", ruleText = "Both regions say recoger la mesa to clear the table; levantar la mesa is also heard in Latin America for the same thing. recoge is the tú form and recogida is a noun. recoger is the answer. recoge is a form of the word that cannot fill the slot. recogemos does not agree in number with the noun/article. recogida is a form of the word that cannot fill the slot.") {
+            challenge(id = 92460, lessonId = 902, type = ChallengeType.FILL_BLANK, question = "Vamos a ___ la mesa en cuanto terminemos.", orderIndex = 23, grammaticalFocus = "es.vocab.everyday_life", acceptedAnswers = "recoger|levantar", ruleText = "Both regions say recoger la mesa to clear the table; levantar la mesa is also heard in Latin America for the same thing. After vamos a the verb must be the infinitive recoger, not recoge (tú command / él-ella present), recogemos (nosotros present), or the noun recogida.") {
                 option(id = 949200, text = "recoger", correct = true)
                 option(id = 949201, text = "recoge", correct = false, errorTag = "WRONG_FORM")
                 option(id = 949202, text = "recogemos", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 949203, text = "recogida", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 92480, lessonId = 902, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/es/quiero_pedir_la_carta.ogg", orderIndex = 24, grammaticalFocus = "es.vocab.everyday_life", ruleText = "The clip says Quiero pedir la carta, por favor. Quiero pedir la carta, por favor. is the answer. Quiero pedir la cartas does not agree in number with the noun/article. Quiero pedir el carta does not agree in number with the noun/article. Quiero pedir la cocina is a form of the word that cannot fill the slot.") {
+            challenge(id = 92480, lessonId = 902, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/es/quiero_pedir_la_carta.ogg", orderIndex = 24, grammaticalFocus = "es.vocab.everyday_life", ruleText = "The clip says Quiero pedir la carta, por favor. Quiero pedir la cartas pairs a singular article with plural cartas. Quiero pedir el carta uses the wrong gender article for feminine carta. Quiero pedir la cocina changes the noun to 'the kitchen'.") {
                 option(id = 949600, text = "Quiero pedir la carta, por favor.", romaji = "kˈiero pedhˈir la kˈarta por fabhˈor", correct = true, audioSrc = "asset:///audio/es/quiero_pedir_la_carta.ogg")
                 option(id = 949601, text = "Quiero pedir la cartas", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 949602, text = "Quiero pedir el carta", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 949603, text = "Quiero pedir la cocina", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 92500, lessonId = 902, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/es/la_propina_esta_incluida.ogg", orderIndex = 25, grammaticalFocus = "es.vocab.everyday_life", ruleText = "The clip says La propina está incluida en la cuenta. La propina está incluida en la cuenta. is the answer. La propinas está incluida does not agree in number with the noun/article. La propina está incluidos is a form of the word that cannot fill the slot. La propina está incluida en el cuenta does not agree in number with the noun/article.") {
+            challenge(id = 92500, lessonId = 902, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/es/la_propina_esta_incluida.ogg", orderIndex = 25, grammaticalFocus = "es.vocab.everyday_life", ruleText = "The clip says La propina está incluida en la cuenta. La propinas está incluida pairs a singular article with plural propinas. La propina está incluidos uses a masculine plural participle for feminine singular propina. La propina está incluida en el cuenta uses the wrong gender article for feminine cuenta.") {
                 option(id = 950000, text = "La propina está incluida en la cuenta.", romaji = "la propˈina estˈa inklˈuidha en la kwˈenta", correct = true, audioSrc = "asset:///audio/es/la_propina_esta_incluida.ogg")
                 option(id = 950001, text = "La propinas está incluida", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 950002, text = "La propina está incluidos", correct = false, errorTag = "WRONG_FORM")
@@ -673,7 +673,7 @@ object SpanishVocabularyCurriculumData {
                 option(id = 962802, text = "el número de vuelos", correct = false, errorTag = "WRONG_FORM")
                 option(id = 962803, text = "los número de vuelo", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 93160, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'to get off'?", orderIndex = 8, grammaticalFocus = "es.vocab.travel", ruleText = "bajarse is the answer. bajar is a form of the word that cannot fill the slot. bajarse mal is a form of the word that cannot fill the slot. bajamos does not agree in number with the noun/article.") {
+            challenge(id = 93160, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'to get off'?", orderIndex = 8, grammaticalFocus = "es.vocab.travel", ruleText = "bajarse is the answer. bajar means 'to go down' or 'to lower' without the reflexive pronoun. bajarse mal is not idiomatic. bajamos is the conjugated nosotros form, not the infinitive.") {
                 option(id = 963200, text = "bajarse", correct = true)
                 option(id = 963201, text = "bajar", correct = false, errorTag = "WRONG_FORM")
                 option(id = 963202, text = "bajarse mal", correct = false, errorTag = "WRONG_FORM")
@@ -693,25 +693,25 @@ object SpanishVocabularyCurriculumData {
                 option(id = 964002, text = "una billete de ida y vuelta", correct = false, errorTag = "WRONG_GENDER")
                 option(id = 964003, text = "un billete de ida y vueltas", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 93220, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'to miss the train'?", orderIndex = 11, grammaticalFocus = "es.vocab.travel", ruleText = "perder el tren is the answer. perdiendo el tren is a form of the word that cannot fill the slot. perdieron el tren puts the verb in a tense the sentence does not ask for. pierde el tren does not agree in number with the noun/article.") {
+            challenge(id = 93220, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'to miss the train'?", orderIndex = 11, grammaticalFocus = "es.vocab.travel", ruleText = "perder el tren is the answer. perdiendo el tren is the gerund, not the infinitive. perdieron el tren is the preterite form. pierde el tren is the conjugated third-person present form, not the infinitive.") {
                 option(id = 964400, text = "perder el tren", correct = true)
                 option(id = 964401, text = "perdiendo el tren", correct = false, errorTag = "WRONG_FORM")
                 option(id = 964402, text = "perdieron el tren", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 964403, text = "pierde el tren", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 93240, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'to change trains'?", orderIndex = 12, grammaticalFocus = "es.vocab.travel", ruleText = "cambiar de tren is the answer. cambiar del tren is a form of the word that cannot fill the slot. cambia de tren does not agree in number with the noun/article. cambiando de tren is a form of the word that cannot fill the slot.") {
+            challenge(id = 93240, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'to change trains'?", orderIndex = 12, grammaticalFocus = "es.vocab.travel", ruleText = "cambiar de tren is the answer. cambiar del tren uses the contracted article del where the idiom takes bare de. cambia de tren is a conjugated third-person form, not the infinitive. cambiando de tren is the gerund.") {
                 option(id = 964800, text = "cambiar de tren", correct = true)
                 option(id = 964801, text = "cambiar del tren", correct = false, errorTag = "WRONG_FORM")
                 option(id = 964802, text = "cambia de tren", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 964803, text = "cambiando de tren", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 93260, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'the journey takes an hour'?", orderIndex = 13, grammaticalFocus = "es.vocab.travel", ruleText = "el viaje dura una hora is the answer. el viaje duran una hora does not agree in number with the noun/article. el viaje dura unas hora is a form of the word that cannot fill the slot. el viajes dura una hora does not agree in number with the noun/article.") {
+            challenge(id = 93260, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'the journey takes an hour'?", orderIndex = 13, grammaticalFocus = "es.vocab.travel", ruleText = "el viaje dura una hora is the answer. el viaje duran una hora uses a plural verb with singular el viaje. el viaje dura unas hora pairs plural unas with singular hora. el viajes dura una hora pairs singular el with plural viajes.") {
                 option(id = 965200, text = "el viaje dura una hora", correct = true)
                 option(id = 965201, text = "el viaje duran una hora", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 965202, text = "el viaje dura unas hora", correct = false, errorTag = "WRONG_FORM")
                 option(id = 965203, text = "el viajes dura una hora", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 93280, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'to check in (at the airport)'?", orderIndex = 14, grammaticalFocus = "es.vocab.travel", ruleText = "facturar el equipaje is the answer. facturando el equipaje is a form of the word that cannot fill the slot. factura el equipaje does not agree in number with the noun/article. facturar la equipaje does not agree in number with the noun/article.") {
+            challenge(id = 93280, lessonId = 903, type = ChallengeType.SELECT, question = "Which one means 'to check in (at the airport)'?", orderIndex = 14, grammaticalFocus = "es.vocab.travel", ruleText = "facturar el equipaje is the answer. facturando el equipaje is the gerund, not the infinitive. factura el equipaje is a conjugated third-person form, not the infinitive. facturar la equipaje uses the wrong gender article for masculine equipaje.") {
                 option(id = 965600, text = "facturar el equipaje", correct = true)
                 option(id = 965601, text = "facturando el equipaje", correct = false, errorTag = "WRONG_FORM")
                 option(id = 965602, text = "factura el equipaje", correct = false, errorTag = "WRONG_PERSON")
@@ -729,25 +729,25 @@ object SpanishVocabularyCurriculumData {
                 option(id = 966402, text = "un viaje larga", correct = false, errorTag = "WRONG_FORM")
                 option(id = 966403, text = "una viaje largo", correct = false, errorTag = "WRONG_GENDER")
             }
-            challenge(id = 93340, lessonId = 903, type = ChallengeType.CONJUGATE, question = "Which present form of llegar goes with 'yo'?", orderIndex = 17, grammaticalFocus = "es.vocab.travel", ruleText = "llegar is a regular -ar verb, and the yo ending is -o: llego. llego is the answer. llegas does not agree in number with the noun/article. llega does not agree in number with the noun/article. llegamos does not agree in number with the noun/article.") {
+            challenge(id = 93340, lessonId = 903, type = ChallengeType.CONJUGATE, question = "Which present form of llegar goes with 'yo'?", orderIndex = 17, grammaticalFocus = "es.vocab.travel", ruleText = "llegar is a regular -ar verb, and the yo ending is -o: llego. llego is the answer. llegas is for tú, llega is for él/ella/usted, and llegamos is for nosotros.") {
                 option(id = 966800, text = "llego", correct = true)
                 option(id = 966801, text = "llegas", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 966802, text = "llega", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 966803, text = "llegamos", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 93360, lessonId = 903, type = ChallengeType.CONJUGATE, question = "Which present form of salir goes with 'tú'?", orderIndex = 18, grammaticalFocus = "es.vocab.travel", ruleText = "salir changes the stem to salg- in the yo form only, and the tú ending is -es: sales. sales is the answer. salgo does not agree in number with the noun/article. sale does not agree in number with the noun/article. salimos does not agree in number with the noun/article.") {
+            challenge(id = 93360, lessonId = 903, type = ChallengeType.CONJUGATE, question = "Which present form of salir goes with 'tú'?", orderIndex = 18, grammaticalFocus = "es.vocab.travel", ruleText = "salir changes the stem to salg- in the yo form only, and the tú ending is -es: sales. sales is the answer. salgo is for yo, sale is for él/ella/usted, and salimos is for nosotros.") {
                 option(id = 967200, text = "sales", correct = true)
                 option(id = 967201, text = "salgo", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 967202, text = "sale", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 967203, text = "salimos", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 93380, lessonId = 903, type = ChallengeType.CONJUGATE, question = "Which present form of conducir goes with 'nosotros'?", orderIndex = 19, grammaticalFocus = "es.vocab.travel", ruleText = "conducir turns c into z before a stressed o, but nosotros keeps the plain stem: conducimos. conducimos is the answer. conduzco does not agree in number with the noun/article. conduces does not agree in number with the noun/article. conduce does not agree in number with the noun/article.") {
+            challenge(id = 93380, lessonId = 903, type = ChallengeType.CONJUGATE, question = "Which present form of conducir goes with 'nosotros'?", orderIndex = 19, grammaticalFocus = "es.vocab.travel", ruleText = "conducir changes c to zc before unstressed -o in the yo form (conduzco), while nosotros keeps the plain stem: conducimos. conducimos is the answer. conduzco is for yo, conduces is for tú, and conduce is for él/ella/usted.") {
                 option(id = 967600, text = "conducimos", correct = true)
                 option(id = 967601, text = "conduzco", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 967602, text = "conduces", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 967603, text = "conduce", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 93400, lessonId = 903, type = ChallengeType.CONJUGATE, question = "Which present form of atravesar goes with 'ellos'?", orderIndex = 20, grammaticalFocus = "es.vocab.travel", ruleText = "atravesar changes e- to ie- in the present, and ellos takes -n: atraviesan. atraviesan is the answer. atravieso does not agree in number with the noun/article. atraviesas does not agree in number with the noun/article. atraviesamos does not agree in number with the noun/article.") {
+            challenge(id = 93400, lessonId = 903, type = ChallengeType.CONJUGATE, question = "Which present form of atravesar goes with 'ellos'?", orderIndex = 20, grammaticalFocus = "es.vocab.travel", ruleText = "atravesar changes e to ie in stressed syllables, and ellos takes -n: atraviesan. atraviesan is the answer. atravieso is for yo, atraviesas is for tú, and atraviesamos is incorrect because nosotros keeps the plain stem (atravesamos).") {
                 option(id = 968000, text = "atraviesan", correct = true)
                 option(id = 968001, text = "atravieso", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 968002, text = "atraviesas", correct = false, errorTag = "WRONG_PERSON")
@@ -907,10 +907,10 @@ object SpanishVocabularyCurriculumData {
                 option(id = 986002, text = "hace vientos", correct = false, errorTag = "WRONG_FORM")
                 option(id = 986003, text = "hace ventoso", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 94320, lessonId = 904, type = ChallengeType.CONJUGATE, question = "Which present form of llover goes with 'yo'?", orderIndex = 16, grammaticalFocus = "es.vocab.travel", ruleText = "llover changes o- to ue- in the present, and the yo form is lluevo. lluevo is the answer. lloves does not agree in number with the noun/article. llueve does not agree in number with the noun/article. llovemos does not agree in number with the noun/article.") {
-                option(id = 986400, text = "lluevo", correct = true)
+            challenge(id = 94320, lessonId = 904, type = ChallengeType.CONJUGATE, question = "Which present form of llover describes the weather ('it is raining')?", orderIndex = 16, grammaticalFocus = "es.vocab.travel", ruleText = "llover is an impersonal weather verb (3rd-person singular only) and changes o- to ue- in the present: llueve. lluevo, lloves, and llovemos are wrong persons for an impersonal weather verb.") {
+                option(id = 986400, text = "llueve", correct = true)
                 option(id = 986401, text = "lloves", correct = false, errorTag = "WRONG_PERSON")
-                option(id = 986402, text = "llueve", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 986402, text = "lluevo", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 986403, text = "llovemos", correct = false, errorTag = "WRONG_PERSON")
             }
             challenge(id = 94340, lessonId = 904, type = ChallengeType.CONJUGATE, question = "Which present form of hacer goes with 'tú'?", orderIndex = 17, grammaticalFocus = "es.vocab.travel", ruleText = "hacer has an irregular yo form, hago, and the tú ending is -es: haces. haces is the answer. hago does not agree in number with the noun/article. hace does not agree in number with the noun/article. hacemos does not agree in number with the noun/article.") {
@@ -925,13 +925,13 @@ object SpanishVocabularyCurriculumData {
                 option(id = 987202, text = "sueles", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 987203, text = "suélense", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 94380, lessonId = 904, type = ChallengeType.CONJUGATE, question = "Which present form of nublarse goes with 'nosotros'?", orderIndex = 19, grammaticalFocus = "es.vocab.travel", ruleText = "nublarse is a regular -ar verb used impersonally for the weather, and nosotros keeps the plain stem: nublamos. nublamos is the answer. nublémonos is a form of the word that cannot fill the slot. nublo does not agree in number with the noun/article. nublas does not agree in number with the noun/article.") {
-                option(id = 987600, text = "nublamos", correct = true)
+            challenge(id = 94380, lessonId = 904, type = ChallengeType.CONJUGATE, question = "Which present form of nublarse is used impersonally for the weather (el cielo / ello)?", orderIndex = 19, grammaticalFocus = "es.vocab.travel", ruleText = "For the weather, nublarse is used impersonally in the third person singular with the reflexive pronoun se: se nubla. nublémonos is an imperative command, nublo is the yo form without se, and nublas is the tú form without se.") {
+                option(id = 987600, text = "se nubla", correct = true)
                 option(id = 987601, text = "nublémonos", correct = false, errorTag = "WRONG_FORM")
                 option(id = 987602, text = "nublo", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 987603, text = "nublas", correct = false, errorTag = "WRONG_PERSON")
             }
-            challenge(id = 94400, lessonId = 904, type = ChallengeType.FILL_BLANK, question = "En el norte, en invierno, ___ mucho frío.", orderIndex = 20, grammaticalFocus = "es.vocab.travel", acceptedAnswers = "hace", ruleText = "In Spain and Latin America the weather takes the third person singular of hacer, and a habit described for every winter is present: hace. hace is the answer. hacen does not agree in number with the noun/article. hacerse is a form of the word that cannot fill the slot. hacéis does not agree in number with the noun/article.") {
+            challenge(id = 94400, lessonId = 904, type = ChallengeType.FILL_BLANK, question = "En el norte, en invierno, ___ mucho frío.", orderIndex = 20, grammaticalFocus = "es.vocab.travel", acceptedAnswers = "hace", ruleText = "In Spain and Latin America the weather takes the third person singular of hacer, and a habit described for every winter is present: hace. hace is the answer. hacen is plural, but impersonal weather expressions are singular. hacerse is reflexive/infinitive and cannot fill the slot. hacéis is vosotros plural and does not fit an impersonal weather verb.") {
                 option(id = 988000, text = "hace", correct = true)
                 option(id = 988001, text = "hacen", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 988002, text = "hacerse", correct = false, errorTag = "WRONG_FORM")

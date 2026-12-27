@@ -1458,7 +1458,7 @@ object SpanishB2ExtensionVocabData {
             challenge(id = 581000356, lessonId = 12522, type = ChallengeType.INTRO, question = "communication", orderIndex = 4, exampleSentence = SpanishExampleSentences.forLemma("comunicación"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("comunicación")) {
                 option(id = 1450000708, text = "comunicación", correct = true, audioSrc = "asset:///audio/es/vocab_comunicacioon.ogg")
             }
-            challenge(id = 581000357, lessonId = 12522, type = ChallengeType.INTRO, question = "seal", orderIndex = 5, exampleSentence = SpanishExampleSentences.forLemma("sello"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("sello")) {
+            challenge(id = 581000357, lessonId = 12522, type = ChallengeType.INTRO, question = "stamp / seal", orderIndex = 5, exampleSentence = SpanishExampleSentences.forLemma("sello"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("sello")) {
                 option(id = 1450000709, text = "sello", correct = true, audioSrc = "asset:///audio/es/vocab_sello.ogg")
             }
             challenge(id = 581000358, lessonId = 12522, type = ChallengeType.INTRO, question = "clearly", orderIndex = 6, exampleSentence = SpanishExampleSentences.forLemma("claramente"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("claramente")) {
@@ -1492,7 +1492,7 @@ object SpanishB2ExtensionVocabData {
                 option(id = 1450000725, text = "medir", correct = false, audioSrc = "asset:///audio/es/vocab_medir.ogg")
                 option(id = 1450000726, text = "uña", correct = false, audioSrc = "asset:///audio/es/vocab_unna.ogg")
             }
-            challenge(id = 581000365, lessonId = 12522, type = ChallengeType.SELECT, question = "Which word means 'seal'?", orderIndex = 13) {
+            challenge(id = 581000365, lessonId = 12522, type = ChallengeType.SELECT, question = "Which word means 'stamp / seal'?", orderIndex = 13) {
                 option(id = 1450000727, text = "medir", correct = false, audioSrc = "asset:///audio/es/vocab_medir.ogg")
                 option(id = 1450000728, text = "sello", correct = true, audioSrc = "asset:///audio/es/vocab_sello.ogg")
                 option(id = 1450000729, text = "uña", correct = false, audioSrc = "asset:///audio/es/vocab_unna.ogg")
@@ -3257,7 +3257,7 @@ object SpanishB2ExtensionVocabData {
             challenge(id = 581000794, lessonId = 12550, type = ChallengeType.INTRO, question = "rooster", orderIndex = 4, exampleSentence = SpanishExampleSentences.forLemma("gallo"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("gallo")) {
                 option(id = 1450001590, text = "gallo", correct = true, audioSrc = "asset:///audio/es/vocab_gallo.ogg")
             }
-            challenge(id = 581000795, lessonId = 12550, type = ChallengeType.INTRO, question = "stop", orderIndex = 5, exampleSentence = SpanishExampleSentences.forLemma("paro"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("paro")) {
+            challenge(id = 581000795, lessonId = 12550, type = ChallengeType.INTRO, question = "strike / unemployment", orderIndex = 5, exampleSentence = SpanishExampleSentences.forLemma("paro"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("paro")) {
                 option(id = 1450001591, text = "paro", correct = true, audioSrc = "asset:///audio/es/vocab_paro.ogg")
             }
             challenge(id = 581000796, lessonId = 12550, type = ChallengeType.INTRO, question = "patch", orderIndex = 6, exampleSentence = SpanishExampleSentences.forLemma("pedazo"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("pedazo")) {
@@ -3291,7 +3291,7 @@ object SpanishB2ExtensionVocabData {
                 option(id = 1450001607, text = "murciélago", correct = false, audioSrc = "asset:///audio/es/vocab_murcieelago.ogg")
                 option(id = 1450001608, text = "prensa", correct = false, audioSrc = "asset:///audio/es/vocab_prensa.ogg")
             }
-            challenge(id = 581000803, lessonId = 12550, type = ChallengeType.SELECT, question = "Which word means 'stop'?", orderIndex = 13) {
+            challenge(id = 581000803, lessonId = 12550, type = ChallengeType.SELECT, question = "Which word means 'strike / unemployment'?", orderIndex = 13) {
                 option(id = 1450001609, text = "murciélago", correct = false, audioSrc = "asset:///audio/es/vocab_murcieelago.ogg")
                 option(id = 1450001610, text = "paro", correct = true, audioSrc = "asset:///audio/es/vocab_paro.ogg")
                 option(id = 1450001611, text = "prensa", correct = false, audioSrc = "asset:///audio/es/vocab_prensa.ogg")

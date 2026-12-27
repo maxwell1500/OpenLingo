@@ -50,7 +50,7 @@ object JapaneseN3ExtensionVocabData {
 図|ず|figure|noun|ja_n3b_vocab_37.ogg
 数字|すうじ|numeral|noun|ja_n3b_vocab_38.ogg
 全て|すべて|all|noun|ja_n3b_vocab_39.ogg
-角|すみ|corner|noun|ja_n3b_vocab_40.ogg
+角|かど|corner|noun|ja_n3b_vocab_40.ogg
 正|せい|true|noun|ja_n3b_vocab_41.ogg
 成人|せいじん|adult|noun|ja_n3b_vocab_42.ogg
 青年|せいねん|youth|noun|ja_n3b_vocab_43.ogg
@@ -184,7 +184,7 @@ object JapaneseN3ExtensionVocabData {
 見事|みごと|splendid|adv|ja_n3b_vocab_171.ogg
 満ちる|みちる|to be full|verb|ja_n3b_vocab_172.ogg
 土産|みやげ|souvenir|noun|ja_n3b_vocab_173.ogg
-明後日|みょうごにち|day after tomorrow|noun|ja_n3b_vocab_174.ogg
+明後日|あさって|day after tomorrow|noun|ja_n3b_vocab_174.ogg
 向く|むく|to face|verb|ja_n3b_vocab_175.ogg
 無料|むりょう|free|noun|ja_n3b_vocab_176.ogg
 名人|めいじん|master|noun|ja_n3b_vocab_177.ogg
@@ -466,7 +466,7 @@ object JapaneseN3ExtensionVocabData {
 一般|いっぱん|general|noun|ja_n3b_vocab_453.ogg
 移動|いどう|migration|noun|ja_n3b_vocab_454.ogg
 稲|いね|rice-plant|noun|ja_n3b_vocab_455.ogg
-否|いや|no|noun|ja_n3b_vocab_456.ogg
+否|いな|no|noun|ja_n3b_vocab_456.ogg
 祝い|いわい|celebration|noun|ja_n3b_vocab_457.ogg
 祝う|いわう|to congratulate|verb|ja_n3b_vocab_458.ogg
 訴える|うったえる|to complain|verb|ja_n3b_vocab_459.ogg
@@ -489,7 +489,7 @@ object JapaneseN3ExtensionVocabData {
 帯|おび|band|noun|ja_n3b_vocab_476.ogg
 溺れる|おぼれる|to be drowned|verb|ja_n3b_vocab_477.ogg
 及ぼす|およぼす|to exert|verb|ja_n3b_vocab_478.ogg
-音|おん|sound|noun|ja_n3b_vocab_479.ogg
+音|おと|sound|noun|ja_n3b_vocab_479.ogg
 害|がい|harm|noun|ja_n3b_vocab_480.ogg
 開始|かいし|start|noun|ja_n3b_vocab_481.ogg
 解釈|かいしゃく|explanation|noun|ja_n3b_vocab_482.ogg

@@ -1,5 +1,7 @@
 package com.openlingo.app.ui.screens
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -7,18 +9,24 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -27,23 +35,32 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.openlingo.app.grammar.GrammarFocus
+import com.openlingo.app.ui.theme.isDark
+
+private const val TRIM_PUNCTUATION = "¿¡!?.,;:\"'。、？！「」"
+
+private fun normalizeVocabMatchKey(text: String): String =
+    text.trim().trim { it in TRIM_PUNCTUATION }.lowercase()
 
 
 @Composable
@@ -73,8 +90,13 @@ fun PracticeTabScreen(
     onToggleRomaji: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
-    var showFlashcards by remember { mutableStateOf(false) }
-    var studyAllFlashcards by remember { mutableStateOf(false) }
+    val isDark = MaterialTheme.colorScheme.isDark
+    val accentBlue = if (isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
+    val accentBlueBright = if (isDark) Color(0xFF8CD0FF) else Color(0xFF1899D6)
+    val accentGreen = if (isDark) Color(0xFF5FE09B) else Color(0xFF2E9E6B)
+    val accentOrange = if (isDark) Color(0xFFF6B26B) else Color(0xFFE67E22)
+    var showFlashcards by rememberSaveable { mutableStateOf(false) }
+    var studyAllFlashcards by rememberSaveable { mutableStateOf(false) }
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
@@ -111,7 +133,7 @@ fun PracticeTabScreen(
                                 text = "Course mastered!",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFF2E9E6B),
+                                color = accentGreen,
                             )
                             Text(
                                 text = "All lessons complete and no pending mistakes. Keep reviewing with flashcards to stay sharp.",
@@ -154,7 +176,7 @@ fun PracticeTabScreen(
                                 text = "Practice your ${mistakes.size} weakness${if (mistakes.size == 1) "" else "es"}",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFFE67E22),
+                                color = accentOrange,
                             )
                             Text(
                                 text = "Review your mistakes — each one leaves the list once you answer it correctly",
@@ -475,7 +497,7 @@ fun PracticeTabScreen(
                                 text = "FSRS Spaced Repetition",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFF1899D6),
+                                color = accentBlueBright,
                                 modifier = Modifier.weight(1f, fill = false),
                             )
                             if (dueVocabCount > 0) {
@@ -488,7 +510,7 @@ fun PracticeTabScreen(
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         if (dueVocabCount > 0 && allVocabList.size > dueVocabCount) {
-                            androidx.compose.material3.TextButton(
+                            TextButton(
                                 onClick = {
                                     studyAllFlashcards = true
                                     showFlashcards = true
@@ -498,17 +520,17 @@ fun PracticeTabScreen(
                                 Text(
                                     text = "Practice all ${allVocabList.size} cards",
                                     fontSize = 12.sp,
-                                    color = Color(0xFF3D7EA6),
+                                    color = accentBlue,
                                 )
                             }
                         }
                     }
-                    Spacer(modifier = Modifier.height(4.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
                     Text(
                         text = "Tap to review",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF3D7EA6),
+                        color = accentBlue,
                     )
                 }
             }
@@ -544,7 +566,7 @@ fun PracticeTabScreen(
                         text = "${unlockedWords.size} ${if (unlockedWords.size == 1) "word" else "words"} unlocked",
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = Color(0xFF2E9E6B),
+                        color = accentGreen,
                     )
                     if (courseId == 2) {
                         RomajiToggle(
@@ -587,7 +609,10 @@ fun PracticeTabScreen(
                 }
             }
         } else {
-            items(unlockedWords) { word ->
+            itemsIndexed(
+                items = unlockedWords,
+                key = { index, word -> "${word.lessonTitle}_${word.term}_$index" },
+            ) { _, word ->
                 UnlockedWordCard(
                     word = word,
                     dictionary = dictionary,
@@ -675,6 +700,19 @@ private fun VocabFlashcardsDialog(
     showRomajiToggle: Boolean = false,
     onToggleRomaji: () -> Unit = {},
 ) {
+    val isDark = MaterialTheme.colorScheme.isDark
+    val frontCardBg = if (isDark) Color(0xFF162B3D) else Color(0xFFF0F9FF)
+    val frontCardText = if (isDark) Color(0xFFE8F3FC) else Color(0xFF1E293B)
+    val frontCardSubText = if (isDark) Color(0xFFB7D3EA) else Color(0xFF475569)
+    val frontCardHint = if (isDark) Color(0xFF90B2CE) else Color(0xFF94A3B8)
+    val backCardBg = if (isDark) Color(0xFF332613) else Color(0xFFFFFBEB)
+    val backCardTitle = if (isDark) Color(0xFFFCD34D) else Color(0xFFB45309)
+    val backCardRomaji = if (isDark) Color(0xFFFBBF24) else Color(0xFFD97706)
+    val backCardBody = if (isDark) Color(0xFFFDE68A) else Color(0xFF78350F)
+    val accentGreen = if (isDark) Color(0xFF5FE09B) else Color(0xFF2E9E6B)
+    val accentRed = if (isDark) Color(0xFFFF8A8A) else Color(0xFFC0392B)
+    val accentAmber = if (isDark) Color(0xFFE9C46A) else Color(0xFF8C6B1F)
+
     var currentIndex by remember { mutableIntStateOf(0) }
     var isFlipped by remember { mutableStateOf(false) }
     val cards = remember {
@@ -694,10 +732,15 @@ private fun VocabFlashcardsDialog(
         Surface(
             shape = RoundedCornerShape(24.dp),
             color = MaterialTheme.colorScheme.surface,
-            modifier = Modifier.fillMaxWidth().padding(8.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .imePadding()
+                .padding(8.dp),
         ) {
             Column(
-                modifier = Modifier.padding(20.dp),
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .padding(20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
@@ -721,16 +764,23 @@ private fun VocabFlashcardsDialog(
                         RomajiToggle(
                             showRomaji = showRomaji,
                             onToggle = onToggleRomaji,
-                            modifier = Modifier.padding(end = 8.dp),
+                            modifier = Modifier.padding(end = 4.dp),
                         )
                     }
-                    Text(
-                        text = "✕",
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.clickable(onClick = onDismiss).padding(4.dp),
-                    )
+                    Box(
+                        modifier = Modifier
+                            .size(48.dp)
+                            .clickable(role = Role.Button, onClick = onDismiss)
+                            .semantics { contentDescription = "Close flashcards" },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = "✕",
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
 
                 if (currentIndex < cards.size) {
@@ -747,7 +797,7 @@ private fun VocabFlashcardsDialog(
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(200.dp)
+                            .defaultMinSize(minHeight = 200.dp)
                             .graphicsLayer {
                                 rotationY = rotation
                                 cameraDistance = 12f * density
@@ -755,7 +805,7 @@ private fun VocabFlashcardsDialog(
                             .clickable(enabled = recallIsGraded) { isFlipped = !isFlipped },
                         shape = RoundedCornerShape(20.dp),
                         colors = CardDefaults.cardColors(
-                            containerColor = if (rotation <= 90f) Color(0xFFF0F9FF) else Color(0xFFFFFBEB),
+                            containerColor = if (rotation <= 90f) frontCardBg else backCardBg,
                         ),
                         border = androidx.compose.foundation.BorderStroke(
                             2.dp,
@@ -763,7 +813,7 @@ private fun VocabFlashcardsDialog(
                         ),
                     ) {
                         Box(
-                            modifier = Modifier.fillMaxSize().padding(16.dp),
+                            modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 200.dp).padding(16.dp),
                             contentAlignment = Alignment.Center,
                         ) {
                             if (rotation <= 90f) {
@@ -774,21 +824,21 @@ private fun VocabFlashcardsDialog(
                                         text = cloze ?: currentWord.translation,
                                         style = if (cloze != null) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineMedium,
                                         fontWeight = FontWeight.Bold,
-                                        color = Color(0xFF1E293B),
+                                        color = frontCardText,
                                     )
                                     if (cloze != null) {
                                         Spacer(modifier = Modifier.height(6.dp))
                                         Text(
                                             text = currentWord.translation,
                                             style = MaterialTheme.typography.bodyMedium,
-                                            color = Color(0xFF475569),
+                                            color = frontCardSubText,
                                         )
                                     }
                                     Spacer(modifier = Modifier.height(8.dp))
                                     Text(
-                                        text = "Type the target word, then tap to see context 🔄", 
+                                        text = "Type the target word, then tap to see context 🔄",
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = Color(0xFF94A3B8),
+                                        color = frontCardHint,
                                     )
                                 }
                             } else {
@@ -802,13 +852,13 @@ private fun VocabFlashcardsDialog(
                                         text = currentWord.foreign,
                                         style = MaterialTheme.typography.headlineSmall,
                                         fontWeight = FontWeight.Bold,
-                                        color = Color(0xFFB45309),
+                                        color = backCardTitle,
                                     )
                                     if (shouldShowRomaji(showRomaji, currentWord.romaji)) {
                                         Text(
                                             text = currentWord.romaji.orEmpty(),
                                             style = MaterialTheme.typography.bodyMedium,
-                                            color = Color(0xFFD97706),
+                                            color = backCardRomaji,
                                             fontWeight = FontWeight.SemiBold,
                                         )
                                     }
@@ -816,13 +866,18 @@ private fun VocabFlashcardsDialog(
                                         Text(
                                             text = reviewContext.exampleSentence,
                                             style = MaterialTheme.typography.bodySmall,
-                                            color = Color(0xFF78350F),
+                                            color = backCardBody,
                                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                                         )
                                     }
-                                    val activeWordAudio = unlockedWords.firstOrNull {
-                                        it.term.equals(currentWord.foreign, ignoreCase = true)
-                                    }?.audioSrc
+                                    val targetKey = remember(currentWord.foreign) {
+                                        normalizeVocabMatchKey(currentWord.foreign)
+                                    }
+                                    val activeWordAudio = remember(targetKey, unlockedWords) {
+                                        unlockedWords.firstOrNull {
+                                            normalizeVocabMatchKey(it.term) == targetKey
+                                        }?.audioSrc
+                                    }
                                     val cardAudio = activeWordAudio ?: reviewContext.audioSrc ?: currentWord.audioSrc
                                     if (cardAudio != null) {
                                         Button(
@@ -830,15 +885,17 @@ private fun VocabFlashcardsDialog(
                                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF3D7EA6)),
                                             shape = CircleShape,
                                             contentPadding = androidx.compose.foundation.layout.PaddingValues(6.dp),
-                                            modifier = Modifier.size(34.dp),
+                                            modifier = Modifier
+                                                .size(48.dp)
+                                                .semantics { contentDescription = "Play audio for ${currentWord.foreign}" },
                                         ) {
-                                            Text(text = "🔊", fontSize = 14.sp)
+                                            Text(text = "🔊", fontSize = 16.sp)
                                         }
                                     }
                                     Text(
                                         text = "Category: ${currentWord.category}",
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = Color(0xFF78350F),
+                                        color = backCardBody,
                                     )
                                 }
                             }
@@ -854,7 +911,9 @@ private fun VocabFlashcardsDialog(
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                             keyboardActions = KeyboardActions(
                                 onDone = {
-                                    recallGrade = com.openlingo.app.ui.VocabRecallPractice.grade(currentWord, recallInput)
+                                    if (!recallIsGraded) {
+                                        recallGrade = com.openlingo.app.ui.VocabRecallPractice.grade(currentWord, recallInput)
+                                    }
                                 },
                             ),
                             modifier = Modifier.fillMaxWidth(),
@@ -864,14 +923,14 @@ private fun VocabFlashcardsDialog(
                                 onClick = {
                                     recallGrade = com.openlingo.app.ui.VocabRecallPractice.grade(currentWord, recallInput)
                                 },
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp),
                                 shape = RoundedCornerShape(12.dp),
                             ) { Text("Check recall") }
                         }
                         when (recallGrade) {
-                            com.openlingo.app.ui.WritingGrade.CORRECT -> Text("✓ Correct — tap the card to see its example.", color = Color(0xFF2E9E6B), fontWeight = FontWeight.SemiBold)
-                            com.openlingo.app.ui.WritingGrade.WRONG -> Text("Target: ${currentWord.foreign} — tap the card to see its example.", color = Color(0xFFC0392B), fontWeight = FontWeight.SemiBold)
-                            com.openlingo.app.ui.WritingGrade.EMPTY -> Text("Type the target word first.", color = Color(0xFF8C6B1F))
+                            com.openlingo.app.ui.WritingGrade.CORRECT -> Text("✓ Correct — tap the card to see its example.", color = accentGreen, fontWeight = FontWeight.SemiBold)
+                            com.openlingo.app.ui.WritingGrade.WRONG -> Text("Target: ${currentWord.foreign} — tap the card to see its example.", color = accentRed, fontWeight = FontWeight.SemiBold)
+                            com.openlingo.app.ui.WritingGrade.EMPTY -> Text("Type the target word first.", color = accentAmber)
                             null -> Unit
                         }
                     }
@@ -885,21 +944,27 @@ private fun VocabFlashcardsDialog(
                         ) {
                             Button(
                                 onClick = {
+                                    val updated = com.openlingo.app.data.fsrs.FsrsScheduler.schedule(
+                                        currentWord,
+                                        com.openlingo.app.data.fsrs.FsrsScheduler.RATING_AGAIN,
+                                    )
                                     onReviewVocab(currentWord, com.openlingo.app.data.fsrs.FsrsScheduler.RATING_AGAIN)
                                     val requeues = againCounts[currentWord.id] ?: 0
                                     if (requeues < 2) {
                                         againCounts[currentWord.id] = requeues + 1
-                                        cards.add(currentWord)
+                                        cards.add(updated)
                                     }
                                     isFlipped = false
                                     if (currentIndex + 1 < cards.size) currentIndex++ else onDismiss()
                                 },
-                                modifier = Modifier.weight(1f).height(44.dp),
+                                modifier = Modifier.weight(1f).height(48.dp),
                                 shape = RoundedCornerShape(12.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFFDFE0)),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = if (isDark) Color(0xFF421C20) else Color(0xFFFFDFE0),
+                                ),
                                 contentPadding = androidx.compose.foundation.layout.PaddingValues(4.dp),
                             ) {
-                                Text(text = "Again ✕", color = Color(0xFFC0392B), fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                                Text(text = "Again ✕", color = accentRed, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                             }
                             Button(
                                 onClick = {
@@ -907,12 +972,14 @@ private fun VocabFlashcardsDialog(
                                     isFlipped = false
                                     if (currentIndex + 1 < cards.size) currentIndex++ else onDismiss()
                                 },
-                                modifier = Modifier.weight(1f).height(44.dp),
+                                modifier = Modifier.weight(1f).height(48.dp),
                                 shape = RoundedCornerShape(12.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFFF3C4)),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = if (isDark) Color(0xFF3E3012) else Color(0xFFFFF3C4),
+                                ),
                                 contentPadding = androidx.compose.foundation.layout.PaddingValues(4.dp),
                             ) {
-                                Text(text = "Hard", color = Color(0xFFD97706), fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                                Text(text = "Hard", color = if (isDark) Color(0xFFFBBF24) else Color(0xFFD97706), fontWeight = FontWeight.Bold, fontSize = 13.sp)
                             }
                         }
                         Row(
@@ -925,12 +992,14 @@ private fun VocabFlashcardsDialog(
                                     isFlipped = false
                                     if (currentIndex + 1 < cards.size) currentIndex++ else onDismiss()
                                 },
-                                modifier = Modifier.weight(1f).height(44.dp),
+                                modifier = Modifier.weight(1f).height(48.dp),
                                 shape = RoundedCornerShape(12.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE8F5E9)),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = if (isDark) Color(0xFF1B3A26) else Color(0xFFE8F5E9),
+                                ),
                                 contentPadding = androidx.compose.foundation.layout.PaddingValues(4.dp),
                             ) {
-                                Text(text = "Good ✓", color = Color(0xFF2E7D32), fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                                Text(text = "Good ✓", color = if (isDark) Color(0xFF5FE09B) else Color(0xFF2E7D32), fontWeight = FontWeight.Bold, fontSize = 13.sp)
                             }
                             Button(
                                 onClick = {
@@ -938,12 +1007,14 @@ private fun VocabFlashcardsDialog(
                                     isFlipped = false
                                     if (currentIndex + 1 < cards.size) currentIndex++ else onDismiss()
                                 },
-                                modifier = Modifier.weight(1f).height(44.dp),
+                                modifier = Modifier.weight(1f).height(48.dp),
                                 shape = RoundedCornerShape(12.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE0F2FE)),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = if (isDark) Color(0xFF163348) else Color(0xFFE0F2FE),
+                                ),
                                 contentPadding = androidx.compose.foundation.layout.PaddingValues(4.dp),
                             ) {
-                                Text(text = "Easy ✨", color = Color(0xFF0284C7), fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                                Text(text = "Easy ✨", color = if (isDark) Color(0xFF7DD3FC) else Color(0xFF0284C7), fontWeight = FontWeight.Bold, fontSize = 13.sp)
                             }
                         }
                     }
@@ -989,12 +1060,15 @@ private fun UnlockedWordCard(
     onPlayVoice: (String, String?) -> Unit,
     showRomaji: Boolean = true,
 ) {
+    val isDark = MaterialTheme.colorScheme.isDark
+    val accentBlue = if (isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
+    val audioBg = if (isDark) Color(0xFF1E3A50) else Color(0xFFE5F5FF)
     val entry = remember(word, dictionary) { dictionary.lookup(word.term) }
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(14.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE5E5E5)),
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Row(
             modifier = Modifier
@@ -1016,7 +1090,7 @@ private fun UnlockedWordCard(
                         text = romaji.orEmpty(),
                         style = MaterialTheme.typography.bodySmall,
                         fontSize = 12.sp,
-                        color = Color(0xFF3D7EA6),
+                        color = accentBlue,
                     )
                 }
                 val gloss = entry?.gloss
@@ -1030,7 +1104,7 @@ private fun UnlockedWordCard(
                 Text(
                     text = word.lessonTitle,
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color(0xFFAAAAAA),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
 
@@ -1038,9 +1112,10 @@ private fun UnlockedWordCard(
             if (audioSrc != null) {
                 Box(
                     modifier = Modifier
-                        .size(40.dp)
-                        .background(Color(0xFFE5F5FF), CircleShape)
-                        .clickable { onPlayVoice(audioSrc, word.term) },
+                        .size(48.dp)
+                        .background(audioBg, CircleShape)
+                        .clickable(role = Role.Button) { onPlayVoice(audioSrc, word.term) }
+                        .semantics { contentDescription = "Play audio for ${word.term}" },
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(text = "🔊", fontSize = 18.sp)
@@ -1055,6 +1130,7 @@ private fun MistakesReviewCard(
     mistakes: List<com.openlingo.app.data.local.entities.MistakeEntry>,
     onClearAllMistakes: () -> Unit = {},
 ) {
+    var confirmClear by remember { mutableStateOf(false) }
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
@@ -1141,15 +1217,47 @@ private fun MistakesReviewCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End,
             ) {
-                Text(
-                    text = "Clear all",
-                    style = MaterialTheme.typography.bodySmall,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.clickable { onClearAllMistakes() },
-                )
+                Box(
+                    modifier = Modifier
+                        .defaultMinSize(minHeight = 48.dp)
+                        .clickable(role = Role.Button) { confirmClear = true }
+                        .padding(horizontal = 8.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = "Clear all",
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
+    }
+
+    if (confirmClear) {
+        AlertDialog(
+            onDismissRequest = { confirmClear = false },
+            title = { Text("Clear all mistakes?") },
+            text = {
+                Text("This removes all ${mistakes.size} missed challenge${if (mistakes.size == 1) "" else "s"} from your review list.")
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        confirmClear = false
+                        onClearAllMistakes()
+                    },
+                ) {
+                    Text("CLEAR ALL", color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmClear = false }) {
+                    Text("CANCEL")
+                }
+            },
+        )
     }
 }
 

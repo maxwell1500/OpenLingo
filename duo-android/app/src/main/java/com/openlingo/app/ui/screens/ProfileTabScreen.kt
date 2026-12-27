@@ -1,5 +1,6 @@
 package com.openlingo.app.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -120,9 +122,9 @@ fun ProfileTabScreen(
                 Spacer(modifier = Modifier.height(8.dp))
                 LinearProgressIndicator(
                     progress = { (accuracyPercent ?: 0) / 100f },
-                    modifier = Modifier.fillMaxWidth().height(10.dp),
+                    modifier = Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(6.dp)),
                     color = Color(0xFF2E9E6B),
-                    trackColor = Color(0xFFE5E5E5),
+                    trackColor = MaterialTheme.colorScheme.outlineVariant,
                 )
             }
         }
@@ -176,9 +178,9 @@ fun ProfileTabScreen(
                             Spacer(modifier = Modifier.height(3.dp))
                             LinearProgressIndicator(
                                 progress = { acc / 100f },
-                                modifier = Modifier.fillMaxWidth().height(6.dp),
+                                modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(4.dp)),
                                 color = barColor,
-                                trackColor = Color(0xFFE5E5E5),
+                                trackColor = MaterialTheme.colorScheme.outlineVariant,
                             )
                         }
                     }
@@ -244,8 +246,9 @@ private fun AchievementCard(
         modifier = modifier.alpha(if (isUnlocked) 1f else 0.55f),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
-            containerColor = if (isUnlocked) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surfaceVariant,
+            containerColor = if (isUnlocked) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceVariant,
         ),
+        border = if (isUnlocked) BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)) else null,
     ) {
         Column(
             modifier = Modifier.padding(12.dp),

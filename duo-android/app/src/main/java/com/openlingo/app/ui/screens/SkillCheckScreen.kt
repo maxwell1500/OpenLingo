@@ -3,8 +3,10 @@ package com.openlingo.app.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -32,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
@@ -40,6 +43,7 @@ import com.openlingo.app.ui.SkillCheck
 import com.openlingo.app.ui.SkillCheckKind
 import com.openlingo.app.ui.SkillCheckQuestion
 import com.openlingo.app.ui.WritingGrade
+import com.openlingo.app.ui.theme.isDark
 
 /**
  * Short local skills check mixing typed production and listening dictation.
@@ -54,6 +58,11 @@ fun SkillCheckScreen(
     onFinish: (Int, Int) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier,
 ) {
+    val isDark = MaterialTheme.colorScheme.isDark
+    val accentBlue = if (isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
+    val accentGreen = if (isDark) Color(0xFF5FE09B) else Color(0xFF2E9E6B)
+    val accentRed = if (isDark) Color(0xFFFF8A8A) else Color(0xFFC0392B)
+    val accentAmber = if (isDark) Color(0xFFE9C46A) else Color(0xFF8C6B1F)
     var index by remember { mutableIntStateOf(0) }
     var input by remember { mutableStateOf("") }
     var grade by remember { mutableStateOf<WritingGrade?>(null) }
@@ -75,15 +84,19 @@ fun SkillCheckScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(
-                text = "← Practice",
+            Box(
                 modifier = Modifier
-                    .clickable { onBack() }
-                    .padding(vertical = 6.dp),
-                color = Color(0xFF3D7EA6),
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 15.sp,
-            )
+                    .defaultMinSize(minHeight = 48.dp)
+                    .clickable(role = Role.Button, onClick = onBack),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Text(
+                    text = "← Practice",
+                    color = accentBlue,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 15.sp,
+                )
+            }
             Text("Skills check", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         }
 
@@ -106,7 +119,7 @@ fun SkillCheckScreen(
                         text = "$correctCount / ${questions.size} correct",
                         style = MaterialTheme.typography.headlineMedium,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF2E9E6B),
+                        color = accentGreen,
                     )
                     Text(
                         text = "This is a study snapshot; your checkpoint scores are unaffected.",
@@ -117,7 +130,7 @@ fun SkillCheckScreen(
                         Text(
                             text = "Saved locally: ${saved.correct}/${saved.total}",
                             style = MaterialTheme.typography.bodySmall,
-                            color = Color(0xFF3D7EA6),
+                            color = accentBlue,
                             fontWeight = FontWeight.SemiBold,
                         )
                     }
@@ -148,7 +161,7 @@ fun SkillCheckScreen(
                         },
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF3D7EA6),
+                        color = accentBlue,
                     )
                     Text(
                         text = current.prompt,
@@ -202,7 +215,7 @@ fun SkillCheckScreen(
                 if (emptyWarning) {
                     Text(
                         text = "Type an answer first.",
-                        color = Color(0xFF8C6B1F),
+                        color = accentAmber,
                         fontSize = 13.sp,
                     )
                 }
@@ -245,7 +258,7 @@ fun SkillCheckScreen(
             if (answered) {
                 Text(
                     text = if (grade == WritingGrade.CORRECT) "✓ Correct!" else "Answer: ${if (current.kind == SkillCheckKind.WRITING) current.term else current.sentence}",
-                    color = if (grade == WritingGrade.CORRECT) Color(0xFF2E9E6B) else Color(0xFFC0392B),
+                    color = if (grade == WritingGrade.CORRECT) accentGreen else accentRed,
                     fontWeight = FontWeight.SemiBold,
                 )
                 Row(

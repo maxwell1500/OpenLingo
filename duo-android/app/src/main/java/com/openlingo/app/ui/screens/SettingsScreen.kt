@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -42,6 +43,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -51,6 +53,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -61,6 +67,10 @@ import com.openlingo.app.data.repository.LocalProgressRepository
 import com.openlingo.app.ui.AppUpdate
 import com.openlingo.app.ui.ContentIssueReporter
 import com.openlingo.app.ui.ContentIssueTarget
+import com.openlingo.app.ui.theme.isDark
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 // -------------------------------------------------------------------------
 // Screen: Settings (sound, haptics, romaji, reset, about)
@@ -77,15 +87,55 @@ internal fun SettingsScreen(
     onSelectDailyQuestGoal: (Int) -> Unit,
     onResetProgress: () -> Unit,
     onExportBackup: ((String) -> Unit) -> Unit,
-    onImportBackup: (String, (Boolean) -> Unit) -> Unit,
+    onImportBackup: (String, (Boolean, String?) -> Unit) -> Unit,
     onBack: () -> Unit,
 ) {
-    var showResetConfirm by remember { androidx.compose.runtime.mutableStateOf(false) }
-    var showImportDialog by remember { androidx.compose.runtime.mutableStateOf(false) }
-    var importJsonText by remember { androidx.compose.runtime.mutableStateOf("") }
+    var showResetConfirm by remember { mutableStateOf(false) }
+    var showImportDialog by remember { mutableStateOf(false) }
+    var importJsonText by remember { mutableStateOf("") }
+    var importErrorMessage by remember { mutableStateOf<String?>(null) }
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
     val lifecycleOwner = LocalLifecycleOwner.current
+    val scope = rememberCoroutineScope()
+    val isDark = MaterialTheme.colorScheme.isDark
+    val accentBlue = if (isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
+    val accentGreen = if (isDark) Color(0xFF5FE09B) else Color(0xFF2E9E6B)
+    val accentRed = if (isDark) Color(0xFFFF8A8A) else Color(0xFFC0392B)
+    val openBackupDocument = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument(),
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        importErrorMessage = null
+        scope.launch {
+            val readResult = withContext(Dispatchers.IO) {
+                runCatching {
+                    context.contentResolver.openInputStream(uri)?.use { stream ->
+                        stream.bufferedReader(Charsets.UTF_8).readText()
+                    } ?: error("Could not open selected backup file.")
+                }
+            }
+            readResult.onSuccess { json ->
+                importJsonText = json
+                onImportBackup(json) { success, errorDetail ->
+                    if (success) {
+                        android.widget.Toast.makeText(context, "Progress restored! 🎉", android.widget.Toast.LENGTH_SHORT).show()
+                        showImportDialog = false
+                        importJsonText = ""
+                        importErrorMessage = null
+                    } else {
+                        val detail = errorDetail?.takeIf { it.isNotBlank() } ?: "Backup file was rejected as invalid JSON."
+                        importErrorMessage = detail
+                        android.widget.Toast.makeText(context, detail, android.widget.Toast.LENGTH_LONG).show()
+                    }
+                }
+            }.onFailure { err ->
+                val detail = err.message?.takeIf { it.isNotBlank() } ?: "Could not read backup file."
+                importErrorMessage = detail
+                android.widget.Toast.makeText(context, detail, android.widget.Toast.LENGTH_LONG).show()
+            }
+        }
+    }
     var notificationsAllowed by remember {
         mutableStateOf(StreakReminderScheduler.notificationsAllowed(context))
     }
@@ -121,14 +171,21 @@ internal fun SettingsScreen(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = "←",
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Bold,
-                color = Color(0xFF3D7EA6),
-                modifier = Modifier.clickable(onClick = onBack).padding(8.dp),
-            )
-            Spacer(modifier = Modifier.width(8.dp))
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .clickable(role = Role.Button, onClick = onBack)
+                    .semantics { contentDescription = "Back" },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = "←",
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = accentBlue,
+                )
+            }
+            Spacer(modifier = Modifier.width(4.dp))
             Text(
                 text = "Settings",
                 style = MaterialTheme.typography.headlineSmall,
@@ -210,14 +267,16 @@ internal fun SettingsScreen(
                 Box(
                     modifier = Modifier
                         .weight(1f)
+                        .defaultMinSize(minHeight = 48.dp)
                         .clip(RoundedCornerShape(12.dp))
                         .background(if (isSelected) Color(0xFF2E9E6B).copy(alpha = 0.15f) else MaterialTheme.colorScheme.surfaceVariant)
                         .border(
                             width = if (isSelected) 2.dp else 1.dp,
-                            color = if (isSelected) Color(0xFF2E9E6B) else Color(0xFFE5E5E5),
+                            color = if (isSelected) accentGreen else MaterialTheme.colorScheme.outlineVariant,
                             shape = RoundedCornerShape(12.dp),
                         )
-                        .clickable { onSelectDailyQuestGoal(goal) }
+                        .clickable(role = Role.Tab) { onSelectDailyQuestGoal(goal) }
+                        .semantics { selected = isSelected }
                         .padding(vertical = 10.dp, horizontal = 4.dp),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -225,7 +284,7 @@ internal fun SettingsScreen(
                         text = "$goal",
                         fontSize = 13.sp,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                        color = if (isSelected) Color(0xFF2E9E6B) else MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = if (isSelected) accentGreen else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
@@ -250,14 +309,16 @@ internal fun SettingsScreen(
                 Box(
                     modifier = Modifier
                         .weight(1f)
+                        .defaultMinSize(minHeight = 48.dp)
                         .clip(RoundedCornerShape(12.dp))
                         .background(if (isSelected) accent.swatchColor.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surfaceVariant)
                         .border(
                             width = if (isSelected) 2.dp else 1.dp,
-                            color = if (isSelected) accent.swatchColor else Color(0xFFE5E5E5),
+                            color = if (isSelected) accent.swatchColor else MaterialTheme.colorScheme.outlineVariant,
                             shape = RoundedCornerShape(12.dp),
                         )
-                        .clickable { onSelectThemeAccent(accent.name) }
+                        .clickable(role = Role.Tab) { onSelectThemeAccent(accent.name) }
+                        .semantics { selected = isSelected }
                         .padding(vertical = 10.dp, horizontal = 4.dp),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -300,14 +361,16 @@ internal fun SettingsScreen(
                 Box(
                     modifier = Modifier
                         .weight(1f)
+                        .defaultMinSize(minHeight = 48.dp)
                         .clip(RoundedCornerShape(12.dp))
                         .background(if (isSelected) Color(0xFF3D7EA6).copy(alpha = 0.15f) else MaterialTheme.colorScheme.surfaceVariant)
                         .border(
                             width = if (isSelected) 2.dp else 1.dp,
-                            color = if (isSelected) Color(0xFF3D7EA6) else Color(0xFFE5E5E5),
+                            color = if (isSelected) accentBlue else MaterialTheme.colorScheme.outlineVariant,
                             shape = RoundedCornerShape(12.dp),
                         )
-                        .clickable { onSelectThemeMode(mode.name) }
+                        .clickable(role = Role.Tab) { onSelectThemeMode(mode.name) }
+                        .semantics { selected = isSelected }
                         .padding(vertical = 10.dp, horizontal = 4.dp),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -315,7 +378,7 @@ internal fun SettingsScreen(
                         text = label,
                         fontSize = 13.sp,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                        color = if (isSelected) Color(0xFF3D7EA6) else MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = if (isSelected) accentBlue else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
@@ -333,21 +396,37 @@ internal fun SettingsScreen(
                     onExportBackup { json ->
                         // Share via FileProvider cache file instead of EXTRA_TEXT to avoid
                         // Android's ~1 MB Binder TransactionTooLargeException on large backups.
-                        val backupDir = java.io.File(context.cacheDir, "backups").apply { mkdirs() }
-                        val backupFile = java.io.File(backupDir, "openlingo_backup.json")
-                        backupFile.writeText(json, Charsets.UTF_8)
-                        val uri = androidx.core.content.FileProvider.getUriForFile(
-                            context,
-                            "${context.packageName}.fileprovider",
-                            backupFile,
-                        )
-                        val shareIntent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
-                            type = "application/json"
-                            putExtra(android.content.Intent.EXTRA_SUBJECT, "OpenLingo Backup")
-                            putExtra(android.content.Intent.EXTRA_STREAM, uri)
-                            addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        scope.launch {
+                            val exportResult = withContext(Dispatchers.IO) {
+                                runCatching {
+                                    val backupDir = java.io.File(context.cacheDir, "backups").apply { mkdirs() }
+                                    val backupFile = java.io.File(backupDir, "openlingo_backup.json")
+                                    backupFile.writeText(json, Charsets.UTF_8)
+                                    androidx.core.content.FileProvider.getUriForFile(
+                                        context,
+                                        "${context.packageName}.fileprovider",
+                                        backupFile,
+                                    )
+                                }
+                            }
+                            exportResult.onSuccess { uri ->
+                                runCatching {
+                                    val shareIntent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                                        type = "application/json"
+                                        putExtra(android.content.Intent.EXTRA_SUBJECT, "OpenLingo Backup")
+                                        putExtra(android.content.Intent.EXTRA_STREAM, uri)
+                                        addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                    }
+                                    context.startActivity(android.content.Intent.createChooser(shareIntent, "Share OpenLingo Backup"))
+                                }.onFailure { err ->
+                                    val detail = err.message?.takeIf { it.isNotBlank() } ?: "Could not open share sheet."
+                                    android.widget.Toast.makeText(context, "Export failed: $detail", android.widget.Toast.LENGTH_LONG).show()
+                                }
+                            }.onFailure { err ->
+                                val detail = err.message?.takeIf { it.isNotBlank() } ?: "Could not write backup file."
+                                android.widget.Toast.makeText(context, "Export failed: $detail", android.widget.Toast.LENGTH_LONG).show()
+                            }
                         }
-                        context.startActivity(android.content.Intent.createChooser(shareIntent, "Share OpenLingo Backup"))
                     }
                 },
                 modifier = Modifier.weight(1f).height(48.dp),
@@ -356,7 +435,10 @@ internal fun SettingsScreen(
                 Text(text = "📤 Export", fontWeight = FontWeight.Bold)
             }
             OutlinedButton(
-                onClick = { showImportDialog = true },
+                onClick = {
+                    importErrorMessage = null
+                    showImportDialog = true
+                },
                 modifier = Modifier.weight(1f).height(48.dp),
                 shape = RoundedCornerShape(12.dp),
             ) {
@@ -371,7 +453,7 @@ internal fun SettingsScreen(
             modifier = Modifier.fillMaxWidth().height(50.dp),
             shape = RoundedCornerShape(14.dp),
         ) {
-            Text(text = "🗑 Reset all progress", color = Color(0xFFC0392B), fontWeight = FontWeight.Bold)
+            Text(text = "🗑 Reset all progress", color = accentRed, fontWeight = FontWeight.Bold)
         }
 
         OutlinedButton(
@@ -390,7 +472,7 @@ internal fun SettingsScreen(
             modifier = Modifier.fillMaxWidth().height(50.dp),
             shape = RoundedCornerShape(14.dp),
         ) {
-            Text(text = "✍ Report a content issue", color = Color(0xFF3D7EA6), fontWeight = FontWeight.Bold)
+            Text(text = "✍ Report a content issue", color = accentBlue, fontWeight = FontWeight.Bold)
         }
 
         OutlinedButton(
@@ -398,7 +480,7 @@ internal fun SettingsScreen(
             modifier = Modifier.fillMaxWidth().height(50.dp),
             shape = RoundedCornerShape(14.dp),
         ) {
-            Text(text = "⬆ Check for updates on GitHub", color = Color(0xFF3D7EA6), fontWeight = FontWeight.Bold)
+            Text(text = "⬆ Check for updates on GitHub", color = accentBlue, fontWeight = FontWeight.Bold)
         }
         Text(
             text = AppUpdate.installedVersionLabel(BuildConfig.VERSION_NAME),
@@ -440,42 +522,70 @@ internal fun SettingsScreen(
 
     if (showImportDialog) {
         androidx.compose.material3.AlertDialog(
-            onDismissRequest = { showImportDialog = false },
+            onDismissRequest = {
+                showImportDialog = false
+                importErrorMessage = null
+            },
             title = { Text(text = "Import Backup") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Paste your OpenLingo backup JSON below to restore your XP, streak, and completed lessons.",
+                        text = "Choose a backup .json file or paste your OpenLingo backup JSON below to restore your XP, streak, and completed lessons.",
                         style = MaterialTheme.typography.bodySmall,
                     )
+                    OutlinedButton(
+                        onClick = {
+                            openBackupDocument.launch(arrayOf("application/json", "text/plain", "*/*"))
+                        },
+                        modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp),
+                        shape = RoundedCornerShape(12.dp),
+                    ) {
+                        Text(text = "📁 Choose .json backup file", fontWeight = FontWeight.Bold)
+                    }
                     androidx.compose.material3.OutlinedTextField(
                         value = importJsonText,
-                        onValueChange = { importJsonText = it },
+                        onValueChange = {
+                            importJsonText = it
+                            importErrorMessage = null
+                        },
                         placeholder = { Text("{ \"version\": 2, ... }") },
                         modifier = Modifier.fillMaxWidth().height(140.dp),
                     )
+                    importErrorMessage?.let { msg ->
+                        Text(
+                            text = msg,
+                            color = accentRed,
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
                 }
             },
             confirmButton = {
                 Button(
                     onClick = {
-                        onImportBackup(importJsonText) { success ->
+                        onImportBackup(importJsonText) { success, errorDetail ->
                             if (success) {
                                 android.widget.Toast.makeText(context, "Progress restored! 🎉", android.widget.Toast.LENGTH_SHORT).show()
                                 showImportDialog = false
                                 importJsonText = ""
+                                importErrorMessage = null
                             } else {
-                                android.widget.Toast.makeText(context, "Invalid backup JSON ❌", android.widget.Toast.LENGTH_SHORT).show()
+                                val detail = errorDetail?.takeIf { it.isNotBlank() } ?: "Invalid backup JSON."
+                                importErrorMessage = detail
+                                android.widget.Toast.makeText(context, detail, android.widget.Toast.LENGTH_LONG).show()
                             }
                         }
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E9E6B)),
                 ) {
-                    Text(text = "RESTORE", fontWeight = FontWeight.Bold)
+                    Text(text = "RESTORE", fontWeight = FontWeight.Bold, color = Color.White)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showImportDialog = false }) { Text(text = "CANCEL") }
+                TextButton(onClick = {
+                    showImportDialog = false
+                    importErrorMessage = null
+                }) { Text(text = "CANCEL") }
             },
         )
     }

@@ -1,6 +1,7 @@
 package com.openlingo.app.ui
 
 import com.openlingo.app.dictionary.Dictionary
+import java.util.Locale
 
 /** One dictation prompt on the listening-practice screen. */
 data class ListeningPrompt(
@@ -16,14 +17,14 @@ object ListeningPractice {
             val hasExample = !word.exampleSentence.isNullOrBlank()
             val sentence = if (hasExample) word.exampleSentence else word.term.takeIf { it.isNotBlank() }
                 ?: return@mapNotNull null
-            val audio = if (hasExample) word.exampleAudioSrc ?: word.audioSrc else word.audioSrc
+            val audio = if (hasExample) word.exampleAudioSrc else word.audioSrc
             ListeningPrompt(
                 term = word.term,
                 sentence = sentence,
                 audioSrc = audio,
                 translation = dictionary.lookup(word.term)?.gloss,
             )
-        }.distinctBy { it.sentence.trim().lowercase() }
+        }.distinctBy { it.sentence.trim().lowercase(Locale.ROOT) }
 
     fun grade(prompt: ListeningPrompt, input: String): WritingGrade {
         val normalized = WritingPractice.normalize(input)

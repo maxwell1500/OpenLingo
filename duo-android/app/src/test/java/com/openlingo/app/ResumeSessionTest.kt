@@ -1,5 +1,6 @@
 package com.openlingo.app
 
+import androidx.lifecycle.viewModelScope
 import androidx.test.core.app.ApplicationProvider
 import com.openlingo.app.data.ResumeSessionStore
 import com.openlingo.app.data.local.OpenLingoDatabase
@@ -13,6 +14,7 @@ import com.openlingo.app.data.repository.LocalProgressRepository
 import com.openlingo.app.ui.ActiveScreen
 import com.openlingo.app.ui.MainViewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -51,11 +53,16 @@ class ResumeSessionTest {
     private lateinit var app: OpenLingoApplication
     private lateinit var db: OpenLingoDatabase
     private lateinit var repository: LocalProgressRepository
+    private val createdViewModels = mutableListOf<MainViewModel>()
+
+    private fun newViewModel(): MainViewModel = MainViewModel(app).also { createdViewModels.add(it) }
 
     @Before
     fun setUp() = runBlocking<Unit> {
         Dispatchers.setMain(UnconfinedTestDispatcher())
         app = ApplicationProvider.getApplicationContext()
+        resetDatabaseSingleton()
+        deleteDatabaseFiles()
         db = app.database
         repository = app.repository
         withContext(Dispatchers.IO) { db.clearAllTables() }
@@ -67,7 +74,30 @@ class ResumeSessionTest {
 
     @After
     fun tearDown() {
+        createdViewModels.forEach { it.viewModelScope.cancel() }
+        createdViewModels.clear()
+        if (::db.isInitialized && db.isOpen) {
+            db.close()
+        }
+        resetDatabaseSingleton()
+        if (::app.isInitialized) {
+            deleteDatabaseFiles()
+        }
         Dispatchers.resetMain()
+    }
+
+    private fun resetDatabaseSingleton() {
+        val field = OpenLingoDatabase::class.java.getDeclaredField("INSTANCE")
+        field.isAccessible = true
+        field.set(null, null)
+    }
+
+    private fun deleteDatabaseFiles() {
+        val dbFile = app.getDatabasePath("openlingo_local.db")
+        listOf("", "-wal", "-shm").forEach { suffix ->
+            val file = java.io.File(dbFile.path + suffix)
+            if (file.exists()) file.delete()
+        }
     }
 
     /** Suspend-style wait with a real-clock deadline, per the passing-suite idiom. */
@@ -77,7 +107,7 @@ class ResumeSessionTest {
     @Test
     fun `starting a session over nothing reports an error instead of staying silent`() = runTest {
         seedEmptyLesson(202)
-        val vm = MainViewModel(app)
+        val vm = newViewModel()
         vm.userProgress.first { it != null }
         vm.startLesson(202)
         val message = awaitReal { vm.placementError.first { it != null } }
@@ -88,7 +118,7 @@ class ResumeSessionTest {
     @Test
     fun `an in-flight lesson resumes after a process death and only once`() = runTest {
         seedRealLesson(303)
-        val first = MainViewModel(app)
+        val first = newViewModel()
         first.userProgress.first { it?.soundEnabled == false }
         first.startLesson(303)
         val started = awaitReal { first.activeScreen.first { it is ActiveScreen.Exercise } } as ActiveScreen.Exercise
@@ -96,7 +126,7 @@ class ResumeSessionTest {
 
         // Simulate Android killing the process: a brand-new ViewModel over the same
         // database and preferences gets shown the pending ticket on next launch.
-        val second = MainViewModel(app)
+        val second = newViewModel()
         second.resumePendingSession()
         val resumed = awaitReal { second.activeScreen.first { it is ActiveScreen.Exercise } } as ActiveScreen.Exercise
         assertEquals("resume reopens the same lesson", 303, resumed.lessonId)
@@ -104,14 +134,14 @@ class ResumeSessionTest {
 
         // Leaving clears any pending ticket; the next launch starts clean on the map.
         second.exitExercise()
-        val third = MainViewModel(app)
+        val third = newViewModel()
         assertTrue("a consumed ticket must not resurrect anything", third.activeScreen.value is ActiveScreen.LessonMap)
     }
 
     @Test
     fun `a finished checkpoint clears its resume ticket and never reopens`() = runTest {
         seedRealLesson(304)
-        val first = MainViewModel(app)
+        val first = newViewModel()
         first.userProgress.first { it?.soundEnabled == false }
         first.startCheckpoint("A1")
         val started = awaitReal {
@@ -137,7 +167,7 @@ class ResumeSessionTest {
         assertEquals(2, (result as ActiveScreen.CheckpointResult).correct)
         assertNull("a finished checkpoint must clear its resume ticket", ResumeSessionStore(app).read())
 
-        val nextLaunch = MainViewModel(app)
+        val nextLaunch = newViewModel()
         nextLaunch.resumePendingSession()
         assertTrue(
             "a finished checkpoint must not reopen on the next launch",
@@ -153,7 +183,7 @@ class ResumeSessionTest {
 
         // Fresh ViewModel with nothing loaded yet: the resume must wait for the
         // profile and the star row instead of checking before they arrive.
-        val resumed = MainViewModel(app)
+        val resumed = newViewModel()
         resumed.resumePendingSession()
 
         val screen = awaitReal {
@@ -167,7 +197,7 @@ class ResumeSessionTest {
     fun `a checkpoint ticket for an unknown band is refused and stays on the map`() = runTest {
         seedRealLesson(306)
         ResumeSessionStore(app).save(ResumeSessionStore.KIND_CHECKPOINT, "N5")
-        val vm = MainViewModel(app)
+        val vm = newViewModel()
         vm.resumePendingSession()
 
         awaitReal {
@@ -182,7 +212,7 @@ class ResumeSessionTest {
     @Test
     fun `a repeated resume call on the same ViewModel does not restart a live lesson`() = runTest {
         seedRealLesson(307)
-        val vm = MainViewModel(app)
+        val vm = newViewModel()
         vm.userProgress.first { it?.soundEnabled == false }
         vm.startLesson(307)
         val started = awaitReal {

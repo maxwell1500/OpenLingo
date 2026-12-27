@@ -1,19 +1,19 @@
 # Bundled audio budget and distribution decision
 
-Status: **v1.19.0 (versionCode 44)**; signed APK `OpenLingo-1.19.0.apk` is 188,365,532 bytes (~179.6 MiB), SHA-256 `af8c12b8a77973c60132ab48c78234a8e8637573acd5525681018307dea0ee84`.
+Status: **v1.20.0 (versionCode 45)**; signed APK `OpenLingo-1.20.0.apk` is 189,214,257 bytes (~180.4 MiB), SHA-256 `83bad1e79122dc28421a38fe0186c572648b47e0459fe89f9878226d0e392690`.
 
 ## Current bundle
 
 | Metric | Value |
 |---|---:|
-| Audio clips on disk | 24,663 |
-| Audio asset bytes | 181,134,259 (~172.74 MiB) |
-| Clip directories | `es` 9,450 (67.25 MiB) · `es_mx` 8,985 (64.73 MiB) · `ja` 6,228 (40.76 MiB) |
-| Manifest rows (`tools/audio/audio_manifest.tsv`) | 24,271 |
+| Audio clips on disk | 24,916 |
+| Audio asset bytes | 182,072,667 (~173.64 MiB) |
+| Clip directories | `es` 9,450 (67.25 MiB) · `es_mx` 9,225 (65.49 MiB) · `ja` 6,241 (40.89 MiB) |
+| Manifest rows (`tools/audio/audio_manifest.tsv`) | 24,524 |
 | Mexican Spanish example clips (`es_mx/example_*.ogg`) | 4,341 clips (24 kbps Opus) covering 4,483 Course 3 example attachments |
-| Japanese example clips (`ja_example_*.ogg`) | 2,607 clips (24 kbps Opus) for 3,298 example sentences |
+| Japanese example clips (`ja_example_*.ogg`) | 2,620 clips (24 kbps Opus) for 3,298 example sentences |
 | Manifest hashes | SHA-256 per clip; checked by `CurriculumAudioTest` |
-| Signed release APK | 188,365,532 bytes (~179.6 MiB), certificate `CN=OpenLingo, O=OpenLingo FOSS` |
+| Signed release APK | 189,214,257 bytes (~180.4 MiB), certificate `CN=OpenLingo, O=OpenLingo FOSS` |
 
 Core speech is pre-rendered Kokoro-82M audio encoded as 24 kbps mono Opus for
 every clip family (vocabulary, passages, examples, dialogues). The app has no

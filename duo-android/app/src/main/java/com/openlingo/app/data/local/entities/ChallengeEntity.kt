@@ -1,10 +1,14 @@
 package com.openlingo.app.data.local.entities
 
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.PrimaryKey
 import com.openlingo.app.data.local.models.ChallengeType
 
-@Entity(tableName = "challenges")
+@Entity(
+    tableName = "challenges",
+    indices = [Index(value = ["lessonId", "heldOut", "type"])],
+)
 data class ChallengeEntity(
     @PrimaryKey val id: Int,
     val lessonId: Int,

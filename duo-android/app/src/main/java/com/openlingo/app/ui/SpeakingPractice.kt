@@ -1,6 +1,7 @@
 package com.openlingo.app.ui
 
 import com.openlingo.app.dictionary.Dictionary
+import java.util.Locale
 
 /** One shadowing prompt on the speaking-practice screen. */
 data class SpeakingPrompt(
@@ -37,19 +38,15 @@ object SpeakingPractice {
      */
     fun prompts(words: List<UnitWord>, dictionary: Dictionary): List<SpeakingPrompt> =
         words.mapNotNull { word ->
-            val sentence = word.exampleSentence?.takeIf { it.isNotBlank() }
-                ?: word.term.takeIf { it.isNotBlank() }
+            val hasExample = !word.exampleSentence.isNullOrBlank()
+            val sentence = if (hasExample) word.exampleSentence else word.term.takeIf { it.isNotBlank() }
                 ?: return@mapNotNull null
-            val audio = if (word.exampleSentence == sentence) {
-                word.exampleAudioSrc ?: word.audioSrc
-            } else {
-                word.audioSrc
-            }
+            val audio = if (hasExample) word.exampleAudioSrc else word.audioSrc
             SpeakingPrompt(
                 term = word.term,
                 sentence = sentence,
                 audioSrc = audio,
                 translation = dictionary.lookup(word.term)?.gloss,
             )
-        }.distinctBy { it.sentence.trim().lowercase() }
+        }.distinctBy { it.sentence.trim().lowercase(Locale.ROOT) }
 }

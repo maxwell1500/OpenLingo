@@ -4,6 +4,7 @@ import androidx.compose.ui.res.stringResource
 import com.openlingo.app.domain.LevelStars
 
 
+import android.provider.Settings
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
@@ -14,26 +15,24 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -50,15 +49,20 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.openlingo.app.data.local.entities.LessonEntity
 import com.openlingo.app.data.local.entities.UnitWithLessons
 import com.openlingo.app.data.repository.DailyQuest
+import com.openlingo.app.ui.theme.isDark
 
 // -------------------------------------------------------------------------
 // Screen 1: Lesson Map (Units, Lesson Nodes, Offline Info Banner)
@@ -132,6 +136,7 @@ internal fun nextLessonScrollOffset(
     return if (unitIdx > 0) 1 + (if (brokenStreak > 0) 1 else 0) + unitIdx else null
 }
 
+@Suppress("UNUSED_PARAMETER")
 @Composable
 internal fun LessonMapScreen(
     unitsWithLessons: List<UnitWithLessons>,
@@ -165,6 +170,34 @@ internal fun LessonMapScreen(
     val allLessons = remember(sortedUnits) {
         sortedUnits.flatMap { it.lessons.sortedBy { l -> l.orderIndex } }
     }
+    // Precompute core path indices and lesson states in O(N) instead of O(N^2) per unit.
+    val coreCourseIndices = remember(allLessons) {
+        val map = HashMap<Int, Int>(allLessons.size)
+        var coreIdx = 0
+        for (lesson in allLessons) {
+            if (!isSupplementalLesson(lesson.title)) {
+                map[lesson.id] = coreIdx++
+            }
+        }
+        map
+    }
+    val lessonStates = remember(allLessons, completedLessonIds) {
+        val map = HashMap<Int, LessonState>(allLessons.size)
+        var lastCoreId: Int? = null
+        allLessons.forEachIndexed { index, lesson ->
+            val state = when {
+                completedLessonIds.contains(lesson.id) -> LessonState.COMPLETED
+                index == 0 -> LessonState.ACTIVE
+                lastCoreId == null || completedLessonIds.contains(lastCoreId) -> LessonState.ACTIVE
+                else -> LessonState.LOCKED
+            }
+            map[lesson.id] = state
+            if (!isSupplementalLesson(lesson.title)) {
+                lastCoreId = lesson.id
+            }
+        }
+        map
+    }
     // Scroll once to the unit containing the next uncompleted lesson when entering the map,
     // waiting for the saved completion history so a cold start does not land on the first unit.
     val unitsMatchCourse = sortedUnits.isNotEmpty() && sortedUnits.first().unit.courseId == courseId
@@ -180,11 +213,16 @@ internal fun LessonMapScreen(
         }
     }
 
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.TopCenter,
+    ) {
     LazyColumn(
         state = listState,
         modifier = Modifier
-            .fillMaxSize()
+            .fillMaxHeight()
             .widthIn(max = 640.dp)
+            .fillMaxWidth()
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(20.dp),
@@ -219,9 +257,9 @@ internal fun LessonMapScreen(
                 }
                 LinearProgressIndicator(
                     progress = { (quest.xp.toFloat() / quest.goal).coerceIn(0f, 1f) },
-                    modifier = Modifier.fillMaxWidth().height(10.dp),
+                    modifier = Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(6.dp)),
                     color = Color(0xFF2E9E6B),
-                    trackColor = Color(0xFFE5E5E5),
+                    trackColor = MaterialTheme.colorScheme.outlineVariant,
                 )
             }
         }
@@ -234,18 +272,18 @@ internal fun LessonMapScreen(
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = Color(0xFFFFDFE0)),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
             ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
                         text = "💔 Repair your $brokenStreak-day streak",
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFFC0392B),
+                        color = MaterialTheme.colorScheme.onErrorContainer,
                     )
                     Text(
                         text = "Get any lesson question right to earn it back — no tap-to-fix.",
                         fontSize = 13.sp,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        color = MaterialTheme.colorScheme.onErrorContainer,
                     )
                     if (repairLessonId != null) {
                         Button(
@@ -253,7 +291,7 @@ internal fun LessonMapScreen(
                             shape = RoundedCornerShape(12.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFC0392B)),
                         ) {
-                            Text(text = "START REPAIR LESSON", fontWeight = FontWeight.Bold)
+                            Text(text = "START REPAIR LESSON", fontWeight = FontWeight.Bold, color = Color.White)
                         }
                     }
                 }
@@ -268,8 +306,8 @@ internal fun LessonMapScreen(
                 onOpenVocabulary = { onOpenUnitVocabulary(unitWithLessons.unit.id) },
                 drillCount = unitDrillCounts[unitWithLessons.unit.id] ?: 0,
                 onOpenDrills = { onOpenDrills(unitWithLessons.unit.id) },
-                allLessons = allLessons,
-                completedLessonIds = completedLessonIds,
+                coreCourseIndices = coreCourseIndices,
+                lessonStates = lessonStates,
                 onStartLesson = onStartLesson,
             )
         }
@@ -366,6 +404,7 @@ internal fun LessonMapScreen(
 
         item { Spacer(modifier = Modifier.height(24.dp)) }
     }
+    }
     if (resetPickerOpen) {
         AlertDialog(
             onDismissRequest = { resetPickerOpen = false },
@@ -415,10 +454,11 @@ private fun UnitSection(
     onOpenVocabulary: () -> Unit,
     drillCount: Int,
     onOpenDrills: () -> Unit,
-    allLessons: List<LessonEntity>,
-    completedLessonIds: Set<Int>,
+    coreCourseIndices: Map<Int, Int>,
+    lessonStates: Map<Int, LessonState>,
     onStartLesson: (Int) -> Unit,
 ) {
+    val isDark = MaterialTheme.colorScheme.isDark
     val unit = unitWithLessons.unit
     val lessons = remember(unitWithLessons.lessons) {
         unitWithLessons.lessons.sortedBy { it.orderIndex }
@@ -484,10 +524,11 @@ private fun UnitSection(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier
+                            .defaultMinSize(minHeight = 48.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .background(Color(0xFF4CAF00))
-                            .clickable(onClick = onOpenVocabulary)
-                            .padding(horizontal = 12.dp, vertical = 6.dp),
+                            .clickable(role = Role.Button, onClick = onOpenVocabulary)
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
                     ) {
                         Text(
                             text = "📖",
@@ -512,10 +553,11 @@ private fun UnitSection(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier
+                            .defaultMinSize(minHeight = 48.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .background(Color(0xFF4CAF00))
-                            .clickable(onClick = onOpenDrills)
-                            .padding(horizontal = 12.dp, vertical = 6.dp),
+                            .clickable(role = Role.Button, onClick = onOpenDrills)
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
                     ) {
                         Text(
                             text = "🔤",
@@ -539,9 +581,8 @@ private fun UnitSection(
         // The core course is the main winding path. Supplemental reading and
         // generated vocabulary have their own labeled section below the path so
         // they no longer look like random required lessons between core nodes.
-        val coreCourseLessons = allLessons.filterNot { isSupplementalLesson(it.title) }
-        val coreLessons = lessons.filterNot { isSupplementalLesson(it.title) }
-        val supplementalLessons = lessons.filter { isSupplementalLesson(it.title) }
+        val coreLessons = remember(lessons) { lessons.filterNot { isSupplementalLesson(it.title) } }
+        val supplementalLessons = remember(lessons) { lessons.filter { isSupplementalLesson(it.title) } }
         Column(
             modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -549,9 +590,9 @@ private fun UnitSection(
         ) {
             val xOffsets = listOf(0.dp, (-46).dp, 0.dp, 46.dp)
             coreLessons.forEach { lesson ->
-                val lessonIndex = coreCourseLessons.indexOfFirst { it.id == lesson.id }.coerceAtLeast(0)
+                val lessonIndex = coreCourseIndices[lesson.id] ?: 0
                 val horizontalOffset = xOffsets[lessonIndex % xOffsets.size]
-                val state = lessonStateFor(lesson, allLessons, completedLessonIds)
+                val state = lessonStates[lesson.id] ?: LessonState.LOCKED
                 LessonNode(
                     lesson = lesson,
                     state = state,
@@ -565,7 +606,7 @@ private fun UnitSection(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFD8E5DC)),
+                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             ) {
                 Column(
                     modifier = Modifier.padding(14.dp),
@@ -575,7 +616,7 @@ private fun UnitSection(
                         text = "EXTRA PRACTICE",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF2E7D4F),
+                        color = if (isDark) Color(0xFF5FE09B) else Color(0xFF2E7D4F),
                     )
                     Text(
                         text = "Optional reading and vocabulary lessons. These do not block the main course path.",
@@ -585,7 +626,7 @@ private fun UnitSection(
                     supplementalLessons.forEach { lesson ->
                         SupplementalLessonRow(
                             lesson = lesson,
-                            state = lessonStateFor(lesson, allLessons, completedLessonIds),
+                            state = lessonStates[lesson.id] ?: LessonState.LOCKED,
                             onStart = { onStartLesson(lesson.id) },
                         )
                     }
@@ -601,15 +642,23 @@ private fun SupplementalLessonRow(
     state: LessonState,
     onStart: () -> Unit,
 ) {
+    val isDark = MaterialTheme.colorScheme.isDark
     val locked = state == LessonState.LOCKED
     val completed = state == LessonState.COMPLETED
     val icon = if (lesson.title.startsWith("Vocabulary:")) "📚" else "📖"
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .defaultMinSize(minHeight = 48.dp)
             .clip(RoundedCornerShape(12.dp))
-            .background(if (locked) MaterialTheme.colorScheme.surfaceVariant else Color(0xFFF4FAF5))
-            .clickable(enabled = !locked, onClick = onStart)
+            .background(
+                if (locked) {
+                    MaterialTheme.colorScheme.surfaceVariant
+                } else {
+                    MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
+                },
+            )
+            .clickable(enabled = !locked, role = Role.Button, onClick = onStart)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -631,9 +680,9 @@ private fun SupplementalLessonRow(
             fontSize = 10.sp,
             fontWeight = FontWeight.Bold,
             color = when {
-                completed -> Color(0xFF2E9E6B)
+                completed -> if (isDark) Color(0xFF5FE09B) else Color(0xFF2E9E6B)
                 locked -> MaterialTheme.colorScheme.onSurfaceVariant
-                else -> Color(0xFF2E7D4F)
+                else -> if (isDark) Color(0xFF5FE09B) else Color(0xFF2E7D4F)
             },
         )
     }
@@ -647,7 +696,13 @@ private fun LessonNode(
     onStart: () -> Unit,
 ) {
     val context = LocalContext.current
+    val isDark = MaterialTheme.colorScheme.isDark
     val scale = if (state == LessonState.ACTIVE) activePulseScale() else 1f
+    val stateLabel = when (state) {
+        LessonState.COMPLETED -> "Completed"
+        LessonState.ACTIVE -> "Available"
+        LessonState.LOCKED -> "Locked"
+    }
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -681,7 +736,7 @@ private fun LessonNode(
                     color = when (state) {
                         LessonState.COMPLETED -> Color(0xFFE8A93C)
                         LessonState.ACTIVE -> Color(0xFF2E9E6B)
-                        LessonState.LOCKED -> Color(0xFFE5E5E5)
+                        LessonState.LOCKED -> MaterialTheme.colorScheme.surfaceVariant
                     },
                     shape = CircleShape,
                 )
@@ -690,11 +745,14 @@ private fun LessonNode(
                     color = when (state) {
                         LessonState.COMPLETED -> Color(0xFFE5A800)
                         LessonState.ACTIVE -> Color(0xFF46A302)
-                        LessonState.LOCKED -> Color(0xFFCCCCCC)
+                        LessonState.LOCKED -> MaterialTheme.colorScheme.outlineVariant
                     },
                     shape = CircleShape,
                 )
-                .clickable {
+                .semantics {
+                    contentDescription = "${lesson.title}, $stateLabel"
+                }
+                .clickable(role = Role.Button) {
                     when (state) {
                         LessonState.COMPLETED, LessonState.ACTIVE -> onStart()
                         LessonState.LOCKED -> {
@@ -725,9 +783,9 @@ private fun LessonNode(
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = if (state == LessonState.ACTIVE) FontWeight.ExtraBold else FontWeight.Bold,
             color = when (state) {
-                LessonState.LOCKED -> Color(0xFFAAAAAA)
+                LessonState.LOCKED -> MaterialTheme.colorScheme.onSurfaceVariant
                 LessonState.COMPLETED -> MaterialTheme.colorScheme.onSurface
-                LessonState.ACTIVE -> Color(0xFF3D7EA6)
+                LessonState.ACTIVE -> if (isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
             },
         )
         if (state == LessonState.COMPLETED) {
@@ -735,7 +793,7 @@ private fun LessonNode(
                 text = "Completed ✓",
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color(0xFF2E9E6B),
+                color = if (isDark) Color(0xFF5FE09B) else Color(0xFF2E9E6B),
             )
         }
     }
@@ -743,6 +801,19 @@ private fun LessonNode(
 
 @Composable
 private fun activePulseScale(): Float {
+    val context = LocalContext.current
+    val reduceMotion = remember(context) {
+        try {
+            Settings.Global.getFloat(
+                context.contentResolver,
+                Settings.Global.ANIMATOR_DURATION_SCALE,
+                1f,
+            ) == 0f
+        } catch (_: Exception) {
+            false
+        }
+    }
+    if (reduceMotion) return 1f
     val pulse = rememberInfiniteTransition(label = "activePulse")
     val scale by pulse.animateFloat(
         initialValue = 1f,

@@ -8,6 +8,7 @@ import com.openlingo.app.ui.ListeningPractice
 import com.openlingo.app.ui.UnitWord
 import com.openlingo.app.ui.WritingGrade
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class ListeningPracticeTest {
@@ -71,5 +72,26 @@ class ListeningPracticeTest {
         assertEquals(WritingGrade.CORRECT, ListeningPractice.grade(prompt, "MI CASA ES PEQUEÑA!"))
         assertEquals(WritingGrade.WRONG, ListeningPractice.grade(prompt, "mi casa es grande"))
         assertEquals(WritingGrade.EMPTY, ListeningPractice.grade(prompt, "   "))
+    }
+
+    @Test
+    fun `dictation with example sentence and no example audio does not fall back to word clip`() {
+        val prompt = ListeningPractice.prompts(
+            listOf(
+                UnitWord(
+                    term = "casa",
+                    audioSrc = "asset:///audio/es/vocab_casa.ogg",
+                    exampleSentence = "Mi casa es pequeña.",
+                    exampleAudioSrc = null,
+                    lessonTitle = "L1",
+                ),
+            ),
+            dictionary,
+        ).single()
+        assertEquals("Mi casa es pequeña.", prompt.sentence)
+        assertNull(
+            "missing exampleAudioSrc must stay null instead of playing the single-word clip",
+            prompt.audioSrc,
+        )
     }
 }

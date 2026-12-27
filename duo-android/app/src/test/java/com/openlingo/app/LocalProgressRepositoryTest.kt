@@ -1172,7 +1172,7 @@ class LocalProgressRepositoryTest {
         assertTrue(emptyVocabBackup.contains("\"vocabSchedule\":[]"))
         val result = repository.importBackupJson(emptyVocabBackup)
         assertTrue(result.isSuccess)
-        assertEquals(14, db.vocabScheduleDao().getTotalCount())
+        assertEquals(20, db.vocabScheduleDao().getTotalCount())
     }
 
     @Test

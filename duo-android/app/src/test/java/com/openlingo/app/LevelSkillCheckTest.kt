@@ -151,7 +151,7 @@ class LevelSkillCheckTest {
     }
 
     @Test
-    fun `listening rejects spurious leading article while writing tolerates it`() {
+    fun `listening rejects spurious leading article while writing allows bare noun`() {
         val listening = com.openlingo.app.ui.LevelListeningQuestion("hola", "hola amigos", null)
         assertEquals(
             com.openlingo.app.ui.WritingGrade.WRONG,
@@ -162,8 +162,16 @@ class LevelSkillCheckTest {
             LevelSkillCheck.gradeTyped(setOf("hola amigos"), "el hola amigos", allowArticleStrip = false),
         )
         assertEquals(
-            com.openlingo.app.ui.WritingGrade.CORRECT,
+            com.openlingo.app.ui.WritingGrade.WRONG,
             LevelSkillCheck.gradeTyped(setOf("sol"), "el sol", allowArticleStrip = true),
+        )
+        assertEquals(
+            com.openlingo.app.ui.WritingGrade.CORRECT,
+            LevelSkillCheck.gradeTyped(setOf("el sol"), "sol", allowArticleStrip = true),
+        )
+        assertEquals(
+            com.openlingo.app.ui.WritingGrade.WRONG,
+            LevelSkillCheck.gradeTyped(setOf("el sol"), "la sol", allowArticleStrip = true),
         )
     }
 }

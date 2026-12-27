@@ -60,6 +60,7 @@ class OpenLingoWidgetProvider : AppWidgetProvider() {
             val ids = widgetManager.getAppWidgetIds(component)
             if (ids.isEmpty()) return
 
+            app.repository.refreshDailyState()
             val user = app.repository.getUserProgressDirect()
             val streak = user?.streak ?: 0
             val quest = app.repository.getDailyQuestDirect()

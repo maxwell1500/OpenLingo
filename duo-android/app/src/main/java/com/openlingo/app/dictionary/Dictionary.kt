@@ -243,8 +243,10 @@ object DictionaryIndex {
         challenges: List<ChallengeEntity>,
         options: List<ChallengeOptionEntity>,
         vocab: List<VocabScheduleEntity>,
+        language: String? = null,
     ): Dictionary {
-        if (challenges.isEmpty() && vocab.isEmpty()) return Dictionary.EMPTY
+        val scopedVocab = if (language == null) vocab else vocab.filter { it.language == language }
+        if (challenges.isEmpty() && scopedVocab.isEmpty()) return Dictionary.EMPTY
 
         val optionsByChallenge = options.groupBy { it.challengeId }
         val pending = LinkedHashMap<String, Pending>()
@@ -313,7 +315,7 @@ object DictionaryIndex {
 
         // The FSRS table is the one place the app states a gloss outright, so it
         // wins over a gloss read back out of a prompt.
-        for (word in vocab) {
+        for (word in scopedVocab) {
             val term = word.foreign.trim()
             val headword = surface(term)
             if (headword.isEmpty()) continue
@@ -323,7 +325,13 @@ object DictionaryIndex {
             if (cardTranslation.isNotEmpty() && !isQuestionText(cardTranslation)) {
                 entry.gloss = cardTranslation
             }
-            if (!word.audioSrc.isNullOrBlank()) entry.audioSrc = word.audioSrc
+            if (!word.audioSrc.isNullOrBlank()) {
+                // In an unfiltered cross-course dictionary, keep Course 1 audio
+                // rather than letting Course 3 (es_mx) overwrite it.
+                if (language != null || word.language != "es_mx" || entry.audioSrc == null) {
+                    entry.audioSrc = word.audioSrc
+                }
+            }
             if (word.category.isNotBlank()) entry.category = word.category
         }
 

@@ -1399,7 +1399,7 @@ object SpanishB2StretchVocabData {
             challenge(id = 620000342, lessonId = 15021, type = ChallengeType.INTRO, question = "to reflect", orderIndex = 6, exampleSentence = SpanishExampleSentences.forLemma("reflexionar"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("reflexionar")) {
                 option(id = 1800000678, text = "reflexionar", correct = true, audioSrc = "asset:///audio/es/vocab_reflexionar.ogg")
             }
-            challenge(id = 620000343, lessonId = 15021, type = ChallengeType.INTRO, question = "class", orderIndex = 7, exampleSentence = SpanishExampleSentences.forLemma("asignatura"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("asignatura")) {
+            challenge(id = 620000343, lessonId = 15021, type = ChallengeType.INTRO, question = "school subject", orderIndex = 7, exampleSentence = SpanishExampleSentences.forLemma("asignatura"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("asignatura")) {
                 option(id = 1800000679, text = "asignatura", correct = true, audioSrc = "asset:///audio/es/vocab_asignatura.ogg")
             }
             challenge(id = 620000344, lessonId = 15021, type = ChallengeType.SELECT, question = "Which word means 'to generate'?", orderIndex = 8) {
@@ -1437,7 +1437,7 @@ object SpanishB2StretchVocabData {
                 option(id = 1800000699, text = "incrementar", correct = false, audioSrc = "asset:///audio/es/vocab_incrementar.ogg")
                 option(id = 1800000700, text = "reflexionar", correct = true, audioSrc = "asset:///audio/es/vocab_reflexionar.ogg")
             }
-            challenge(id = 620000351, lessonId = 15021, type = ChallengeType.SELECT, question = "Which word means 'class'?", orderIndex = 15) {
+            challenge(id = 620000351, lessonId = 15021, type = ChallengeType.SELECT, question = "Which word means 'school subject'?", orderIndex = 15) {
                 option(id = 1800000701, text = "asignatura", correct = true, audioSrc = "asset:///audio/es/vocab_asignatura.ogg")
                 option(id = 1800000702, text = "generar", correct = false, audioSrc = "asset:///audio/es/vocab_generar.ogg")
                 option(id = 1800000703, text = "incrementar", correct = false, audioSrc = "asset:///audio/es/vocab_incrementar.ogg")
@@ -6254,7 +6254,7 @@ object SpanishB2StretchVocabData {
             challenge(id = 620001522, lessonId = 15098, type = ChallengeType.INTRO, question = "faucet", orderIndex = 2, exampleSentence = SpanishExampleSentences.forLemma("canilla"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("canilla")) {
                 option(id = 1800003054, text = "canilla", correct = true, audioSrc = "asset:///audio/es/vocab_canilla.ogg")
             }
-            challenge(id = 620001523, lessonId = 15098, type = ChallengeType.INTRO, question = "identity card", orderIndex = 3, exampleSentence = SpanishExampleSentences.forLemma("carné"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("carné")) {
+            challenge(id = 620001523, lessonId = 15098, type = ChallengeType.INTRO, question = "license / card", orderIndex = 3, exampleSentence = SpanishExampleSentences.forLemma("carné"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("carné")) {
                 option(id = 1800003055, text = "carné", correct = true, audioSrc = "asset:///audio/es/vocab_carnee.ogg")
             }
             challenge(id = 620001524, lessonId = 15098, type = ChallengeType.INTRO, question = "collision", orderIndex = 4, exampleSentence = SpanishExampleSentences.forLemma("choque"), exampleAudioSrc = SpanishExampleSentences.audioSrcFor("choque")) {
@@ -6278,7 +6278,7 @@ object SpanishB2StretchVocabData {
                 option(id = 1800003065, text = "calificación", correct = false, audioSrc = "asset:///audio/es/vocab_calificacioon.ogg")
                 option(id = 1800003066, text = "canilla", correct = true, audioSrc = "asset:///audio/es/vocab_canilla.ogg")
             }
-            challenge(id = 620001529, lessonId = 15098, type = ChallengeType.SELECT, question = "Which word means 'identity card'?", orderIndex = 9) {
+            challenge(id = 620001529, lessonId = 15098, type = ChallengeType.SELECT, question = "Which word means 'license / card'?", orderIndex = 9) {
                 option(id = 1800003067, text = "brote", correct = false, audioSrc = "asset:///audio/es/vocab_brote.ogg")
                 option(id = 1800003068, text = "calificación", correct = false, audioSrc = "asset:///audio/es/vocab_calificacioon.ogg")
                 option(id = 1800003069, text = "carné", correct = true, audioSrc = "asset:///audio/es/vocab_carnee.ogg")

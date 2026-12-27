@@ -669,7 +669,7 @@ vestido|He tejido este vestido con hilo de seda.
 zapato|Este churrasco es duro como suela de zapato.
 calcetín|No quiero descalzarme, tengo un agujero en el calcetín.
 abrigo|Él lleva puesto un abrigo azul.
-chaqueta|Sacate la chaqueta porque hace mucho calor.
+chaqueta|Quítate la chaqueta porque hace mucho calor.
 sombrero|Ella tardó mucho tiempo en escoger un sombrero.
 bolso|Este es el bolso de Jane.
 dinero|No tengo suficiente dinero para mi viaje.
@@ -1029,7 +1029,7 @@ permitir|No voy a permitir tus errores nunca más.
 pertenecer|Nadie podrá ser obligado a pertenecer a una asociación.
 pesar|Ellos partieron a pesar de la terrible lluvia.
 pescar|Yo propuse que nos fuésemos a pescar.
-picar|Me voy a picar contigo si seguís haciendo eso.
+picar|Me voy a picar contigo si sigues haciendo eso.
 pintar|Su afición es pintar cuadros de flores.
 planear|El consejo revolucionario se reunió para planear la estrategia.
 plantar|La primavera es la estación para plantar árboles.
@@ -1203,7 +1203,7 @@ cable|Quisiera enviar un cable a Japón.
 caja fuerte|Él guardó las joyas en la caja fuerte.
 calefacción|Ella tenía frío, así que puso la calefacción.
 zumo|Me gusta más la leche que el zumo.
-abolir|Me gustaría abolir el género grammatical del español.
+abolir|Me gustaría abolir el género gramatical del español.
 abollar|No te sientes en el capó del coche, que lo vas a abollar.
 abofetear|Después de abofetear a Tom, Mary se fue corriendo de la habitación.
 abrumar|Tom fue repentinamente abrumado por el miedo.
@@ -1400,7 +1400,7 @@ conciliar|Le desesperaba no poder conciliar el sueño.
 concretar|No es posible concretar cuándo comenzó a existir el ser humano.
 condensar|Voy a condensar mi discurso.
 condicionar|El logaritmo comienza a condicionar lo que uno encuentra y lee en internet.
-confeccionar|Confeccionar estos pastelitos lleva su tiempo,
+confeccionar|Confeccionar estos pastelitos lleva su tiempo.
 configurar|Tienes que configurar la resolución de la imagen.
 confinar|La enfermedad lo confinó a la cama.
 confiscar|Usted no tiene derecho legal a confiscar mi propiedad.
@@ -1497,7 +1497,7 @@ desperdiciar|Ella apagó la luz para no desperdiciar electricidad.
 despistar|Ella no es tan despistada como para decir eso.
 desplazar|Turquía está cooperando con Azarbaiyán para desplazar a los armenios que viven en Artsaj.
 desplegar|Antes de aterrizar el avión debe desplegar el tren de aterrizaje.
-despoblar|El pueblo esta despoblado
+despoblar|El pueblo está despoblado.
 despreciar|Los ricos tienden a despreciar a los pobres.
 desprender|Esta rosa silvestre desprende un aroma dulce.
 desterrar|La memoria es el paraíso del que no se puede desterrar.

@@ -172,7 +172,7 @@ diablo|Según algunas religiones, el diablo es el señor del mal.
 extremo|El pueblo está ubicado en el extremo norte de Japón.
 fijamente|Si usted mira fijamente el cielo, se perderá el objetivo.
 generar|Su relato busca generar mayor empatía hacia este grupo etario.
-incrementar|Necesitas incrementar las cantidades de magnesio en tu dieta
+incrementar|Necesitas incrementar las cantidades de magnesio en tu dieta.
 insultar|Insultar siempre es fácil. Sus consecuencias no siempre lo son.
 marisco|¿Tu última comida contenía fruta, frutos secos, huevo o marisco?
 multa|Si vas sin casco en la moto, te pondrán multa.
@@ -218,7 +218,7 @@ expectativa|No hay ninguna expectativa de que él se recupere.
 filósofo|El secreto quedó sepultado en la tumba del famoso filósofo.
 huracán|El huracán Ida dañó la red eléctrica de Nueva Orleans.
 labor|No fui yo quién se aprovechó de su ardua labor.
-mago|Cuál es la diferencia entre un mago y un hechicero?
+mago|¿Cuál es la diferencia entre un mago y un hechicero?
 pastor|El pastor dijo que Tom iba a arder en el infierno.
 roncar|Podía oír roncar a un estudiante al fondo del aula.
 sinvergüenza|Ojalá que atrapen al sinvergüenza que maltrató a los animales.
@@ -299,7 +299,7 @@ adecuadamente|Sus partituras solo podían ser adecuadamente interpretadas por au
 busca|El policía investigó cuidadosamente el cuarto en busca de evidencia.
 deprisa|Vámonos deprisa de aquí. No quiero meterme en ningún follón.
 desprecio|No siento nada más que desprecio por semejante conducta deshonesta.
-destacar|Es importante destacar que las consecuencias no son las mismas
+destacar|Es importante destacar que las consecuencias no son las mismas.
 dólar|Te apuesto un dólar a que Tom no se presenta.
 experto|Lo mejor es pedirle a un experto que la repare.
 garantizar|Si quieres garantizar la calidad en las escuelas, algo debe cambiar.
@@ -396,7 +396,7 @@ atleta|Todos los profesores saben que Ann es una buena atleta.
 cabilio|El español es mi segundo idioma después del cabilio.
 campamento|¡Parece que en este campamento solo los maleducados tienen privilegios!
 cocer|Hay que cocer las castañas por al menos quince minutos.
-conectar|Su trabajo es conectar los computadores a la red.
+conectar|Su trabajo es conectar los ordenadores a la red.
 emperador|El temible emperador les dio un ultimátum a sus opositores.
 escala|Estamos planeando una vacunación a gran escala en la capital.
 golondrina|¡Mi corazón es un nido para ti, golondrina mía!
@@ -426,7 +426,7 @@ gala|Nunca juzgues a un ejército por sus uniformes de gala.
 huésped|Alguna vez conocí a un huésped que creció en Boston.
 institución|La guardia civil se ha convertido en una institución lamentable.
 judío|No, Adolfo; no conozco a ningún judío con ese nombre.
-microonda|Colocé mi bebé dentro de la microonda y luego cerré la puerta.
+microonda|En la cocina usamos la microonda para calentar la sopa.
 novedad|Buenas, ¿cómo va la cosa? ¿Todavía no hay ninguna novedad?
 percatar|Pensaba que Tom no se iba a percatar de que María no estaba.
 taxista|Tuvimos una agradable charla con el taxista en el camino.
@@ -435,7 +435,7 @@ tigre|El tigre se recostó en el medio de la jaula.
 ambición|Ella descubrió su ambición de convertirse en una gran científica.
 armenio|¿Por qué Turquía se rehusa a reconocer el genocidio armenio?
 atentamente|Déjate de tanto esparajismo, cálmate un poco y escúchame atentamente.
-baja|Te veo muy mal es mejor que cojas la baja.
+baja|Te veo muy mal, es mejor que cojas la baja.
 cirugía|Ni siquiera la cirugía plástica hará nada con tu fealdad.
 demandar|Me pregunto si podrían demandar a alguien de su mismo sexo por acoso sexual.
 dominio|La derivada de una función está definida en un dominio.
@@ -1015,7 +1015,7 @@ preferencia|Ella tiene una inusual preferencia por las novelas de crimen.
 programación|¿Qué lenguaje de programación le gusta a todo el mundo?
 proposición|La legitimidad de esa proposición de ley es muy controvertida.
 recuperación|Después del primer año la recuperación del paciente se estancó.
-redactar|¿Por qué os resulta con difícil redactar frases que suenen naturales?
+redactar|¿Por qué os resulta tan difícil redactar frases que suenen naturales?
 riñón|Nuestra nueva tele nos costó un riñón.
 selección|Ninguna de esas tres será rival de la selección española.
 shock|Las niñas que estaban en el lugar recibieron un shock.

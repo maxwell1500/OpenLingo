@@ -30,6 +30,7 @@ import kotlinx.coroutines.launch
 class StreakReminderReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action != StreakReminderScheduler.ACTION_STREAK_REMINDER) return
         val pendingResult = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {
@@ -39,6 +40,7 @@ class StreakReminderReceiver : BroadcastReceiver() {
                     return@launch
                 }
                 val app = context.applicationContext as? OpenLingoApplication ?: return@launch
+                app.repository.refreshDailyState()
                 val today = LocalDate.now().toString()
                 val todayXp = app.database.dailyActivityDao().getXpDirect(today) ?: 0
                 val user = app.repository.getUserProgressDirect()
@@ -81,6 +83,7 @@ class StreakReminderReceiver : BroadcastReceiver() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
 
+        // No monochrome app vector exists yet; keep system alarm icon until one is added.
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
             .setContentTitle("Keep your 🔥 $streak-day streak alive!")

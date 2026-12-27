@@ -9,7 +9,7 @@ object ReminderSettings {
 
     fun preferenceEnabled(context: Context): Boolean =
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            .getBoolean(KEY_ENABLED, true)
+            .getBoolean(KEY_ENABLED, StreakReminderScheduler.notificationsAllowed(context))
 
     fun setPreference(context: Context, enabled: Boolean) {
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)

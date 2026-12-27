@@ -1,13 +1,20 @@
 package com.openlingo.app.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -17,7 +24,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -29,15 +36,21 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -46,6 +59,7 @@ import com.openlingo.app.data.local.character.KanaRepository
 import com.openlingo.app.data.local.character.ScriptType
 import com.openlingo.app.ui.components.StrokeDrawingCanvas
 import com.openlingo.app.ui.components.rememberLifecycleCountdown
+import com.openlingo.app.ui.theme.isDark
 
 @Composable
 fun CharactersTabScreen(
@@ -53,8 +67,15 @@ fun CharactersTabScreen(
     mastered: Set<String> = emptySet(),
     modifier: Modifier = Modifier,
 ) {
-    var selectedScript by remember { mutableStateOf(ScriptType.HIRAGANA) }
-    var showBlitz by remember { mutableStateOf(false) }
+    val isDark = MaterialTheme.colorScheme.isDark
+    val accentBlue = if (isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
+    val blitzTitleColor = if (isDark) Color(0xFFFBBF24) else Color(0xFFB45309)
+    val blitzSubtitleColor = if (isDark) Color(0xFFFDE68A) else Color(0xFF78350F)
+    val blitzStartColor = if (isDark) Color(0xFFF59E0B) else Color(0xFFD97706)
+    val masteredColor = if (isDark) Color(0xFF5FE09B) else Color(0xFF2E9E6B)
+
+    var selectedScript by rememberSaveable { mutableStateOf(ScriptType.HIRAGANA) }
+    var showBlitz by rememberSaveable { mutableStateOf(false) }
     val characterList = remember(selectedScript) {
         if (selectedScript == ScriptType.HIRAGANA) KanaRepository.hiraganaList else KanaRepository.katakanaList
     }
@@ -62,14 +83,14 @@ fun CharactersTabScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .background(MaterialTheme.colorScheme.background)
             .padding(horizontal = 20.dp, vertical = 14.dp),
     ) {
         // Script Selector Tabs: [ Hiragana ] [ Katakana ]
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
-            color = Color(0xFFECECEC),
+            color = MaterialTheme.colorScheme.surfaceVariant,
         ) {
             Row(
                 modifier = Modifier.padding(4.dp),
@@ -80,11 +101,13 @@ fun CharactersTabScreen(
                 Box(
                     modifier = Modifier
                         .weight(1f)
+                        .defaultMinSize(minHeight = 48.dp)
                         .background(
-                            color = if (isHiragana) Color.White else Color.Transparent,
+                            color = if (isHiragana) MaterialTheme.colorScheme.surface else Color.Transparent,
                             shape = RoundedCornerShape(12.dp),
                         )
-                        .clickable { selectedScript = ScriptType.HIRAGANA }
+                        .clickable(role = Role.Tab) { selectedScript = ScriptType.HIRAGANA }
+                        .semantics { selected = isHiragana }
                         .padding(vertical = 10.dp),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -92,7 +115,7 @@ fun CharactersTabScreen(
                         text = "Hiragana (ひらがな)",
                         fontSize = 13.sp,
                         fontWeight = if (isHiragana) FontWeight.Bold else FontWeight.Medium,
-                        color = if (isHiragana) Color(0xFF3D7EA6) else MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = if (isHiragana) accentBlue else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
 
@@ -101,11 +124,13 @@ fun CharactersTabScreen(
                 Box(
                     modifier = Modifier
                         .weight(1f)
+                        .defaultMinSize(minHeight = 48.dp)
                         .background(
-                            color = if (isKatakana) Color.White else Color.Transparent,
+                            color = if (isKatakana) MaterialTheme.colorScheme.surface else Color.Transparent,
                             shape = RoundedCornerShape(12.dp),
                         )
-                        .clickable { selectedScript = ScriptType.KATAKANA }
+                        .clickable(role = Role.Tab) { selectedScript = ScriptType.KATAKANA }
+                        .semantics { selected = isKatakana }
                         .padding(vertical = 10.dp),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -113,17 +138,19 @@ fun CharactersTabScreen(
                         text = "Katakana (カタカナ)",
                         fontSize = 13.sp,
                         fontWeight = if (isKatakana) FontWeight.Bold else FontWeight.Medium,
-                        color = if (isKatakana) Color(0xFF3D7EA6) else MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = if (isKatakana) accentBlue else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
         }
 
+        Spacer(modifier = Modifier.height(10.dp))
+
         // Kana Blitz Speed Quiz Banner
         Card(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable { showBlitz = true },
+                .clickable(role = Role.Button) { showBlitz = true },
             shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
             border = androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFFE8A93C)),
@@ -139,15 +166,15 @@ fun CharactersTabScreen(
                         text = "Kana Blitz (60s Speed Quiz)",
                         fontWeight = FontWeight.Bold,
                         fontSize = 14.sp,
-                        color = Color(0xFFB45309),
+                        color = blitzTitleColor,
                     )
                     Text(
                         text = "Test your rapid recall speed against the clock",
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFF78350F),
+                        color = blitzSubtitleColor,
                     )
                 }
-                Text(text = "START →", fontWeight = FontWeight.Bold, fontSize = 12.sp, color = Color(0xFFD97706))
+                Text(text = "START →", fontWeight = FontWeight.Bold, fontSize = 12.sp, color = blitzStartColor)
             }
         }
 
@@ -169,7 +196,7 @@ fun CharactersTabScreen(
                 text = "${characterList.count { it.character in mastered }}⭐ / ${characterList.size}",
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color(0xFF2E9E6B),
+                color = masteredColor,
             )
         }
 
@@ -182,7 +209,7 @@ fun CharactersTabScreen(
             verticalArrangement = Arrangement.spacedBy(10.dp),
             modifier = Modifier.fillMaxWidth(),
         ) {
-            itemsIndexed(characterList) { _, char ->
+            items(characterList, key = { it.character }) { char ->
                 CharacterPracticeCard(
                     character = char,
                     mastered = char.character in mastered,
@@ -204,9 +231,17 @@ private fun KanaBlitzDialog(
     characterList: List<JapaneseCharacter>,
     onDismiss: () -> Unit,
 ) {
+    val isDark = MaterialTheme.colorScheme.isDark
+    val timerNormalColor = if (isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
+    val timerUrgentColor = if (isDark) Color(0xFFFF8A8A) else Color(0xFFC0392B)
+    val scoreColor = if (isDark) Color(0xFFF6B26B) else Color(0xFFE67E22)
+
     var score by remember { mutableIntStateOf(0) }
-    var questionCount by remember { mutableIntStateOf(0) }
     var round by remember { mutableIntStateOf(0) }
+    val rng = remember(round) { kotlin.random.Random(System.nanoTime()) }
+    var currentTarget by remember(round, characterList) {
+        mutableStateOf(characterList.random(rng))
+    }
     val timeLeft = rememberLifecycleCountdown(
         limitSeconds = 60,
         resetKey = round,
@@ -214,16 +249,18 @@ private fun KanaBlitzDialog(
         onTimeout = {},
     )
 
-    val currentTarget = remember(round, questionCount, characterList) {
-        characterList.random(kotlin.random.Random(System.currentTimeMillis() + questionCount + round * 31))
-    }
-    val currentOptions = remember(round, questionCount, currentTarget) {
+    val currentOptions = remember(round, currentTarget, characterList) {
         val distractors = characterList
             .filter { it.character != currentTarget.character }
-            .shuffled()
+            .shuffled(rng)
             .take(3)
             .map { it.romaji }
-        (distractors + currentTarget.romaji).shuffled()
+        (distractors + currentTarget.romaji).shuffled(rng)
+    }
+
+    fun advanceTarget() {
+        val pool = characterList.filter { it.character != currentTarget.character }
+        currentTarget = if (pool.isNotEmpty()) pool.random(rng) else characterList.random(rng)
     }
 
     androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
@@ -248,21 +285,28 @@ private fun KanaBlitzDialog(
                             text = "⏱️ ${timeLeft}s",
                             fontWeight = FontWeight.ExtraBold,
                             fontSize = 18.sp,
-                            color = if (timeLeft <= 10) Color(0xFFC0392B) else Color(0xFF3D7EA6),
+                            color = if (timeLeft <= 10) timerUrgentColor else timerNormalColor,
                         )
                         Text(
                             text = "⚡ $score pts",
                             fontWeight = FontWeight.ExtraBold,
                             fontSize = 18.sp,
-                            color = Color(0xFFE67E22),
+                            color = scoreColor,
                         )
-                        Text(
-                            text = "✕",
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.clickable(onClick = onDismiss).padding(4.dp),
-                        )
+                        Box(
+                            modifier = Modifier
+                                .size(48.dp)
+                                .clickable(role = Role.Button, onClick = onDismiss)
+                                .semantics { contentDescription = "Close Kana Blitz" },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                text = "✕",
+                                fontSize = 18.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
 
                     // Character Display
@@ -270,7 +314,7 @@ private fun KanaBlitzDialog(
                         modifier = Modifier
                             .size(130.dp)
                             .background(MaterialTheme.colorScheme.surfaceVariant, CircleShape)
-                            .border(3.dp, Color(0xFFE5E5E5), CircleShape),
+                            .border(3.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
@@ -299,7 +343,7 @@ private fun KanaBlitzDialog(
                                         if (romajiOption == currentTarget.romaji) {
                                             score++
                                         }
-                                        questionCount++
+                                        advanceTarget()
                                     },
                                     modifier = Modifier.weight(1f).height(52.dp),
                                     shape = RoundedCornerShape(14.dp),
@@ -309,6 +353,7 @@ private fun KanaBlitzDialog(
                                         text = romajiOption,
                                         fontSize = 18.sp,
                                         fontWeight = FontWeight.Bold,
+                                        color = Color.White,
                                     )
                                 }
                             }
@@ -335,7 +380,7 @@ private fun KanaBlitzDialog(
                             else -> "🦫 Great Practice! Keep it chill"
                         },
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF2E9E6B),
+                        color = if (isDark) Color(0xFF5FE09B) else Color(0xFF2E9E6B),
                     )
 
                     Spacer(modifier = Modifier.height(8.dp))
@@ -347,22 +392,28 @@ private fun KanaBlitzDialog(
                         Button(
                             onClick = {
                                 score = 0
-                                questionCount = 0
                                 round++
                             },
                             modifier = Modifier.weight(1f).height(48.dp),
                             shape = RoundedCornerShape(14.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E9E6B)),
                         ) {
-                            Text(text = "PLAY AGAIN", fontWeight = FontWeight.Bold)
+                            Text(text = "PLAY AGAIN", fontWeight = FontWeight.Bold, color = Color.White)
                         }
                         Button(
                             onClick = onDismiss,
                             modifier = Modifier.weight(1f).height(48.dp),
                             shape = RoundedCornerShape(14.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE5E5E5)),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            ),
                         ) {
-                            Text(text = "DONE", color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold)
+                            Text(
+                                text = "DONE",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontWeight = FontWeight.Bold,
+                            )
                         }
                     }
                 }
@@ -377,13 +428,20 @@ private fun CharacterPracticeCard(
     mastered: Boolean,
     onClick: () -> Unit,
 ) {
+    val isDark = MaterialTheme.colorScheme.isDark
+    val unmasteredBg = if (isDark) Color(0xFF1B3A50) else Color(0xFFE5F5FF)
+    val charTextColor = when {
+        mastered -> Color(0xFF1B3A50)
+        isDark -> Color(0xFF8CD0FF)
+        else -> Color(0xFF1899D6)
+    }
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFFE5E5E5)),
+        border = androidx.compose.foundation.BorderStroke(1.5.dp, MaterialTheme.colorScheme.outlineVariant),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
     ) {
         Column(
@@ -397,7 +455,7 @@ private fun CharacterPracticeCard(
                 modifier = Modifier
                     .size(46.dp)
                     .background(
-                        if (mastered) Color(0xFFFFD900) else Color(0xFFE5F5FF),
+                        if (mastered) Color(0xFFFFD900) else unmasteredBg,
                         CircleShape,
                     ),
                 contentAlignment = Alignment.Center,
@@ -406,7 +464,7 @@ private fun CharacterPracticeCard(
                     text = character.character,
                     fontSize = 26.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF1899D6),
+                    color = charTextColor,
                 )
                 if (mastered) {
                     Text(
@@ -444,6 +502,8 @@ fun CharacterDrawingScreen(
     onReset: () -> Unit = {},
     onExit: () -> Unit,
 ) {
+    val isDark = MaterialTheme.colorScheme.isDark
+    val accentBlue = if (isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
     val totalStrokes = character.strokes.size
     val progress = (completedStrokes.toFloat() / totalStrokes.toFloat()).coerceIn(0f, 1f)
 
@@ -458,35 +518,44 @@ fun CharacterDrawingScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .statusBarsPadding()
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                        .padding(horizontal = 8.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Text(
-                        text = "✕",
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color(0xFFAFAFAF),
-                        modifier = Modifier.clickable(onClick = onExit),
-                    )
+                    Box(
+                        modifier = Modifier
+                            .size(48.dp)
+                            .clickable(role = Role.Button, onClick = onExit)
+                            .semantics { contentDescription = "Exit drawing" },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = "✕",
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
 
                     LinearProgressIndicator(
                         progress = { progress },
                         modifier = Modifier
                             .weight(1f)
                             .height(12.dp)
-                            .background(Color(0xFFE5E5E5), RoundedCornerShape(6.dp)),
+                            .clip(RoundedCornerShape(6.dp)),
                         color = Color(0xFF2E9E6B),
-                        trackColor = Color(0xFFE5E5E5),
+                        trackColor = MaterialTheme.colorScheme.outlineVariant,
                     )
 
-                    Text(
-                        text = "🔄",
-                        fontSize = 18.sp,
+                    Box(
                         modifier = Modifier
-                            .clickable(onClick = onReset)
-                            .padding(4.dp),
-                    )
+                            .size(48.dp)
+                            .clickable(role = Role.Button, onClick = onReset)
+                            .semantics { contentDescription = "Reset strokes" },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(text = "🔄", fontSize = 18.sp)
+                    }
                 }
             }
         },
@@ -550,20 +619,22 @@ fun CharacterDrawingScreen(
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
-                Text(
-                    text = "🔊",
-                    fontSize = 24.sp,
+                Box(
                     modifier = Modifier
-                        .clickable { onPlayVoice(character.character) }
-                        .padding(4.dp),
-                )
+                        .size(48.dp)
+                        .clickable(role = Role.Button) { onPlayVoice(character.character) }
+                        .semantics { contentDescription = "Play audio for ${character.character}" },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(text = "🔊", fontSize = 24.sp)
+                }
             }
-                Text(
-                    text = "${character.scriptType.name.lowercase().replaceFirstChar { it.uppercase() }} • '${character.romaji}' (${character.group})",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = Color(0xFF3D7EA6),
-                    fontWeight = FontWeight.SemiBold,
-                )
+            Text(
+                text = "${character.scriptType.name.lowercase().replaceFirstChar { it.uppercase() }} • '${character.romaji}' (${character.group})",
+                style = MaterialTheme.typography.titleMedium,
+                color = accentBlue,
+                fontWeight = FontWeight.SemiBold,
+            )
 
             // Interactive Tracing Canvas
             StrokeDrawingCanvas(
@@ -574,19 +645,20 @@ fun CharacterDrawingScreen(
             )
 
             if (isCompleted) {
-                androidx.compose.animation.AnimatedVisibility(
-                    visible = true,
-                    enter = androidx.compose.animation.scaleIn(
-                        animationSpec = androidx.compose.animation.core.spring(
-                            dampingRatio = androidx.compose.animation.core.Spring.DampingRatioMediumBouncy,
+                val visibleState = remember { MutableTransitionState(false).apply { targetState = true } }
+                AnimatedVisibility(
+                    visibleState = visibleState,
+                    enter = scaleIn(
+                        animationSpec = spring(
+                            dampingRatio = Spring.DampingRatioMediumBouncy,
                         ),
-                    ) + androidx.compose.animation.fadeIn(),
+                    ) + fadeIn(),
                 ) {
                     Text(
                         text = "🎉 Character mastered!",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF2E9E6B),
+                        color = if (isDark) Color(0xFF5FE09B) else Color(0xFF2E9E6B),
                     )
                 }
             }

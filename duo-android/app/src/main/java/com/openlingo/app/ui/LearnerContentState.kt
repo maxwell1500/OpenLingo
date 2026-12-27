@@ -9,15 +9,15 @@ import com.openlingo.app.data.repository.LocalProgressRepository
 import com.openlingo.app.grammar.drills.StructureDrill
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.stateIn
 
 /** Repository-backed flows for the active course; read-only view state split out of MainViewModel (F16). */
@@ -43,6 +43,7 @@ internal class LearnerContentState(
     /**
      * The active course's lesson-path challenges, loaded once and shared by every
      * derivation below (rule texts, drill counts, unit vocabulary, unlocked words).
+     * Uses SharingStarted.Lazily so backgrounding >5s doesn't reload the corpus.
      */
     private val courseChallenges: StateFlow<List<ChallengeWithOptions>> = unitsWithLessons
         .flatMapLatest { units ->
@@ -53,7 +54,11 @@ internal class LearnerContentState(
                 )
             }
         }
-        .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyList())
+        .stateIn(scope, SharingStarted.Lazily, emptyList())
+
+    private val courseChallengeIdSet: StateFlow<Set<Int>> = courseChallenges
+        .map { challenges -> challenges.map { it.challenge.id }.toSet() }
+        .stateIn(scope, SharingStarted.Lazily, emptySet())
 
     /**
      * Rule text per unit id, derived from the unit's challenges (WI-01b) rather
@@ -75,7 +80,7 @@ internal class LearnerContentState(
             }
             rules.mapValues { (_, value) -> value.toList() }
         }
-        .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyMap())
+        .stateIn(scope, SharingStarted.Lazily, emptyMap())
     val completedChallengeIds: StateFlow<List<Int>> = repository.getCompletedChallengeIds()
         .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyList())
     /** Null until the saved completion history has loaded from Room. */
@@ -116,7 +121,14 @@ internal class LearnerContentState(
             .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     private val courseLanguage: StateFlow<String> = userProgress
-        .map { progress -> if (progress?.activeCourseId == 2) "ja" else "es" }
+        .map { progress ->
+            when (progress?.activeCourseId) {
+                2 -> "ja"
+                3 -> "es_mx"
+                else -> "es"
+            }
+        }
+        .distinctUntilChanged()
         .stateIn(scope, SharingStarted.WhileSubscribed(5000), "es")
 
     private val dueCards: StateFlow<List<com.openlingo.app.data.local.entities.VocabScheduleEntity>> =
@@ -131,21 +143,30 @@ internal class LearnerContentState(
 
 
     /**
-     * WI-11: the offline dictionary, built once from the tables already on the
-     * device. Empty until it loads, and an empty dictionary declines every
-     * lookup, so a sheet can never open on a half-built index.
+     * WI-11: the offline dictionary, built per active course from the tables already on the
+     * device. Empty until it loads, and an empty dictionary declines every lookup, so a sheet
+     * can never open on a half-built index. Uses SharingStarted.Lazily so backgrounding >5s
+     * does not rebuild the index.
      */
-    val dictionary: StateFlow<com.openlingo.app.dictionary.Dictionary> = flow {
-        unitsWithLessons.first { it.isNotEmpty() }
-        emit(repository.loadDictionary())
-    }.stateIn(scope, SharingStarted.WhileSubscribed(5000), com.openlingo.app.dictionary.Dictionary.EMPTY)
+    val dictionary: StateFlow<com.openlingo.app.dictionary.Dictionary> = userProgress
+        .mapNotNull { it?.activeCourseId }
+        .distinctUntilChanged()
+        .flatMapLatest { courseId ->
+            flow {
+                unitsWithLessons.first { units ->
+                    units.isNotEmpty() && units.first().unit.courseId == courseId
+                }
+                emit(repository.loadDictionary(courseId))
+            }
+        }
+        .stateIn(scope, SharingStarted.Lazily, com.openlingo.app.dictionary.Dictionary.EMPTY)
 
     /** The headwords each unit teaches, keyed by unit id. */
     private val wordsByUnit: StateFlow<Map<Int, List<UnitWord>>> =
         combine(unitsWithLessons, courseChallenges) { units, challenges ->
             UnitVocabularyIndex.wordsByUnit(challenges, units)
         }
-        .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyMap())
+        .stateIn(scope, SharingStarted.Lazily, emptyMap())
 
     private val openUnitId: StateFlow<Int?> = activeScreen
         .map { (it as? ActiveScreen.UnitVocabulary)?.unitId }
@@ -189,7 +210,20 @@ internal class LearnerContentState(
     val unitVocabCounts: StateFlow<Map<Int, Int>> =
         wordsByUnit
             .map { UnitVocabularyIndex.countsByUnit(it) }
-            .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyMap())
+            .stateIn(scope, SharingStarted.Lazily, emptyMap())
+
+    /** Completed challenge IDs scoped to the active course; avoids recomputing on other courses. */
+    private val courseCompletedChallengeIds: StateFlow<Set<Int>> =
+        combine(courseChallengeIdSet, completedChallengeIds) { courseIds, completed ->
+            completed.filterTo(mutableSetOf()) { it in courseIds }
+        }
+            .distinctUntilChanged()
+            .stateIn(scope, SharingStarted.Lazily, emptySet())
+
+    /** Course-scoped completed challenge count for Profile achievements. */
+    val courseCompletedChallengeCount: StateFlow<Int> = courseCompletedChallengeIds
+        .map { it.size }
+        .stateIn(scope, SharingStarted.WhileSubscribed(5000), 0)
 
     /**
      * Words this learner has actually met, across the whole course.
@@ -201,9 +235,9 @@ internal class LearnerContentState(
      * [LearnerVocabulary]; reading progress to describe it writes nothing.
      */
     val unlockedWords: StateFlow<List<UnitWord>> =
-        combine(unitsWithLessons, courseChallenges, completedChallengeIds) { units, challenges, completed ->
-            LearnerVocabulary.wordsMet(units, challenges, completed.toSet())
-        }.stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyList())
+        combine(unitsWithLessons, courseChallenges, courseCompletedChallengeIds) { units, challenges, completed ->
+            LearnerVocabulary.wordsMet(units, challenges, completed)
+        }.stateIn(scope, SharingStarted.Lazily, emptyList())
 
     /**
      * The FSRS cards this learner has met, and the ones among them that are due.
@@ -260,7 +294,7 @@ internal class LearnerContentState(
                     StructureDrill.paradigms(unitChallenges).sumOf { it.entries.size }
                 }
         }
-        .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyMap())
+        .stateIn(scope, SharingStarted.Lazily, emptyMap())
 
 
     /** Latest formal skills/mock scores for the active course, keyed like "B1:READING". */
@@ -284,11 +318,15 @@ internal class LearnerContentState(
         }
         .stateIn(scope, SharingStarted.WhileSubscribed(5000), null)
 
-    private val _completedLessonCount = MutableStateFlow(0)
-    val completedLessonCount: StateFlow<Int> = _completedLessonCount.asStateFlow()
+    /** Course-scoped completed lesson count derived reactively from active units and completions. */
+    val completedLessonCount: StateFlow<Int> = combine(
+        unitsWithLessons,
+        completedLessonIds,
+    ) { units, completed ->
+        val done = completed ?: return@combine 0
+        units.sumOf { unit -> unit.lessons.count { it.id in done } }
+    }.stateIn(scope, SharingStarted.WhileSubscribed(5000), 0)
 
-    suspend fun refreshProfileStats() {
-        _completedLessonCount.value = repository.getCompletedLessonCount()
-    }
+    suspend fun refreshProfileStats() = Unit
 }
 

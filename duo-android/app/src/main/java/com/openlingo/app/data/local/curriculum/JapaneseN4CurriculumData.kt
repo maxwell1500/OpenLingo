@@ -302,10 +302,10 @@ object JapaneseN4CurriculumData {
                 option(id = 600168, text = "友", romaji = "tomo", correct = false)
             }
             challenge(id = 60040, lessonId = 405, type = ChallengeType.SELECT, question = "How do you say 'I got a present from my sister'?", audioSrc = "asset:///audio/ja/imouto_kara_puresento_o_moraimashita.ogg", orderIndex = 3, grammaticalFocus = "ja.giving_receiving", ruleText = "もらう is 'I receive', and the source of the gift takes から: 妹からプレゼントをもらいました.\n妹に would fit あげました instead (I give *to* my sister), and 妹が is the wrong subject — あげる and もらう swap exactly those two.") {
-                option(id = 600169, text = "妹からプレゼントをもらいました", romaji = "imouto kara purēzento o moraimashita", correct = true, audioSrc = "asset:///audio/ja/imouto_kara_puresento_o_moraimashita.ogg")
-                option(id = 600170, text = "妹からプレゼントをあげました", romaji = "imouto kara purēzento o agemashita", correct = false, errorTag = "WRONG_FORM")
-                option(id = 600171, text = "妹にプレゼントをもらいました", romaji = "imouto ni purēzento o moraimashita", correct = false)
-                option(id = 600172, text = "妹がプレゼントをもらいました", romaji = "imouto ga purēzento o moraimashita", correct = false)
+                option(id = 600169, text = "妹からプレゼントをもらいました", romaji = "imouto kara purezento o moraimashita", correct = true, audioSrc = "asset:///audio/ja/imouto_kara_puresento_o_moraimashita.ogg")
+                option(id = 600170, text = "妹からプレゼントをあげました", romaji = "imouto kara purezento o agemashita", correct = false, errorTag = "WRONG_FORM")
+                option(id = 600171, text = "妹にプレゼントをもらいました", romaji = "imouto ni purezento o moraimashita", correct = false)
+                option(id = 600172, text = "妹がプレゼントをもらいました", romaji = "imouto ga purezento o moraimashita", correct = false)
             }
             challenge(id = 60041, lessonId = 405, type = ChallengeType.CONJUGATE, question = "Which polite past form of あげる means 'I gave it to him'?", audioSrc = "asset:///audio/ja/agemashita.ogg", orderIndex = 4, grammaticalFocus = "ja.giving_receiving", ruleText = "あげる makes the polite past with ました: あげる → あげました.\nあげます is the polite present, あげない the polite negative, あげる the plain present, and あげろ the plain imperative.") {
                 option(id = 600173, text = "あげました", romaji = "agemashita", correct = true)
@@ -497,7 +497,7 @@ object JapaneseN4CurriculumData {
                 option(id = 6300483, text = "される", romaji = "sareru", correct = false, errorTag = "WRONG_FORM")
             }
             challenge(id = 62025, lessonId = 409, type = ChallengeType.SELECT, question = "Which plain causative of 来る means 'makes (someone) come'?", audioSrc = "asset:///audio/ja/g_causative_kuramaseru.ogg", orderIndex = 5, grammaticalFocus = "ja.causative_formation", ruleText = "来る is irregular too, and its causative is 来させる: 友達が来させる. The stem keeps its 来 and takes させる, with nothing inserted.\n来られる is the potential, 'can come', which is the whole reason the two get confused. 来かせました puts a せ in a place させる never puts one, because させる already carries it.") {
-                option(id = 6300501, text = "来させる", romaji = "kurasaseru", correct = true, audioSrc = "asset:///audio/ja/g_causative_kuramaseru.ogg")
+                option(id = 6300501, text = "来させる", romaji = "kosaseru", correct = true, audioSrc = "asset:///audio/ja/g_causative_kuramaseru.ogg")
                 option(id = 6300502, text = "来られる", romaji = "koreru", correct = false, errorTag = "WRONG_FORM")
                 option(id = 6300503, text = "来かせました", romaji = "kurasemashita", correct = false, errorTag = "WRONG_FORM")
             }
@@ -633,18 +633,18 @@ object JapaneseN4CurriculumData {
                 option(id = 6400004, text = "雨が降りましたら、家にいてください。", romaji = "ame ga furimashitara, ie ni ite kudasai", correct = false, errorTag = "WRONG_REGISTER")
             }
             challenge(id = 64001, lessonId = 800, type = ChallengeType.CONJUGATE, question = "Which たら condition of 飲む means 'if (you) drink it'?", audioSrc = "asset:///audio/ja/ja_cond_nondattara.ogg", orderIndex = 1, grammaticalFocus = "ja.conditional_tara", ruleText = "A godan verb takes its plain past in front of たら: 飲む → 飲んだ → 飲んだら.\n飲むなら is 辞書形 + なら, so it is the なら condition and not たら. 飲めば is 飲む → 飲め + ば, the ば condition, which belongs to the written and formal register. 飲みたら puts a ます-stem in front of たら, and a ます form never carries a conditional ending.") {
-                option(id = 6400005, text = "飲んだら", romaji = "nondattara", correct = true, audioSrc = "asset:///audio/ja/ja_cond_nondattara.ogg")
+                option(id = 6400005, text = "飲んだら", romaji = "nondara", correct = true, audioSrc = "asset:///audio/ja/ja_cond_nondattara.ogg")
                 option(id = 6400006, text = "飲むなら", romaji = "nomunara", correct = false, errorTag = "WRONG_FORM")
-                option(id = 6400007, text = "飲めば", romaji = "nomereba", correct = false, errorTag = "WRONG_REGISTER")
+                option(id = 6400007, text = "飲めば", romaji = "nomeba", correct = false, errorTag = "WRONG_REGISTER")
                 option(id = 6400008, text = "飲みたら", romaji = "nomitara", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 64002, lessonId = 800, type = ChallengeType.FILL_BLANK, question = "雨が___、出かけません。", audioSrc = "asset:///audio/ja/ja_cond_ame_ga_futtara_dekakemasen.ogg", orderIndex = 2, grammaticalFocus = "ja.conditional_tara", acceptedAnswers = "降ったら|ふったら", ruleText = "〜たら is the plain past of the verb, so 降る → 降った → 降ったら, and 出かけません is the result that follows it.\n雨が降ります is the polite present, so the rain is already falling. 雨が降ると is the と condition, which states a general outcome rather than one case. 雨が降るなら is the なら condition, and it is a different condition from the たら this item asks for.") {
+            challenge(id = 64002, lessonId = 800, type = ChallengeType.FILL_BLANK, question = "雨が___、出かけません。", audioSrc = "asset:///audio/ja/ja_cond_ame_ga_futtara_dekakemasen.ogg", orderIndex = 2, grammaticalFocus = "ja.conditional_tara", acceptedAnswers = "降ったら|ふったら", ruleText = "〜たら is the plain past of the verb, so 降る → 降った → 降ったら, and 出かけません is the result that follows it.\n雨が降ります is the polite non-past (future/habitual), not a conditional clause. 雨が降ると is the と condition, which states a general outcome rather than one case. 雨が降るなら is the なら condition, and it is a different condition from the たら this item asks for.") {
                 option(id = 6400009, text = "降ったら", romaji = "futtara", correct = true, audioSrc = "asset:///audio/ja/ja_cond_ame_ga_futtara_dekakemasen.ogg")
                 option(id = 6400010, text = "降ります", romaji = "furimasu", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 6400011, text = "降ると", romaji = "furuto", correct = false, errorTag = "WRONG_FORM")
                 option(id = 6400012, text = "降るなら", romaji = "furunara", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 64003, lessonId = 800, type = ChallengeType.WORD_BANK, question = "Assemble: 'If the work is finished, let's go home'", orderIndex = 3, grammaticalFocus = "ja.conditional_tara", ruleText = "〜たら is the plain past of the verb, so 終わる → 終わった → 終わったら, and 帰りましょう is a proposal the finished work makes possible.\n仕事が変わるなら、帰りましょう is the なら condition, which puts the 辞書形 終わる in front of なら. 仕事が終われば、帰りましょう is the ば condition, which is the written and formal register. 仕事が終わって、帰りましょう is the て-form, a connective that links two actions rather than a condition that opens one.") {
+            challenge(id = 64003, lessonId = 800, type = ChallengeType.SELECT, question = "How do you say 'If the work is finished, let's go home'?", orderIndex = 3, grammaticalFocus = "ja.conditional_tara", ruleText = "〜たら is the plain past of the verb, so 終わる → 終わった → 終わったら, and 帰りましょう is a proposal the finished work makes possible.\n仕事が変わるなら、帰りましょう uses the wrong verb (変わる 'to change' instead of 終わる 'to finish') and the なら condition. 仕事が終われば、帰りましょう is the ば condition, which is the written and formal register. 仕事が終わって、帰りましょう is the て-form, a connective that links two actions rather than a condition that opens one.") {
                 option(id = 6400013, text = "仕事が終わったら、帰りましょう。", romaji = "shigoto ga owattara, kaerimashou", correct = true, audioSrc = "asset:///audio/ja/ja_cond_shigato_ga_owattara_kaerimashou.ogg")
                 option(id = 6400014, text = "仕事が変わるなら、帰りましょう。", romaji = "shigoto ga kawarunara, kaerimashou", correct = false, errorTag = "WRONG_FORM")
                 option(id = 6400015, text = "仕事が終われば、帰りましょう。", romaji = "shigoto ga owareba, kaerimashou", correct = false, errorTag = "WRONG_REGISTER")
@@ -652,15 +652,15 @@ object JapaneseN4CurriculumData {
             }
             challenge(id = 64004, lessonId = 800, type = ChallengeType.MATCH_PAIRS, question = "Match the verb with its たら condition", orderIndex = 4) {
                 option(id = 6400017, text = "読む", romaji = "yomu", correct = true)
-                option(id = 6400018, text = "読んだら", romaji = "yondattara", correct = true, audioSrc = "asset:///audio/ja/ja_tara_yondattara.ogg")
+                option(id = 6400018, text = "読んだら", romaji = "yondara", correct = true, audioSrc = "asset:///audio/ja/ja_tara_yondattara.ogg")
                 option(id = 6400019, text = "行く", romaji = "iku", correct = true)
                 option(id = 6400020, text = "行ったら", romaji = "ittara", correct = true, audioSrc = "asset:///audio/ja/ja_tara_ittara.ogg")
                 option(id = 6400021, text = "食べる", romaji = "taberu", correct = true)
                 option(id = 6400022, text = "食べたら", romaji = "tabetara", correct = true, audioSrc = "asset:///audio/ja/ja_tara_tabetara.ogg")
                 option(id = 6400023, text = "飲む", romaji = "nomu", correct = true)
-                option(id = 6400024, text = "飲んだら", romaji = "nondattara", correct = true, audioSrc = "asset:///audio/ja/ja_cond_nondattara.ogg")
+                option(id = 6400024, text = "飲んだら", romaji = "nondara", correct = true, audioSrc = "asset:///audio/ja/ja_cond_nondattara.ogg")
             }
-            challenge(id = 64005, lessonId = 801, type = ChallengeType.SELECT, question = "How do you say 'If you understand it, please tell me'?", audioSrc = "asset:///audio/ja/ja_cond_wakaru_nara_oshietekudasai.ogg", orderIndex = 0, grammaticalFocus = "ja.conditional_nara", ruleText = "〜なら is the 辞書形 plus なら — 分かる → 分かるなら — and it supposes a case rather than predicting one, so the 依頼 after it is what the speaker wants done.\n分かったなら、教えてください is the plain past in front of なら, but なら takes the 辞書形 and never the past. 分かるたびに、教えてください is たびに, which means every time and states a habit rather than a condition. 分かるなら、教えください hangs ください off the noun 教え, and ください takes the て-form, so the noun has to become 教えて.") {
+            challenge(id = 64005, lessonId = 801, type = ChallengeType.SELECT, question = "How do you say 'If you understand it, please tell me'?", audioSrc = "asset:///audio/ja/ja_cond_wakaru_nara_oshietekudasai.ogg", orderIndex = 0, grammaticalFocus = "ja.conditional_nara", ruleText = "〜なら takes a plain form — here the 辞書形 分かる → 分かるなら — to suppose a case, and the request after it is what the speaker wants done.\n分かったなら、教えてください is also grammatical in Japanese (completed/past: 'if you have already understood'), whereas this item asks for the non-past 辞書形 分かるなら. 分かるたびに、教えてください is たびに, which means every time and states a habit rather than a condition. 分かるなら、教えください hangs ください off the noun 教え, and ください takes the て-form, so the noun has to become 教えて.") {
                 option(id = 6400025, text = "分かるなら、教えてください。", romaji = "wakaru nara, oshiete kudasai", correct = true, audioSrc = "asset:///audio/ja/ja_cond_wakaru_nara_oshietekudasai.ogg")
                 option(id = 6400026, text = "分かったなら、教えてください。", romaji = "wakatta nara, oshiete kudasai", correct = false, errorTag = "WRONG_FORM")
                 option(id = 6400027, text = "分かるたびに、教えてください。", romaji = "wakaru tabi ni, oshiete kudasai", correct = false, errorTag = "WRONG_FORM")
@@ -672,7 +672,7 @@ object JapaneseN4CurriculumData {
                 option(id = 6400031, text = "行きなら", romaji = "iki nara", correct = false, errorTag = "WRONG_FORM")
                 option(id = 6400032, text = "行けば", romaji = "ikeba", correct = false, errorTag = "WRONG_REGISTER")
             }
-            challenge(id = 64007, lessonId = 801, type = ChallengeType.FILL_BLANK, question = "もし病気が___、学校を休みます。", audioSrc = "asset:///audio/ja/ja_cond_byoki_ga_naorunara_gakkou_o_yasumimasu.ogg", orderIndex = 2, grammaticalFocus = "ja.conditional_nara", acceptedAnswers = "治るなら|なおるなら", ruleText = "〜なら takes the 辞書形, so 治る → 治るなら is the whole condition, and 学校を休みます is what the speaker will do if that turns out to be the case.\n治ったなら、学校を休みます is the plain past in front of なら, but なら takes the 辞書形 and never the past. 治りますなら、学校を休みます is a ます form in the 辞書形 slot, and a なら clause carries no tense of its own. 治るたびに、学校を休みます is たびに, which means every time and states a habit rather than a condition.") {
+            challenge(id = 64007, lessonId = 801, type = ChallengeType.FILL_BLANK, question = "もし病気が___、学校を休みます。", audioSrc = "asset:///audio/ja/ja_cond_byoki_ga_naorunara_gakkou_o_yasumimasu.ogg", orderIndex = 2, grammaticalFocus = "ja.conditional_nara", acceptedAnswers = "治るなら|なおるなら", ruleText = "〜なら takes the 辞書形, so 治る → 治るなら is the whole condition, and 学校を休みます is what the speaker will do if that turns out to be the case.\n治ったなら、学校を休みます is also grammatical in Japanese (completed/past: 'if it has been cured'), whereas this item asks for the non-past 辞書形 治るなら. 治りますなら、学校を休みます is a ます form in the 辞書形 slot, and a なら clause carries no tense of its own. 治るたびに、学校を休みます is たびに, which means every time and states a habit rather than a condition.") {
                 option(id = 6400033, text = "治るなら", romaji = "naoru nara", correct = true, audioSrc = "asset:///audio/ja/ja_cond_byoki_ga_naorunara_gakkou_o_yasumimasu.ogg")
                 option(id = 6400034, text = "治ったなら", romaji = "naotta nara", correct = false, errorTag = "WRONG_FORM")
                 option(id = 6400035, text = "治りますなら", romaji = "naorimasu nara", correct = false, errorTag = "WRONG_TENSE")
@@ -760,9 +760,9 @@ object JapaneseN4CurriculumData {
             }
             challenge(id = 64016, lessonId = 803, type = ChallengeType.SELECT, question = "The manager is reading the contract. How do you say it with 尊敬語?", audioSrc = "asset:///audio/ja/ja_keigo_bucho_ga_keiyakusho_o_okomi_ni_narimasu.ogg", orderIndex = 1, grammaticalFocus = "ja.keigo_honorific", ruleText = "お〜になる is the honorific pattern: お + the verb's ます-stem + になる, so 読みます → お読みになります.\n部長が契約書を読みます is 丁寧語, which leaves the manager at the neutral level where this sentence needs him lifted. 部長が契約書をお読みます glues the お onto a ます form, and the honorific is お + ます-stem + になる, so お読みます is not a shape Japanese has. 部長が契約書をお書きになります is the honorific of 書く and not of 読む, so it puts a different verb in the slot.") {
                 option(id = 6400069, text = "部長が契約書をお読みになります。", romaji = "buchou ga keiyakusho o oyomi ni narimasu", correct = true, audioSrc = "asset:///audio/ja/ja_keigo_bucho_ga_keiyakusho_o_okomi_ni_narimasu.ogg")
-                option(id = 6400070, text = "部長が契約書を読みます。", romaji = "bucho ga keiyakusho o yomimasu", correct = false, errorTag = "WRONG_REGISTER")
-                option(id = 6400071, text = "部長が契約書をお読みます。", romaji = "bucho ga keiyakusho o oyomimasu", correct = false, errorTag = "WRONG_FORM")
-                option(id = 6400072, text = "部長が契約書をお書きになります。", romaji = "bucho ga keiyakusho o okaki ni narimasu", correct = false, errorTag = "WRONG_FORM")
+                option(id = 6400070, text = "部長が契約書を読みます。", romaji = "buchou ga keiyakusho o yomimasu", correct = false, errorTag = "WRONG_REGISTER")
+                option(id = 6400071, text = "部長が契約書をお読みます。", romaji = "buchou ga keiyakusho o oyomimasu", correct = false, errorTag = "WRONG_FORM")
+                option(id = 6400072, text = "部長が契約書をお書きになります。", romaji = "buchou ga keiyakusho o okaki ni narimasu", correct = false, errorTag = "WRONG_FORM")
             }
             challenge(id = 64017, lessonId = 803, type = ChallengeType.MATCH_PAIRS, question = "Match the plain verb to its 尊敬語", orderIndex = 2) {
                 option(id = 6400073, text = "食べる", romaji = "taberu", correct = true)
@@ -841,9 +841,9 @@ object JapaneseN4CurriculumData {
                 option(id = 6410012, text = "社長はもうお帰りください。", romaji = "shachou wa mou okaeri kudasai", correct = false, errorTag = "WRONG_FORM")
             }
             challenge(id = 64104, lessonId = 805, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/ja/ja_keigo_shiryo_o_haiken_itashimasu.ogg", orderIndex = 7, grammaticalFocus = "ja.keigo_humble", ruleText = "この資料を拝見いたします is 拝見する, the 謙譲語 of 見る, with the ます form of いたす on the end.\nこの資料を見ます is the 丁寧 form of the same verb, which neither lifts the other person nor lowers the speaker. この資料を拝見しません is the polite negative, so the material is not being looked at at all.") {
-                option(id = 6410013, text = "この資料を拝見いたします。", romaji = "kono shiryo o haiken itashimasu", correct = true)
-                option(id = 6410014, text = "この資料を見ます。", romaji = "kono shiryo o mimasu", correct = false, errorTag = "WRONG_REGISTER")
-                option(id = 6410015, text = "この資料を拝見しません。", romaji = "kono shiryo o haikenimasen", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 6410013, text = "この資料を拝見いたします。", romaji = "kono shiryou o haiken itashimasu", correct = true)
+                option(id = 6410014, text = "この資料を見ます。", romaji = "kono shiryou o mimasu", correct = false, errorTag = "WRONG_REGISTER")
+                option(id = 6410015, text = "この資料を拝見しません。", romaji = "kono shiryou o haiken shimasen", correct = false, errorTag = "WRONG_TENSE")
             }
             challenge(id = 64105, lessonId = 805, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/ja/ja_rareru_kono_heya_wa_mainichi_souji_sareteimasu.ogg", orderIndex = 8, grammaticalFocus = "ja.rareru_readings", ruleText = "この部屋は毎日掃除されています is 掃除される + ています, and は makes the room the thing acted on, which is what settles the reading as 受身.\nこの部屋は毎日掃除されます is the plain 受身 with no ている on it, so it names the state rather than saying it is going on right now. この部屋は毎日掃除していません is the polite negative, so the room is not being swept.") {
                 option(id = 6410016, text = "この部屋は毎日掃除されています。", romaji = "kono heya wa mainichi souji sareteimasu", correct = true)
@@ -1308,7 +1308,7 @@ object JapaneseN4CurriculumData {
                 option(id = 7500076, text = "office worker", romaji = null, correct = true, errorTag = null)
                 option(id = 7500077, text = "社長", romaji = "shachoo", correct = true, errorTag = null)
                 option(id = 7500078, text = "company president", romaji = null, correct = true, errorTag = null)
-                option(id = 7500079, text = "部長", romaji = "buchoo", correct = true, errorTag = null)
+                option(id = 7500079, text = "部長", romaji = "buchou", correct = true, errorTag = null)
                 option(id = 7500080, text = "department head", romaji = null, correct = true, errorTag = null)
                 option(id = 7500081, text = "事務", romaji = "jimu", correct = true, errorTag = null)
                 option(id = 7500082, text = "clerical work", romaji = null, correct = true, errorTag = null)
@@ -1387,7 +1387,7 @@ object JapaneseN4CurriculumData {
                 option(id = 7500139, text = "会議は三時から始まりました。", romaji = "kaigi wa sanji kara hajimarimashita", correct = false, errorTag = "WRONG_TENSE")
             }
             challenge(id = 65304, lessonId = 854, type = ChallengeType.STORY, question = "📖 出勤\n\n\n部長: 「今日、九時からです。」\n私: 「はい、会議室に行きます。」\n部長: 「資料をコピーしてください。」\n私: 「コピーしてきます。」\n\n❓ What is the boss telling the worker to do?", orderIndex = 9, ruleText = "資料 is the material: 資 (goods) + 料 (material), and コピー is the katakana loanword for a photocopy, said koPII. ください is the polite request.\n給料をコピーしてください is the pay, 会議をコピーしてください the meeting, and 休憩をコピーしてください the break. All three take を the same way 資料 does, and only one of them is a thing you would photocopy.") {
-                option(id = 7500140, text = "資料をコピーしてください", romaji = "shiryo o kopii shite kudasai", correct = true, errorTag = null)
+                option(id = 7500140, text = "資料をコピーしてください", romaji = "shiryou o kopii shite kudasai", correct = true, errorTag = null)
                 option(id = 7500141, text = "給料をコピーしてください", romaji = "kyuuryo o kopii shite kudasai", correct = false, errorTag = "UNRELATED")
                 option(id = 7500142, text = "会議をコピーしてください", romaji = "kaigi o kopii shite kudasai", correct = false, errorTag = "UNRELATED")
                 option(id = 7500143, text = "休憩をコピーしてください", romaji = "kyuukee o kopii shite kudasai", correct = false, errorTag = "UNRELATED")

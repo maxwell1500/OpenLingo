@@ -1,6 +1,7 @@
 package com.openlingo.app.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
@@ -12,23 +13,27 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.openlingo.app.ui.FeedbackState
-import androidx.compose.foundation.shape.RoundedCornerShape
+import com.openlingo.app.ui.theme.isDark
 
 // ExerciseBottomBar lives here (extracted from ExerciseScreen, god-file split).
 @Composable
@@ -41,11 +46,25 @@ internal fun ExerciseBottomBar(
     onContinue: () -> Unit,
     onReportIssue: (() -> Unit)? = null,
 ) {
+    val isDark = MaterialTheme.colorScheme.isDark
+    val correctBarBg = if (isDark) Color(0xFF14351F) else Color(0xFFD7FFB8)
+    val correctAccent = if (isDark) Color(0xFF5FE09B) else Color(0xFF2E9E6B)
+    val correctSubAccent = if (isDark) Color(0xFF8BE28F) else Color(0xFF46A302)
+    val bonusColor = if (isDark) Color(0xFFF6B26B) else Color(0xFFE67E22)
+
+    val incorrectBarBg = if (isDark) Color(0xFF3E181B) else Color(0xFFFFDFE0)
+    val incorrectAccent = if (isDark) Color(0xFFFF8A8A) else Color(0xFFC0392B)
+    val answerChipBg = if (isDark) Color(0xFF1B3A26) else Color(0xFFDDF4DD)
+    val answerChipText = if (isDark) Color(0xFFC8F7CE) else Color(0xFF1B5E20)
+    val hintText = if (isDark) Color(0xFFFFC1C1) else Color(0xFF8A3A3A)
+    val ruleTextColor = if (isDark) Color(0xFFE5BABA) else Color(0xFF7A5C5C)
+    val linkColor = if (isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
+
     Surface(
         modifier = Modifier.fillMaxWidth(),
         color = when (feedback) {
-            is FeedbackState.Correct -> Color(0xFFD7FFB8)
-            is FeedbackState.Incorrect -> Color(0xFFFFDFE0)
+            is FeedbackState.Correct -> correctBarBg
+            is FeedbackState.Incorrect -> incorrectBarBg
             null -> MaterialTheme.colorScheme.surface
             is FeedbackState.Intro -> MaterialTheme.colorScheme.surface
         },
@@ -61,26 +80,29 @@ internal fun ExerciseBottomBar(
         ) {
             when (feedback) {
                 is FeedbackState.Correct -> {
-                    androidx.compose.animation.AnimatedVisibility(
-                        visible = true,
+                    val visibleState = remember(feedback) {
+                        MutableTransitionState(false).apply { targetState = true }
+                    }
+                    AnimatedVisibility(
+                        visibleState = visibleState,
                         enter = scaleIn(animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy)) + fadeIn(),
                     ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Text(text = "✓", fontSize = 24.sp, color = Color(0xFF2E9E6B), fontWeight = FontWeight.Bold)
+                        Text(text = "✓", fontSize = 24.sp, color = correctAccent, fontWeight = FontWeight.Bold)
                         Column {
                             Text(
                                 text = "Nicely done!",
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFF2E9E6B),
+                                color = correctAccent,
                                 fontSize = 18.sp,
                             )
                             Text(
                                 text = "+${feedback.pointsGained} XP (saved to device)",
                                 fontSize = 13.sp,
-                                color = Color(0xFF46A302),
+                                color = correctSubAccent,
                             )
                             if (feedback.combo >= 3) {
                                 Text(
@@ -91,7 +113,7 @@ internal fun ExerciseBottomBar(
                                     },
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFFE67E22),
+                                    color = bonusColor,
                                 )
                             }
                             if (feedback.streakRepaired) {
@@ -100,7 +122,7 @@ internal fun ExerciseBottomBar(
                                     text = "🔥 Streak Repaired!",
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFFE67E22),
+                                    color = bonusColor,
                                 )
                             }
                         }
@@ -114,42 +136,45 @@ internal fun ExerciseBottomBar(
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E9E6B)),
                     ) {
-                        Text(text = "CONTINUE", fontWeight = FontWeight.Bold)
+                        Text(text = "CONTINUE", fontWeight = FontWeight.Bold, color = Color.White)
                     }
                 }
                 is FeedbackState.Incorrect -> {
                     val visibleAnswer = feedback.correctAnswer.takeIf { it.isNotBlank() }
                         ?: correctAnswerFallback?.takeIf { it.isNotBlank() }
                         ?: "Answer unavailable — please report this question."
-                    androidx.compose.animation.AnimatedVisibility(
-                        visible = true,
+                    val visibleState = remember(feedback) {
+                        MutableTransitionState(false).apply { targetState = true }
+                    }
+                    AnimatedVisibility(
+                        visibleState = visibleState,
                         enter = scaleIn(animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy)) + fadeIn(),
                     ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Text(text = "✕", fontSize = 24.sp, color = Color(0xFFC0392B), fontWeight = FontWeight.Bold)
+                        Text(text = "✕", fontSize = 24.sp, color = incorrectAccent, fontWeight = FontWeight.Bold)
                         // weight(1f): the hint is a full sentence, so the
                         // column has to wrap rather than push the ✕ off-screen.
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = "Correct answer",
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFFC0392B),
+                                color = incorrectAccent,
                                 fontSize = 16.sp,
                             )
                             Surface(
                                 shape = RoundedCornerShape(10.dp),
-                                color = Color(0xFFDDF4DD),
-                                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF2E9E6B)),
+                                color = answerChipBg,
+                                border = androidx.compose.foundation.BorderStroke(1.dp, correctAccent),
                             ) {
                                 Text(
                                     text = visibleAnswer,
                                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                                     fontSize = 17.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF1B5E20),
+                                    color = answerChipText,
                                 )
                             }
                             // WI-09: the error-specific sentence first — the
@@ -164,7 +189,7 @@ internal fun ExerciseBottomBar(
                                     fontSize = 12.sp,
                                     lineHeight = 16.sp,
                                     fontWeight = FontWeight.Medium,
-                                    color = Color(0xFF8A3A3A),
+                                    color = hintText,
                                 )
                             }
                             // WI-04c: on a rule-bearing challenge the rule is
@@ -178,19 +203,20 @@ internal fun ExerciseBottomBar(
                                     text = rule,
                                     fontSize = 12.sp,
                                     lineHeight = 16.sp,
-                                    color = Color(0xFF7A5C5C),
+                                    color = ruleTextColor,
                                 )
                             }
                             onReportIssue?.let { report ->
-                                Spacer(modifier = Modifier.height(6.dp))
+                                Spacer(modifier = Modifier.height(2.dp))
                                 Text(
                                     text = "Report a content issue",
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Color(0xFF3D7EA6),
+                                    color = linkColor,
                                     modifier = Modifier
-                                        .clickable(onClick = report)
-                                        .padding(vertical = 4.dp),
+                                        .heightIn(min = 48.dp)
+                                        .clickable(role = Role.Button, onClick = report)
+                                        .padding(vertical = 12.dp),
                                 )
                             }
                         }
@@ -204,7 +230,7 @@ internal fun ExerciseBottomBar(
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFC0392B)),
                     ) {
-                        Text(text = "CONTINUE", fontWeight = FontWeight.Bold)
+                        Text(text = "CONTINUE", fontWeight = FontWeight.Bold, color = Color.White)
                     }
                 }
                 is FeedbackState.Intro -> {
@@ -216,7 +242,7 @@ internal fun ExerciseBottomBar(
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E9E6B)),
                     ) {
-                        Text(text = "CONTINUE", fontWeight = FontWeight.Bold)
+                        Text(text = "CONTINUE", fontWeight = FontWeight.Bold, color = Color.White)
                     }
                 }
                 null -> {
@@ -229,13 +255,14 @@ internal fun ExerciseBottomBar(
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = Color(0xFF2E9E6B),
-                            disabledContainerColor = Color(0xFFE5E5E5),
+                            disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         ),
                     ) {
                         Text(
                             text = if (isIntro) "CONTINUE" else "CHECK",
                             fontWeight = FontWeight.Bold,
-                            color = if (isIntro || hasSelection) Color.White else Color(0xFFAFAFAF),
+                            color = if (isIntro || hasSelection) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 }

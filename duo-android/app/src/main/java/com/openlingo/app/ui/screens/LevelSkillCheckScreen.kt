@@ -9,11 +9,16 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.text.KeyboardActions
@@ -34,10 +39,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
@@ -59,6 +69,7 @@ import com.openlingo.app.ui.typedFeedbackText
 import com.openlingo.app.ui.SpeakingPractice
 import com.openlingo.app.ui.WritingGrade
 import com.openlingo.app.ui.WritingPractice
+import com.openlingo.app.ui.theme.isDark
 import kotlinx.coroutines.delay
 
 /**
@@ -77,7 +88,7 @@ fun LevelSkillCheckScreen(
     onSaveMock: (band: String, correct: Int, total: Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var mode by remember { mutableStateOf<String?>(null) }
+    var mode by rememberSaveable { mutableStateOf<String?>(null) }
     val allChecks = checksByBand.ifEmpty { listOf(check) }
     val mockReadiness = remember(check) { LevelSkillCheck.mockReadiness(check) }
     val examReady = remember(allChecks) { allChecks.any { ExamPractice.readiness(it).canStart } }
@@ -153,14 +164,21 @@ fun LevelSkillCheckScreen(
 
 @Composable
 private fun LevelSkillHeader(band: String, onBack: () -> Unit) {
+    val accentBlue = if (MaterialTheme.colorScheme.isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(
-            text = "← Practice",
-            modifier = Modifier.clickable { onBack() }.padding(vertical = 6.dp),
-            color = Color(0xFF3D7EA6),
-            fontWeight = FontWeight.SemiBold,
-            fontSize = 15.sp,
-        )
+        Box(
+            modifier = Modifier
+                .defaultMinSize(minHeight = 48.dp)
+                .clickable(role = Role.Button, onClick = onBack),
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            Text(
+                text = "← Practice",
+                color = accentBlue,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 15.sp,
+            )
+        }
         Text(
             text = "Level $band skills check",
             style = MaterialTheme.typography.titleLarge,
@@ -172,10 +190,13 @@ private fun LevelSkillHeader(band: String, onBack: () -> Unit) {
 @Composable
 private fun SkillModeCard(title: String, detail: String, enabled: Boolean = true, onClick: () -> Unit) {
     Card(
-        modifier = if (enabled) Modifier.fillMaxWidth().clickable { onClick() } else Modifier.fillMaxWidth(),
+        modifier = if (enabled) Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick) else Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = androidx.compose.foundation.BorderStroke(1.5.dp, if (enabled) Color(0xFF6C5CE7) else Color(0xFFBDBDBD)),
+        border = androidx.compose.foundation.BorderStroke(
+            1.5.dp,
+            if (enabled) Color(0xFF6C5CE7) else MaterialTheme.colorScheme.outlineVariant,
+        ),
     ) {
         Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
@@ -299,13 +320,20 @@ private fun ReadingSection(
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary,
                     )
-                    Text(
-                        text = if (showTranslation) "Hide English" else "Show English",
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.clickable { showTranslation = !showTranslation }.padding(4.dp),
-                    )
+                    Box(
+                        modifier = Modifier
+                            .defaultMinSize(minHeight = 48.dp)
+                            .clickable(role = Role.Button) { showTranslation = !showTranslation }
+                            .padding(horizontal = 4.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = if (showTranslation) "Hide English" else "Show English",
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
                 }
                 question.dialogueLines.forEach { line ->
                     Row(
@@ -327,38 +355,69 @@ private fun ReadingSection(
                                 )
                             }
                         }
-                        Text(
-                            text = "🔊",
-                            fontSize = 16.sp,
+                        Box(
                             modifier = Modifier
-                                .clickable { onPlayVoice(line.audioSrc, line.text) }
-                                .padding(4.dp),
-                        )
+                                .size(48.dp)
+                                .clickable(role = Role.Button) { onPlayVoice(line.audioSrc, line.text) }
+                                .semantics { contentDescription = "Play audio for ${line.text}" },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(text = "🔊", fontSize = 16.sp)
+                        }
                     }
                 }
             }
         }
     }
+    val isDark = MaterialTheme.colorScheme.isDark
+    val correctBg = if (isDark) Color(0xFF1B3A26) else Color(0xFFDDF4DD)
+    val correctText = if (isDark) Color(0xFFC8F7CE) else Color(0xFF1B5E20)
+    val wrongBg = if (isDark) Color(0xFF421C20) else Color(0xFFFBE0E0)
+    val wrongText = if (isDark) Color(0xFFFFD0D0) else Color(0xFF7A1C1C)
+    val selectedBg = if (isDark) Color(0xFF1B3A50) else Color(0xFFDDF4FF)
+    val selectedText = if (isDark) Color(0xFFCDE9FF) else Color(0xFF163A59)
+
     Text(question.prompt, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
     question.options.forEachIndexed { i, option ->
         val isSelected = selected == i
         Surface(
-            modifier = Modifier.fillMaxWidth().clickable(enabled = !showResult) { selected = i },
+            modifier = Modifier
+                .fillMaxWidth()
+                .defaultMinSize(minHeight = 48.dp)
+                .clickable(enabled = !showResult, role = Role.Button) { selected = i }
+                .semantics { this.selected = isSelected },
             shape = RoundedCornerShape(12.dp),
             color = when {
-                showResult && i == question.correctIndex -> Color(0xFFDDF4DD)
-                showResult && isSelected -> Color(0xFFFBE0E0)
-                isSelected -> Color(0xFFDDF4FF)
+                showResult && i == question.correctIndex -> correctBg
+                showResult && isSelected -> wrongBg
+                isSelected -> selectedBg
                 else -> MaterialTheme.colorScheme.surface
             },
         ) {
-            Text(option, modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp))
+            Box(
+                contentAlignment = Alignment.CenterStart,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+            ) {
+                Text(
+                    option,
+                    color = when {
+                        showResult && i == question.correctIndex -> correctText
+                        showResult && isSelected -> wrongText
+                        isSelected -> selectedText
+                        else -> MaterialTheme.colorScheme.onSurface
+                    },
+                )
+            }
         }
     }
     if (showResult) {
         Text(
             text = if (selected == question.correctIndex) "✓ Correct" else "Correct answer: ${question.options[question.correctIndex]}",
-            color = if (selected == question.correctIndex) Color(0xFF2E9E6B) else Color(0xFFC0392B),
+            color = if (selected == question.correctIndex) {
+                if (isDark) Color(0xFF5FE09B) else Color(0xFF2E9E6B)
+            } else {
+                if (isDark) Color(0xFFFF8A8A) else Color(0xFFC0392B)
+            },
             fontWeight = FontWeight.SemiBold,
             fontSize = 14.sp,
         )
@@ -474,6 +533,7 @@ private fun TypedSection(
     )
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun BandCheck(
     check: LevelSkillCheckData,
@@ -481,13 +541,15 @@ private fun BandCheck(
     onSaveSection: (band: String, section: String, correct: Int, total: Int) -> Unit,
     onDone: () -> Unit,
 ) {
-    var step by remember { mutableIntStateOf(0) }
-    var readingCorrect by remember { mutableIntStateOf(0) }
-    var listenCorrect by remember { mutableIntStateOf(0) }
-    var writeCorrect by remember { mutableIntStateOf(0) }
-    var speakIndex by remember { mutableIntStateOf(0) }
-    var speakCorrect by remember { mutableIntStateOf(0) }
+    var step by rememberSaveable { mutableIntStateOf(0) }
+    var readingCorrect by rememberSaveable { mutableIntStateOf(0) }
+    var listenCorrect by rememberSaveable { mutableIntStateOf(0) }
+    var writeCorrect by rememberSaveable { mutableIntStateOf(0) }
+    var speakIndex by rememberSaveable { mutableIntStateOf(0) }
+    var speakCorrect by rememberSaveable { mutableIntStateOf(0) }
     var savedSections by remember { mutableStateOf(setOf<String>()) }
+    val listeningItems = remember(check) { check.listening.map(::listeningItem) }
+    val writingItems = remember(check) { check.writing.map(::writingItem) }
 
     if (check.totalQuestions == 0) {
         Text("No questions are available yet for this band.")
@@ -537,7 +599,7 @@ private fun BandCheck(
         )
         1 -> TypedSection(
             titlePrefix = "Listening",
-            items = check.listening.map(::listeningItem),
+            items = listeningItems,
             onPlayVoice = onPlayVoice,
             onFinished = { count ->
                 listenCorrect = count
@@ -547,7 +609,7 @@ private fun BandCheck(
         )
         2 -> TypedSection(
             titlePrefix = "Writing",
-            items = check.writing.map(::writingItem),
+            items = writingItems,
             onPlayVoice = onPlayVoice,
             onFinished = { count ->
                 writeCorrect = count
@@ -578,13 +640,17 @@ private fun BandCheck(
                         fontSize = 12.sp,
                     )
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     Button(
                         onClick = { onPlayVoice(q.audioSrc ?: "", q.sentence) },
                         shape = RoundedCornerShape(14.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8C6B1F)),
-                        modifier = Modifier.weight(1f),
-                    ) { Text("🔊 Play model") }
+                        modifier = Modifier.defaultMinSize(minHeight = 48.dp),
+                    ) { Text("🔊 Play model", color = Color.White) }
                     Button(
                         onClick = {
                             val next = speakIndex + 1
@@ -597,8 +663,8 @@ private fun BandCheck(
                         },
                         shape = RoundedCornerShape(14.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8C6B1F)),
-                        modifier = Modifier.weight(1f),
-                    ) { Text("Need practice") }
+                        modifier = Modifier.defaultMinSize(minHeight = 48.dp),
+                    ) { Text("Need practice", color = Color.White) }
                     Button(
                         onClick = {
                             val nextCorrect = speakCorrect + 1
@@ -613,8 +679,8 @@ private fun BandCheck(
                         },
                         shape = RoundedCornerShape(14.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E9E6B)),
-                        modifier = Modifier.weight(1f),
-                    ) { Text("I shadowed it ✓") }
+                        modifier = Modifier.defaultMinSize(minHeight = 48.dp),
+                    ) { Text("I shadowed it ✓", color = Color.White) }
                 }
             }
         }
@@ -701,14 +767,16 @@ private fun MockCheck(
 ) {
     val readiness = remember(check) { LevelSkillCheck.mockReadiness(check) }
     val paper = remember(check) { LevelSkillCheck.mockPaper(check) }
+    val listeningItems = remember(paper) { paper.listening.map(::listeningItem) }
+    val writingItems = remember(paper) { paper.writing.map(::writingItem) }
     val limitSeconds = LevelSkillCheck.mockTimeLimitSeconds(paper.band)
     val totalExpected = paper.reading.size + paper.listening.size + paper.writing.size
-    var finished by remember { mutableStateOf(false) }
-    var saved by remember { mutableStateOf(false) }
-    var completedCorrect by remember { mutableIntStateOf(0) }
-    var sectionCorrect by remember { mutableIntStateOf(0) }
-    var finishedCorrect by remember { mutableIntStateOf(0) }
-    var stage by remember { mutableIntStateOf(0) }
+    var finished by rememberSaveable { mutableStateOf(false) }
+    var saved by rememberSaveable { mutableStateOf(false) }
+    var completedCorrect by rememberSaveable { mutableIntStateOf(0) }
+    var sectionCorrect by rememberSaveable { mutableIntStateOf(0) }
+    var finishedCorrect by rememberSaveable { mutableIntStateOf(0) }
+    var stage by rememberSaveable { mutableIntStateOf(0) }
     var showExitConfirm by remember { mutableStateOf(false) }
 
     fun requestExit() {
@@ -786,7 +854,7 @@ private fun MockCheck(
                 )
                 1 -> TypedSection(
                     titlePrefix = "Dictation",
-                    items = paper.listening.map(::listeningItem),
+                    items = listeningItems,
                     onPlayVoice = onPlayVoice,
                     onScoreChanged = { sectionCorrect = it },
                     onFinished = { count ->
@@ -798,7 +866,7 @@ private fun MockCheck(
                 )
                 else -> TypedSection(
                     titlePrefix = "Writing",
-                    items = paper.writing.map(::writingItem),
+                    items = writingItems,
                     onPlayVoice = onPlayVoice,
                     onScoreChanged = { sectionCorrect = it },
                     onFinished = { count ->
@@ -831,16 +899,20 @@ private fun MockCheck(
 @Composable
 private fun ExamBandChip(label: String, selected: Boolean, onClick: () -> Unit) {
     Surface(
-        modifier = Modifier.clickable { onClick() },
+        modifier = Modifier
+            .defaultMinSize(minHeight = 48.dp)
+            .clickable(role = Role.Tab, onClick = onClick)
+            .semantics { this.selected = selected },
         shape = RoundedCornerShape(12.dp),
         color = if (selected) Color(0xFF6C5CE7) else MaterialTheme.colorScheme.surface,
     ) {
-        Text(
-            text = label,
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-            color = if (selected) Color.White else MaterialTheme.colorScheme.onSurface,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-        )
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)) {
+            Text(
+                text = label,
+                color = if (selected) Color.White else MaterialTheme.colorScheme.onSurface,
+                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+            )
+        }
     }
 }
 
@@ -857,7 +929,7 @@ private fun ExamCheck(
     onSaveSection: (band: String, section: String, correct: Int, total: Int) -> Unit,
     onDone: () -> Unit,
 ) {
-    var selectedBand by remember(papers) { mutableStateOf(initialBand) }
+    var selectedBand by rememberSaveable(papers) { mutableStateOf(initialBand) }
     var runningPaper by remember { mutableStateOf<ExamPaper?>(null) }
     var result by remember { mutableStateOf<ExamResult?>(null) }
     var showExitConfirm by remember { mutableStateOf(false) }
@@ -977,11 +1049,13 @@ private fun ExamRun(
     onFinished: (ExamResult) -> Unit,
 ) {
     val sections = ExamSection.entries
-    var sectionIndex by remember { mutableIntStateOf(0) }
+    var sectionIndex by rememberSaveable { mutableIntStateOf(0) }
     val currentSection = sections[sectionIndex.coerceIn(0, sections.lastIndex)]
-    var elapsed by remember { mutableIntStateOf(0) }
+    var elapsed by rememberSaveable { mutableIntStateOf(0) }
     var savedSections by remember { mutableStateOf(setOf<ExamSection>()) }
     var results by remember { mutableStateOf(listOf<ExamSectionResult>()) }
+    val listeningItems = remember(paper) { paper.listening.map(::listeningItem) }
+    val writingItems = remember(paper) { paper.writing.map(::writingItem) }
 
     var readingCorrect by remember { mutableIntStateOf(0) }
     var listenCorrect by remember { mutableIntStateOf(0) }
@@ -1062,7 +1136,7 @@ private fun ExamRun(
             )
             ExamSection.LISTENING -> TypedSection(
                 titlePrefix = "Listening",
-                items = paper.listening.map(::listeningItem),
+                items = listeningItems,
                 onPlayVoice = onPlayVoice,
                 onScoreChanged = { listenCorrect = it },
                 onFinished = { count ->
@@ -1073,7 +1147,7 @@ private fun ExamRun(
             )
             ExamSection.WRITING -> TypedSection(
                 titlePrefix = "Writing",
-                items = paper.writing.map(::writingItem),
+                items = writingItems,
                 onPlayVoice = onPlayVoice,
                 onScoreChanged = { writeCorrect = it },
                 onFinished = { count ->

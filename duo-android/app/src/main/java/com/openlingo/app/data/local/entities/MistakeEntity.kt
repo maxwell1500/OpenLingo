@@ -1,10 +1,14 @@
 package com.openlingo.app.data.local.entities
 
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.PrimaryKey
 
 /** Wrong answers awaiting review. One row per challenge; cleared when answered correctly. */
-@Entity(tableName = "mistakes")
+@Entity(
+    tableName = "mistakes",
+    indices = [Index(value = ["lessonId"])],
+)
 data class MistakeEntity(
     @PrimaryKey val challengeId: Int,
     val lessonId: Int,

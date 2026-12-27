@@ -1,5 +1,6 @@
 package com.openlingo.app
 
+import androidx.lifecycle.viewModelScope
 import androidx.test.core.app.ApplicationProvider
 import com.openlingo.app.data.ResumeSessionStore
 import com.openlingo.app.data.local.OpenLingoDatabase
@@ -20,6 +21,7 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withContext
@@ -62,10 +64,10 @@ class LessonProgressionTest {
     fun setUp() = runBlocking<Unit> {
         Dispatchers.setMain(UnconfinedTestDispatcher())
         app = ApplicationProvider.getApplicationContext()
+        resetDatabaseSingleton()
+        deleteDatabaseFiles()
         db = app.database
         repository = app.repository
-        // The database file outlives a test method, and the previous test may have
-        // replaced the corpus; every test starts from an empty one.
         withContext(Dispatchers.IO) { db.clearAllTables() }
         repository.initializeIfNeeded()
         repository.setSoundEnabled(false)
@@ -78,7 +80,31 @@ class LessonProgressionTest {
 
     @After
     fun tearDown() {
+        if (::viewModel.isInitialized) {
+            viewModel.viewModelScope.cancel()
+        }
+        if (::db.isInitialized && db.isOpen) {
+            db.close()
+        }
+        resetDatabaseSingleton()
+        if (::app.isInitialized) {
+            deleteDatabaseFiles()
+        }
         Dispatchers.resetMain()
+    }
+
+    private fun resetDatabaseSingleton() {
+        val field = OpenLingoDatabase::class.java.getDeclaredField("INSTANCE")
+        field.isAccessible = true
+        field.set(null, null)
+    }
+
+    private fun deleteDatabaseFiles() {
+        val dbFile = app.getDatabasePath("openlingo_local.db")
+        listOf("", "-wal", "-shm").forEach { suffix ->
+            val file = java.io.File(dbFile.path + suffix)
+            if (file.exists()) file.delete()
+        }
     }
 
     // ---------------------------------------------------------------------- INTRO

@@ -11,6 +11,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -221,9 +223,10 @@ fun FuriganaText(
 
     val fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
     val effectiveBaseColor = if (isSelected) Color(0xFF1899D6) else baseColor
+    val plainText = remember(segments) { segments.joinToString("") { it.base } }
 
     FlowRow(
-        modifier = modifier,
+        modifier = modifier.clearAndSetSemantics { contentDescription = plainText },
         horizontalArrangement = Arrangement.Center,
     ) {
         segments.forEach { segment ->

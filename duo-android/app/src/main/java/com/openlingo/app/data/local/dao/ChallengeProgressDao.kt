@@ -14,6 +14,24 @@ interface ChallengeProgressDao {
     fun getCompletedChallengeIds(userId: String): Flow<List<Int>>
     @Query("SELECT challengeId FROM challenge_progress WHERE userId = :userId AND completed = 1")
     suspend fun getCompletedChallengeIdsDirect(userId: String): List<Int>
+
+    @Query("""
+        SELECT cp.challengeId FROM challenge_progress cp
+        INNER JOIN challenges c ON c.id = cp.challengeId
+        INNER JOIN lessons l ON l.id = c.lessonId
+        INNER JOIN units u ON u.id = l.unitId
+        WHERE cp.userId = :userId AND cp.completed = 1 AND u.courseId = :courseId
+    """)
+    fun getCompletedChallengeIdsForCourse(userId: String, courseId: Int): Flow<List<Int>>
+
+    @Query("""
+        SELECT cp.challengeId FROM challenge_progress cp
+        INNER JOIN challenges c ON c.id = cp.challengeId
+        INNER JOIN lessons l ON l.id = c.lessonId
+        INNER JOIN units u ON u.id = l.unitId
+        WHERE cp.userId = :userId AND cp.completed = 1 AND u.courseId = :courseId
+    """)
+    suspend fun getCompletedChallengeIdsForCourseDirect(userId: String, courseId: Int): List<Int>
     /**
      * The lessons the learner has finished.
      *
@@ -41,6 +59,28 @@ interface ChallengeProgressDao {
     """)
     suspend fun getCompletedLessonIdsDirect(userId: String): List<Int>
 
+    @Query("""
+        SELECT c.lessonId FROM challenges c
+        INNER JOIN lessons l ON l.id = c.lessonId
+        INNER JOIN units u ON u.id = l.unitId
+        INNER JOIN challenge_progress cp ON c.id = cp.challengeId AND cp.userId = :userId AND cp.completed = 1
+        WHERE u.courseId = :courseId AND c.heldOut = 0 AND c.type != 'INTRO'
+        GROUP BY c.lessonId
+        HAVING COUNT(c.id) = (SELECT COUNT(c2.id) FROM challenges c2 WHERE c2.lessonId = c.lessonId AND c2.heldOut = 0 AND c2.type != 'INTRO')
+    """)
+    fun getCompletedLessonIdsForCourse(userId: String, courseId: Int): Flow<List<Int>>
+
+    @Query("""
+        SELECT c.lessonId FROM challenges c
+        INNER JOIN lessons l ON l.id = c.lessonId
+        INNER JOIN units u ON u.id = l.unitId
+        INNER JOIN challenge_progress cp ON c.id = cp.challengeId AND cp.userId = :userId AND cp.completed = 1
+        WHERE u.courseId = :courseId AND c.heldOut = 0 AND c.type != 'INTRO'
+        GROUP BY c.lessonId
+        HAVING COUNT(c.id) = (SELECT COUNT(c2.id) FROM challenges c2 WHERE c2.lessonId = c.lessonId AND c2.heldOut = 0 AND c2.type != 'INTRO')
+    """)
+    suspend fun getCompletedLessonIdsForCourseDirect(userId: String, courseId: Int): List<Int>
+
 
     @Query("SELECT EXISTS(SELECT 1 FROM challenge_progress WHERE userId = :userId AND challengeId = :challengeId AND completed = 1)")
     suspend fun isChallengeCompleted(userId: String, challengeId: Int): Boolean
@@ -51,17 +91,6 @@ interface ChallengeProgressDao {
     /** Returns the new row id, or -1 when the (userId, challengeId) row already exists. */
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertProgressOnce(progress: ChallengeProgressEntity): Long
-
-    /**
-     * Deletes the learner's progress row for one challenge.
-     *
-     * [markChallengeCompleted] cannot dedupe on its own — the primary key is an
-     * auto-generated row id, so REPLACE never fires for a re-answer and every
-     * insert appends. The write path deletes first so the table keeps exactly one
-     * row per (userId, challengeId).
-     */
-    @Query("DELETE FROM challenge_progress WHERE userId = :userId AND challengeId = :challengeId")
-    suspend fun clearChallengeFor(userId: String, challengeId: Int)
 
     @Query("DELETE FROM challenge_progress WHERE userId = :userId")
     suspend fun clearProgressForUser(userId: String)

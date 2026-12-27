@@ -51,8 +51,33 @@ interface LessonDao {
     @Query("SELECT * FROM challenges ORDER BY id ASC")
     suspend fun getAllChallenges(): List<ChallengeEntity>
 
+    @Query("SELECT * FROM challenges WHERE id > :afterId ORDER BY id ASC LIMIT :limit")
+    suspend fun getChallengesPage(afterId: Int, limit: Int): List<ChallengeEntity>
+
+    @Query("""
+        SELECT c.* FROM challenges c
+        INNER JOIN lessons l ON l.id = c.lessonId
+        INNER JOIN units u ON u.id = l.unitId
+        WHERE u.courseId = :courseId AND c.id > :afterId
+        ORDER BY c.id ASC LIMIT :limit
+    """)
+    suspend fun getChallengesForCoursePage(courseId: Int, afterId: Int, limit: Int): List<ChallengeEntity>
+
     @Query("SELECT * FROM challenge_options ORDER BY challengeId ASC, id ASC")
     suspend fun getAllOptions(): List<ChallengeOptionEntity>
+
+    @Query("SELECT * FROM challenge_options WHERE id > :afterId ORDER BY id ASC LIMIT :limit")
+    suspend fun getOptionsPage(afterId: Int, limit: Int): List<ChallengeOptionEntity>
+
+    @Query("""
+        SELECT o.* FROM challenge_options o
+        INNER JOIN challenges c ON c.id = o.challengeId
+        INNER JOIN lessons l ON l.id = c.lessonId
+        INNER JOIN units u ON u.id = l.unitId
+        WHERE u.courseId = :courseId AND o.id > :afterId
+        ORDER BY o.id ASC LIMIT :limit
+    """)
+    suspend fun getOptionsForCoursePage(courseId: Int, afterId: Int, limit: Int): List<ChallengeOptionEntity>
 
     @Query("SELECT * FROM challenge_options WHERE challengeId = :challengeId")
     suspend fun getOptionsForChallenge(challengeId: Int): List<ChallengeOptionEntity>
@@ -62,9 +87,6 @@ interface LessonDao {
 
     @Query("SELECT * FROM reading_passages WHERE id IN (:passageIds)")
     suspend fun getReadingPassagesByIds(passageIds: List<Int>): List<ReadingPassageEntity>
-
-    @Query("SELECT * FROM reading_passages ORDER BY unitId ASC, orderIndex ASC, id ASC")
-    suspend fun getAllReadingPassages(): List<ReadingPassageEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertReadingPassages(passages: List<ReadingPassageEntity>)

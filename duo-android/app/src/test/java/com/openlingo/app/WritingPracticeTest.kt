@@ -105,13 +105,42 @@ class WritingPracticeTest {
     }
 
     @Test
-    fun `leading article on the input is tolerated`() {
+    fun `leading article on the input is tolerated only when gender and number agree`() {
         val prompt = WritingPractice.prompts(
             listOf(UnitWord(term = "el sol", lessonTitle = "L1")),
             dictionary,
         ).single()
-        assertEquals(WritingGrade.CORRECT, WritingPractice.grade(prompt, "un sol"))
-        assertEquals(WritingGrade.CORRECT, WritingPractice.grade(prompt, "la sol"))
+        assertEquals(WritingGrade.CORRECT, WritingPractice.grade(prompt, "sol"))
+        assertEquals(WritingGrade.CORRECT, WritingPractice.grade(prompt, "el sol"))
+        assertEquals(WritingGrade.WRONG, WritingPractice.grade(prompt, "un sol"))
+        assertEquals(WritingGrade.WRONG, WritingPractice.grade(prompt, "la sol"))
+        assertEquals(WritingGrade.WRONG, WritingPractice.grade(prompt, "una sol"))
+        assertEquals(WritingGrade.WRONG, WritingPractice.grade(prompt, "los sol"))
+    }
+
+    @Test
+    fun `wrong gender or number spanish articles are graded wrong while bare and exact pass`() {
+        val libro = WritingPrompt(
+            term = "el libro",
+            gloss = "book",
+            audioSrc = null,
+            accepted = WritingPractice.acceptedForms("el libro"),
+        )
+        assertEquals(WritingGrade.CORRECT, WritingPractice.grade(libro, "libro"))
+        assertEquals(WritingGrade.CORRECT, WritingPractice.grade(libro, "el libro"))
+        assertEquals(WritingGrade.WRONG, WritingPractice.grade(libro, "la libro"))
+        assertEquals(WritingGrade.WRONG, WritingPractice.grade(libro, "una libro"))
+        assertEquals(WritingGrade.WRONG, WritingPractice.grade(libro, "los libro"))
+
+        val casa = WritingPrompt(
+            term = "la casa",
+            gloss = "house",
+            audioSrc = null,
+            accepted = WritingPractice.acceptedForms("la casa"),
+        )
+        assertEquals(WritingGrade.CORRECT, WritingPractice.grade(casa, "casa"))
+        assertEquals(WritingGrade.CORRECT, WritingPractice.grade(casa, "la casa"))
+        assertEquals(WritingGrade.WRONG, WritingPractice.grade(casa, "el casa"))
     }
 
     @Test

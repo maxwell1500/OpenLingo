@@ -16,7 +16,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.core.view.WindowCompat
 import com.openlingo.app.ui.theme.OpenLingoTheme
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -87,6 +90,7 @@ class MainActivity : ComponentActivity() {
             val masteredCharacters by viewModel.masteredCharacters.collectAsStateWithLifecycle()
             val mistakes by viewModel.mistakes.collectAsStateWithLifecycle()
             val completedLessonCount by viewModel.completedLessonCount.collectAsStateWithLifecycle()
+            val courseCompletedChallengeCount by viewModel.courseCompletedChallengeCount.collectAsStateWithLifecycle()
             val dailyQuest by viewModel.dailyQuest.collectAsStateWithLifecycle()
             val completedLessonIds by viewModel.completedLessonIds.collectAsStateWithLifecycle()
             val courseComplete by viewModel.courseComplete.collectAsStateWithLifecycle()
@@ -111,6 +115,10 @@ class MainActivity : ComponentActivity() {
             // than in ActiveScreen because a lookup is an overlay on whatever
             // the learner is already doing, not a place they navigated to.
             var lookupEntry by remember { mutableStateOf<com.openlingo.app.dictionary.DictionaryEntry?>(null) }
+            var showExitConfirm by remember { mutableStateOf(false) }
+            LaunchedEffect(activeScreen) {
+                if (activeScreen !is ActiveScreen.Exercise) showExitConfirm = false
+            }
             val showRomaji = userProgress?.showRomaji ?: true
             val isJapanese = (userProgress?.activeCourseId ?: 1) == 2
 
@@ -137,11 +145,15 @@ class MainActivity : ComponentActivity() {
                     }
                 }
                 // The visible ← buttons cover taps; this covers the hardware
-                // gesture and the system navigation bar. The map is the root,
-                // where back should keep the platform's default exit behaviour.
-                BackHandler(enabled = activeScreen !is ActiveScreen.LessonMap) {
+                // gesture and the system navigation bar. Secondary tabs return
+                // to Learn before letting Back exit the app, and in-progress
+                // lessons/checkpoints/placement runs prompt before discarding.
+                BackHandler(enabled = activeScreen !is ActiveScreen.LessonMap || currentTab !is MainTab.Learn) {
                     when (activeScreen) {
-                        is ActiveScreen.Exercise -> viewModel.exitExercise()
+                        is ActiveScreen.LessonMap -> {
+                            if (currentTab !is MainTab.Learn) viewModel.selectTab(MainTab.Learn)
+                        }
+                        is ActiveScreen.Exercise -> showExitConfirm = true
                         is ActiveScreen.CharacterDrawing -> viewModel.exitCharacterDrawing()
                         is ActiveScreen.LessonComplete -> viewModel.exitExercise()
                         is ActiveScreen.CheckpointResult -> viewModel.closeCheckpointResult()
@@ -154,8 +166,38 @@ class MainActivity : ComponentActivity() {
                         is ActiveScreen.DialoguePractice -> viewModel.closeDialoguePractice()
                         is ActiveScreen.SkillCheck -> viewModel.closeSkillCheck()
                         is ActiveScreen.LevelSkillCheck -> viewModel.closeLevelSkillCheck()
-                        else -> Unit
                     }
+                }
+                if (showExitConfirm && activeScreen is ActiveScreen.Exercise) {
+                    val isAssessment = (activeScreen as ActiveScreen.Exercise).isAssessment
+                    AlertDialog(
+                        onDismissRequest = { showExitConfirm = false },
+                        title = { Text("Exit session?") },
+                        text = {
+                            Text(
+                                if (isAssessment) {
+                                    "Your progress in this assessment will be discarded."
+                                } else {
+                                    "Your progress in this lesson will be discarded."
+                                },
+                            )
+                        },
+                        confirmButton = {
+                            TextButton(
+                                onClick = {
+                                    showExitConfirm = false
+                                    viewModel.exitExercise()
+                                },
+                            ) {
+                                Text("Exit")
+                            }
+                        },
+                        dismissButton = {
+                            TextButton(onClick = { showExitConfirm = false }) {
+                                Text("Keep going")
+                            }
+                        },
+                    )
                 }
                 val showOnboarding = activeScreen is ActiveScreen.LessonMap && userProgress?.onboardingSeen == false
                 Scaffold(
@@ -203,24 +245,30 @@ class MainActivity : ComponentActivity() {
                                             targetState = userProgress?.activeCourseId ?: 1,
                                             label = "CourseCrossfade",
                                         ) { activeCourseId ->
-                                            LessonMapScreen(
-                                                unitVocabCounts = unitVocabCounts,
-                                                onOpenUnitVocabulary = viewModel::openUnitVocabulary,
-                                                unitDrillCounts = unitDrillCounts,
-                                                onOpenDrills = viewModel::openGrammarDrills,
-                                                unitRuleTexts = unitRuleTexts,
-                                                unitsWithLessons = unitsWithLessons,
-                                                completedChallengeIds = completedChallengeIds.toSet(),
-                                                completedLessonIds = completedLessonIds.orEmpty(),
-                                                progressLoaded = completedLessonIds != null,
-                                                onStartLesson = viewModel::startLesson,
-                                                quest = dailyQuest,
-                                                brokenStreak = userProgress?.brokenStreak ?: 0,
-                                                courseId = activeCourseId,
-                                                onStartCheckpoint = viewModel::startCheckpoint,
-                                                checkpointStars = checkpointStars,
-                                                onResetCheckpointStar = viewModel::resetCheckpointScore,
-                                            )
+                                            val matchesCourse = unitsWithLessons.isEmpty() ||
+                                                unitsWithLessons.firstOrNull()?.unit?.courseId == activeCourseId
+                                            if (matchesCourse) {
+                                                LessonMapScreen(
+                                                    unitVocabCounts = unitVocabCounts,
+                                                    onOpenUnitVocabulary = viewModel::openUnitVocabulary,
+                                                    unitDrillCounts = unitDrillCounts,
+                                                    onOpenDrills = viewModel::openGrammarDrills,
+                                                    unitRuleTexts = unitRuleTexts,
+                                                    unitsWithLessons = unitsWithLessons,
+                                                    completedChallengeIds = completedChallengeIds.toSet(),
+                                                    completedLessonIds = completedLessonIds.orEmpty(),
+                                                    progressLoaded = completedLessonIds != null,
+                                                    onStartLesson = viewModel::startLesson,
+                                                    quest = dailyQuest,
+                                                    brokenStreak = userProgress?.brokenStreak ?: 0,
+                                                    courseId = activeCourseId,
+                                                    onStartCheckpoint = viewModel::startCheckpoint,
+                                                    checkpointStars = checkpointStars,
+                                                    onResetCheckpointStar = viewModel::resetCheckpointScore,
+                                                )
+                                            } else {
+                                                Box(modifier = Modifier.fillMaxSize())
+                                            }
                                         }
                                     }
                                     is MainTab.Characters -> {
@@ -288,7 +336,7 @@ class MainActivity : ComponentActivity() {
                                                 points = userProgress?.points ?: 0,
                                                 streak = userProgress?.streak ?: 0,
                                                 kanaCount = masteredCharacters.size,
-                                                completedChallenges = completedChallengeIds.size,
+                                                completedChallenges = courseCompletedChallengeCount,
                                                 completedLessons = completedLessonCount,
                                                 isJapanese = isJapanese,
                                             ),
@@ -376,11 +424,14 @@ class MainActivity : ComponentActivity() {
                                 )
                             }
                             is ActiveScreen.SpeakingPractice -> {
-                                SpeakingPracticeScreen(
-                                    prompts = com.openlingo.app.ui.SpeakingPractice.prompts(
+                                val speakingPrompts = remember(unlockedWords, dictionary) {
+                                    com.openlingo.app.ui.SpeakingPractice.prompts(
                                         unlockedWords,
                                         dictionary,
-                                    ),
+                                    )
+                                }
+                                SpeakingPracticeScreen(
+                                    prompts = speakingPrompts,
                                     onPlayVoice = { src, fallback ->
                                         viewModel.playVoice(src, fallbackText = fallback)
                                     },
@@ -417,11 +468,14 @@ class MainActivity : ComponentActivity() {
                                 )
                             }
                             is ActiveScreen.SkillCheck -> {
-                                SkillCheckScreen(
-                                    questions = com.openlingo.app.ui.SkillCheck.build(
+                                val skillCheckQuestions = remember(unlockedWords, dictionary) {
+                                    com.openlingo.app.ui.SkillCheck.build(
                                         unlockedWords,
                                         dictionary,
-                                    ),
+                                    )
+                                }
+                                SkillCheckScreen(
+                                    questions = skillCheckQuestions,
                                     onPlayVoice = { src, fallback ->
                                         viewModel.playVoice(src, fallbackText = fallback)
                                     },
@@ -431,10 +485,12 @@ class MainActivity : ComponentActivity() {
                                 )
                             }
                             is ActiveScreen.DialoguePractice -> {
+                                val activeCourseId = userProgress?.activeCourseId ?: 1
+                                val dialogues = remember(activeCourseId) {
+                                    com.openlingo.app.ui.DialogueCatalog.forCourse(activeCourseId)
+                                }
                                 DialoguePracticeScreen(
-                                    dialogues = com.openlingo.app.ui.DialogueCatalog.forCourse(
-                                        userProgress?.activeCourseId ?: 1,
-                                    ),
+                                    dialogues = dialogues,
                                     onPlayVoice = { src, fallback ->
                                         viewModel.playVoice(src, fallbackText = fallback)
                                     },
@@ -442,11 +498,14 @@ class MainActivity : ComponentActivity() {
                                 )
                             }
                             is ActiveScreen.ListeningPractice -> {
-                                ListeningPracticeScreen(
-                                    prompts = com.openlingo.app.ui.ListeningPractice.prompts(
+                                val listeningPrompts = remember(unlockedWords, dictionary) {
+                                    com.openlingo.app.ui.ListeningPractice.prompts(
                                         unlockedWords,
                                         dictionary,
-                                    ),
+                                    )
+                                }
+                                ListeningPracticeScreen(
+                                    prompts = listeningPrompts,
                                     onPlayVoice = { src, fallback ->
                                         viewModel.playVoice(src, fallbackText = fallback)
                                     },
@@ -454,11 +513,14 @@ class MainActivity : ComponentActivity() {
                                 )
                             }
                             is ActiveScreen.WritingPractice -> {
-                                WritingPracticeScreen(
-                                    prompts = com.openlingo.app.ui.WritingPractice.prompts(
+                                val writingPrompts = remember(unlockedWords, dictionary) {
+                                    com.openlingo.app.ui.WritingPractice.prompts(
                                         unlockedWords,
                                         dictionary,
-                                    ),
+                                    )
+                                }
+                                WritingPracticeScreen(
+                                    prompts = writingPrompts,
                                     onPlayVoice = { src, fallback ->
                                         viewModel.playVoice(src, fallbackText = fallback)
                                     },

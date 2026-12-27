@@ -1,6 +1,7 @@
 package com.openlingo.app.data.repository
 
 import androidx.room.withTransaction
+import com.openlingo.app.data.fsrs.FsrsScheduler
 import com.openlingo.app.data.local.OpenLingoDatabase
 import com.openlingo.app.data.local.entities.CharacterMasteryEntity
 import com.openlingo.app.data.local.entities.ExerciseTypeStatsEntity
@@ -8,6 +9,7 @@ import com.openlingo.app.data.local.entities.MistakeEntity
 import com.openlingo.app.data.local.entities.UserProgressEntity
 import com.openlingo.app.data.local.entities.VocabScheduleEntity
 import com.openlingo.app.data.local.models.BackupJson
+import com.openlingo.app.data.local.models.ChallengeType
 import com.openlingo.app.data.local.models.CharacterMasteryBackup
 import com.openlingo.app.data.local.models.CheckpointScoreBackup
 import com.openlingo.app.data.local.models.DailyActivityBackup
@@ -15,6 +17,8 @@ import com.openlingo.app.data.local.models.MistakeBackup
 import com.openlingo.app.data.local.models.OpenLingoBackup
 import com.openlingo.app.data.local.models.UserProgressBackup
 import com.openlingo.app.data.local.models.VocabScheduleBackup
+import com.openlingo.app.ui.theme.ThemeAccent
+import com.openlingo.app.ui.theme.ThemeMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -38,6 +42,12 @@ internal class BackupManager(
 
     private companion object {
         const val GUEST_USER_ID = LocalProgressRepository.GUEST_USER_ID
+        val VALID_LANGUAGES = setOf("es", "es_mx", "ja")
+        val VALID_THEME_ACCENTS = ThemeAccent.entries.map { it.name }.toSet()
+        val VALID_THEME_MODES = ThemeMode.entries.map { it.name }.toSet()
+        val VALID_CHALLENGE_TYPES = ChallengeType.entries.map { it.rawValue }.toSet()
+        const val MAX_USER_NAME_LENGTH = 100
+        const val MAX_DAILY_XP = 1_000_000
     }
     /**
      * Exports complete offline user progress to a structured JSON string.
@@ -133,14 +143,32 @@ internal class BackupManager(
             require(progress == null || runCatching { java.time.LocalDate.parse(progress.lastActiveDate) }.isSuccess) {
                 "backup lastActiveDate is not a valid date"
             }
+            require(progress == null || progress.userName == null || progress.userName.length <= MAX_USER_NAME_LENGTH) {
+                "backup userName exceeds $MAX_USER_NAME_LENGTH characters"
+            }
+            require(progress == null || progress.themeAccent in VALID_THEME_ACCENTS) {
+                "backup contains unknown themeAccent"
+            }
+            require(progress == null || progress.themeMode in VALID_THEME_MODES) {
+                "backup contains unknown themeMode"
+            }
+            val seenVocabIds = HashSet<String>(backup.vocabSchedule.size)
             require(backup.vocabSchedule.all {
-                it.difficulty.isFinite() && it.stability.isFinite() &&
+                it.id.isNotBlank() &&
+                    it.foreign.isNotBlank() &&
+                    it.translation.isNotBlank() &&
+                    it.language in VALID_LANGUAGES &&
+                    seenVocabIds.add(it.id) &&
+                    it.difficulty.isFinite() && it.stability.isFinite() &&
                     it.difficulty in 1.0..10.0 && it.stability > 0.0 &&
+                    it.stability <= FsrsScheduler.MAX_INTERVAL_DAYS &&
                     it.reps >= 0 && it.lapses >= 0 && it.state in 0..3
             }) {
                 "backup contains invalid FSRS values"
             }
-            require(backup.exerciseTypeStats.all { it.attempts >= 0 && it.correct in 0..it.attempts }) {
+            require(backup.exerciseTypeStats.all {
+                it.type in VALID_CHALLENGE_TYPES && it.attempts >= 0 && it.correct in 0..it.attempts
+            }) {
                 "backup exercise stats are invalid"
             }
             require(backup.checkpointScores.all {
@@ -148,7 +176,12 @@ internal class BackupManager(
             }) {
                 "backup checkpoint scores are invalid"
             }
-            require(backup.dailyActivity.all { it.xp >= 0 }) { "backup daily XP cannot be negative" }
+            val seenActivityDates = HashSet<String>(backup.dailyActivity.size)
+            require(backup.dailyActivity.all {
+                it.xp in 0..MAX_DAILY_XP &&
+                    runCatching { java.time.LocalDate.parse(it.date) }.isSuccess &&
+                    seenActivityDates.add(it.date)
+            }) { "backup daily activity is invalid" }
             require(backup.characterMastery.all { it.attempts >= 0 }) {
                 "backup character mastery attempts cannot be negative"
             }

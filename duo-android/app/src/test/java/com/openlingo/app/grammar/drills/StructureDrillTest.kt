@@ -455,4 +455,45 @@ class StructureDrillTest {
         assertEquals(1, StructureDrill.paradigms(unitOne + unitTwo).sumOf { it.entries.size })
     }
 
+    @Test
+    fun `accent-contrasted forms stay distinct rows and distractors are not stripped`() {
+        val fixture = listOf(
+            challenge(
+                id = 9501,
+                question = "Which present form of hablar goes with 'yo'?",
+                focus = "es.test.accent_contrast",
+                options = listOf(
+                    option(1, 9501, "hablo", correct = true),
+                    option(2, 9501, "habló", tag = "WRONG_TENSE"),
+                ),
+            ),
+            challenge(
+                id = 9502,
+                question = "Which preterite form of hablar goes with 'él'?",
+                focus = "es.test.accent_contrast",
+                options = listOf(
+                    option(3, 9502, "habló", correct = true),
+                    option(4, 9502, "hablo", tag = "WRONG_TENSE"),
+                ),
+            ),
+        )
+
+        val generated = StructureDrill.paradigm(fixture, "es.test.accent_contrast")
+        assertEquals(
+            "hablo and habló must remain separate paradigm rows",
+            listOf("hablo", "habló"),
+            generated.entries.map { it.form },
+        )
+        assertEquals(
+            "habló must not be stripped as a distractor for hablo",
+            listOf(ParadigmDistractor("habló", "WRONG_TENSE")),
+            generated.entries.first { it.form == "hablo" }.distractors,
+        )
+        assertEquals(
+            "hablo must not be stripped as a distractor for habló",
+            listOf(ParadigmDistractor("hablo", "WRONG_TENSE")),
+            generated.entries.first { it.form == "habló" }.distractors,
+        )
+    }
+
 }

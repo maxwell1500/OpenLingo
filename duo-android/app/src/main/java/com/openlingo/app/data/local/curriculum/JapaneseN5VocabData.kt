@@ -78,13 +78,13 @@ object JapaneseN5VocabData {
 こちら|こちら|this way|phrase|ja_vocab_53.ogg
 そちら|そちら|that way|phrase|ja_vocab_54.ogg
 あちら|あちら|that way over there|phrase|ja_vocab_55.ogg
-どちら|Dochira|which way|phrase|ja_vocab_56.ogg
-これ|kore|this (near me)|pron|ja_vocab_57.ogg
-それ|sore|that one|pron|ja_vocab_58.ogg
-あれ|are|that one over there|pron|ja_vocab_59.ogg
+どちら|どちら|which way|phrase|ja_vocab_56.ogg
+これ|これ|this (near me)|pron|ja_vocab_57.ogg
+それ|それ|that one|pron|ja_vocab_58.ogg
+あれ|あれ|that one over there|pron|ja_vocab_59.ogg
 どれ|どれ|which one|pron|ja_vocab_60.ogg
 だれ|だれ|who|pron|ja_vocab_61.ogg
-何|nan|what|pron|ja_vocab_62.ogg
+何|なん|what|pron|ja_vocab_62.ogg
 いつ|いつ|when|adv|ja_vocab_63.ogg
 どこで|どこで|where|phrase|ja_vocab_64.ogg
 なぜ|なぜ|why|adv|ja_vocab_65.ogg
@@ -93,18 +93,18 @@ object JapaneseN5VocabData {
 いくら|いくら|how much|phrase|ja_vocab_68.ogg
 いくつ|いくつ|how many|phrase|ja_vocab_69.ogg
 どれくらい|どれくらい|how long|phrase|ja_vocab_70.ogg
-はい|Hai|はい — Yes|interj|ja_vocab_71.ogg
+はい|はい|Yes|interj|ja_vocab_71.ogg
 いいえ|いいえ|no|interj|ja_vocab_72.ogg
 そうです|そうです|that is right|phrase|ja_vocab_73.ogg
 ちがいます|ちがいます|that is wrong|phrase|ja_vocab_74.ogg
-お願いします|Onegaishimasu|please|phrase|ja_vocab_75.ogg
+お願いします|おねがいします|please|phrase|ja_vocab_75.ogg
 ありがとうございます|ありがとうございます|thank you|phrase|ja_vocab_76.ogg
-ありがとう|Arigatou|ありがとう — Thank you|phrase|ja_vocab_77.ogg
-すみません|Sumimasen|Excuse me / Sorry|phrase|ja_vocab_78.ogg
+ありがとう|ありがとう|Thank you|phrase|ja_vocab_77.ogg
+すみません|すみません|Excuse me / Sorry|phrase|ja_vocab_78.ogg
 ごめんなさい|ごめんなさい|I am sorry|phrase|ja_vocab_79.ogg
 はじめまして|はじめまして|nice to meet you|phrase|ja_vocab_80.ogg
 どうぞ|どうぞ|please go ahead|phrase|ja_vocab_81.ogg
-いただきます|Itadakimasu|thank you for the meal (before eating)|phrase|ja_vocab_82.ogg
+いただきます|いただきます|thank you for the meal (before eating)|phrase|ja_vocab_82.ogg
 ごちそうさまでした|ごちそうさまでした|thank you for the meal (after eating)|phrase|ja_vocab_83.ogg
 おやすみなさい|おやすみなさい|good night|phrase|ja_vocab_84.ogg
 さようなら|さようなら|goodbye|phrase|ja_vocab_85.ogg
@@ -115,13 +115,13 @@ object JapaneseN5VocabData {
 せい|せい|surname|noun|ja_vocab_90.ogg
 年|ねん|year|noun|ja_vocab_91.ogg
 とし|とし|years old|noun|ja_vocab_92.ogg
-月|tsuki|month|noun|ja_vocab_93.ogg
-日|hi|day|noun|ja_vocab_94.ogg
+月|つき|month|noun|ja_vocab_93.ogg
+日|ひ|day|noun|ja_vocab_94.ogg
 曜日|ようび|day of the week|noun|ja_vocab_95.ogg
 今日|きょう|today|noun|ja_vocab_96.ogg
 あす|あす|tomorrow|noun|ja_vocab_97.ogg
-昨日|kinou|yesterday|noun|ja_vocab_98.ogg
-一昨日|いっさくひ|the day before yesterday|noun|ja_vocab_99.ogg
+昨日|きのう|yesterday|noun|ja_vocab_98.ogg
+一昨日|おととい|the day before yesterday|noun|ja_vocab_99.ogg
 みょうごにち|みょうごにち|the day after tomorrow|noun|ja_vocab_100.ogg
 まいにち|まいにち|every day|noun|ja_vocab_101.ogg
 まいあさ|まいあさ|every morning|noun|ja_vocab_102.ogg
@@ -129,18 +129,18 @@ object JapaneseN5VocabData {
 まいしゅう|まいしゅう|every week|noun|ja_vocab_104.ogg
 まいつき|まいつき|every month|noun|ja_vocab_105.ogg
 まいとし|まいとし|every year|noun|ja_vocab_106.ogg
-今|ima|now|noun|ja_vocab_107.ogg
-朝|asa|morning|noun|ja_vocab_108.ogg
-昼|hiru|noon|noun|ja_vocab_109.ogg
-夜|yoru|night|noun|ja_vocab_110.ogg
+今|いま|now|noun|ja_vocab_107.ogg
+朝|あさ|morning|noun|ja_vocab_108.ogg
+昼|ひる|noon|noun|ja_vocab_109.ogg
+夜|よる|night|noun|ja_vocab_110.ogg
 晩|ばん|evening|noun|ja_vocab_111.ogg
 ごぜん|ごぜん|AM|noun|ja_vocab_112.ogg
 ごご|ごご|PM|noun|ja_vocab_113.ogg
-時間|Jikan|time|noun|ja_vocab_114.ogg
-時|とき|o'clock|noun|ja_vocab_115.ogg
-分|ぶん|minute|noun|ja_vocab_116.ogg
+時間|じかん|time|noun|ja_vocab_114.ogg
+時|じ|o'clock|noun|ja_vocab_115.ogg
+分|ふん|minute|noun|ja_vocab_116.ogg
 半|はん|half|noun|ja_vocab_117.ogg
-今朝|kesa|this morning|noun|ja_vocab_118.ogg
+今朝|けさ|this morning|noun|ja_vocab_118.ogg
 今晩|こんばん|this evening|noun|ja_vocab_119.ogg
 来週|らいしゅう|next week|noun|ja_vocab_120.ogg
 先週|せんしゅう|last week|noun|ja_vocab_121.ogg
@@ -150,22 +150,22 @@ object JapaneseN5VocabData {
 来年|らいねん|next year|noun|ja_vocab_125.ogg
 きょねん|きょねん|last year|noun|ja_vocab_126.ogg
 一昨年|いっさくねん|year before last|noun|ja_vocab_127.ogg
-月曜日|げつようひ|Monday|noun|ja_vocab_128.ogg
-火曜日|かようひ|Tuesday|noun|ja_vocab_129.ogg
-水曜日|すいようひ|Wednesday|noun|ja_vocab_130.ogg
-木曜日|もくようひ|Thursday|noun|ja_vocab_131.ogg
-きんようひ|きんようひ|Friday|noun|ja_vocab_132.ogg
-どようひ|どようひ|Saturday|noun|ja_vocab_133.ogg
-日曜日|にちようひ|Sunday|noun|ja_vocab_134.ogg
+月曜日|げつようび|Monday|noun|ja_vocab_128.ogg
+火曜日|かようび|Tuesday|noun|ja_vocab_129.ogg
+水曜日|すいようび|Wednesday|noun|ja_vocab_130.ogg
+木曜日|もくようび|Thursday|noun|ja_vocab_131.ogg
+きんようび|きんようび|Friday|noun|ja_vocab_132.ogg
+どようび|どようび|Saturday|noun|ja_vocab_133.ogg
+日曜日|にちようび|Sunday|noun|ja_vocab_134.ogg
 しゅうまつ|しゅうまつ|weekend|noun|ja_vocab_135.ogg
-たんじょうひ|たんじょうひ|birthday|noun|ja_vocab_136.ogg
+たんじょうび|たんじょうび|birthday|noun|ja_vocab_136.ogg
 休み|やすみ|holiday|noun|ja_vocab_137.ogg
 なつやすみ|なつやすみ|summer holiday|noun|ja_vocab_138.ogg
 はるやすみ|はるやすみ|spring holiday|noun|ja_vocab_139.ogg
 ふゆやすみ|ふゆやすみ|winter holiday|noun|ja_vocab_140.ogg
-一|ichi|One (1)|num|ja_vocab_141.ogg
-二|ni|Two (2)|num|ja_vocab_142.ogg
-三|san|Three (3)|num|ja_vocab_143.ogg
+一|いち|One (1)|num|ja_vocab_141.ogg
+二|に|Two (2)|num|ja_vocab_142.ogg
+三|さん|Three (3)|num|ja_vocab_143.ogg
 四|よん|four|num|ja_vocab_144.ogg
 五|ご|five|num|ja_vocab_145.ogg
 六|ろく|six|num|ja_vocab_146.ogg
@@ -191,9 +191,9 @@ object JapaneseN5VocabData {
 七つ|ななつ|seven things|num|ja_vocab_166.ogg
 八つ|やっつ|eight things|num|ja_vocab_167.ogg
 九つ|ここのつ|nine things|num|ja_vocab_168.ogg
-一人|Hitori|One person|num|ja_vocab_169.ogg
-二人|Futari|Two people|num|ja_vocab_170.ogg
-三人|Sannin|Three people|num|ja_vocab_171.ogg
+一人|ひとり|One person|num|ja_vocab_169.ogg
+二人|ふたり|Two people|num|ja_vocab_170.ogg
+三人|さんにん|Three people|num|ja_vocab_171.ogg
 四人|よにん|four people|num|ja_vocab_172.ogg
 五人|ごにん|five people|num|ja_vocab_173.ogg
 何人|なんにん|how many people|phrase|ja_vocab_174.ogg
@@ -201,7 +201,7 @@ object JapaneseN5VocabData {
 二本|にぽん|two long objects|num|ja_vocab_176.ogg
 いちまい|いちまい|one flat object|num|ja_vocab_177.ogg
 にまい|にまい|two flat objects|num|ja_vocab_178.ogg
-一冊|Issatsu|One book (books classifier)|num|ja_vocab_179.ogg
+一冊|いっさつ|One book (books classifier)|num|ja_vocab_179.ogg
 二冊|にさつ|two books|num|ja_vocab_180.ogg
 いちだい|いちだい|one machine|num|ja_vocab_181.ogg
 にだい|にだい|two machines|num|ja_vocab_182.ogg
@@ -215,7 +215,7 @@ object JapaneseN5VocabData {
 かい|かい|times|noun|ja_vocab_190.ogg
 いちかい|いちかい|one time|num|ja_vocab_191.ogg
 にかい|にかい|two times|num|ja_vocab_192.ogg
-時々|tokidoki|sometimes|adv|ja_vocab_193.ogg
+時々|ときどき|sometimes|adv|ja_vocab_193.ogg
 朝ごはん|あさごはん|breakfast|noun|ja_vocab_194.ogg
 昼ごはん|ひるごはん|lunch|noun|ja_vocab_195.ogg
 晩ごはん|ばんごはん|dinner|noun|ja_vocab_196.ogg
@@ -225,7 +225,7 @@ object JapaneseN5VocabData {
 何分|なにぶん|what minute|phrase|ja_vocab_200.ogg
 なんさい|なんさい|how old|phrase|ja_vocab_201.ogg
 何月|なんがつ|what month|phrase|ja_vocab_202.ogg
-何曜日|なんようひ|what day of the week|phrase|ja_vocab_203.ogg
+何曜日|なんようび|what day of the week|phrase|ja_vocab_203.ogg
 前|まえ|before|noun|ja_vocab_204.ogg
 後|あと|after|noun|ja_vocab_205.ogg
 先|さき|previous|noun|ja_vocab_206.ogg
@@ -244,7 +244,7 @@ object JapaneseN5VocabData {
 きっと|きっと|surely|adv|ja_vocab_219.ogg
 ごはん|ごはん|rice|noun|ja_vocab_220.ogg
 こめ|こめ|rice|noun|ja_vocab_221.ogg
-パン|Pan|bread|noun|ja_vocab_222.ogg
+パン|ぱん|bread|noun|ja_vocab_222.ogg
 にく|にく|meat|noun|ja_vocab_223.ogg
 ぎゅうにく|ぎゅうにく|beef|noun|ja_vocab_224.ogg
 ぶたにく|ぶたにく|pork|noun|ja_vocab_225.ogg
@@ -264,7 +264,7 @@ object JapaneseN5VocabData {
 スープ|すーぷ|soup|noun|ja_vocab_239.ogg
 みそしる|みそしる|miso soup|noun|ja_vocab_240.ogg
 おかず|おかず|side dish|noun|ja_vocab_242.ogg
-寿司|Sushi|Sushi|noun|ja_vocab_243.ogg
+寿司|すし|Sushi|noun|ja_vocab_243.ogg
 天ぷら|てんぷら|tempura|noun|ja_vocab_244.ogg
 ラーメン|らーめん|ramen|noun|ja_vocab_245.ogg
 うどん|うどん|udon|noun|ja_vocab_246.ogg
@@ -272,7 +272,7 @@ object JapaneseN5VocabData {
 カレー|かれー|curry|noun|ja_vocab_248.ogg
 ハンバーグ|はんばーぐ|hamburger steak|noun|ja_vocab_249.ogg
 サンドイッチ|さんどいっち|sandwich|noun|ja_vocab_250.ogg
-ピザ|Piza|pizza|noun|ja_vocab_251.ogg
+ピザ|ぴざ|pizza|noun|ja_vocab_251.ogg
 ケーキ|けーき|cake|noun|ja_vocab_252.ogg
 チョコレート|ちょこれーと|chocolate|noun|ja_vocab_253.ogg
 アイスクリーム|あいすくりーむ|ice cream|noun|ja_vocab_254.ogg
@@ -283,12 +283,12 @@ object JapaneseN5VocabData {
 バター|ばたー|butter|noun|ja_vocab_259.ogg
 ぎゅうにゅう|ぎゅうにゅう|milk|noun|ja_vocab_260.ogg
 ミルク|みるく|milk|noun|ja_vocab_261.ogg
-お茶|Ocha|Green Tea|noun|ja_vocab_262.ogg
+お茶|おちゃ|Green Tea|noun|ja_vocab_262.ogg
 こうちゃ|こうちゃ|black tea|noun|ja_vocab_263.ogg
-コーヒー|Koohii|Coffee|noun|ja_vocab_264.ogg
+コーヒー|こーひー|Coffee|noun|ja_vocab_264.ogg
 コーラ|こーら|cola|noun|ja_vocab_265.ogg
 ジュース|じゅーす|juice|noun|ja_vocab_266.ogg
-ビール|biiru|beer|noun|ja_vocab_267.ogg
+ビール|びーる|beer|noun|ja_vocab_267.ogg
 おさけ|おさけ|alcohol|noun|ja_vocab_268.ogg
 水|みず|water|noun|ja_vocab_269.ogg
 おゆ|おゆ|hot water|noun|ja_vocab_270.ogg
@@ -312,10 +312,10 @@ object JapaneseN5VocabData {
 だいどころ|だいどころ|kitchen|noun|ja_vocab_289.ogg
 キッチン|きっちん|kitchen|noun|ja_vocab_290.ogg
 しょくどう|しょくどう|dining hall|noun|ja_vocab_291.ogg
-レストラン|Resutoran|Restaurant|noun|ja_vocab_292.ogg
+レストラン|れすとらん|Restaurant|noun|ja_vocab_292.ogg
 きっさてん|きっさてん|coffee shop|noun|ja_vocab_293.ogg
 カフェ|かふぇ|cafe|noun|ja_vocab_294.ogg
-店|mise|shop|noun|ja_vocab_295.ogg
+店|みせ|shop|noun|ja_vocab_295.ogg
 お店|おみせ|shop|noun|ja_vocab_296.ogg
 ほんや|ほんや|bookstore|noun|ja_vocab_297.ogg
 はなや|はなや|flower shop|noun|ja_vocab_298.ogg
@@ -325,8 +325,8 @@ object JapaneseN5VocabData {
 ぱんや|ぱんや|bakery|noun|ja_vocab_302.ogg
 くすりや|くすりや|pharmacy|noun|ja_vocab_303.ogg
 やっきょく|やっきょく|pharmacy|noun|ja_vocab_304.ogg
-スーパー|suupaa|supermarket|noun|ja_vocab_305.ogg
-コンビニ|konbini|a convenience store|noun|ja_vocab_306.ogg
+スーパー|すーぱー|supermarket|noun|ja_vocab_305.ogg
+コンビニ|こんびに|a convenience store|noun|ja_vocab_306.ogg
 デパート|でぱーと|department store|noun|ja_vocab_307.ogg
 ぎんこう|ぎんこう|bank|noun|ja_vocab_308.ogg
 ゆうびんきょく|ゆうびんきょく|post office|noun|ja_vocab_309.ogg
@@ -347,7 +347,7 @@ object JapaneseN5VocabData {
 えいがかん|えいがかん|cinema|noun|ja_vocab_324.ogg
 げきじょう|げきじょう|theatre|noun|ja_vocab_325.ogg
 かいじょう|かいじょう|venue|noun|ja_vocab_326.ogg
-ホテル|Hoteru|Hotel|noun|ja_vocab_327.ogg
+ホテル|ほてる|Hotel|noun|ja_vocab_327.ogg
 りょかん|りょかん|Japanese inn|noun|ja_vocab_328.ogg
 いえ|いえ|house|noun|ja_vocab_329.ogg
 うち|うち|home|noun|ja_vocab_330.ogg
@@ -359,7 +359,7 @@ object JapaneseN5VocabData {
 せんめんしょ|せんめんしょ|washroom|noun|ja_vocab_336.ogg
 げんかん|げんかん|entrance|noun|ja_vocab_337.ogg
 まど|まど|window|noun|ja_vocab_338.ogg
-ドア|doa|door|noun|ja_vocab_339.ogg
+ドア|どあ|door|noun|ja_vocab_339.ogg
 と|と|door|noun|ja_vocab_340.ogg
 かべ|かべ|wall|noun|ja_vocab_341.ogg
 ゆか|ゆか|floor|noun|ja_vocab_342.ogg
@@ -374,8 +374,8 @@ object JapaneseN5VocabData {
 マンション|まんしょん|apartment building|noun|ja_vocab_351.ogg
 ビル|びる|building|noun|ja_vocab_352.ogg
 たてもの|たてもの|A building|noun|ja_vocab_353.ogg
-駅|Eki|Station|noun|ja_vocab_354.ogg
-空港|Kuukou|airport|noun|ja_vocab_355.ogg
+駅|えき|Station|noun|ja_vocab_354.ogg
+空港|くうこう|airport|noun|ja_vocab_355.ogg
 港|みなと|port|noun|ja_vocab_356.ogg
 しじょう|しじょう|market|noun|ja_vocab_357.ogg
 道|みち|road|noun|ja_vocab_358.ogg
@@ -389,7 +389,7 @@ object JapaneseN5VocabData {
 ちかてつ|ちかてつ|subway|noun|ja_vocab_367.ogg
 しんかんせん|しんかんせん|bullet train|noun|ja_vocab_368.ogg
 バス|ばす|bus|noun|ja_vocab_369.ogg
-タクシー|Takushii|Taxi|noun|ja_vocab_370.ogg
+タクシー|たくしー|Taxi|noun|ja_vocab_370.ogg
 じてんしゃ|じてんしゃ|bicycle|noun|ja_vocab_371.ogg
 バイク|ばいく|motorcycle|noun|ja_vocab_372.ogg
 ふね|ふね|ship|noun|ja_vocab_373.ogg
@@ -399,7 +399,7 @@ object JapaneseN5VocabData {
 ていきけん|ていきけん|a season ticket|noun|ja_vocab_377.ogg
 ちず|ちず|map|noun|ja_vocab_378.ogg
 にもつ|にもつ|baggage|noun|ja_vocab_379.ogg
-かばん|kaban|bag|noun|ja_vocab_380.ogg
+かばん|かばん|bag|noun|ja_vocab_380.ogg
 スーツケース|すーつけーす|suitcase|noun|ja_vocab_382.ogg
 りょこう|りょこう|trip|noun|ja_vocab_383.ogg
 かんこう|かんこう|sightseeing|noun|ja_vocab_384.ogg
@@ -408,7 +408,7 @@ object JapaneseN5VocabData {
 左|ひだり|left|noun|ja_vocab_387.ogg
 後ろ|うしろ|back|noun|ja_vocab_388.ogg
 上|うえ|top|noun|ja_vocab_389.ogg
-下|か|below|noun|ja_vocab_390.ogg
+下|した|below|noun|ja_vocab_390.ogg
 中|なか|inside|noun|ja_vocab_391.ogg
 外|そと|outside|noun|ja_vocab_392.ogg
 となり|となり|next to|noun|ja_vocab_393.ogg
@@ -418,8 +418,8 @@ object JapaneseN5VocabData {
 西|にし|west|noun|ja_vocab_397.ogg
 南|みなみ|south|noun|ja_vocab_398.ogg
 北|きた|north|noun|ja_vocab_399.ogg
-山|Yama|mountain|noun|ja_vocab_400.ogg
-川|kawa|river|noun|ja_vocab_401.ogg
+山|やま|mountain|noun|ja_vocab_400.ogg
+川|かわ|river|noun|ja_vocab_401.ogg
 海|うみ|sea|noun|ja_vocab_402.ogg
 みずうみ|みずうみ|lake|noun|ja_vocab_403.ogg
 いけ|いけ|pond|noun|ja_vocab_404.ogg
@@ -429,12 +429,12 @@ object JapaneseN5VocabData {
 花|はな|flower|noun|ja_vocab_408.ogg
 くさ|くさ|grass|noun|ja_vocab_409.ogg
 空|そら|sky|noun|ja_vocab_410.ogg
-天気|tenki|weather|noun|ja_vocab_411.ogg
-雨|Ame|rain|noun|ja_vocab_412.ogg
-雪|yuki|snow|noun|ja_vocab_413.ogg
-風|kaze|wind|noun|ja_vocab_414.ogg
+天気|てんき|weather|noun|ja_vocab_411.ogg
+雨|あめ|rain|noun|ja_vocab_412.ogg
+雪|ゆき|snow|noun|ja_vocab_413.ogg
+風|かぜ|wind|noun|ja_vocab_414.ogg
 くも|くも|cloud|noun|ja_vocab_415.ogg
-晴れ|hare|clear weather|noun|ja_vocab_416.ogg
+晴れ|はれ|clear weather|noun|ja_vocab_416.ogg
 くもり|くもり|cloudy weather|noun|ja_vocab_417.ogg
 たいふう|たいふう|typhoon|noun|ja_vocab_418.ogg
 はる|はる|spring|noun|ja_vocab_419.ogg
@@ -489,7 +489,7 @@ Tシャツ|てぃーしゃつ|T-shirt|noun|ja_vocab_443.ogg
 まんねんひつ|まんねんひつ|fountain pen|noun|ja_vocab_471.ogg
 けしごむ|けしごむ|eraser|noun|ja_vocab_472.ogg
 じょうぎ|じょうぎ|ruler|noun|ja_vocab_473.ogg
-本|hon|book|noun|ja_vocab_474.ogg
+本|ほん|book|noun|ja_vocab_474.ogg
 じしょ|じしょ|dictionary|noun|ja_vocab_475.ogg
 ざっし|ざっし|magazine|noun|ja_vocab_476.ogg
 新聞|しんぶん|newspaper|noun|ja_vocab_477.ogg
@@ -504,14 +504,14 @@ Tシャツ|てぃーしゃつ|T-shirt|noun|ja_vocab_443.ogg
 テープ|てーぷ|tape|noun|ja_vocab_486.ogg
 ビデオ|びでお|video|noun|ja_vocab_487.ogg
 ラジオ|らじお|radio|noun|ja_vocab_488.ogg
-テレビ|Terebi|Television|noun|ja_vocab_489.ogg
-カメラ|Kamera|Camera|noun|ja_vocab_490.ogg
+テレビ|てれび|Television|noun|ja_vocab_489.ogg
+カメラ|かめら|Camera|noun|ja_vocab_490.ogg
 電話|でんわ|telephone|noun|ja_vocab_491.ogg
 けいたいでんわ|けいたいでんわ|mobile phone|noun|ja_vocab_492.ogg
 パソコン|ぱそこん|personal computer|noun|ja_vocab_493.ogg
 コンピューター|こんぴゅーたー|computer|noun|ja_vocab_494.ogg
 でんとう|でんとう|electric light|noun|ja_vocab_495.ogg
-電気|denki|electricity|noun|ja_vocab_496.ogg
+電気|でんき|electricity|noun|ja_vocab_496.ogg
 あかり|あかり|light|noun|ja_vocab_497.ogg
 ストーブ|すとーぶ|heater|noun|ja_vocab_498.ogg
 エアコン|えあこん|air conditioner|noun|ja_vocab_499.ogg
@@ -534,27 +534,27 @@ Tシャツ|てぃーしゃつ|T-shirt|noun|ja_vocab_443.ogg
 しなもの|しなもの|goods|noun|ja_vocab_516.ogg
 おかね|おかね|money|noun|ja_vocab_517.ogg
 かね|かね|money|noun|ja_vocab_518.ogg
-円|en|Yen (currency)|noun|ja_vocab_519.ogg
+円|えん|Yen (currency)|noun|ja_vocab_519.ogg
 おふだ|おふだ|banknote|noun|ja_vocab_520.ogg
 こうか|こうか|coin|noun|ja_vocab_521.ogg
 ねだん|ねだん|price|noun|ja_vocab_522.ogg
 安い円|やすいえん|cheap yen|phrase|ja_vocab_523.ogg
 エーティーエム|えーてぃーえむ|ATM|noun|ja_vocab_524.ogg
-行く|iku|to go|verb|ja_vocab_525.ogg
+行く|いく|to go|verb|ja_vocab_525.ogg
 来る|くる|to come|verb|ja_vocab_526.ogg
 かえる|かえる|to return home|verb|ja_vocab_527.ogg
-行きます|ikimasu|go|verb|ja_vocab_528.ogg
+行きます|いきます|go|verb|ja_vocab_528.ogg
 来ます|きます|to come (polite)|verb|ja_vocab_529.ogg
 かえります|かえります|to return home (polite)|verb|ja_vocab_530.ogg
-食べる|taberu|to eat|verb|ja_vocab_531.ogg
-飲む|nomu|to drink|verb|ja_vocab_532.ogg
-見る|miru|to see|verb|ja_vocab_533.ogg
+食べる|たべる|to eat|verb|ja_vocab_531.ogg
+飲む|のむ|to drink|verb|ja_vocab_532.ogg
+見る|みる|to see|verb|ja_vocab_533.ogg
 聞く|きく|to listen|verb|ja_vocab_534.ogg
-読む|yomu|to read|verb|ja_vocab_535.ogg
-書く|kaku|to write|verb|ja_vocab_536.ogg
-話す|hanasu|to speak|verb|ja_vocab_537.ogg
-言う|iu|to say|verb|ja_vocab_538.ogg
-買う|kau|to buy|verb|ja_vocab_539.ogg
+読む|よむ|to read|verb|ja_vocab_535.ogg
+書く|かく|to write|verb|ja_vocab_536.ogg
+話す|はなす|to speak|verb|ja_vocab_537.ogg
+言う|いう|to say|verb|ja_vocab_538.ogg
+買う|かう|to buy|verb|ja_vocab_539.ogg
 うる|うる|to sell|verb|ja_vocab_540.ogg
 つくる|つくる|to make|verb|ja_vocab_541.ogg
 つかう|つかう|to use|verb|ja_vocab_542.ogg
@@ -593,7 +593,7 @@ Tシャツ|てぃーしゃつ|T-shirt|noun|ja_vocab_443.ogg
 おもいだす|おもいだす|to remember|verb|ja_vocab_575.ogg
 かんがえる|かんがえる|to think|verb|ja_vocab_576.ogg
 おもう|おもう|to think|verb|ja_vocab_577.ogg
-見せる|miseru|to show|verb|ja_vocab_578.ogg
+見せる|みせる|to show|verb|ja_vocab_578.ogg
 かす|かす|to lend|verb|ja_vocab_579.ogg
 かりる|かりる|to borrow|verb|ja_vocab_580.ogg
 かえす|かえす|to return|verb|ja_vocab_581.ogg
@@ -720,11 +720,11 @@ Tシャツ|てぃーしゃつ|T-shirt|noun|ja_vocab_443.ogg
 ほしい|ほしい|to want|adj|ja_vocab_706.ogg
 すき|すき|to like|adj|ja_vocab_707.ogg
 きらい|きらい|to dislike|adj|ja_vocab_708.ogg
-上手|うわて|to be good at|adj|ja_vocab_709.ogg
+上手|じょうず|to be good at|adj|ja_vocab_709.ogg
 下手|へた|to be bad at|adj|ja_vocab_710.ogg
 とくい|とくい|to be good at|adj|ja_vocab_711.ogg
 にがて|にがて|to be poor at|adj|ja_vocab_712.ogg
-大丈夫|daijoubu|all right|adj|ja_vocab_713.ogg
+大丈夫|だいじょうぶ|all right|adj|ja_vocab_713.ogg
 たいへん|たいへん|hard|adj|ja_vocab_714.ogg
 げんき|げんき|healthy|adj|ja_vocab_715.ogg
 しずか|しずか|quiet|adj|ja_vocab_716.ogg
@@ -750,26 +750,26 @@ Tシャツ|てぃーしゃつ|T-shirt|noun|ja_vocab_443.ogg
 うつくしい|うつくしい|beautiful|adj|ja_vocab_736.ogg
 きれい|きれい|beautiful|adj|ja_vocab_737.ogg
 きたない|きたない|dirty|adj|ja_vocab_738.ogg
-新しい|atarashii|new|adj|ja_vocab_739.ogg
-古い|furui|old|adj|ja_vocab_740.ogg
+新しい|あたらしい|new|adj|ja_vocab_739.ogg
+古い|ふるい|old|adj|ja_vocab_740.ogg
 わかい|わかい|young|adj|ja_vocab_741.ogg
 いい|いい|good|adj|ja_vocab_742.ogg
 よい|よい|good|adj|ja_vocab_743.ogg
 わるい|わるい|bad|adj|ja_vocab_744.ogg
-高い|takai|tall or expensive|adj|ja_vocab_745.ogg
-安い|yasui|cheap|adj|ja_vocab_746.ogg
+高い|たかい|tall or expensive|adj|ja_vocab_745.ogg
+安い|やすい|cheap|adj|ja_vocab_746.ogg
 ひくい|ひくい|low|adj|ja_vocab_747.ogg
 長い|ながい|long|adj|ja_vocab_748.ogg
 短い|みじかい|short|adj|ja_vocab_749.ogg
-大きい|ookii|big|adj|ja_vocab_750.ogg
-小さい|chiisai|small|adj|ja_vocab_751.ogg
+大きい|おおきい|big|adj|ja_vocab_750.ogg
+小さい|ちいさい|small|adj|ja_vocab_751.ogg
 ふとい|ふとい|thick|adj|ja_vocab_752.ogg
 ほそい|ほそい|thin|adj|ja_vocab_753.ogg
 おもい|おもい|heavy|adj|ja_vocab_754.ogg
 かるい|かるい|light|adj|ja_vocab_755.ogg
 ひろい|ひろい|wide|adj|ja_vocab_756.ogg
 せまい|せまい|narrow|adj|ja_vocab_757.ogg
-遠い|Tōi|far|adj|ja_vocab_758.ogg
+遠い|とおい|far|adj|ja_vocab_758.ogg
 ちかい|ちかい|near|adj|ja_vocab_759.ogg
 あつい|あつい|hot|adj|ja_vocab_760.ogg
 あたたかい|あたたかい|warm|adj|ja_vocab_762.ogg
@@ -800,8 +800,8 @@ Tシャツ|てぃーしゃつ|T-shirt|noun|ja_vocab_443.ogg
 十分|じゅうぶん|enough|adj|ja_vocab_787.ogg
 ぜんぶ|ぜんぶ|all|noun|ja_vocab_788.ogg
 半分|はんぶん|half|noun|ja_vocab_789.ogg
-少し|sukoshi|a little|adv|ja_vocab_790.ogg
-ちょっと|chotto|a little|adv|ja_vocab_791.ogg
+少し|すこし|a little|adv|ja_vocab_790.ogg
+ちょっと|ちょっと|a little|adv|ja_vocab_791.ogg
 たくさん|たくさん|many|adv|ja_vocab_792.ogg
 おおぜい|おおぜい|many people|adv|ja_vocab_793.ogg
 みんな|みんな|everyone|pron|ja_vocab_794.ogg
@@ -809,7 +809,7 @@ Tシャツ|てぃーしゃつ|T-shirt|noun|ja_vocab_443.ogg
 だいたい|だいたい|mostly|adv|ja_vocab_796.ogg
 とても|とても|very|adv|ja_vocab_797.ogg
 すごく|すごく|very|adv|ja_vocab_798.ogg
-あまり|amari|not very|adv|ja_vocab_799.ogg
+あまり|あまり|not very|adv|ja_vocab_799.ogg
 ぜんぜん|ぜんぜん|not at all|adv|ja_vocab_800.ogg
 もっと|もっと|more|adv|ja_vocab_801.ogg
 もっとも|もっとも|most|adv|ja_vocab_802.ogg
@@ -844,7 +844,7 @@ Tシャツ|てぃーしゃつ|T-shirt|noun|ja_vocab_443.ogg
 文|ぶん|sentence|noun|ja_vocab_832.ogg
 田|た|rice field|noun|ja_vocab_833.ogg
 目|め|eye|noun|ja_vocab_834.ogg
-耳|じ|ear|noun|ja_vocab_835.ogg
+耳|みみ|ear|noun|ja_vocab_835.ogg
 語|ご|language|noun|ja_vocab_836.ogg
 足|あし|foot or leg|noun|ja_vocab_837.ogg
     """.trimIndent().lines().map { line ->

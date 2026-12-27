@@ -1,5 +1,6 @@
 package com.openlingo.app.data.local
 import android.content.Context
+import androidx.annotation.VisibleForTesting
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
@@ -48,7 +49,7 @@ import com.openlingo.app.data.local.models.ChallengeType
         ExerciseTypeStatsEntity::class,
         ReadingPassageEntity::class,
     ],
-    version = 19,
+    version = 20,
     exportSchema = true,
 )
 abstract class OpenLingoDatabase : RoomDatabase() {
@@ -267,6 +268,43 @@ abstract class OpenLingoDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * Adds secondary indices for lesson/unit/course lookups, mistake review,
+         * checkpoint score lookups, and due vocabulary queries.
+         */
+        val MIGRATION_19_20 = object : Migration(19, 20) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_challenges_lessonId_heldOut_type` " +
+                        "ON `challenges` (`lessonId`, `heldOut`, `type`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_challenge_options_challengeId` " +
+                        "ON `challenge_options` (`challengeId`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_lessons_unitId` " +
+                        "ON `lessons` (`unitId`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_units_courseId` " +
+                        "ON `units` (`courseId`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_mistakes_lessonId` " +
+                        "ON `mistakes` (`lessonId`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_checkpoint_scores_userId_courseId_level` " +
+                        "ON `checkpoint_scores` (`userId`, `courseId`, `level`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_vocab_schedule_language_due` " +
+                        "ON `vocab_schedule` (`language`, `due`)"
+                )
+            }
+        }
+
         @TypeConverter
         @JvmStatic
         fun fromChallengeType(type: ChallengeType): String = type.rawValue
@@ -275,6 +313,14 @@ abstract class OpenLingoDatabase : RoomDatabase() {
         @JvmStatic
         fun toChallengeType(raw: String): ChallengeType = ChallengeType.fromRaw(raw)
 
+        @VisibleForTesting
+        internal fun resetInstanceForTests() {
+            synchronized(this) {
+                INSTANCE?.close()
+                INSTANCE = null
+            }
+        }
+
         fun getInstance(context: Context): OpenLingoDatabase {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(
@@ -282,7 +328,7 @@ abstract class OpenLingoDatabase : RoomDatabase() {
                     OpenLingoDatabase::class.java,
                     "openlingo_local.db",
                 )
-                    .addMigrations(MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16, MIGRATION_16_17, MIGRATION_17_18, MIGRATION_18_19)
+                    .addMigrations(MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16, MIGRATION_16_17, MIGRATION_17_18, MIGRATION_18_19, MIGRATION_19_20)
                     .build()
                     .also { INSTANCE = it }
             }

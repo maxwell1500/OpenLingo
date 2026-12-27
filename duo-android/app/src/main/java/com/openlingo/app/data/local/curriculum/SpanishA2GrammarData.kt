@@ -79,7 +79,7 @@ object SpanishA2GrammarData {
                 i("'¿___ prestas el bolígrafo?' (a nosotros) Which pronoun completes the question?", "nos", "me", "WRONG_PERSON", "te", "WRONG_PERSON"),
                 i("'El profesor ___ explica la lección.' (a nosotros) Which pronoun completes the sentence?", "nos", "os", "WRONG_PERSON", "les", "WRONG_PERSON"),
                 i("'¿___ das el regalo a vosotros?' Which pronoun completes the question?", "os", "nos", "WRONG_PERSON", "le", "WRONG_PERSON"),
-                i("'Quiero dar ___ las gracias.' (a ustedes) Which pronoun completes the sentence?", "les", "me", "WRONG_PERSON", "te", "WRONG_PERSON"),
+                i("'___ quiero dar las gracias.' (a ustedes) Which pronoun completes the sentence?", "les", "me", "WRONG_PERSON", "te", "WRONG_PERSON"),
                 i("'Mi madre ___ prepara la cena.' (a nosotros) Which pronoun completes the sentence?", "nos", "me", "WRONG_PERSON", "le", "WRONG_PERSON"),
                 i("'___ pido perdón a ella.' Which pronoun completes the sentence?", "le", "me", "WRONG_PERSON", "nos", "WRONG_PERSON"),
             ),
