@@ -1,0 +1,2 @@
+- Fixed selected answer turning red on correct answers: OptionCard now highlights the selected correct option in green instead of red (and TalkBack announces it correctly).
+- Every single kana introduced in Lessons 3-8 (hiragana rows, wa/o/n, ga, sha/cha/kyu) and Lessons 14-15 (katakana primer) is now quizzed immediately after being introduced.

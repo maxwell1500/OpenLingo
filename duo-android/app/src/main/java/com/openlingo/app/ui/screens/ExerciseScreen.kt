@@ -701,7 +701,7 @@ internal fun ExerciseScreen(
                             showRomaji = showOptionRomaji,
                             isSelected = isSelected,
                             isChecked = isChecked,
-                            isCorrectAnswer = exercise.feedback is FeedbackState.Incorrect && option.correct,
+                            isCorrectAnswer = isChecked && option.correct,
                             hasAudio = showAudio,
                             allowLookup = allowOptionLookup,
                             dictionary = dictionary,

@@ -405,6 +405,21 @@ object ExpandedCurriculumData {
                 option(id = 2300055, text = "コ", correct = false)
                 option(id = 2300056, text = "ン", correct = false)
             }
+            challenge(id = 240023, lessonId = 2203, type = ChallengeType.SELECT, question = "Which katakana is 'ko'?", orderIndex = 9) {
+                option(id = 2400067, text = "コ", correct = true)
+                option(id = 2400068, text = "ヒ", correct = false)
+                option(id = 2400069, text = "テ", correct = false)
+            }
+            challenge(id = 240024, lessonId = 2203, type = ChallengeType.SELECT, question = "Which katakana is 'n'?", orderIndex = 10) {
+                option(id = 2400070, text = "ン", correct = true)
+                option(id = 2400071, text = "レ", correct = false)
+                option(id = 2400072, text = "ー", correct = false)
+            }
+            challenge(id = 240025, lessonId = 2203, type = ChallengeType.SELECT, question = "Which katakana is 're'?", orderIndex = 11) {
+                option(id = 2400073, text = "レ", correct = true)
+                option(id = 2400074, text = "テ", correct = false)
+                option(id = 2400075, text = "コ", correct = false)
+            }
             challenge(id = 230041, lessonId = 22031, type = ChallengeType.INTRO, question = "Sound: ru", orderIndex = 0) {
                 option(id = 2300051, text = "ル", romaji = "ru", correct = true)
             }
@@ -440,6 +455,26 @@ object ExpandedCurriculumData {
                 option(id = 23000600, text = "カ", correct = true)
                 option(id = 23000601, text = "ホ", correct = false)
                 option(id = 23000602, text = "メ", correct = false)
+            }
+            challenge(id = 240026, lessonId = 22031, type = ChallengeType.SELECT, question = "Which katakana is 'ru'?", orderIndex = 10) {
+                option(id = 2400076, text = "ル", correct = true)
+                option(id = 2400077, text = "ラ", correct = false)
+                option(id = 2400078, text = "メ", correct = false)
+            }
+            challenge(id = 240027, lessonId = 22031, type = ChallengeType.SELECT, question = "Which katakana is 'me'?", orderIndex = 11) {
+                option(id = 2400079, text = "メ", correct = true)
+                option(id = 2400080, text = "カ", correct = false)
+                option(id = 2400081, text = "パ", correct = false)
+            }
+            challenge(id = 240028, lessonId = 22031, type = ChallengeType.SELECT, question = "Which katakana is 'bi'?", orderIndex = 12) {
+                option(id = 2400082, text = "ビ", correct = true)
+                option(id = 2400083, text = "パ", correct = false)
+                option(id = 2400084, text = "ホ", correct = false)
+            }
+            challenge(id = 240029, lessonId = 22031, type = ChallengeType.SELECT, question = "Which katakana is 'ho'?", orderIndex = 13) {
+                option(id = 2400085, text = "ホ", correct = true)
+                option(id = 2400086, text = "ビ", correct = false)
+                option(id = 2400087, text = "カ", correct = false)
             }
             challenge(id = 100516, lessonId = 204, type = ChallengeType.INTRO, question = "Coffee", romaji = "koohii", audioSrc = "asset:///audio/ja/koohii.ogg", orderIndex = 0) {
                 option(id = 1005016, text = "コーヒー", romaji = "koohii", correct = true, audioSrc = "asset:///audio/ja/koohii.ogg")
