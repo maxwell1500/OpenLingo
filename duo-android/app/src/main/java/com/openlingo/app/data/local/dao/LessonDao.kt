@@ -97,6 +97,12 @@ interface LessonDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertOptions(options: List<ChallengeOptionEntity>)
 
+    @Query("DELETE FROM challenge_options WHERE challengeId IN (:challengeIds)")
+    suspend fun deleteOptionsForChallenges(challengeIds: List<Int>)
+
+    @Query("DELETE FROM challenges WHERE id IN (:challengeIds)")
+    suspend fun deleteChallengesByIds(challengeIds: List<Int>)
+
     @Query("DELETE FROM challenge_options")
     suspend fun clearOptions()
 

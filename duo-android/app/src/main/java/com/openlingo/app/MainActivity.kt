@@ -199,12 +199,13 @@ class MainActivity : ComponentActivity() {
                         },
                     )
                 }
+                val isLoadingProfile = activeScreen is ActiveScreen.LessonMap && userProgress == null
                 val showOnboarding = activeScreen is ActiveScreen.LessonMap && userProgress?.onboardingSeen == false
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
                     contentWindowInsets = WindowInsets(0, 0, 0, 0),
                     topBar = {
-                        if (activeScreen is ActiveScreen.LessonMap && !showOnboarding) {
+                        if (activeScreen is ActiveScreen.LessonMap && !showOnboarding && !isLoadingProfile) {
                             OpenLingoTopAppBar(
                                 courses = courses,
                                 userProgress = userProgress,
@@ -215,7 +216,7 @@ class MainActivity : ComponentActivity() {
                         }
                     },
                     bottomBar = {
-                        if (activeScreen is ActiveScreen.LessonMap && !showOnboarding) {
+                        if (activeScreen is ActiveScreen.LessonMap && !showOnboarding && !isLoadingProfile) {
                             OpenLingoBottomNavigationBar(
                                 currentTab = currentTab,
                                 isJapanese = isJapanese,
@@ -231,7 +232,14 @@ class MainActivity : ComponentActivity() {
                     ) {
                         when (val screen = activeScreen) {
                             is ActiveScreen.LessonMap -> {
-                                if (showOnboarding) {
+                                if (userProgress == null) {
+                                    Box(
+                                        modifier = Modifier.fillMaxSize(),
+                                        contentAlignment = androidx.compose.ui.Alignment.Center,
+                                    ) {
+                                        androidx.compose.material3.CircularProgressIndicator()
+                                    }
+                                } else if (showOnboarding) {
                                     OnboardingPager(
                                         activeCourseId = userProgress?.activeCourseId ?: 1,
                                         onSelectCourse = viewModel::switchCourse,

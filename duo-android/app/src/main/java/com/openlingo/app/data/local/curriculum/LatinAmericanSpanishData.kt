@@ -465,21 +465,39 @@ object LatinAmericanSpanishData {
             "sabían is the imperfect indicative, which would make the knowing real; haber is the infinitive; " +
             "hubiera and hubieras are singular, and hubiese is singular too."
 
+    private class WordRule(
+        val from: String,
+        val to: String,
+        val isPiso: Boolean = from.contains("piso"),
+        val isBillete: Boolean = from == "billete" || from == "billetes",
+        val regex: Regex = Regex(
+            "(?<![\\p{L}\\p{N}])" + Regex.escape(from) + "(?![\\p{L}\\p{N}])",
+            RegexOption.IGNORE_CASE,
+        ),
+    )
+
+    private val WORD_RULES: List<WordRule> by lazy {
+        WORDS.map { (from, to) -> WordRule(from, to) }
+    }
+
     private fun mx(text: String, ctx: Ctx = Ctx()): String {
         if (text.isEmpty()) return text
         var out = text
         for ((from, to) in PHRASES) {
-            out = replaceLiteral(out, from, to)
+            if (out.contains(from, ignoreCase = true)) {
+                out = replaceLiteral(out, from, to)
+            }
         }
         if (ctx.challengeId == 93380) {
             // Keep the conducir conjugation lesson intact: its rule teaches a c -> z
             // spelling change that belongs to conducir, not to the regular manejar.
             return out
         }
-        for ((from, to) in WORDS) {
-            if ((from == "billete" || from == "billetes") && ctx.preserveBillete) continue
-            if (ctx.preservePiso && from.contains("piso")) continue
-            out = replaceWord(out, from, to)
+        for (rule in WORD_RULES) {
+            if (rule.isBillete && ctx.preserveBillete) continue
+            if (ctx.preservePiso && rule.isPiso) continue
+            if (!out.contains(rule.from, ignoreCase = true)) continue
+            out = replaceWord(out, rule.regex, rule.to)
         }
         return out
     }
@@ -487,8 +505,7 @@ object LatinAmericanSpanishData {
     private fun replaceLiteral(text: String, from: String, to: String): String =
         text.replace(from, to, ignoreCase = true)
 
-    private fun replaceWord(text: String, from: String, to: String): String {
-        val pattern = Regex("(?<![\\p{L}\\p{N}])" + Regex.escape(from) + "(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE)
+    private fun replaceWord(text: String, pattern: Regex, to: String): String {
         return pattern.replace(text) { match ->
             val matched = match.value
             when {

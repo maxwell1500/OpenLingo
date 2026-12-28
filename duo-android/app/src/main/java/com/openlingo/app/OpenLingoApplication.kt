@@ -28,7 +28,13 @@ open class OpenLingoApplication : Application() {
 
         // Initialize local SQLite Room database with Spanish & Japanese offline content
         CoroutineScope(Dispatchers.IO).launch {
-            repository.initializeIfNeeded()
+            try {
+                android.util.Log.i("OpenLingoSeed", "initializeIfNeeded() START")
+                repository.initializeIfNeeded()
+                android.util.Log.i("OpenLingoSeed", "initializeIfNeeded() DONE")
+            } catch (t: Throwable) {
+                android.util.Log.e("OpenLingoSeed", "initializeIfNeeded() FAILED", t)
+            }
         }
 
         // Arm the midnight streak-reset alarm (refreshDailyState also runs on

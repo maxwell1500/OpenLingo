@@ -1,0 +1,3 @@
+- Critical startup fix: precompiled LatinAmericanSpanishData regex rules once (eliminating ~15M per-launch Pattern.compile calls that stalled first-run seeding for minutes on Android devices and left the course picker, units, and lessons empty behind only A1 Test).
+- Removed the giant single withTransaction wrapper around bulk 120k-row seeding to prevent SQLiteConnectionPool stalls; stale IDs are pruned cleanly afterwards.
+- Added loading indicator while userProgress initializes.

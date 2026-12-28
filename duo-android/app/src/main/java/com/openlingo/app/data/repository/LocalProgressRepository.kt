@@ -761,19 +761,10 @@ class LocalProgressRepository(
     fun getMistakeCount(courseId: Int): Flow<Int> =
         mistakeDao.getMistakeCount(courseId).flowOn(Dispatchers.IO)
 
-    private suspend fun seedAllCurricula() = database.withTransaction {
-        lessonDao.clearOptions()
-        lessonDao.clearChallenges()
-        lessonDao.clearReadingPassages()
-        courseDao.clearLessons()
-        courseDao.clearUnits()
-        courseDao.insertCourses(
-            listOf(
-                CourseEntity(id = 1, title = "Castilian Spanish (Spain)", imageSrc = "🇪🇸"),
-                CourseEntity(id = 2, title = "Japanese", imageSrc = "🇯🇵"),
-                LatinAmericanSpanishData.course,
-            )
-        )
+    private suspend fun seedAllCurricula() {
+        // Materialize all lazy payloads and asset-backed example maps BEFORE
+        // opening any SQLite writes, so seeding never holds a DB lock during
+        // asset I/O or Kotlin object initialization.
         val unitPayloads = BaseCurriculumData.spanishBaseUnits +
             BaseCurriculumData.japaneseBaseUnits +
             ExpandedCurriculumData.spanishExpandedUnits +
@@ -788,26 +779,71 @@ class LocalProgressRepository(
             SpanishB2ExtensionVocabData.spanishB2ExtensionUnits +
             SpanishB2StretchVocabData.spanishB2StretchUnits +
             LatinAmericanSpanishData.payloads
-        for (payload in unitPayloads) {
-            insertUnitPayload(payload)
-        }
-        for (payload in JapaneseN3VocabData.japaneseN3Units + JapaneseN3ExtensionVocabData.japaneseN3ExtensionUnits + JapaneseN3GrowthVocabData.japaneseN3GrowthUnits + JapaneseN2VocabData.japaneseN2Units) {
-            insertUnitPayload(JapaneseExampleSentences.attach(payload, japaneseExamples))
-        }
-        val japaneseLessonPayloads: List<ReadingUnitPayload> =
+        val jaUnitPayloads = (
+            JapaneseN3VocabData.japaneseN3Units +
+                JapaneseN3ExtensionVocabData.japaneseN3ExtensionUnits +
+                JapaneseN3GrowthVocabData.japaneseN3GrowthUnits +
+                JapaneseN2VocabData.japaneseN2Units
+            ).map { JapaneseExampleSentences.attach(it, japaneseExamples) }
+        val jaLessonPayloads = (
             JapaneseN5VocabData.payloads +
                 JapaneseN5ReadingData.payloads +
                 JapaneseN4VocabData.payloads +
                 JapaneseN4ReadingData.payloads
-        for (payload in japaneseLessonPayloads) {
-            insertLessonPayload(JapaneseExampleSentences.attach(payload, japaneseExamples))
-        }
+            ).map { JapaneseExampleSentences.attach(it, japaneseExamples) }
         val supplemental: List<ReadingUnitPayload> = SpanishReadingA1A2Data.payloads +
             SpanishA1A2VocabData.payloads + SpanishReadingA1A2MoreData.payloads +
             SpanishA2GrammarData.payloads + SpanishB1VocabData.payloads +
             SpanishB1ReadingData.payloads + SpanishB1GrammarData.payloads
-        for (payload in supplemental) {
+
+        // Write without holding one giant Room withTransaction across 120k+ rows:
+        // on Android SQLite/Room 2.8.5, wrapping bulk suspend inserts + clears in
+        // a single withTransaction deadlocked SQLiteConnectionPool and starved UI
+        // Flow reads indefinitely. Replace-on-conflict keeps data readable throughout,
+        // and stale IDs are pruned immediately afterwards.
+        val allUnitPayloads = unitPayloads + jaUnitPayloads
+        val allLessonPayloads = jaLessonPayloads + supplemental
+        courseDao.insertCourses(
+            listOf(
+                CourseEntity(id = 1, title = "Castilian Spanish (Spain)", imageSrc = "🇪🇸"),
+                CourseEntity(id = 2, title = "Japanese", imageSrc = "🇯🇵"),
+                LatinAmericanSpanishData.course,
+            )
+        )
+        for (payload in allUnitPayloads) {
+            insertUnitPayload(payload)
+        }
+        for (payload in allLessonPayloads) {
             insertLessonPayload(payload)
+        }
+
+        // Prune removed curriculum rows from older app versions so orphan cleanup
+        // for challenge_progress/mistakes works accurately.
+        val validUnitIds = allUnitPayloads.map { it.unit.id }.toSet()
+        val validLessonIds = buildSet {
+            allUnitPayloads.forEach { p -> p.lessons.forEach { add(it.id) } }
+            allLessonPayloads.forEach { p -> p.lessons.forEach { add(it.id) } }
+        }
+        val validChallengeIds = buildSet {
+            allUnitPayloads.forEach { p -> p.challenges.forEach { add(it.id) } }
+            allLessonPayloads.forEach { p -> p.challenges.forEach { add(it.id) } }
+        }
+        val existingChallengeIds = loadAllChallengesPaged().map { it.id }
+        val staleChallengeIds = existingChallengeIds.filter { it !in validChallengeIds }
+        if (staleChallengeIds.isNotEmpty()) {
+            staleChallengeIds.chunked(SQL_IN_CHUNK).forEach { chunk ->
+                lessonDao.deleteOptionsForChallenges(chunk)
+                lessonDao.deleteChallengesByIds(chunk)
+            }
+        }
+        val existingLessonIds = validUnitIds.chunked(SQL_IN_CHUNK).flatMap { chunk ->
+            courseDao.getLessonIdsForUnits(chunk)
+        }
+        val staleLessonIds = existingLessonIds.filter { it !in validLessonIds }
+        if (staleLessonIds.isNotEmpty()) {
+            staleLessonIds.chunked(SQL_IN_CHUNK).forEach { chunk ->
+                courseDao.deleteLessonsByIds(chunk)
+            }
         }
     }
 
