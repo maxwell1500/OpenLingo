@@ -385,10 +385,18 @@ class MainActivity : ComponentActivity() {
                                 )
                             }
                             is ActiveScreen.LessonComplete -> {
+                                val allLessons = unitsWithLessons
+                                    .sortedBy { it.unit.orderIndex }
+                                    .flatMap { it.lessons.sortedBy { l -> l.orderIndex } }
+                                val nextLessonId = com.openlingo.app.ui.screens.nextIncompleteLessonId(
+                                    allLessons,
+                                    completedLessonIds.orEmpty() + screen.lessonId,
+                                )
                                 LessonCompleteScreen(
                                     pointsGained = screen.pointsGained,
                                     perfectBonus = screen.perfectBonus,
                                     onContinue = viewModel::exitExercise,
+                                    onNextLesson = nextLessonId?.let { id -> { viewModel.startLesson(id) } },
                                 )
                             }
                             is ActiveScreen.CheckpointResult -> {

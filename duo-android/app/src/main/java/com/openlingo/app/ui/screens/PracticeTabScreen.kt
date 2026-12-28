@@ -388,7 +388,7 @@ fun PracticeTabScreen(
                     }
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Skills check",
+                            text = "Quick skills check",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                         )
@@ -406,11 +406,26 @@ fun PracticeTabScreen(
 
         item(key = "level_skill_check") {
             val band = com.openlingo.app.ui.LevelSkillCheck.currentBand(courseId, checkpointStars)
+            val sectionLabels = mapOf(
+                "READING" to "Reading",
+                "LISTENING" to "Listening",
+                "WRITING" to "Writing",
+                "SPEAKING" to "Speaking",
+                "MOCK" to "Mock",
+                "EXAM_READING" to "Exam reading",
+                "EXAM_LISTENING" to "Exam listening",
+                "EXAM_WRITING" to "Exam writing",
+                "EXAM" to "Exam",
+            )
             val latest = listOf(
                 "READING", "LISTENING", "WRITING", "SPEAKING", "MOCK",
                 "EXAM_READING", "EXAM_LISTENING", "EXAM_WRITING", "EXAM",
             )
-                .mapNotNull { section -> skillBandScores["$band:$section"]?.let { "$section ${it.correct}/${it.total}" } }
+                .mapNotNull { section ->
+                    skillBandScores["$band:$section"]?.let {
+                        "${sectionLabels[section] ?: section} ${it.correct}/${it.total}"
+                    }
+                }
                 .joinToString(" • ")
             Card(
                 modifier = Modifier
@@ -437,7 +452,7 @@ fun PracticeTabScreen(
                     }
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Level $band skills check",
+                            text = "Level $band exam",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                         )
@@ -826,6 +841,14 @@ private fun VocabFlashcardsDialog(
                                         fontWeight = FontWeight.Bold,
                                         color = frontCardText,
                                     )
+                                    if (!recallIsGraded) {
+                                        Spacer(modifier = Modifier.height(6.dp))
+                                        Text(
+                                            text = "Type or check your answer below to flip",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = frontCardSubText,
+                                        )
+                                    }
                                     if (cloze != null) {
                                         Spacer(modifier = Modifier.height(6.dp))
                                         Text(

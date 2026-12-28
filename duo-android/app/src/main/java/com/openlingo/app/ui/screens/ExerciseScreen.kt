@@ -647,9 +647,43 @@ internal fun ExerciseScreen(
                     keyboardActions = androidx.compose.foundation.text.KeyboardActions(
                         onDone = { if (hasSelection) onCheckAnswer() },
                     ),
-                    placeholder = { Text("Type the missing word or ending") },
+                    placeholder = { Text("Type the missing word") },
                     modifier = Modifier.fillMaxWidth(),
                 )
+                if (!isJapanese && exercise.feedback == null) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        listOf("á", "é", "í", "ó", "ú", "ñ", "ü", "¿", "¡").forEach { accent ->
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = MaterialTheme.colorScheme.surfaceVariant,
+                                border = androidx.compose.foundation.BorderStroke(
+                                    1.dp,
+                                    MaterialTheme.colorScheme.outlineVariant,
+                                ),
+                                modifier = Modifier
+                                    .defaultMinSize(minWidth = 36.dp, minHeight = 36.dp)
+                                    .clickable(role = Role.Button) {
+                                        onTypedAnswerChange(exercise.typedAnswer + accent)
+                                    },
+                            ) {
+                                Box(
+                                    contentAlignment = Alignment.Center,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                ) {
+                                    Text(
+                                        text = accent,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
             } else {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     options.forEach { option ->

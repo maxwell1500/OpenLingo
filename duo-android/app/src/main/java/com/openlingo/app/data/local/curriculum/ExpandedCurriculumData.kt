@@ -368,9 +368,10 @@ object ExpandedCurriculumData {
     ).withLegacyIntroAudio()
     val japaneseExpandedUnits: List<UnitPayload> = listOf(
         unit(id = 22, courseId = 2, title = "Unit 3: Loanwords & Katakana", description = "Learn Katakana vocabulary: コーヒー, パン, テレビ, ホテル", orderIndex = 2) {
-            lesson(id = 2203, title = "Lesson 10: Katakana Primer", orderIndex = 0)
-            lesson(id = 204, title = "Lesson 11: Café Katakana", orderIndex = 1)
-            lesson(id = 205, title = "Lesson 12: Modern Items", orderIndex = 2)
+            lesson(id = 2203, title = "Lesson 14: Katakana Primer 1", orderIndex = 0)
+            lesson(id = 22031, title = "Lesson 15: Katakana Primer 2", orderIndex = 1)
+            lesson(id = 204, title = "Lesson 16: Café Katakana", orderIndex = 2)
+            lesson(id = 205, title = "Lesson 17: Modern Items", orderIndex = 3)
             challenge(id = 220300, lessonId = 2203, type = ChallengeType.INTRO, question = "Long vowel mark (stretches the vowel before it)", orderIndex = 0, ruleText = "Katakana writes loanwords from other languages. A dash (ー) stretches the vowel sound before it, as in コーヒー (koohii).") {
                 option(id = 2203000, text = "ー", romaji = "—", correct = true)
             }
@@ -389,51 +390,56 @@ object ExpandedCurriculumData {
             challenge(id = 220307, lessonId = 2203, type = ChallengeType.INTRO, question = "Sound: re", orderIndex = 5) {
                 option(id = 2203013, text = "レ", romaji = "re", correct = true)
             }
-            challenge(id = 230041, lessonId = 2203, type = ChallengeType.INTRO, question = "Sound: ru", orderIndex = 6) {
-                option(id = 2300051, text = "ル", romaji = "ru", correct = true)
-            }
-            challenge(id = 220308, lessonId = 2203, type = ChallengeType.INTRO, question = "Sound: ka", orderIndex = 7) {
-                option(id = 2203014, text = "カ", romaji = "ka", correct = true)
-            }
-            challenge(id = 230042, lessonId = 2203, type = ChallengeType.INTRO, question = "Sound: me", orderIndex = 8) {
-                option(id = 2300052, text = "メ", romaji = "me", correct = true)
-            }
-            challenge(id = 230043, lessonId = 2203, type = ChallengeType.INTRO, question = "Sound: ra", orderIndex = 9) {
-                option(id = 2300053, text = "ラ", romaji = "ra", correct = true)
-            }
-            challenge(id = 220309, lessonId = 2203, type = ChallengeType.INTRO, question = "Sound: pa", orderIndex = 10) {
-                option(id = 2203015, text = "パ", romaji = "pa", correct = true)
-            }
-            challenge(id = 220310, lessonId = 2203, type = ChallengeType.INTRO, question = "Sound: bi", orderIndex = 11) {
-                option(id = 2203016, text = "ビ", romaji = "bi", correct = true)
-            }
-            challenge(id = 220311, lessonId = 2203, type = ChallengeType.INTRO, question = "Sound: ho", orderIndex = 12) {
-                option(id = 2203017, text = "ホ", romaji = "ho", correct = true)
-            }
-            challenge(id = 220304, lessonId = 2203, type = ChallengeType.SELECT, question = "Which katakana marks a long vowel?", orderIndex = 13) {
+            challenge(id = 220304, lessonId = 2203, type = ChallengeType.SELECT, question = "Which katakana marks a long vowel?", orderIndex = 6) {
                 option(id = 2203004, text = "ー", correct = true)
                 option(id = 2203005, text = "コ", correct = false)
                 option(id = 2203006, text = "ン", correct = false)
             }
-            challenge(id = 220305, lessonId = 2203, type = ChallengeType.SELECT, question = "Which katakana is 'te'?", orderIndex = 14) {
+            challenge(id = 220305, lessonId = 2203, type = ChallengeType.SELECT, question = "Which katakana is 'te'?", orderIndex = 7) {
                 option(id = 2203007, text = "テ", correct = true)
                 option(id = 2203008, text = "レ", correct = false)
-                option(id = 2203009, text = "カ", correct = false)
+                option(id = 2203009, text = "ヒ", correct = false)
             }
-            challenge(id = 220306, lessonId = 2203, type = ChallengeType.SELECT, question = "Which katakana is 'pa'?", orderIndex = 15) {
+            challenge(id = 230044, lessonId = 2203, type = ChallengeType.SELECT, question = "Which katakana is 'hi'?", orderIndex = 8) {
+                option(id = 2300054, text = "ヒ", correct = true)
+                option(id = 2300055, text = "コ", correct = false)
+                option(id = 2300056, text = "ン", correct = false)
+            }
+            challenge(id = 230041, lessonId = 22031, type = ChallengeType.INTRO, question = "Sound: ru", orderIndex = 0) {
+                option(id = 2300051, text = "ル", romaji = "ru", correct = true)
+            }
+            challenge(id = 220308, lessonId = 22031, type = ChallengeType.INTRO, question = "Sound: ka", orderIndex = 1) {
+                option(id = 2203014, text = "カ", romaji = "ka", correct = true)
+            }
+            challenge(id = 230042, lessonId = 22031, type = ChallengeType.INTRO, question = "Sound: me", orderIndex = 2) {
+                option(id = 2300052, text = "メ", romaji = "me", correct = true)
+            }
+            challenge(id = 230043, lessonId = 22031, type = ChallengeType.INTRO, question = "Sound: ra", orderIndex = 3) {
+                option(id = 2300053, text = "ラ", romaji = "ra", correct = true)
+            }
+            challenge(id = 220309, lessonId = 22031, type = ChallengeType.INTRO, question = "Sound: pa", orderIndex = 4) {
+                option(id = 2203015, text = "パ", romaji = "pa", correct = true)
+            }
+            challenge(id = 220310, lessonId = 22031, type = ChallengeType.INTRO, question = "Sound: bi", orderIndex = 5) {
+                option(id = 2203016, text = "ビ", romaji = "bi", correct = true)
+            }
+            challenge(id = 220311, lessonId = 22031, type = ChallengeType.INTRO, question = "Sound: ho", orderIndex = 6) {
+                option(id = 2203017, text = "ホ", romaji = "ho", correct = true)
+            }
+            challenge(id = 220306, lessonId = 22031, type = ChallengeType.SELECT, question = "Which katakana is 'pa'?", orderIndex = 7) {
                 option(id = 2203010, text = "パ", correct = true)
                 option(id = 2203011, text = "ビ", correct = false)
                 option(id = 2203012, text = "ホ", correct = false)
             }
-            challenge(id = 230044, lessonId = 2203, type = ChallengeType.SELECT, question = "Which katakana is 'hi'?", orderIndex = 16) {
-                option(id = 2300054, text = "ヒ", correct = true)
-                option(id = 2300055, text = "ホ", correct = false)
-                option(id = 2300056, text = "メ", correct = false)
-            }
-            challenge(id = 230045, lessonId = 2203, type = ChallengeType.SELECT, question = "Which katakana is 'ra'?", orderIndex = 17) {
+            challenge(id = 230045, lessonId = 22031, type = ChallengeType.SELECT, question = "Which katakana is 'ra'?", orderIndex = 8) {
                 option(id = 2300057, text = "ラ", correct = true)
                 option(id = 2300058, text = "ル", correct = false)
-                option(id = 2300059, text = "レ", correct = false)
+                option(id = 2300059, text = "メ", correct = false)
+            }
+            challenge(id = 2300460, lessonId = 22031, type = ChallengeType.SELECT, question = "Which katakana is 'ka'?", orderIndex = 9) {
+                option(id = 23000600, text = "カ", correct = true)
+                option(id = 23000601, text = "ホ", correct = false)
+                option(id = 23000602, text = "メ", correct = false)
             }
             challenge(id = 100516, lessonId = 204, type = ChallengeType.INTRO, question = "Coffee", romaji = "koohii", audioSrc = "asset:///audio/ja/koohii.ogg", orderIndex = 0) {
                 option(id = 1005016, text = "コーヒー", romaji = "koohii", correct = true, audioSrc = "asset:///audio/ja/koohii.ogg")
@@ -531,8 +537,8 @@ object ExpandedCurriculumData {
             }
         },
         unit(id = 23, courseId = 2, title = "Unit 4: Daily Verbs & Actions", description = "Polite present verbs, demonstratives (これ・それ), and existence (あります・います)", orderIndex = 3) {
-            lesson(id = 206, title = "Lesson 13: Eating & Drinking Verbs", orderIndex = 0)
-            lesson(id = 2200, title = "Lesson 14: Demonstratives & Existence", orderIndex = 1)
+            lesson(id = 206, title = "Lesson 18: Eating & Drinking Verbs", orderIndex = 0)
+            lesson(id = 2200, title = "Lesson 19: Demonstratives & Existence", orderIndex = 1)
             challenge(id = 100523, lessonId = 206, type = ChallengeType.INTRO, question = "To eat (polite)", romaji = "tabemasu", audioSrc = "asset:///audio/ja/tabemasu.ogg", orderIndex = 0) {
                 option(id = 1005023, text = "たべます", romaji = "tabemasu", correct = true, audioSrc = "asset:///audio/ja/tabemasu.ogg")
             }

@@ -1,0 +1,4 @@
+- Split Japanese hiragana and katakana primers into bite-sized teach-then-quiz micro-lessons (Lessons 3-8 and 14-15), with clean sequential lesson numbering through Lesson 19.
+- Added a direct NEXT LESSON button on the lesson complete screen.
+- Added a Spanish accent bar to fill-in-the-blank questions.
+- Cleaned up Practice tab labels (Quick skills check, Level exam, readable section names) and added a flip hint on ungraded flashcards.

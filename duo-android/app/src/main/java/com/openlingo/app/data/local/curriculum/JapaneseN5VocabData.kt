@@ -853,7 +853,7 @@ Tシャツ|てぃーしゃつ|T-shirt|noun|ja_vocab_443.ogg
     }
 
     internal val FIRST_ORDER = mapOf(
-        20 to 7, 21 to 2, 22 to 3, 23 to 2, 24 to 2, 25 to 2, 26 to 2, 27 to 2,
+        20 to 11, 21 to 2, 22 to 4, 23 to 2, 24 to 2, 25 to 2, 26 to 2, 27 to 2,
     )
 
     val payloads: List<ReadingUnitPayload> by lazy {

@@ -69,6 +69,7 @@ internal fun LessonCompleteScreen(
     pointsGained: Int,
     perfectBonus: Int,
     onContinue: () -> Unit,
+    onNextLesson: (() -> Unit)? = null,
 ) {
     val reduceMotion = rememberReduceMotion()
     // XP count-up dopamine: 0 -> pointsGained over ~1s (instant when Reduce Motion is enabled).
@@ -150,15 +151,35 @@ internal fun LessonCompleteScreen(
 
             Spacer(modifier = Modifier.height(32.dp))
 
-            Button(
-                onClick = onContinue,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(50.dp),
-                shape = RoundedCornerShape(14.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E9E6B)),
-            ) {
-                Text(text = "CONTINUE LEARNING", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color.White)
+            if (onNextLesson != null) {
+                Button(
+                    onClick = onNextLesson,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E9E6B)),
+                ) {
+                    Text(text = "NEXT LESSON", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color.White)
+                }
+                Spacer(modifier = Modifier.height(8.dp))
+                androidx.compose.material3.TextButton(
+                    onClick = onContinue,
+                    modifier = Modifier.fillMaxWidth().height(48.dp),
+                ) {
+                    Text(text = "BACK TO MAP", fontWeight = FontWeight.SemiBold)
+                }
+            } else {
+                Button(
+                    onClick = onContinue,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E9E6B)),
+                ) {
+                    Text(text = "CONTINUE LEARNING", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color.White)
+                }
             }
         }
         // Confetti rain overlay (pure Canvas, ~2.5s, zero dependencies).
