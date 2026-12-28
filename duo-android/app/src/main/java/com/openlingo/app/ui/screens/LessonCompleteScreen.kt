@@ -133,7 +133,7 @@ internal fun LessonCompleteScreen(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "+$shownXp XP earned and saved to your device",
+                text = "+$shownXp XP earned",
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
                 color = Color(0xFFE8A93C),

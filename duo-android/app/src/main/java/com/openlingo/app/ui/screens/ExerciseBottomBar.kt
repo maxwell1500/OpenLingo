@@ -42,6 +42,7 @@ internal fun ExerciseBottomBar(
     correctAnswerFallback: String? = null,
     hasSelection: Boolean,
     isIntro: Boolean = false,
+    isMatchPairs: Boolean = false,
     onCheck: () -> Unit,
     onContinue: () -> Unit,
     onReportIssue: (() -> Unit)? = null,
@@ -100,7 +101,7 @@ internal fun ExerciseBottomBar(
                                 fontSize = 18.sp,
                             )
                             Text(
-                                text = "+${feedback.pointsGained} XP (saved to device)",
+                                text = "+${feedback.pointsGained} XP",
                                 fontSize = 13.sp,
                                 color = correctSubAccent,
                             )
@@ -233,18 +234,6 @@ internal fun ExerciseBottomBar(
                         Text(text = "CONTINUE", fontWeight = FontWeight.Bold, color = Color.White)
                     }
                 }
-                is FeedbackState.Intro -> {
-                    Button(
-                        onClick = onContinue,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(48.dp),
-                        shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E9E6B)),
-                    ) {
-                        Text(text = "CONTINUE", fontWeight = FontWeight.Bold, color = Color.White)
-                    }
-                }
                 null -> {
                     Button(
                         onClick = onCheck,
@@ -260,10 +249,26 @@ internal fun ExerciseBottomBar(
                         ),
                     ) {
                         Text(
-                            text = if (isIntro) "CONTINUE" else "CHECK",
+                            text = when {
+                                isIntro -> "CONTINUE"
+                                isMatchPairs && !hasSelection -> "MATCH ALL PAIRS"
+                                else -> "CHECK"
+                            },
                             fontWeight = FontWeight.Bold,
                             color = if (isIntro || hasSelection) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                    }
+                }
+                is FeedbackState.Intro -> {
+                    Button(
+                        onClick = onContinue,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E9E6B)),
+                    ) {
+                        Text(text = "CONTINUE", fontWeight = FontWeight.Bold, color = Color.White)
                     }
                 }
             }

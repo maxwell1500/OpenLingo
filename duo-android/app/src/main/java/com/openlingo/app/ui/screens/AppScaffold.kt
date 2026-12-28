@@ -220,9 +220,15 @@ internal fun OpenLingoTopAppBar(
                             .padding(horizontal = 8.dp, vertical = 5.dp),
                         contentAlignment = Alignment.Center,
                     ) {
+                        val shortTitle = when (course.id) {
+                            1 -> "Spanish (ES)"
+                            3 -> "Spanish (LatAm)"
+                            else -> course.title
+                        }
                         Text(
-                            text = "${course.imageSrc} ${course.title}",
+                            text = "${course.imageSrc} $shortTitle",
                             fontSize = 12.sp,
+                            maxLines = 1,
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                             color = if (isSelected) selectedCourseText else MaterialTheme.colorScheme.onSurface,
                         )

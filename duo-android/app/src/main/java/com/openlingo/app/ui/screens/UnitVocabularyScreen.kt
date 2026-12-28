@@ -228,20 +228,18 @@ private fun UnitVocabularyRow(
                     )
                 }
             }
-            // The clip the teaching option carried, or the one the dictionary found. Never
-            // a generated path and never a URL: audio is a bundled asset or it is nothing.
+            // The clip the teaching option carried, or the one the dictionary found;
+            // falls back to offline TTS when no bundled clip exists.
             val audioSrc = word.audioSrc ?: entry?.audioSrc
-            if (audioSrc != null) {
-                Box(
-                    modifier = Modifier
-                        .size(48.dp)
-                        .background(audioBg, CircleShape)
-                        .clickable(role = Role.Button) { onPlayVoice(audioSrc, word.term) }
-                        .semantics { contentDescription = "Play audio for ${word.term}" },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(text = "🔊", fontSize = 18.sp)
-                }
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .background(audioBg, CircleShape)
+                    .clickable(role = Role.Button) { onPlayVoice(audioSrc.orEmpty(), word.term) }
+                    .semantics { contentDescription = "Play audio for ${word.term}" },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(text = "🔊", fontSize = 18.sp)
             }
         }
     }

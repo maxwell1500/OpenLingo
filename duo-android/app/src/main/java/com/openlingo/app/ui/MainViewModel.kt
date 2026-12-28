@@ -203,10 +203,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun autoPlayChallengeAudio(challenge: ChallengeWithOptions) {
-        val audio = challenge.challenge.audioSrc ?: return
+        val audio = when (challenge.challenge.type) {
+            ChallengeType.STORY -> challenge.passage?.audioSrc ?: challenge.challenge.audioSrc
+            ChallengeType.LISTEN -> challenge.challenge.audioSrc
+                ?: challenge.options.firstOrNull { it.correct }?.audioSrc
+            else -> challenge.challenge.audioSrc
+        } ?: return
         val fallback = when (challenge.challenge.type) {
-            ChallengeType.STORY -> challenge.challenge.question.takeIf { it.isNotBlank() }
-                ?: challenge.options.firstOrNull { it.correct }?.text?.takeIf { it.isNotBlank() }
+            ChallengeType.STORY -> challenge.passage?.body?.takeIf { it.isNotBlank() }
+                ?: challenge.challenge.question.takeIf { it.isNotBlank() }
             else -> challenge.options.firstOrNull { it.correct }?.text?.takeIf { it.isNotBlank() }
                 ?: challenge.challenge.question.takeIf { it.isNotBlank() }
         }
@@ -1048,6 +1053,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 totalChallenges = session.challenges.size,
                 currentChallenge = nextChallenge,
                 isAssessment = current.isAssessment,
+                isReviewingMistakes = session.isReviewingMistakes,
             )
         } else if (session.isInCheckpoint) {
             // Checkpoint done — show results now so a second CONTINUE tap cannot
@@ -1117,6 +1123,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 challengeIndex = 0,
                 totalChallenges = review.size,
                 currentChallenge = first,
+                isReviewingMistakes = true,
             )
         } else {
             // Regular lesson completed. Show the screen synchronously so a second

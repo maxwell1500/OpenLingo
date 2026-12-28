@@ -28,6 +28,8 @@ sealed interface ActiveScreen {
         val typedAnswer: String = "",
         /** True during checkpoint or placement runs (disables pre-check hints/lookup). */
         val isAssessment: Boolean = false,
+        /** True during the end-of-lesson retry pass over missed questions. */
+        val isReviewingMistakes: Boolean = false,
     ) : ActiveScreen
     data class CharacterDrawing(
         val character: com.openlingo.app.data.local.character.JapaneseCharacter,

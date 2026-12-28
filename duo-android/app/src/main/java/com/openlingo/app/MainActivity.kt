@@ -380,7 +380,7 @@ class MainActivity : ComponentActivity() {
                                     onSelectPairTile = viewModel::selectPairTile,
                                     onCheckAnswer = viewModel::checkAnswer,
                                     onNextChallenge = viewModel::nextChallengeOrFinish,
-                                    onExit = viewModel::exitExercise,
+                                    onExit = { showExitConfirm = true },
                                     courseId = userProgress?.activeCourseId ?: 1,
                                 )
                             }

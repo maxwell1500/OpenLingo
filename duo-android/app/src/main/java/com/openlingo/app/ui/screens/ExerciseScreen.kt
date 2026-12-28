@@ -263,6 +263,7 @@ internal fun ExerciseScreen(
                 },
                 hasSelection = hasSelection,
                 isIntro = isIntro,
+                isMatchPairs = isMatchPairs,
                 onCheck = onCheckAnswer,
                 onContinue = onNextChallenge,
                 onReportIssue = reportIssueUrl?.let { url -> { runCatching { uriHandler.openUri(url) } } },
@@ -285,6 +286,20 @@ internal fun ExerciseScreen(
             // An INTRO card replaces the whole body: a prompt line above an empty
             // option list reads as a broken question, so it gets its own card
             // instead, and the generic body below is not composed at all.
+            if (exercise.isReviewingMistakes) {
+                Surface(
+                    shape = RoundedCornerShape(999.dp),
+                    color = if (isDark) Color(0xFF3A2B12) else Color(0xFFFFF4DC),
+                ) {
+                    Text(
+                        text = "↺ Reviewing missed questions",
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = if (isDark) Color(0xFFF5C469) else Color(0xFFB36B00),
+                    )
+                }
+            }
             if (isIntro) {
                 IntroChallengeCard(
                     glyph = introGlyph,
@@ -305,7 +320,14 @@ internal fun ExerciseScreen(
             // Prompt
             Text(
                 text = when (challenge.type) {
-                    ChallengeType.SELECT -> "Select the correct meaning"
+                    ChallengeType.SELECT -> {
+                        val q = challenge.question.trim()
+                        if (q.startsWith("Which ", true) || q.startsWith("What ", true) || q.startsWith("How ", true)) {
+                            "Choose the best answer"
+                        } else {
+                            "Select the correct meaning"
+                        }
+                    }
                     ChallengeType.ASSIST -> "Finish the translation"
                     ChallengeType.WORD_BANK -> "Tap the matching tiles"
                     ChallengeType.LISTEN -> "Tap what you hear"
@@ -532,7 +554,13 @@ internal fun ExerciseScreen(
             // WI-14: LISTEN carries the speed stepper inline with its large
             // speaker; every other challenge that has audio gets it here, so
             // the control is not a LISTEN-only privilege.
-            challenge.audioSrc?.takeIf { !isListen }?.let { src ->
+            val speedAudioSrc = when {
+                isListen -> null
+                challenge.type == ChallengeType.STORY ->
+                    exercise.currentChallenge.passage?.audioSrc ?: challenge.audioSrc
+                else -> challenge.audioSrc
+            }
+            speedAudioSrc?.let { src ->
                 AudioSpeedSelector(
                     selected = audioSpeed,
                     onSelect = { audioSpeed = it },
@@ -683,7 +711,11 @@ private fun IntroChallengeCard(
     // word. The same threshold sets the glyph size, so a two-kana digraph still
     // gets the large display treatment rather than being shrunk as a "word".
     val isDark = MaterialTheme.colorScheme.isDark
-    val isKana = glyph.trim().length in 1..2
+    val trimmedGlyph = glyph.trim()
+    val isKana = (trimmedGlyph.length in 1..2 && trimmedGlyph.all {
+        it in '\u3040'..'\u309F' || it in '\u30A0'..'\u30FF' || it == 'ー'
+    }) || meaning?.startsWith("Sound:") == true
+    val displayMeaning = meaning?.takeIf { it.isNotBlank() && it.trim() != trimmedGlyph }
     // The screen's body column scrolls, so this card needs no scroll of its own;
     // a nested same-axis scroller would eat the gesture the parent should get.
     Column(
@@ -752,9 +784,9 @@ private fun IntroChallengeCard(
                         )
                     }
                 }
-                if (!meaning.isNullOrBlank()) {
+                if (!displayMeaning.isNullOrBlank()) {
                     Text(
-                        text = meaning,
+                        text = displayMeaning,
                         fontSize = 16.sp,
                         color = MaterialTheme.colorScheme.onSurface,
                         textAlign = TextAlign.Center,
@@ -1118,7 +1150,7 @@ private fun MatchPairsContent(
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(
-                                text = opt.text,
+                                text = if (isMatched) "✓ ${opt.text}" else opt.text,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 16.sp,
                                 color = if (isMatched) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,

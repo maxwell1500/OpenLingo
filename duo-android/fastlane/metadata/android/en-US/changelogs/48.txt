@@ -1,0 +1,3 @@
+- Fixed UI/UX: NEW WORD vs NEW SOUND badges, exit confirm on top-left X, retry-round banner, LISTEN/STORY auto-play and speed controls, MATCH ALL PAIRS hint + checkmarks, shorter course chips, TTS on vocab rows, and cleaner XP copy.
+- Rebuilt Japanese beginner Lessons 3-14: complete hiragana/dakuten/katakana primers, fixed lesson numbering, fixed rule text (including onegaishimasu), added missing intros, and removed SELECT audio spoilers.
+- Fixed Spanish Lessons 1-10 intros and audio spoilers.
