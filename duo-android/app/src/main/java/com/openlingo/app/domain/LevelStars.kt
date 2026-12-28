@@ -31,6 +31,8 @@ internal object LevelStars {
     /**
      * A band's checkpoint is open when it is the first band, or when the band
      * immediately before it holds at least one star.
+     * The first band (A1/N5) is intentionally open with zero lessons completed
+     * so learners can test out immediately.
      */
     fun isBandUnlocked(band: String, orderedBands: List<String>, stars: Map<String, Int>): Boolean {
         val index = orderedBands.indexOf(band)

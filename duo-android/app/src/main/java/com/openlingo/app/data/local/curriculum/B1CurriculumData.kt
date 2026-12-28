@@ -1221,6 +1221,60 @@ object B1CurriculumData {
                 option(id = 310105, text = "言う", romaji = "iu", correct = false, errorTag = "WRONG_FORM")
                 option(id = 310106, text = "言います", romaji = "iimasu", correct = false, errorTag = "WRONG_FORM")
             }
+            challenge(id = 99160, lessonId = 215, type = ChallengeType.CONJUGATE, question = "Which te-form of 書く means 'writing'?", orderIndex = 6, heldOut = true, grammaticalFocus = "ja.te_form", ruleText = "A godan verb ending in -く takes -いて: 書く → 書いて.\n書きます is the polite present, 書いた the past, and 書く the dictionary form; none is the te-form.") {
+                option(id = 7401000, text = "書いて", correct = true)
+                option(id = 7401001, text = "書きます", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7401002, text = "書いた", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7401003, text = "書く", correct = false, errorTag = "WRONG_FORM")
+            }
+            challenge(id = 99180, lessonId = 215, type = ChallengeType.CONJUGATE, question = "Which te-form of 読む means 'reading'?", orderIndex = 7, heldOut = true, grammaticalFocus = "ja.te_form", ruleText = "A godan verb ending in -む takes -んで: 読む → 読んで.\n読みます is the polite present, 読んだ the past, and 読む the dictionary form; none is the te-form.") {
+                option(id = 7401010, text = "読んで", correct = true)
+                option(id = 7401011, text = "読みます", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7401012, text = "読んだ", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7401013, text = "読む", correct = false, errorTag = "WRONG_FORM")
+            }
+            challenge(id = 99200, lessonId = 215, type = ChallengeType.CONJUGATE, question = "Which te-form of 話す means 'speaking'?", orderIndex = 8, heldOut = true, grammaticalFocus = "ja.te_form", ruleText = "A godan verb ending in -す takes -して: 話す → 話して.\n話します is the polite present, 話した the past, and 話す the dictionary form; none is the te-form.") {
+                option(id = 7401020, text = "話して", correct = true)
+                option(id = 7401021, text = "話します", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7401022, text = "話した", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7401023, text = "話す", correct = false, errorTag = "WRONG_FORM")
+            }
+            challenge(id = 210007, lessonId = 215, type = ChallengeType.CONJUGATE, question = "Which te-form of 飲む means 'drinking'?", orderIndex = 9, heldOut = true, grammaticalFocus = "ja.te_form", ruleText = "A godan verb ending in -む takes -んで: 飲む → 飲んで.\n飲みます is the polite present, 飲んだ the past, and 飲む the dictionary form.") {
+                option(id = 8100020, text = "飲んで", correct = true)
+                option(id = 8100021, text = "飲みます", correct = false, errorTag = "WRONG_FORM")
+                option(id = 8100022, text = "飲んだ", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 8100023, text = "飲む", correct = false, errorTag = "WRONG_FORM")
+            }
+            challenge(id = 99220, lessonId = 215, type = ChallengeType.CONJUGATE, question = "Which te-form of 泳ぐ means 'swimming'?", orderIndex = 10, heldOut = true, grammaticalFocus = "ja.te_form", ruleText = "A godan verb ending in -ぐ takes -いで: 泳ぐ → 泳いで.\n泳ぎます is the polite present, 泳いだ the past, and 泳ぐ the dictionary form; none is the te-form.") {
+                option(id = 7401030, text = "泳いで", correct = true)
+                option(id = 7401031, text = "泳ぎます", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7401032, text = "泳いだ", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7401033, text = "泳ぐ", correct = false, errorTag = "WRONG_FORM")
+            }
+            challenge(id = 99240, lessonId = 216, type = ChallengeType.CONJUGATE, question = "Which te-form of 買う means 'buying'?", orderIndex = 8, heldOut = true, grammaticalFocus = "ja.te_form", ruleText = "A godan verb ending in -う takes -って: 買う → 買って.\n買います is the polite present, 買った the past, and 買う the dictionary form; none is the te-form.") {
+                option(id = 7401040, text = "買って", correct = true)
+                option(id = 7401041, text = "買います", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7401042, text = "買った", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7401043, text = "買う", correct = false, errorTag = "WRONG_FORM")
+            }
+            challenge(id = 99260, lessonId = 216, type = ChallengeType.CONJUGATE, question = "Which te-form of 待つ means 'waiting'?", orderIndex = 9, heldOut = true, grammaticalFocus = "ja.te_form", ruleText = "A godan verb ending in -つ takes -って: 待つ → 待って.\n待ちます is the polite present, 待った the past, and 待つ the dictionary form; none is the te-form.") {
+                option(id = 7401050, text = "待って", correct = true)
+                option(id = 7401051, text = "待ちます", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7401052, text = "待った", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7401053, text = "待つ", correct = false, errorTag = "WRONG_FORM")
+            }
+            challenge(id = 99280, lessonId = 216, type = ChallengeType.CONJUGATE, question = "Which te-form of 走る means 'running'?", orderIndex = 10, heldOut = true, grammaticalFocus = "ja.te_form", ruleText = "A godan verb ending in -る takes -って: 走る → 走って.\n走ります is the polite present, 走った the past, and 走る the dictionary form; none is the te-form.") {
+                option(id = 7401060, text = "走って", correct = true)
+                option(id = 7401061, text = "走ります", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7401062, text = "走った", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7401063, text = "走る", correct = false, errorTag = "WRONG_FORM")
+            }
+            challenge(id = 99300, lessonId = 216, type = ChallengeType.CONJUGATE, question = "Which te-form of 起きる means 'getting up'?", orderIndex = 11, heldOut = true, grammaticalFocus = "ja.te_form", ruleText = "An ichidan verb drops る and takes -て: 起きる → 起きて.\n起きます is the polite present, 起きた the past, and 起きる the dictionary form; none is the te-form.") {
+                option(id = 7401070, text = "起きて", correct = true)
+                option(id = 7401071, text = "起きます", correct = false, errorTag = "WRONG_FORM")
+                option(id = 7401072, text = "起きた", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7401073, text = "起きる", correct = false, errorTag = "WRONG_FORM")
+            }
         },
         unit(id = 29, courseId = 2, title = "Unit 10: Potential & Ability", description = "Can/can't do: languages, skills (日本語が話せます, 書くことができます)", orderIndex = 9) {
             lesson(id = 217, title = "Lesson 22: I Can Speak", orderIndex = 0)
@@ -1259,6 +1313,18 @@ object B1CurriculumData {
                 option(id = 300231, text = "話せます", romaji = "hanasemasu", correct = true)
                 option(id = 300232, text = "話します", romaji = "hanashimasu", correct = false, errorTag = "WRONG_FORM")
                 option(id = 300233, text = "話せました", romaji = "hanasemashita", correct = false, errorTag = "WRONG_TENSE")
+            }
+            challenge(id = 2038, lessonId = 217, type = ChallengeType.WORD_BANK, question = "Assemble: 'I can see a mountain'", orderIndex = 6, grammaticalFocus = "ja.potential", ruleText = "A potential form says what you are able to do. 見ます 'I see' becomes 見えます 'I can see'.\n見ます is the plain 'I see' and 見ました is 'I saw' — neither says anything about ability.") {
+                option(id = 20135, text = "山", romaji = "Yama", correct = true, audioSrc = "asset:///audio/ja/yama.ogg")
+                option(id = 20136, text = "が", romaji = "ga", correct = true)
+                option(id = 20137, text = "見えます", romaji = "miemasu", correct = true)
+                option(id = 20138, text = "見ます", romaji = "mimasu", correct = false, errorTag = "WRONG_FORM")
+                option(id = 20139, text = "見ました", romaji = "mimashita", correct = false, errorTag = "WRONG_FORM")
+            }
+            challenge(id = 210111, lessonId = 217, type = ChallengeType.FILL_BLANK, question = "山が ___。", orderIndex = 7, grammaticalFocus = "ja.potential", acceptedAnswers = "見えます|みえます", ruleText = "山が見えます means 'I can see a mountain'. 見ます is plain 'see' and 見ました is past.") {
+                option(id = 8101033, text = "見えます", romaji = "miemasu", correct = true)
+                option(id = 8101034, text = "見ます", romaji = "mimasu", correct = false, errorTag = "WRONG_FORM")
+                option(id = 8101035, text = "見ました", romaji = "mimashita", correct = false, errorTag = "WRONG_TENSE")
             }
             challenge(id = 2091, lessonId = 218, type = ChallengeType.SELECT, question = "How do you say 'I can write kanji'?", audioSrc = "asset:///audio/ja/kanji_o_kaku_koto_ga_dekimasu.ogg", orderIndex = 0, grammaticalFocus = "ja.potential_nominal", ruleText = "The noun + を + verb-stem + ことが できます frame names an ability: 書くことができます 'I can write'.\n書きます is the plain 'I write' and 書けます is the short potential — neither fills the ことが できます slot.") {
                 option(id = 20343, text = "漢字を書くことができます", romaji = "kanji o kaku koto ga dekimasu", correct = true, audioSrc = "asset:///audio/ja/kanji_o_kaku_koto_ga_dekimasu.ogg")

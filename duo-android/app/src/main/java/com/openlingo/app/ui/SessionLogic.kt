@@ -9,6 +9,7 @@ import com.openlingo.app.data.local.curriculum.LatinAmericanSpanishData
  */
 internal object SessionLogic {
 
+    const val PLACEMENT_B1_PERCENT = 90
     const val PLACEMENT_ADVANCED_PERCENT = 80
     const val PLACEMENT_PARTIAL_PERCENT = 50
     /**
@@ -79,6 +80,10 @@ internal object SessionLogic {
         }
         val units = getUnitIdsForLevel(courseId, level)
         return when {
+            (courseId == 1 || courseId == 3) && percent >= PLACEMENT_B1_PERCENT -> PlacementOutcome(
+                label = "B1",
+                units = units + getUnitIdsForLevel(courseId, "A2"),
+            )
             percent >= PLACEMENT_ADVANCED_PERCENT -> PlacementOutcome(
                 label = if (courseId == 2) "N4" else "A2",
                 units = units,

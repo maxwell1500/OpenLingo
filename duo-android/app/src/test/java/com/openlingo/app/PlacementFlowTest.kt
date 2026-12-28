@@ -147,12 +147,22 @@ class PlacementFlowTest {
         viewModel.applyPlacementScore(correct = 20, total = 25) // 80%: the N4 tier
         viewModel.activeScreen.first { it is ActiveScreen.LessonMap }
 
+        val coreN5Lessons = (20..27)
+            .flatMap { repository.getLessonsForUnit(it).first() }
+            .filterNot {
+                it.title.startsWith("Vocabulary:") ||
+                    it.title.startsWith("Reading:") ||
+                    it.title.startsWith("Grammar:")
+            }
+            .map { it.id }
+            .toSet()
         val n5Challenges = repository.getChallengesForUnits((20..27).toList())
+            .filter { it.challenge.lessonId in coreN5Lessons }
             .map { it.challenge.id }
             .toSet()
         awaitCompleted(n5Challenges)
         val completed = repository.getCompletedChallengeIds().first().toSet()
-        assertEquals("the N4 tier must complete all of N5", n5Challenges, completed)
+        assertEquals("the N4 tier must complete all core N5 challenges", n5Challenges, completed)
         assertTrue(
             "a japanese run completed spanish challenges: ${completed intersect spanishChallenges}",
             (completed intersect spanishChallenges).isEmpty(),
@@ -168,12 +178,22 @@ class PlacementFlowTest {
         viewModel.applyPlacementScore(correct = 13, total = 25) // 52%: mid-N5
         viewModel.activeScreen.first { it is ActiveScreen.LessonMap }
 
+        val coreMidN5Lessons = (20..23)
+            .flatMap { repository.getLessonsForUnit(it).first() }
+            .filterNot {
+                it.title.startsWith("Vocabulary:") ||
+                    it.title.startsWith("Reading:") ||
+                    it.title.startsWith("Grammar:")
+            }
+            .map { it.id }
+            .toSet()
         val midN5Challenges = repository.getChallengesForUnits((20..23).toList())
+            .filter { it.challenge.lessonId in coreMidN5Lessons }
             .map { it.challenge.id }
             .toSet()
         awaitCompleted(midN5Challenges)
         assertEquals(
-            "the mid-N5 tier must complete units 20-23",
+            "the mid-N5 tier must complete core units 20-23",
             midN5Challenges,
             repository.getCompletedChallengeIds().first().toSet(),
         )
@@ -320,15 +340,25 @@ class PlacementFlowTest {
     }
 
     @Test
-    fun `a perfect spanish placement run fast-forwards the advanced unlock`() = runTest {
-        val a1Challenges = repository.getChallengesForUnits(listOf(10, 11, 12, 13, 14, 15, 16, 17))
+    fun `a perfect spanish placement run fast-forwards the B1 unlock`() = runTest {
+        val coreA1A2Lessons = listOf(10, 11, 12, 13, 14, 15, 16, 17, 18, 19)
+            .flatMap { repository.getLessonsForUnit(it).first() }
+            .filterNot {
+                it.title.startsWith("Vocabulary:") ||
+                    it.title.startsWith("Reading:") ||
+                    it.title.startsWith("Grammar:")
+            }
+            .map { it.id }
+            .toSet()
+        val expectedChallenges = repository.getChallengesForUnits((10..19).toList())
+            .filter { it.challenge.lessonId in coreA1A2Lessons }
             .map { it.challenge.id }.toSet()
         startPlacement()
         viewModel.applyPlacementScore(correct = 25, total = 25)
         viewModel.activeScreen.first { it is ActiveScreen.LessonMap }
-        awaitCompleted(a1Challenges)
+        awaitCompleted(expectedChallenges)
         val completed = repository.getCompletedChallengeIds().first().toSet()
-        assertEquals("a perfect run must complete all of A1", a1Challenges, completed intersect a1Challenges)
+        assertEquals("a perfect run must complete all core A1+A2 challenges", expectedChallenges, completed intersect expectedChallenges)
     }
 
     // --------------------------------------------- findings 7, 8, 13 (tiers/guard)
@@ -338,6 +368,8 @@ class PlacementFlowTest {
         // 79% is the partial tier, not the advanced tier the old >=70 screen implied.
         assertEquals("mid-A1", viewModel.placementOutcome(1, 79, 100).label)
         assertEquals("A2", viewModel.placementOutcome(1, 80, 100).label)
+        assertEquals("A2", viewModel.placementOutcome(1, 89, 100).label)
+        assertEquals("B1", viewModel.placementOutcome(1, 90, 100).label)
         assertEquals("mid-A1", viewModel.placementOutcome(1, 50, 100).label)
         assertEquals("A1", viewModel.placementOutcome(1, 49, 100).label)
         assertTrue(viewModel.placementOutcome(1, 50, 100).passed)
@@ -345,12 +377,15 @@ class PlacementFlowTest {
         assertEquals("mid-N5", viewModel.placementOutcome(2, 79, 100).label)
         assertEquals("N4", viewModel.placementOutcome(2, 80, 100).label)
         assertEquals("N5", viewModel.placementOutcome(2, 49, 100).label)
-        // The units are the ones the unlock fast-forwards: a pass completes A1
-        // (10-17), the partial tier half of it, a miss nothing.
+        // The units are the ones the unlock fast-forwards: B1 completes A1+A2
+        // (10-19), A2 completes A1 (10-17), the partial tier half of A1, a miss nothing.
+        assertEquals((10..19).toList(), viewModel.placementOutcome(1, 90, 100).units)
         assertEquals((10..17).toList(), viewModel.placementOutcome(1, 80, 100).units)
         assertEquals(listOf(10, 11, 12, 13), viewModel.placementOutcome(1, 50, 100).units)
         assertTrue(viewModel.placementOutcome(1, 49, 100).units.isEmpty())
         // Latin American Spanish mirrors the same tiers with its own unit ids.
+        assertEquals("B1", viewModel.placementOutcome(3, 90, 100).label)
+        assertEquals((1010..1019).toList(), viewModel.placementOutcome(3, 90, 100).units)
         assertEquals("A2", viewModel.placementOutcome(3, 80, 100).label)
         assertEquals((1010..1017).toList(), viewModel.placementOutcome(3, 80, 100).units)
         assertEquals(listOf(1010, 1011, 1012, 1013), viewModel.placementOutcome(3, 50, 100).units)
@@ -461,7 +496,10 @@ class PlacementFlowTest {
         startPlacement()
         driveToTheEnd()
         viewModel.activeScreen.first { it is ActiveScreen.CheckpointResult }
-        assertTrue("a placement run persisted a checkpoint row", checkpointRows().isEmpty())
+        assertTrue(
+            "a placement run persisted a 'Placement' checkpoint row",
+            checkpointRows().none { it.level == "Placement" },
+        )
 
         // Control: a real level checkpoint still persists its score.
         viewModel.startCheckpoint("N5")
@@ -470,11 +508,11 @@ class PlacementFlowTest {
         viewModel.activeScreen.first { it is ActiveScreen.CheckpointResult }
         val persisted = withContext(Dispatchers.IO) {
             withTimeout(5_000) {
-                while (checkpointRows().isEmpty()) delay(10)
+                while (checkpointRows().size < 2) delay(10)
                 checkpointRows().map { it.level }
             }
         }
-        assertEquals(listOf("N5"), persisted)
+        assertEquals(listOf("N5", "N5"), persisted)
     }
 
     @Test
@@ -490,22 +528,16 @@ class PlacementFlowTest {
     }
 
     @Test
-    fun `applying the same placement score twice awards points once`() = runTest {
+    fun `applying the same placement score twice awards zero skip-ahead XP`() = runTest {
         startPlacement()
-        val a1Challenges = repository.getChallengesForUnits((10..17).toList())
-        assertTrue("test needs INTRO cards to prove they pay zero", a1Challenges.any { it.challenge.type == ChallengeType.INTRO })
-        val expectedPoints = a1Challenges.count { it.challenge.type != ChallengeType.INTRO } * 10
+        val beforePoints = repository.getUserProgressDirect()?.points ?: 0
 
         viewModel.applyPlacementScore(correct = 25, total = 25)
         viewModel.applyPlacementScore(correct = 25, total = 25)
 
-        withContext(Dispatchers.IO) {
-            withTimeout(5_000) {
-                while ((repository.getUserProgressDirect()?.points ?: 0) < expectedPoints) delay(10)
-            }
-            delay(200)
-        }
-        assertEquals(expectedPoints, repository.getUserProgressDirect()?.points)
+        viewModel.activeScreen.first { it is ActiveScreen.LessonMap }
+        withContext(Dispatchers.IO) { delay(200) }
+        assertEquals(beforePoints, repository.getUserProgressDirect()?.points)
     }
 
     // --------------------------------------------------------------------- helpers

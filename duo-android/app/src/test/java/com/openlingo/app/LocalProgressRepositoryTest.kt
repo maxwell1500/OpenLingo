@@ -145,7 +145,7 @@ class LocalProgressRepositoryTest {
         // 4 held-out items, N4 from 10 — A1 and N5 have no held-out pool at all,
         // which the last assertion pins.
         assertEquals(11, spanishHeldOut.size)
-        assertEquals(10, japaneseHeldOut.size)
+        assertEquals(20, japaneseHeldOut.size)
         // A held-out item that carries no rule could not assess generalisation.
         (spanishHeldOut + japaneseHeldOut).forEach {
             assertTrue("held-out ${it.challenge.id} has no rule", it.challenge.ruleText != null)

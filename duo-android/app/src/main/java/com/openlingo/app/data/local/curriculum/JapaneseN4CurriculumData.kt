@@ -38,6 +38,29 @@ object JapaneseN4CurriculumData {
                 option(id = 600020, text = "待って", romaji = "matte", correct = false, errorTag = "WRONG_FORM")
                 option(id = 600021, text = "待っています", romaji = "matte imasu", correct = false, errorTag = "WRONG_TENSE")
             }
+            challenge(id = 210018, lessonId = 401, type = ChallengeType.CONJUGATE, question = "Which polite negative of 見ます means 'do not watch'?", orderIndex = 10, heldOut = true, grammaticalFocus = "ja.negative", ruleText = "The polite negative of 見ます is 見ません.\n見ない is plain negative, 見ます is polite present, and 見ました is polite past.") {
+                option(id = 8100063, text = "見ません", correct = true)
+                option(id = 8100064, text = "見ない", correct = false, errorTag = "WRONG_REGISTER")
+                option(id = 8100065, text = "見ます", correct = false, errorTag = "WRONG_FORM")
+                option(id = 8100066, text = "見ました", correct = false, errorTag = "WRONG_TENSE")
+            }
+            challenge(id = 210003, lessonId = 401, type = ChallengeType.CONJUGATE, question = "Which polite negative of 飲みます means 'do not drink'?", orderIndex = 11, grammaticalFocus = "ja.negative", ruleText = "A polite ます verb forms its negative by changing ます to ません: 飲みます → 飲みません.\n飲まない is the plain negative.") {
+                option(id = 8100007, text = "飲みません", romaji = "nomimasen", correct = true)
+                option(id = 8100008, text = "飲みます", romaji = "nomimasu", correct = false, errorTag = "WRONG_FORM")
+                option(id = 8100009, text = "飲まない", romaji = "nomanai", correct = false, errorTag = "WRONG_REGISTER")
+                option(id = 8100010, text = "飲みました", romaji = "nomimashita", correct = false, errorTag = "WRONG_TENSE")
+            }
+            challenge(id = 210105, lessonId = 401, type = ChallengeType.CONJUGATE, question = "Which polite negative of 食べます means 'do not eat'?", orderIndex = 12, grammaticalFocus = "ja.negative", ruleText = "Polite negative replaces ます with ません: 食べます → 食べません.\n食べない is plain negative.") {
+                option(id = 8101016, text = "食べません", romaji = "tabemasen", correct = true)
+                option(id = 8101017, text = "食べます", romaji = "tabemasu", correct = false, errorTag = "WRONG_FORM")
+                option(id = 8101018, text = "食べない", romaji = "tabenai", correct = false, errorTag = "WRONG_REGISTER")
+                option(id = 8101019, text = "食べました", romaji = "tabemashita", correct = false, errorTag = "WRONG_TENSE")
+            }
+            challenge(id = 210121, lessonId = 400, type = ChallengeType.SELECT, question = "How do you say 'Yesterday was sunny' (polite)?", orderIndex = 8, grammaticalFocus = "ja.copula_polite", ruleText = "でした is the polite past of です.\nです is present and だ is plain casual.") {
+                option(id = 8101063, text = "昨日は晴れでした", romaji = "kinou wa hare deshita", correct = true)
+                option(id = 8101064, text = "昨日は晴れです", romaji = "kinou wa hare desu", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 8101065, text = "昨日は晴れだ", romaji = "kinou wa hare da", correct = false, errorTag = "WRONG_REGISTER")
+            }
             challenge(id = 60005, lessonId = 400, type = ChallengeType.SELECT, question = "Which one means 'I wrote a letter yesterday'?", audioSrc = "asset:///audio/ja/kinou_tegami_o_kakimashita.ogg", orderIndex = 5, grammaticalFocus = "ja.past_polite", ruleText = "手紙を + 書きます is the plain present; the polite past swaps す for ました, so 書きました.\n書いて is the て-form and 書こう the volitional — neither of them is the past.") {
                 option(id = 600022, text = "きのう、手紙を書きました", romaji = "kinou tegami o kakimashita", correct = true, audioSrc = "asset:///audio/ja/kinou_tegami_o_kakimashita.ogg")
                 option(id = 600023, text = "きのう、手紙を書きます", romaji = "kinou tegami o kakimasu", correct = false, errorTag = "WRONG_TENSE")
@@ -266,7 +289,7 @@ object JapaneseN4CurriculumData {
                 option(id = 600146, text = "I will", correct = false, errorTag = "WRONG_TENSE")
                 option(id = 600147, text = "Let's", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 60035, lessonId = 404, type = ChallengeType.MATCH_PAIRS, question = "Match the opinion phrases", orderIndex = 6) {
+            challenge(id = 60035, lessonId = 404, type = ChallengeType.MATCH_PAIRS, question = "Match the opinion phrases", orderIndex = 6, ruleText = "The particle の connects two nouns to show possession or association: この店の寿司 ('the sushi of this shop').") {
                 option(id = 600148, text = "日本語はむずかしいと思います", romaji = "nihongo wa muzukashii to omoimasu", correct = true, audioSrc = "asset:///audio/ja/nihongo_wa_muzukashii_to_omoimasu.ogg")
                 option(id = 600149, text = "I think Japanese is difficult", correct = true)
                 option(id = 600150, text = "この店の寿司はおいしいと思います", romaji = "kono mise no sushi wa oishii to omoimasu", correct = true, audioSrc = "asset:///audio/ja/kono_mise_no_sushi_wa_oishii_to_omoimasu.ogg")

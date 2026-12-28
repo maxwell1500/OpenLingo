@@ -5,6 +5,7 @@ import com.openlingo.app.domain.LevelStars
 
 
 import android.provider.Settings
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
@@ -46,6 +47,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -74,50 +76,52 @@ internal enum class LessonState {
     LOCKED,
 }
 
-/** Supplemental generated lessons sit between core lessons in the flattened path. */
+/** Supplemental generated lessons sit outside the main winding path. */
 internal fun isSupplementalLesson(title: String): Boolean =
-    title.startsWith("Vocabulary:") || title.startsWith("Reading:")
+    title.startsWith("Vocabulary:") ||
+        title.startsWith("Reading:") ||
+        title.startsWith("Grammar:")
 
 /**
- * Unlock rule: a core lesson unlocks when the previous *core* lesson is complete.
- * A supplemental reading/vocabulary lesson unlocks when the most recent core
- * lesson before it is complete, so all supplemental material attached to that
- * core lesson opens together instead of forming a long sequential chain that
- * can stay locked while later core lessons are already active.
+ * Single O(N) source of truth for lesson unlock states across the map UI and tests.
+ * A core lesson unlocks when the previous *core* lesson is complete; a supplemental
+ * lesson unlocks when the most recent core lesson before it is complete.
  */
+internal fun computeLessonStates(
+    allLessons: List<LessonEntity>,
+    completedLessonIds: Set<Int>,
+): Map<Int, LessonState> {
+    val map = HashMap<Int, LessonState>(allLessons.size)
+    var lastCoreId: Int? = null
+    allLessons.forEachIndexed { index, lesson ->
+        val state = when {
+            completedLessonIds.contains(lesson.id) -> LessonState.COMPLETED
+            index == 0 -> LessonState.ACTIVE
+            lastCoreId == null || completedLessonIds.contains(lastCoreId) -> LessonState.ACTIVE
+            else -> LessonState.LOCKED
+        }
+        map[lesson.id] = state
+        if (!isSupplementalLesson(lesson.title)) {
+            lastCoreId = lesson.id
+        }
+    }
+    return map
+}
+
 internal fun lessonStateFor(
     lesson: LessonEntity,
     allLessons: List<LessonEntity>,
     completedLessonIds: Set<Int>,
-): LessonState {
-    if (completedLessonIds.contains(lesson.id)) return LessonState.COMPLETED
-    val index = allLessons.indexOfFirst { it.id == lesson.id }
-    if (index <= 0) return LessonState.ACTIVE
-    return if (!isSupplementalLesson(lesson.title)) {
-        val previousCore = allLessons.subList(0, index).lastOrNull { !isSupplementalLesson(it.title) }
-        if (previousCore == null || completedLessonIds.contains(previousCore.id)) {
-            LessonState.ACTIVE
-        } else {
-            LessonState.LOCKED
-        }
-    } else {
-        val gatesOnCore = allLessons.subList(0, index).lastOrNull { !isSupplementalLesson(it.title) }
-        if (gatesOnCore == null || completedLessonIds.contains(gatesOnCore.id)) {
-            LessonState.ACTIVE
-        } else {
-            LessonState.LOCKED
-        }
-    }
-}
+): LessonState = computeLessonStates(allLessons, completedLessonIds)[lesson.id] ?: LessonState.LOCKED
 
-/** The first core lesson still to complete, falling back to any uncompleted lesson. */
+/** The first core lesson still to complete, or null once the core path is finished. */
 internal fun nextIncompleteLessonId(
     allLessons: List<LessonEntity>,
     completedLessonIds: Set<Int>,
 ): Int? =
     allLessons.firstOrNull {
         !isSupplementalLesson(it.title) && it.id !in completedLessonIds
-    }?.id ?: allLessons.firstOrNull { it.id !in completedLessonIds }?.id
+    }?.id
 
 /** Pure guard for the cold-start scroll LaunchedEffect: scroll only once, only after saved progress has loaded. */
 internal fun shouldColdStartScroll(initialScrollDone: Boolean, progressLoaded: Boolean, unitsEmpty: Boolean): Boolean =
@@ -136,7 +140,6 @@ internal fun nextLessonScrollOffset(
     return if (unitIdx > 0) 1 + (if (brokenStreak > 0) 1 else 0) + unitIdx else null
 }
 
-@Suppress("UNUSED_PARAMETER")
 @Composable
 internal fun LessonMapScreen(
     unitsWithLessons: List<UnitWithLessons>,
@@ -145,7 +148,6 @@ internal fun LessonMapScreen(
     onOpenUnitVocabulary: (Int) -> Unit,
     unitDrillCounts: Map<Int, Int>,
     onOpenDrills: (Int) -> Unit,
-    completedChallengeIds: Set<Int>,
     completedLessonIds: Set<Int>,
     onStartLesson: (Int) -> Unit,
     quest: DailyQuest,
@@ -182,21 +184,7 @@ internal fun LessonMapScreen(
         map
     }
     val lessonStates = remember(allLessons, completedLessonIds) {
-        val map = HashMap<Int, LessonState>(allLessons.size)
-        var lastCoreId: Int? = null
-        allLessons.forEachIndexed { index, lesson ->
-            val state = when {
-                completedLessonIds.contains(lesson.id) -> LessonState.COMPLETED
-                index == 0 -> LessonState.ACTIVE
-                lastCoreId == null || completedLessonIds.contains(lastCoreId) -> LessonState.ACTIVE
-                else -> LessonState.LOCKED
-            }
-            map[lesson.id] = state
-            if (!isSupplementalLesson(lesson.title)) {
-                lastCoreId = lesson.id
-            }
-        }
-        map
+        computeLessonStates(allLessons, completedLessonIds)
     }
     // Scroll once to the unit containing the next uncompleted lesson when entering the map,
     // waiting for the saved completion history so a cold start does not land on the first unit.
@@ -267,7 +255,8 @@ internal fun LessonMapScreen(
 
         // Streak repair card: earn the broken streak back with a replay.
         if (brokenStreak > 0) {
-            val repairLessonId = sortedUnits.firstOrNull()?.lessons?.minByOrNull { it.orderIndex }?.id
+            val repairLessonId = nextIncompleteLessonId(allLessons, completedLessonIds)
+                ?: sortedUnits.firstOrNull()?.lessons?.minByOrNull { it.orderIndex }?.id
             item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -602,6 +591,10 @@ private fun UnitSection(
             }
         }
         if (supplementalLessons.isNotEmpty()) {
+            var extraPracticeExpanded by rememberSaveable(unit.id) { mutableStateOf(false) }
+            val extraDoneCount = supplementalLessons.count {
+                lessonStates[it.id] == LessonState.COMPLETED
+            }
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
@@ -609,26 +602,55 @@ private fun UnitSection(
                 border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             ) {
                 Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
                 ) {
-                    Text(
-                        text = "EXTRA PRACTICE",
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = if (isDark) Color(0xFF5FE09B) else Color(0xFF2E7D4F),
-                    )
-                    Text(
-                        text = "Optional reading and vocabulary lessons. These do not block the main course path.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    supplementalLessons.forEach { lesson ->
-                        SupplementalLessonRow(
-                            lesson = lesson,
-                            state = lessonStates[lesson.id] ?: LessonState.LOCKED,
-                            onStart = { onStartLesson(lesson.id) },
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .defaultMinSize(minHeight = 48.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable(
+                                role = Role.Button,
+                                onClickLabel = if (extraPracticeExpanded) "Collapse extra practice" else "Expand extra practice",
+                            ) { extraPracticeExpanded = !extraPracticeExpanded }
+                            .padding(horizontal = 2.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Text(
+                            text = buildString {
+                                append("EXTRA PRACTICE · ${supplementalLessons.size}")
+                                if (extraDoneCount > 0) append(" ($extraDoneCount done)")
+                            },
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = if (isDark) Color(0xFF5FE09B) else Color(0xFF2E7D4F),
                         )
+                        Text(
+                            text = if (extraPracticeExpanded) "▾" else "▸",
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    AnimatedVisibility(visible = extraPracticeExpanded) {
+                        Column(
+                            modifier = Modifier.padding(bottom = 8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Text(
+                                text = "Optional reading and vocabulary lessons. These do not block the main course path.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            supplementalLessons.forEach { lesson ->
+                                SupplementalLessonRow(
+                                    lesson = lesson,
+                                    state = lessonStates[lesson.id] ?: LessonState.LOCKED,
+                                    onStart = { onStartLesson(lesson.id) },
+                                )
+                            }
+                        }
                     }
                 }
             }

@@ -83,7 +83,6 @@ class MainActivity : ComponentActivity() {
             val userProgress by viewModel.userProgress.collectAsStateWithLifecycle()
             val courses by viewModel.courses.collectAsStateWithLifecycle()
             val unitsWithLessons by viewModel.unitsWithLessons.collectAsStateWithLifecycle()
-            val completedChallengeIds by viewModel.completedChallengeIds.collectAsStateWithLifecycle()
             val unitRuleTexts by viewModel.unitRuleTexts.collectAsStateWithLifecycle()
             val activeScreen by viewModel.activeScreen.collectAsStateWithLifecycle()
             val currentTab by viewModel.currentTab.collectAsStateWithLifecycle()
@@ -263,7 +262,6 @@ class MainActivity : ComponentActivity() {
                                                     onOpenDrills = viewModel::openGrammarDrills,
                                                     unitRuleTexts = unitRuleTexts,
                                                     unitsWithLessons = unitsWithLessons,
-                                                    completedChallengeIds = completedChallengeIds.toSet(),
                                                     completedLessonIds = completedLessonIds.orEmpty(),
                                                     progressLoaded = completedLessonIds != null,
                                                     onStartLesson = viewModel::startLesson,

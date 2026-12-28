@@ -33,6 +33,9 @@ interface CourseDao {
     @Query("SELECT * FROM lessons WHERE unitId = :unitId ORDER BY orderIndex ASC")
     fun getLessonsForUnit(unitId: Int): Flow<List<LessonEntity>>
 
+    @Query("SELECT * FROM lessons WHERE unitId IN (:unitIds)")
+    suspend fun getLessonsForUnits(unitIds: List<Int>): List<LessonEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertCourses(courses: List<CourseEntity>)
 

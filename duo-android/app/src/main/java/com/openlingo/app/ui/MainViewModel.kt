@@ -556,7 +556,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      * same call the result screen reads its pass/fail and label from, so the
      * unlock and the screen can never disagree about what the score earned.
      */
-    fun applyPlacementScore(correct: Int, total: Int) {
+    fun applyPlacementScore(correct: Int, total: Int, navigateToMap: Boolean = true) {
         if (applyingPlacement) return
         applyingPlacement = true
         val courseId = session.checkpointCourseId
@@ -566,10 +566,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 if (outcome.units.isNotEmpty()) {
                     repository.completeChallengesUpToUnit(outcome.units)
                 }
-                if (outcome.label == "A2" || outcome.label == "N4") {
-                    val bypassedBand = if (courseId == 2) "N5" else "A1"
-                    val userId = userProgress.value?.userId ?: "guest_local"
-                    repository.saveCheckpointScore(userId, courseId, bypassedBand, correct, total)
+                val userId = userProgress.value?.userId ?: "guest_local"
+                when (outcome.label) {
+                    "B1" -> {
+                        repository.saveCheckpointScore(userId, courseId, "A1", correct, total)
+                        repository.saveCheckpointScore(userId, courseId, "A2", correct, total)
+                    }
+                    "A2", "N4" -> {
+                        val bypassedBand = if (courseId == 2) "N5" else "A1"
+                        repository.saveCheckpointScore(userId, courseId, bypassedBand, correct, total)
+                    }
                 }
                 if (courseId == 2 && (outcome.label == "N4" || outcome.label == "mid-N5")) {
                     repository.recordKanaMasteryForLesson(200)
@@ -578,7 +584,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 repository.setOnboardingSeen()
                 refreshProfileStats()
                 com.openlingo.app.widget.OpenLingoWidgetProvider.updateAll(getApplication())
-                _activeScreen.value = ActiveScreen.LessonMap
+                if (navigateToMap) {
+                    _activeScreen.value = ActiveScreen.LessonMap
+                }
             } finally {
                 applyingPlacement = false
             }
@@ -1068,18 +1076,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 passed = passed,
                 tierLabel = placement?.label,
             )
-            viewModelScope.launch {
-                val userId = userProgress.value?.userId ?: "guest_local"
-                // A placement is not a level checkpoint: its row would carry the
-                // level "Placement", which nothing renders and a backup would
-                // carry forever. Only a real checkpoint is persisted.
-                if (level != "Placement") {
+            if (level == "Placement") {
+                // Persist placement immediately so process kill on the result screen
+                // cannot lose the learner's placement unlock.
+                applyPlacementScore(correct, total, navigateToMap = false)
+            } else {
+                viewModelScope.launch {
+                    val userId = userProgress.value?.userId ?: "guest_local"
                     repository.saveCheckpointScore(userId, courseId, level, correct, total)
                     if (missedIds.isNotEmpty()) {
                         repository.queueMistakes(missedIds)
                     }
+                    com.openlingo.app.widget.OpenLingoWidgetProvider.updateAll(getApplication())
                 }
-                com.openlingo.app.widget.OpenLingoWidgetProvider.updateAll(getApplication())
             }
         } else if (session.isInPracticeSession) {
             // Practice session done — back to Practice tab, no lesson credit.
@@ -1142,12 +1151,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun closeCheckpointResult() {
         resumeStore.clear()
-        val current = _activeScreen.value as? ActiveScreen.CheckpointResult
-        if (current != null && current.level == "Placement") {
-            applyPlacementScore(current.correct, current.total)
-        } else {
-            _activeScreen.value = ActiveScreen.LessonMap
-        }
+        _activeScreen.value = ActiveScreen.LessonMap
     }
 
     fun speakText(text: String, speed: Float = 1.0f) {

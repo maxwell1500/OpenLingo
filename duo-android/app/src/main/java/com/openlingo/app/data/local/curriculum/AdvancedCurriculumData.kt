@@ -49,11 +49,11 @@ object AdvancedCurriculumData {
                 option(id = 10124, text = "Las ventana", correct = false)
                 option(id = 10125, text = "La verano", correct = false)
             }
-            challenge(id = 99100, lessonId = 110, type = ChallengeType.CONJUGATE, question = "Which present form of ir goes with 'tú'?", orderIndex = 4, heldOut = true, grammaticalFocus = "es.present_person", ruleText = "The present of ir for tú is vas.\nvoy belongs to yo, iba is the imperfecto, and fui the preterite, so none fills a present 'tú' slot.") {
+            challenge(id = 99100, lessonId = 110, type = ChallengeType.CONJUGATE, question = "Which present form of ir goes with 'tú'?", orderIndex = 4, heldOut = true, grammaticalFocus = "es.present_person", ruleText = "The present of ir for tú is vas.\nvoy is yo, va is él/ella, and van is ellos/ellas.") {
                 option(id = 7400050, text = "vas", correct = true)
                 option(id = 7400051, text = "voy", correct = false, errorTag = "WRONG_PERSON")
-                option(id = 7400052, text = "iba", correct = false, errorTag = "WRONG_TENSE")
-                option(id = 7400053, text = "fui", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7400052, text = "va", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 7400053, text = "van", correct = false, errorTag = "WRONG_PERSON")
             }
             challenge(id = 110101, lessonId = 110, type = ChallengeType.SELECT, question = "Which one means 'The bathroom'?", orderIndex = 5) {
                 option(id = 8001001, text = "El baño", correct = true)
@@ -136,11 +136,11 @@ object AdvancedCurriculumData {
                 option(id = 10149, text = "Los zapato", correct = false)
                 option(id = 10150, text = "La zapatos", correct = false)
             }
-            challenge(id = 99120, lessonId = 112, type = ChallengeType.CONJUGATE, question = "Which present form of poder goes with 'ella'?", orderIndex = 3, heldOut = true, grammaticalFocus = "es.present_person", ruleText = "The present of poder for ella is puede.\npuedo belongs to yo, podía is the imperfecto, and pudo the preterite, so none fills a present 'ella' slot.") {
+            challenge(id = 99120, lessonId = 112, type = ChallengeType.CONJUGATE, question = "Which present form of poder goes with 'ella'?", orderIndex = 3, heldOut = true, grammaticalFocus = "es.present_person", ruleText = "The present of poder for ella is puede.\npuedo is yo, puedes is tú, and pueden is ellos/ellas.") {
                 option(id = 7400060, text = "puede", correct = true)
                 option(id = 7400061, text = "puedo", correct = false, errorTag = "WRONG_PERSON")
-                option(id = 7400062, text = "podía", correct = false, errorTag = "WRONG_TENSE")
-                option(id = 7400063, text = "pudo", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7400062, text = "puedes", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 7400063, text = "pueden", correct = false, errorTag = "WRONG_PERSON")
             }
             challenge(id = 110110, lessonId = 112, type = ChallengeType.CONJUGATE, question = "Which present form of buscar goes with 'tú'?", orderIndex = 4, grammaticalFocus = "es.present_person", ruleText = "Regular -ar verbs take -as for tú: buscar → buscas.\nbusco is yo and buscamos is nosotros.") {
                 option(id = 8001030, text = "buscas", correct = true)
@@ -177,11 +177,11 @@ object AdvancedCurriculumData {
                 option(id = 8001051, text = "pagan", correct = false, errorTag = "WRONG_PERSON")
                 option(id = 8001052, text = "pagué", correct = false, errorTag = "WRONG_TENSE")
             }
-            challenge(id = 110116, lessonId = 113, type = ChallengeType.CONJUGATE, question = "Which present form of costar goes with 'ellos'?", orderIndex = 6, heldOut = true, grammaticalFocus = "es.present_person", ruleText = "The present of costar for plural subjects is cuestan.\ncuesta is singular, costaba is imperfecto, and costaron is preterite.") {
+            challenge(id = 110116, lessonId = 113, type = ChallengeType.CONJUGATE, question = "Which present form of costar goes with 'ellos'?", orderIndex = 6, heldOut = true, grammaticalFocus = "es.present_person", ruleText = "The present of costar for plural subjects is cuestan.\ncuesta is singular, cuestas is tú, and costamos is nosotros.") {
                 option(id = 8001053, text = "cuestan", correct = true)
                 option(id = 8001054, text = "cuesta", correct = false, errorTag = "WRONG_PERSON")
-                option(id = 8001055, text = "costaba", correct = false, errorTag = "WRONG_TENSE")
-                option(id = 8001056, text = "costaron", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 8001055, text = "cuestas", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 8001056, text = "costamos", correct = false, errorTag = "WRONG_PERSON")
             }
         },
         unit(id = 17, courseId = 1, title = "Unit 8: Health & Body", description = "Talk about your body and when you feel unwell", orderIndex = 7) {
@@ -225,11 +225,11 @@ object AdvancedCurriculumData {
                 option(id = 10175, text = "La doctor", correct = false)
                 option(id = 10176, text = "Los doctor", correct = false)
             }
-            challenge(id = 99140, lessonId = 114, type = ChallengeType.CONJUGATE, question = "Which present form of querer goes with 'nosotros'?", orderIndex = 3, heldOut = true, grammaticalFocus = "es.present_person", ruleText = "The present of querer for nosotros is queremos.\nquiero belongs to yo, quería is the imperfecto, and quisimos the preterite, so none fills a present 'nosotros' slot.") {
+            challenge(id = 99140, lessonId = 114, type = ChallengeType.CONJUGATE, question = "Which present form of querer goes with 'nosotros'?", orderIndex = 3, heldOut = true, grammaticalFocus = "es.present_person", ruleText = "The present of querer for nosotros is queremos.\nquiero is yo, quieres is tú, and quieren is ellos/ellas.") {
                 option(id = 7400070, text = "queremos", correct = true)
                 option(id = 7400071, text = "quiero", correct = false, errorTag = "WRONG_PERSON")
-                option(id = 7400072, text = "quería", correct = false, errorTag = "WRONG_TENSE")
-                option(id = 7400073, text = "quisimos", correct = false, errorTag = "WRONG_TENSE")
+                option(id = 7400072, text = "quieres", correct = false, errorTag = "WRONG_PERSON")
+                option(id = 7400073, text = "quieren", correct = false, errorTag = "WRONG_PERSON")
             }
             challenge(id = 110120, lessonId = 114, type = ChallengeType.CONJUGATE, question = "Which present form of tener goes with 'ella'?", orderIndex = 4, grammaticalFocus = "es.tener_present", ruleText = "Present of tener: yo tengo, tú tienes, él/ella tiene, nosotros tenemos.\nFor ella it is tiene.") {
                 option(id = 8001060, text = "tiene", correct = true)
@@ -342,17 +342,11 @@ object AdvancedCurriculumData {
                 option(id = 20105, text = "百円", romaji = "Hyakuen", correct = false)
                 option(id = 20106, text = "五百円", romaji = "Gohyakuen", correct = false)
             }
-            challenge(id = 99240, lessonId = 207, type = ChallengeType.CONJUGATE, question = "Which te-form of 買う means 'buying'?", orderIndex = 8, heldOut = true, grammaticalFocus = "ja.te_form", ruleText = "A godan verb ending in -う takes -って: 買う → 買って.\n買います is the polite present, 買った the past, and 買う the dictionary form; none is the te-form.") {
-                option(id = 7401040, text = "買って", correct = true)
-                option(id = 7401041, text = "買います", correct = false, errorTag = "WRONG_FORM")
-                option(id = 7401042, text = "買った", correct = false, errorTag = "WRONG_TENSE")
-                option(id = 7401043, text = "買う", correct = false, errorTag = "WRONG_FORM")
-            }
         },
-        unit(id = 25, courseId = 2, title = "Unit 6: Katakana Travel & Food", description = "Travel and restaurant Katakana: 駅, 空港, 寿司, ピザ", orderIndex = 5) {
+        unit(id = 25, courseId = 2, title = "Unit 6: Katakana Travel & Food", description = "Travel and restaurant vocabulary: 駅, 空港, 寿司, ピザ", orderIndex = 5) {
             lesson(id = 209, title = "Lesson 14: Travel in Katakana", orderIndex = 0)
             lesson(id = 210, title = "Lesson 15: Food in Katakana", orderIndex = 1)
-            challenge(id = 2031, lessonId = 209, type = ChallengeType.SELECT, question = "What is 'Station' in Katakana?", audioSrc = "asset:///audio/ja/eki.ogg", orderIndex = 0) {
+            challenge(id = 2031, lessonId = 209, type = ChallengeType.SELECT, question = "What is 'Station' in Japanese?", audioSrc = "asset:///audio/ja/eki.ogg", orderIndex = 0) {
                 option(id = 20107, text = "駅", romaji = "Eki", correct = true, audioSrc = "asset:///audio/ja/eki.ogg")
                 option(id = 20108, text = "バス", romaji = "Busu", correct = false)
                 option(id = 20109, text = "空港", romaji = "Kuukou", correct = false)
@@ -360,7 +354,7 @@ object AdvancedCurriculumData {
             }
             challenge(id = 2032, lessonId = 209, type = ChallengeType.WORD_BANK, question = "Assemble: 'The airport is far'", orderIndex = 1) {
                 option(id = 20111, text = "空港", romaji = "Kuukou", correct = true, audioSrc = "asset:///audio/ja/kuukou.ogg")
-                option(id = 20112, text = "は", romaji = "ha", correct = true)
+                option(id = 20112, text = "は", romaji = "wa", correct = true)
                 option(id = 20113, text = "遠い", romaji = "Tōi", correct = true)
                 option(id = 20114, text = "駅", romaji = "Eki", correct = false)
                 option(id = 20115, text = "バス", romaji = "Busu", correct = false)
@@ -370,7 +364,7 @@ object AdvancedCurriculumData {
                 option(id = 20117, text = "空母", romaji = "Kubo", correct = false)
                 option(id = 20118, text = "港空", romaji = "Minamikuu", correct = false)
             }
-            challenge(id = 2034, lessonId = 210, type = ChallengeType.SELECT, question = "What is 'Sushi' in Katakana?", audioSrc = "asset:///audio/ja/sushi.ogg", orderIndex = 0) {
+            challenge(id = 2034, lessonId = 210, type = ChallengeType.SELECT, question = "What is 'Sushi' in Japanese?", audioSrc = "asset:///audio/ja/sushi.ogg", orderIndex = 0) {
                 option(id = 20119, text = "寿司", romaji = "Sushi", correct = true, audioSrc = "asset:///audio/ja/sushi.ogg")
                 option(id = 20120, text = "ピザ", romaji = "Piza", correct = false)
                 option(id = 20121, text = "餃子", romaji = "Gyōza", correct = false)
@@ -388,23 +382,17 @@ object AdvancedCurriculumData {
                 option(id = 20129, text = "ピサ", romaji = "Pisa", correct = false)
                 option(id = 20130, text = "びざ", romaji = "biza", correct = false)
             }
-            challenge(id = 99260, lessonId = 209, type = ChallengeType.CONJUGATE, question = "Which te-form of 待つ means 'waiting'?", orderIndex = 3, heldOut = true, grammaticalFocus = "ja.te_form", ruleText = "A godan verb ending in -つ takes -って: 待つ → 待って.\n待ちます is the polite present, 待った the past, and 待つ the dictionary form; none is the te-form.") {
-                option(id = 7401050, text = "待って", correct = true)
-                option(id = 7401051, text = "待ちます", correct = false, errorTag = "WRONG_FORM")
-                option(id = 7401052, text = "待った", correct = false, errorTag = "WRONG_TENSE")
-                option(id = 7401053, text = "待つ", correct = false, errorTag = "WRONG_FORM")
-            }
-            challenge(id = 210101, lessonId = 209, type = ChallengeType.SELECT, question = "What is 'Taxi' in Katakana?", orderIndex = 4) {
+            challenge(id = 210101, lessonId = 209, type = ChallengeType.SELECT, question = "What is 'Taxi' in Katakana?", orderIndex = 3) {
                 option(id = 8101001, text = "タクシー", romaji = "Takushii", correct = true)
                 option(id = 8101002, text = "バス", romaji = "Basu", correct = false)
                 option(id = 8101003, text = "ホテル", romaji = "Hoteru", correct = false)
             }
-            challenge(id = 210102, lessonId = 209, type = ChallengeType.FILL_BLANK, question = "バスで ___。", orderIndex = 5, grammaticalFocus = "ja.polite_verb", acceptedAnswers = "行きます|いきます", ruleText = "バスで行きます means 'I go by bus'. 行く is plain and 行きました is past.") {
-                option(id = 8101004, text = "行きます", romaji = "ikimasu", correct = true)
-                option(id = 8101005, text = "行く", romaji = "iku", correct = false, errorTag = "WRONG_REGISTER")
-                option(id = 8101006, text = "行きました", romaji = "ikimashita", correct = false, errorTag = "WRONG_TENSE")
+            challenge(id = 210102, lessonId = 209, type = ChallengeType.FILL_BLANK, question = "バスで ___。", orderIndex = 4, grammaticalFocus = "ja.polite_verb", acceptedAnswers = "いきます|行きます", ruleText = "The particle で marks the means of transport ('by bus'): バスで いきます ('I go by bus').\nいく is plain and いき is only the stem.") {
+                option(id = 8101004, text = "いきます", romaji = "ikimasu", correct = true)
+                option(id = 8101005, text = "いく", romaji = "iku", correct = false, errorTag = "WRONG_REGISTER")
+                option(id = 8101006, text = "いき", romaji = "iki", correct = false, errorTag = "WRONG_FORM")
             }
-            challenge(id = 210103, lessonId = 209, type = ChallengeType.MATCH_PAIRS, question = "Match the travel words", orderIndex = 6) {
+            challenge(id = 210103, lessonId = 209, type = ChallengeType.MATCH_PAIRS, question = "Match the travel words", orderIndex = 5) {
                 option(id = 8101007, text = "駅", romaji = "eki", correct = true)
                 option(id = 8101008, text = "Station", correct = true)
                 option(id = 8101009, text = "空港", romaji = "kuukou", correct = true)
@@ -417,16 +405,10 @@ object AdvancedCurriculumData {
                 option(id = 8101014, text = "ホテル", romaji = "Hoteru", correct = false)
                 option(id = 8101015, text = "スーパー", romaji = "Suupaa", correct = false)
             }
-            challenge(id = 210105, lessonId = 210, type = ChallengeType.CONJUGATE, question = "Which polite negative of 食べます means 'do not eat'?", orderIndex = 4, grammaticalFocus = "ja.negative", ruleText = "Polite negative replaces ます with ません: 食べます → 食べません.\n食べない is plain negative.") {
-                option(id = 8101016, text = "食べません", romaji = "tabemasen", correct = true)
-                option(id = 8101017, text = "食べます", romaji = "tabemasu", correct = false, errorTag = "WRONG_FORM")
-                option(id = 8101018, text = "食べない", romaji = "tabenai", correct = false, errorTag = "WRONG_REGISTER")
-                option(id = 8101019, text = "食べました", romaji = "tabemashita", correct = false, errorTag = "WRONG_TENSE")
-            }
-            challenge(id = 210106, lessonId = 210, type = ChallengeType.FILL_BLANK, question = "レストランで ___。", orderIndex = 5, grammaticalFocus = "ja.polite_verb", acceptedAnswers = "食べます|たべます", ruleText = "レストランで食べます means 'I eat at a restaurant'. で marks the place of action.") {
-                option(id = 8101020, text = "食べます", romaji = "tabemasu", correct = true)
-                option(id = 8101021, text = "食べる", romaji = "taberu", correct = false, errorTag = "WRONG_REGISTER")
-                option(id = 8101022, text = "食べました", romaji = "tabemashita", correct = false, errorTag = "WRONG_TENSE")
+            challenge(id = 210106, lessonId = 210, type = ChallengeType.FILL_BLANK, question = "レストランで ___。", orderIndex = 4, grammaticalFocus = "ja.polite_verb", acceptedAnswers = "たべます|食べます", ruleText = "で also marks the place where an action happens: レストランで たべます ('I eat at a restaurant').\nたべる is plain and たべ is only the stem.") {
+                option(id = 8101020, text = "たべます", romaji = "tabemasu", correct = true)
+                option(id = 8101021, text = "たべる", romaji = "taberu", correct = false, errorTag = "WRONG_REGISTER")
+                option(id = 8101022, text = "たべ", romaji = "tabe", correct = false, errorTag = "WRONG_FORM")
             }
         },
         unit(id = 26, courseId = 2, title = "Unit 7: Kanji Nature & Time", description = "First Kanji: 山, 川, 雨, 火, 日, 月, 時間", orderIndex = 6) {
@@ -438,14 +420,7 @@ object AdvancedCurriculumData {
                 option(id = 20133, text = "Tree", correct = false)
                 option(id = 20134, text = "Rain", correct = false)
             }
-            challenge(id = 2038, lessonId = 211, type = ChallengeType.WORD_BANK, question = "Assemble: 'I can see a mountain'", orderIndex = 1, grammaticalFocus = "ja.potential", ruleText = "A potential form says what you are able to do. 見ます 'I see' becomes 見えます 'I can see': an ichidan verb drops る and takes the ます-stem plus える.\n見ます is the plain 'I see' and 見ました is 'I saw' — neither says anything about ability.") {
-                option(id = 20135, text = "山", romaji = "Yama", correct = true, audioSrc = "asset:///audio/ja/yama.ogg")
-                option(id = 20136, text = "が", romaji = "ga", correct = true)
-                option(id = 20137, text = "見えます", romaji = "miemasu", correct = true)
-                option(id = 20138, text = "見ます", romaji = "mimasu", correct = false, errorTag = "WRONG_FORM")
-                option(id = 20139, text = "見ました", romaji = "mimashita", correct = false, errorTag = "WRONG_FORM")
-            }
-            challenge(id = 2039, lessonId = 211, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/ja/ame.ogg", orderIndex = 2) {
+            challenge(id = 2039, lessonId = 211, type = ChallengeType.LISTEN, question = "Tap what you hear", audioSrc = "asset:///audio/ja/ame.ogg", orderIndex = 1) {
                 option(id = 20140, text = "雨", romaji = "Ame", correct = true)
                 option(id = 20141, text = "雪", romaji = "Yuki", correct = false)
                 option(id = 20142, text = "雲", romaji = "Kumo", correct = false)
@@ -467,23 +442,12 @@ object AdvancedCurriculumData {
                 option(id = 20152, text = "人間", romaji = "Ningen", correct = false)
                 option(id = 20153, text = "時", romaji = "Toki", correct = false)
             }
-            challenge(id = 99280, lessonId = 211, type = ChallengeType.CONJUGATE, question = "Which te-form of 走る means 'running'?", orderIndex = 3, heldOut = true, grammaticalFocus = "ja.te_form", ruleText = "A godan verb ending in -る takes -って: 走る → 走って.\n走ります is the polite present, 走った the past, and 走る the dictionary form; none is the te-form.") {
-                option(id = 7401060, text = "走って", correct = true)
-                option(id = 7401061, text = "走ります", correct = false, errorTag = "WRONG_FORM")
-                option(id = 7401062, text = "走った", correct = false, errorTag = "WRONG_TENSE")
-                option(id = 7401063, text = "走る", correct = false, errorTag = "WRONG_FORM")
-            }
-            challenge(id = 210110, lessonId = 211, type = ChallengeType.SELECT, question = "What does 川 (kawa) mean?", orderIndex = 4) {
+            challenge(id = 210110, lessonId = 211, type = ChallengeType.SELECT, question = "What does 川 (kawa) mean?", orderIndex = 2) {
                 option(id = 8101030, text = "River", correct = true)
                 option(id = 8101031, text = "Mountain", correct = false)
                 option(id = 8101032, text = "Rain", correct = false)
             }
-            challenge(id = 210111, lessonId = 211, type = ChallengeType.FILL_BLANK, question = "山が ___。", orderIndex = 5, grammaticalFocus = "ja.potential", acceptedAnswers = "見えます|みえます", ruleText = "山が見えます means 'I can see a mountain'. 見ます is plain 'see' and 見ました is past.") {
-                option(id = 8101033, text = "見えます", romaji = "miemasu", correct = true)
-                option(id = 8101034, text = "見ます", romaji = "mimasu", correct = false, errorTag = "WRONG_FORM")
-                option(id = 8101035, text = "見ました", romaji = "mimashita", correct = false, errorTag = "WRONG_TENSE")
-            }
-            challenge(id = 210112, lessonId = 211, type = ChallengeType.MATCH_PAIRS, question = "Match the nature kanji", orderIndex = 6) {
+            challenge(id = 210112, lessonId = 211, type = ChallengeType.MATCH_PAIRS, question = "Match the nature kanji", orderIndex = 3) {
                 option(id = 8101036, text = "山", romaji = "yama", correct = true)
                 option(id = 8101037, text = "Mountain", correct = true)
                 option(id = 8101038, text = "川", romaji = "kawa", correct = true)
@@ -563,23 +527,17 @@ object AdvancedCurriculumData {
                 option(id = 20179, text = "Tanaka", romaji = "Tanaka", correct = false)
                 option(id = 20186, text = "Yamada", romaji = "Yamada", correct = false)
             }
-            challenge(id = 99300, lessonId = 213, type = ChallengeType.CONJUGATE, question = "Which te-form of 起きる means 'getting up'?", orderIndex = 3, heldOut = true, grammaticalFocus = "ja.te_form", ruleText = "An ichidan verb drops る and takes -て: 起きる → 起きて.\n起きます is the polite present, 起きた the past, and 起きる the dictionary form; none is the te-form.") {
-                option(id = 7401070, text = "起きて", correct = true)
-                option(id = 7401071, text = "起きます", correct = false, errorTag = "WRONG_FORM")
-                option(id = 7401072, text = "起きた", correct = false, errorTag = "WRONG_TENSE")
-                option(id = 7401073, text = "起きる", correct = false, errorTag = "WRONG_FORM")
-            }
-            challenge(id = 210120, lessonId = 213, type = ChallengeType.FILL_BLANK, question = "お名前は ___ ですか。", orderIndex = 4, acceptedAnswers = "何|なに|なん", ruleText = "何 (なん) before です asks 'what': お名前は何ですか ('What is your name?').") {
+            challenge(id = 210120, lessonId = 213, type = ChallengeType.FILL_BLANK, question = "お名前は ___ ですか。", orderIndex = 3, acceptedAnswers = "何|なに|なん", ruleText = "何 (なん) before です asks 'what': お名前は何ですか ('What is your name?').") {
                 option(id = 8101060, text = "何", romaji = "nan", correct = true)
                 option(id = 8101061, text = "どこ", romaji = "doko", correct = false)
                 option(id = 8101062, text = "いつ", romaji = "itsu", correct = false)
             }
-            challenge(id = 210121, lessonId = 213, type = ChallengeType.SELECT, question = "How do you say 'Yesterday was sunny' (polite)?", orderIndex = 5, grammaticalFocus = "ja.copula_polite", ruleText = "でした is the polite past of です.\nです is present and だ is plain casual.") {
-                option(id = 8101063, text = "昨日は晴れでした", romaji = "kinou wa hare deshita", correct = true)
-                option(id = 8101064, text = "昨日は晴れです", romaji = "kinou wa hare desu", correct = false, errorTag = "WRONG_TENSE")
-                option(id = 8101065, text = "昨日は晴れだ", romaji = "kinou wa hare da", correct = false, errorTag = "WRONG_REGISTER")
+            challenge(id = 220401, lessonId = 213, type = ChallengeType.SELECT, question = "Which sentence politely says 'I am a student'?", orderIndex = 4, heldOut = true, grammaticalFocus = "ja.copula_polite", ruleText = "です is the polite present copula ('I am a student').\nがくせいだ is plain/casual and がくせいでした is polite past ('I was a student').") {
+                option(id = 2204010, text = "がくせいです", romaji = "gakusei desu", correct = true)
+                option(id = 2204011, text = "がくせいだ", romaji = "gakusei da", correct = false, errorTag = "WRONG_REGISTER")
+                option(id = 2204012, text = "がくせいでした", romaji = "gakusei deshita", correct = false, errorTag = "WRONG_TENSE")
             }
-            challenge(id = 210122, lessonId = 213, type = ChallengeType.MATCH_PAIRS, question = "Match the polite phrases", orderIndex = 6) {
+            challenge(id = 210122, lessonId = 213, type = ChallengeType.MATCH_PAIRS, question = "Match the polite phrases", orderIndex = 5) {
                 option(id = 8101066, text = "大丈夫です", romaji = "daijoubu desu", correct = true)
                 option(id = 8101067, text = "I'm fine", correct = true)
                 option(id = 8101068, text = "お願いします", romaji = "onegaishimasu", correct = true)

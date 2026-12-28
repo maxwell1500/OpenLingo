@@ -1,0 +1,3 @@
+- Collapsible EXTRA PRACTICE section on the lesson map (closed by default).
+- Fixed progression engine: Grammar expansion lessons no longer block the main path, Spanish placement adds a B1 tier and saves immediately with 0 skip-ahead XP, and streak repair targets your next lesson.
+- Japanese beginner flow: added Hiragana rows & Katakana primer lessons, removed premature kanji/particles/te-form/potential items from early units, explained all particles, and trimmed duplicate intro cards.

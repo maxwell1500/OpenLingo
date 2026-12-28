@@ -541,12 +541,22 @@ class LocalProgressRepository(
      */
     suspend fun completeChallengesUpToUnit(unitIds: List<Int>) = withContext(Dispatchers.IO) {
         check(unitIds.isNotEmpty()) { "placement fast-forward has no units" }
+        val coreLessonIds = courseDao.getLessonsForUnits(unitIds)
+            .filterNot {
+                it.title.startsWith("Vocabulary:") ||
+                    it.title.startsWith("Reading:") ||
+                    it.title.startsWith("Grammar:")
+            }
+            .map { it.id }
+            .toSet()
         val challenges = lessonDao.getChallengesForUnits(unitIds)
+            .filter { it.lessonId in coreLessonIds }
         check(challenges.isNotEmpty()) { "placement fast-forward matched no unit (units $unitIds)" }
+        // Placement skip-ahead unlocks content without awarding unearned XP or
+        // skewing total points against the daily quest counter.
         database.withTransaction {
-            var newlyCompletedGraded = 0
             for (c in challenges) {
-                val rowId = challengeProgressDao.insertProgressOnce(
+                challengeProgressDao.insertProgressOnce(
                     ChallengeProgressEntity(
                         userId = GUEST_USER_ID,
                         challengeId = c.id,
@@ -554,10 +564,6 @@ class LocalProgressRepository(
                         synced = false,
                     )
                 )
-                if (rowId != -1L && c.type != ChallengeType.INTRO) newlyCompletedGraded++
-            }
-            if (newlyCompletedGraded > 0) {
-                userProgressDao.addPoints(GUEST_USER_ID, newlyCompletedGraded * POINTS_PER_CHALLENGE)
             }
         }
     }
