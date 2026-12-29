@@ -30,20 +30,20 @@ object ExpandedCurriculumData {
             challenge(id = 100514, lessonId = 105, type = ChallengeType.INTRO, question = "Glass", romaji = "bˈaso", audioSrc = "asset:///audio/es/vocab_vaso.ogg", orderIndex = 3) {
                 option(id = 1005014, text = "vaso", romaji = "bˈaso", correct = true, audioSrc = "asset:///audio/es/vocab_vaso.ogg")
             }
-            challenge(id = 100515, lessonId = 105, type = ChallengeType.INTRO, question = "Cold (feminine)", romaji = "frˈia", orderIndex = 4) {
-                option(id = 1005015, text = "fría", romaji = "frˈia", correct = true)
+            challenge(id = 100515, lessonId = 105, type = ChallengeType.INTRO, question = "Cold (feminine)", romaji = "frˈia", audioSrc = "asset:///audio/es/vocab_friia.ogg", orderIndex = 4) {
+                option(id = 1005015, text = "fría", romaji = "frˈia", correct = true, audioSrc = "asset:///audio/es/vocab_friia.ogg")
             }
             challenge(id = 100511, lessonId = 105, type = ChallengeType.INTRO, question = "Please (review)", romaji = "por fabhˈor", audioSrc = "asset:///audio/es/vocab_por_favor.ogg", orderIndex = 5) {
                 option(id = 1005011, text = "por favor", romaji = "por fabhˈor", correct = true, audioSrc = "asset:///audio/es/vocab_por_favor.ogg")
             }
-            challenge(id = 230100, lessonId = 105, type = ChallengeType.INTRO, question = "Beer", orderIndex = 6) {
-                option(id = 2301000, text = "cerveza", correct = true)
+            challenge(id = 230100, lessonId = 105, type = ChallengeType.INTRO, question = "Beer", audioSrc = "asset:///audio/es/vocab_cerveza.ogg", orderIndex = 6) {
+                option(id = 2301000, text = "cerveza", correct = true, audioSrc = "asset:///audio/es/vocab_cerveza.ogg")
             }
-            challenge(id = 230101, lessonId = 105, type = ChallengeType.INTRO, question = "Milk", orderIndex = 7) {
-                option(id = 2301001, text = "leche", correct = true)
+            challenge(id = 230101, lessonId = 105, type = ChallengeType.INTRO, question = "Milk", audioSrc = "asset:///audio/es/vocab_leche.ogg", orderIndex = 7) {
+                option(id = 2301001, text = "leche", correct = true, audioSrc = "asset:///audio/es/vocab_leche.ogg")
             }
-            challenge(id = 230102, lessonId = 105, type = ChallengeType.INTRO, question = "I want (from querer)", orderIndex = 8) {
-                option(id = 2301002, text = "quiero", correct = true)
+            challenge(id = 230102, lessonId = 105, type = ChallengeType.INTRO, question = "I want (from querer)", audioSrc = "asset:///audio/es/vocab_quiero.ogg", orderIndex = 8) {
+                option(id = 2301002, text = "quiero", correct = true, audioSrc = "asset:///audio/es/vocab_quiero.ogg")
             }
             challenge(id = 1017, lessonId = 105, type = ChallengeType.SELECT, question = "Which one means 'A coffee, please'?", orderIndex = 9) {
                 option(id = 10057, text = "Un café, por favor", romaji = "un kafˈe por fabhˈor", correct = true, audioSrc = "asset:///audio/es/un_cafe_por_favor.ogg")

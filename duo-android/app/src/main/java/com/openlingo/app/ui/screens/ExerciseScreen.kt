@@ -24,6 +24,13 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.layout.ime
+import androidx.compose.ui.focus.onFocusEvent
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -194,11 +201,19 @@ internal fun ExerciseScreen(
         )
     }
     val exerciseScrollState = remember(challenge.id) { androidx.compose.foundation.ScrollState(0) }
-    val showOptionRomaji = isJapanese && showRomaji && !shouldSuppressOptionRomaji(
+    // Opt-in per-question reading hint: romaji next to kana would otherwise give the
+    // answer away, so graded kana options hide it until the learner asks.
+    var readingHintShown by remember(challenge.id) { mutableStateOf(false) }
+    val romajiSuppressed = shouldSuppressOptionRomaji(
         challenge = challenge,
         options = options,
         isChecked = isChecked,
     )
+    val canOfferReadingHint = isJapanese && romajiSuppressed && !isChecked &&
+        challenge.type != ChallengeType.MATCH_PAIRS && challenge.type != ChallengeType.LISTEN &&
+        options.any { !it.romaji.isNullOrBlank() }
+    val showOptionRomaji = isJapanese &&
+        ((showRomaji && !romajiSuppressed) || (readingHintShown && canOfferReadingHint))
 
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -581,6 +596,24 @@ internal fun ExerciseScreen(
                 )
             }
 
+            if (canOfferReadingHint && !readingHintShown) {
+                Surface(
+                    modifier = Modifier
+                        .defaultMinSize(minHeight = 48.dp)
+                        .clickable(role = Role.Button) { readingHintShown = true },
+                    shape = RoundedCornerShape(10.dp),
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                ) {
+                    Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                        Text(
+                            text = "💡 Show reading hint",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        )
+                    }
+                }
+            }
             if (showRuleToggle) {
                 Surface(
                     modifier = Modifier
@@ -636,49 +669,73 @@ internal fun ExerciseScreen(
                 // WI-04: typed production. The field follows the styling of the
                 // backup-import field and is disabled once feedback exists, so
                 // the typed answer cannot be edited after it is graded.
-                androidx.compose.material3.OutlinedTextField(
-                    value = exercise.typedAnswer,
-                    onValueChange = onTypedAnswerChange,
-                    enabled = exercise.feedback == null,
-                    singleLine = true,
-                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
-                        imeAction = androidx.compose.ui.text.input.ImeAction.Done,
-                    ),
-                    keyboardActions = androidx.compose.foundation.text.KeyboardActions(
-                        onDone = { if (hasSelection) onCheckAnswer() },
-                    ),
-                    placeholder = { Text("Type the missing word") },
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                if (!isJapanese && exercise.feedback == null) {
-                    Spacer(modifier = Modifier.height(8.dp))
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        listOf("á", "é", "í", "ó", "ú", "ñ", "ü", "¿", "¡").forEach { accent ->
-                            Surface(
-                                shape = RoundedCornerShape(8.dp),
-                                color = MaterialTheme.colorScheme.surfaceVariant,
-                                border = androidx.compose.foundation.BorderStroke(
-                                    1.dp,
-                                    MaterialTheme.colorScheme.outlineVariant,
-                                ),
-                                modifier = Modifier
-                                    .defaultMinSize(minWidth = 36.dp, minHeight = 36.dp)
-                                    .clickable(role = Role.Button) {
-                                        onTypedAnswerChange(exercise.typedAnswer + accent)
-                                    },
-                            ) {
-                                Box(
-                                    contentAlignment = Alignment.Center,
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                // Bring the field + accent bar into view whenever focused or when the IME opens.
+                val bringIntoViewRequester = remember { BringIntoViewRequester() }
+                val coroutineScope = rememberCoroutineScope()
+                val density = LocalDensity.current
+                val imeVisible = WindowInsets.ime.getBottom(density) > 0
+                var fieldFocused by remember(challenge.id) { mutableStateOf(false) }
+                LaunchedEffect(imeVisible, fieldFocused) {
+                    if (imeVisible && fieldFocused) {
+                        bringIntoViewRequester.bringIntoView()
+                    }
+                }
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .bringIntoViewRequester(bringIntoViewRequester),
+                ) {
+                    androidx.compose.material3.OutlinedTextField(
+                        value = exercise.typedAnswer,
+                        onValueChange = onTypedAnswerChange,
+                        enabled = exercise.feedback == null,
+                        singleLine = true,
+                        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                            imeAction = androidx.compose.ui.text.input.ImeAction.Done,
+                        ),
+                        keyboardActions = androidx.compose.foundation.text.KeyboardActions(
+                            onDone = { if (hasSelection) onCheckAnswer() },
+                        ),
+                        placeholder = { Text("Type the missing word") },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .onFocusEvent { state ->
+                                fieldFocused = state.isFocused
+                                if (state.isFocused) {
+                                    coroutineScope.launch { bringIntoViewRequester.bringIntoView() }
+                                }
+                            },
+                    )
+                    if (!isJapanese && exercise.feedback == null) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            listOf("á", "é", "í", "ó", "ú", "ñ", "ü", "¿", "¡").forEach { accent ->
+                                Surface(
+                                    shape = RoundedCornerShape(8.dp),
+                                    color = MaterialTheme.colorScheme.surfaceVariant,
+                                    border = androidx.compose.foundation.BorderStroke(
+                                        1.dp,
+                                        MaterialTheme.colorScheme.outlineVariant,
+                                    ),
+                                    modifier = Modifier
+                                        .defaultMinSize(minWidth = 36.dp, minHeight = 36.dp)
+                                        .clickable(role = Role.Button) {
+                                            onTypedAnswerChange(exercise.typedAnswer + accent)
+                                        },
                                 ) {
-                                    Text(
-                                        text = accent,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                    )
+                                    Box(
+                                        contentAlignment = Alignment.Center,
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                    ) {
+                                        Text(
+                                            text = accent,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -1444,11 +1501,13 @@ internal fun shouldSuppressOptionRomaji(
         return true
     }
     // Pure kana multiple-choice (no kanji) should show just kana, not romaji underneath.
-    val allPureKana = options.isNotEmpty() && options.all { opt ->
+    // Romaji beside kana answers the question, so graded kana options hide it unless the
+    // learner opts in with the per-question reading hint.
+    val anyPureKana = options.any { opt ->
         com.openlingo.app.ui.components.FuriganaParser.containsJapanese(opt.text) &&
             !com.openlingo.app.ui.components.FuriganaParser.containsKanji(opt.text)
     }
-    if (allPureKana) return true
+    if (anyPureKana) return true
     return options.any { opt ->
         val r = opt.romaji?.trim()?.lowercase().orEmpty()
         r.isNotEmpty() && (

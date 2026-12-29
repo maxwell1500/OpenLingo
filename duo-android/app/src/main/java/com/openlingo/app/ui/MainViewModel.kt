@@ -854,17 +854,26 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
             }
         } else {
+            val isAssessment = session.isInCheckpoint
+            val nextMissCount = current.pairMissCount + 1
+            // In regular lessons and practice, forgive the very first mis-tap on a
+            // board so one slip doesn't book a mistake and force a full-board replay.
+            val chargeMiss = !current.pairMissCharged && (isAssessment || nextMissCount >= 2)
             if (hapticsOn()) com.openlingo.app.feedback.Haptics.incorrect(getApplication())
-            val firstBoardMiss = !current.pairMissCharged
             _activeScreen.value = current.copy(
                 selectedPairFirstId = null,
-                pairMissCharged = true,
-                pairMissHint = "Not a pair — try another tile.",
+                pairMissCount = nextMissCount,
+                pairMissCharged = current.pairMissCharged || chargeMiss,
+                pairMissHint = if (chargeMiss || current.pairMissCharged) {
+                    "Not a pair — try another tile."
+                } else {
+                    "Not a pair — try again (one free miss left)."
+                },
             )
-            // A board is one challenge: the first wrong pair books the miss once;
+            // A board is one challenge: the first charged wrong pair books the miss once;
             // later mis-taps only clear the selection.
-            session.recordCheckpointAnswer(current.currentChallenge.challenge.id, isCorrect = false)
-            if (firstBoardMiss) {
+            if (chargeMiss) {
+                session.recordCheckpointAnswer(current.currentChallenge.challenge.id, isCorrect = false)
                 if (!session.isInPracticeSession && !session.isInCheckpoint) {
                     val missed = current.currentChallenge
                     if (session.retryQueue.none { it.challenge.id == missed.challenge.id }) {

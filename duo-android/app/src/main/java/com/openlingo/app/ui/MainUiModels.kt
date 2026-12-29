@@ -20,6 +20,8 @@ sealed interface ActiveScreen {
         val selectedWordTileIds: List<Int> = emptyList(),
         val selectedPairFirstId: Int? = null,
         val matchedPairIds: Set<Int> = emptySet(),
+        /** Number of wrong pairs tapped on the current MATCH_PAIRS board. */
+        val pairMissCount: Int = 0,
         /** One wrong pair is enough to book the miss; later fumbles only clear the selection. */
         val pairMissCharged: Boolean = false,
         val pairMissHint: String? = null,

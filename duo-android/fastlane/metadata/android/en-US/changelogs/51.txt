@@ -1,0 +1,4 @@
+- Bundled 71 Japanese intro clips (kana & early words) plus Spanish fría/quiero (es & es_mx) and wired cerveza/leche to replace device TTS.
+- Hid romaji spoilers on mixed kana/kanji options and added an opt-in "Show reading hint" button per question.
+- Forgave the first wrong pair on MATCH_PAIRS boards in regular lessons/practice (assessments still score the first miss).
+- Auto-scrolled FILL_BLANK and the Spanish accent bar into view above the keyboard.

@@ -119,7 +119,17 @@ class UnitScope(private val unitId: Int) {
             exampleSentence = exampleSentence,
             exampleAudioSrc = exampleAudioSrc,
         )
-        options += scope.options
+        options += if (type == ChallengeType.INTRO) {
+            scope.options.map { o ->
+                if (o.audioSrc.isNullOrBlank()) {
+                    JapaneseIntroAudio.srcFor(o.text)?.let { o.copy(audioSrc = it) } ?: o
+                } else {
+                    o
+                }
+            }
+        } else {
+            scope.options
+        }
     }
 }
 
