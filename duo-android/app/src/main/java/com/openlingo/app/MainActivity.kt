@@ -87,6 +87,8 @@ class MainActivity : ComponentActivity() {
             val activeScreen by viewModel.activeScreen.collectAsStateWithLifecycle()
             val currentTab by viewModel.currentTab.collectAsStateWithLifecycle()
             val masteredCharacters by viewModel.masteredCharacters.collectAsStateWithLifecycle()
+            val characterTraceCounts by viewModel.characterTraceCounts.collectAsStateWithLifecycle()
+            val characterMasteryMap by viewModel.characterMasteryMap.collectAsStateWithLifecycle()
             val mistakes by viewModel.mistakes.collectAsStateWithLifecycle()
             val completedLessonCount by viewModel.completedLessonCount.collectAsStateWithLifecycle()
             val courseCompletedChallengeCount by viewModel.courseCompletedChallengeCount.collectAsStateWithLifecycle()
@@ -280,7 +282,10 @@ class MainActivity : ComponentActivity() {
                                     is MainTab.Characters -> {
                                         com.openlingo.app.ui.screens.CharactersTabScreen(
                                             onSelectCharacter = viewModel::startCharacterDrawing,
+                                            onStartMemoryRun = viewModel::startMemoryRun,
                                             mastered = masteredCharacters,
+                                            traceCounts = characterTraceCounts,
+                                            masteryMap = characterMasteryMap,
                                         )
                                     }
                                     is MainTab.Practice -> {
@@ -357,8 +362,17 @@ class MainActivity : ComponentActivity() {
                                     character = screen.character,
                                     completedStrokes = screen.completedStrokes,
                                     isCompleted = screen.isCompleted,
+                                    completedReps = screen.completedReps,
+                                    requiredReps = screen.requiredReps,
+                                    forceMemoryMode = screen.forceMemoryMode,
+                                    peekGuide = screen.peekGuide,
+                                    queueIndex = screen.queueIndex,
+                                    queueTotal = screen.queueTotal,
                                     onStrokeCompleted = viewModel::onStrokeCompleted,
-                                    onPlayVoice = { text -> viewModel.speakText(text) },
+                                    onPlayVoice = viewModel::playCharacterVoice,
+                                    onPeekGuide = viewModel::peekCharacterGuide,
+                                    onTraceAgain = viewModel::traceCharacterAgain,
+                                    onNextCharacter = viewModel::advanceCharacterOrFinish,
                                     onReset = viewModel::resetCharacterDrawing,
                                     onExit = viewModel::exitCharacterDrawing,
                                 )

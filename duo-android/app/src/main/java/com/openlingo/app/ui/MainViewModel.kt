@@ -54,6 +54,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val completedLessonCount get() = learnerState.completedLessonCount
     val courseCompletedChallengeCount get() = learnerState.courseCompletedChallengeCount
     val masteredCharacters get() = learnerState.masteredCharacters
+    val characterTraceCounts get() = learnerState.characterTraceCounts
+    val characterMasteryMap get() = learnerState.characterMasteryMap
     val mistakes get() = learnerState.mistakes
     val exerciseTypeStats get() = learnerState.exerciseTypeStats
     val dictionary get() = learnerState.dictionary
@@ -312,13 +314,78 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun playCharacterVoice(text: String) {
+        if (!soundOn()) return
+        val bundled = com.openlingo.app.data.local.curriculum.JapaneseIntroAudio.srcFor(text)
+        if (bundled != null) {
+            audioPlayer.playVoice(bundled, fallbackText = text, languageCode = "ja")
+        } else {
+            audioPlayer.speakText(text, "ja")
+        }
+    }
     fun startCharacterDrawing(character: com.openlingo.app.data.local.character.JapaneseCharacter) {
+        val existingReps = (characterTraceCounts.value[character.character] ?: 0)
+            .coerceIn(0, REQUIRED_CHARACTER_TRACES)
         _activeScreen.value = ActiveScreen.CharacterDrawing(
             character = character,
             completedStrokes = 0,
             isCompleted = false,
+            completedReps = existingReps,
+            requiredReps = REQUIRED_CHARACTER_TRACES,
+            forceMemoryMode = false,
+            peekGuide = false,
         )
-        if (soundOn()) audioPlayer.speakText(character.character, "ja")
+        playCharacterVoice(character.character)
+    }
+    fun startMemoryRun(script: com.openlingo.app.data.local.character.ScriptType) {
+        val pool = if (script == com.openlingo.app.data.local.character.ScriptType.HIRAGANA) {
+            com.openlingo.app.data.local.character.KanaRepository.hiraganaList
+        } else {
+            com.openlingo.app.data.local.character.KanaRepository.katakanaList
+        }
+        val queue = CharacterMasteryLogic.buildMemoryRunQueue(
+            characters = pool,
+            masteryByChar = characterMasteryMap.value,
+        )
+        val first = queue.firstOrNull() ?: return
+        _activeScreen.value = ActiveScreen.CharacterDrawing(
+            character = first,
+            completedStrokes = 0,
+            isCompleted = false,
+            completedReps = 0,
+            requiredReps = 1,
+            forceMemoryMode = true,
+            peekGuide = false,
+            queue = queue.drop(1),
+            queueIndex = 0,
+            queueTotal = queue.size,
+        )
+        playCharacterVoice(first.character)
+    }
+    fun peekCharacterGuide() {
+        val current = _activeScreen.value as? ActiveScreen.CharacterDrawing ?: return
+        _activeScreen.value = current.copy(peekGuide = true)
+    }
+    fun advanceCharacterOrFinish() {
+        val current = _activeScreen.value as? ActiveScreen.CharacterDrawing ?: return
+        val next = current.queue.firstOrNull()
+        if (next == null) {
+            exitCharacterDrawing()
+            return
+        }
+        _activeScreen.value = ActiveScreen.CharacterDrawing(
+            character = next,
+            completedStrokes = 0,
+            isCompleted = false,
+            completedReps = 0,
+            requiredReps = 1,
+            forceMemoryMode = current.forceMemoryMode,
+            peekGuide = false,
+            queue = current.queue.drop(1),
+            queueIndex = current.queueIndex + 1,
+            queueTotal = current.queueTotal,
+        )
+        playCharacterVoice(next.character)
     }
     fun onStrokeCompleted(strokeIndex: Int) {
         val current = _activeScreen.value as? ActiveScreen.CharacterDrawing ?: return
@@ -326,14 +393,25 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val nextStrokes = current.completedStrokes + 1
         val isFinished = nextStrokes >= character.strokes.size
         if (isFinished) {
-            if (soundOn()) audioPlayer.playSparkle()
-            if (hapticsOn()) com.openlingo.app.feedback.Haptics.celebrate(getApplication())
+            val nextReps = (current.completedReps + 1).coerceAtMost(current.requiredReps)
+            val nowMastered = nextReps >= current.requiredReps
+            if (soundOn()) {
+                if (nowMastered) audioPlayer.playSparkle() else audioPlayer.playCorrectSound()
+            }
+            if (hapticsOn()) {
+                if (nowMastered) {
+                    com.openlingo.app.feedback.Haptics.celebrate(getApplication())
+                } else {
+                    com.openlingo.app.feedback.Haptics.correct(getApplication())
+                }
+            }
             viewModelScope.launch {
                 repository.markCharacterMastered(character.character, character.scriptType.name)
             }
             _activeScreen.value = current.copy(
                 completedStrokes = nextStrokes,
                 isCompleted = true,
+                completedReps = nextReps,
             )
         } else {
             if (soundOn()) audioPlayer.playCorrectSound()
@@ -342,6 +420,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 completedStrokes = nextStrokes,
             )
         }
+    }
+    fun traceCharacterAgain() {
+        val current = _activeScreen.value as? ActiveScreen.CharacterDrawing ?: return
+        _activeScreen.value = current.copy(
+            completedStrokes = 0,
+            isCompleted = false,
+            peekGuide = false,
+        )
     }
     fun exitCharacterDrawing() {
         audioPlayer.stopVoice()

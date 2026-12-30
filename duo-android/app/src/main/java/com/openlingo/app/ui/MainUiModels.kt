@@ -37,6 +37,17 @@ sealed interface ActiveScreen {
         val character: com.openlingo.app.data.local.character.JapaneseCharacter,
         val completedStrokes: Int = 0,
         val isCompleted: Boolean = false,
+        /** Completed full tracings toward mastery (persisted via CharacterMasteryEntity.attempts). */
+        val completedReps: Int = 0,
+        val requiredReps: Int = REQUIRED_CHARACTER_TRACES,
+        /** True when practicing from memory without guide (e.g., Memory Run). */
+        val forceMemoryMode: Boolean = false,
+        /** Temporarily reveals the guide on the current character when stuck in MEMORY mode. */
+        val peekGuide: Boolean = false,
+        /** Remaining characters in a multi-character Memory Run queue. */
+        val queue: List<com.openlingo.app.data.local.character.JapaneseCharacter> = emptyList(),
+        val queueIndex: Int = 0,
+        val queueTotal: Int = 0,
     ) : ActiveScreen
     data class LessonComplete(val lessonId: Int, val pointsGained: Int, val perfectBonus: Int = 0) : ActiveScreen
     /** WI-12: the browse-and-listen vocabulary list for one unit. */

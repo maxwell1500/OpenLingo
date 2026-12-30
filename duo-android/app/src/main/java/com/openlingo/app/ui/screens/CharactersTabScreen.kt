@@ -64,7 +64,10 @@ import com.openlingo.app.ui.theme.isDark
 @Composable
 fun CharactersTabScreen(
     onSelectCharacter: (JapaneseCharacter) -> Unit,
+    onStartMemoryRun: (ScriptType) -> Unit = {},
     mastered: Set<String> = emptySet(),
+    traceCounts: Map<String, Int> = emptyMap(),
+    masteryMap: Map<String, com.openlingo.app.data.local.entities.CharacterMasteryEntity> = emptyMap(),
     modifier: Modifier = Modifier,
 ) {
     val isDark = MaterialTheme.colorScheme.isDark
@@ -178,6 +181,58 @@ fun CharactersTabScreen(
             }
         }
 
+        Spacer(modifier = Modifier.height(10.dp))
+
+        // Memory Run Banner (multi-character from-memory recall drill)
+        val dueCount = remember(characterList, masteryMap) {
+            characterList.count {
+                com.openlingo.app.ui.CharacterMasteryLogic.statusFor(masteryMap[it.character]) ==
+                    com.openlingo.app.ui.CharacterStatus.DUE
+            }
+        }
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(role = Role.Button) { onStartMemoryRun(selectedScript) },
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+            border = androidx.compose.foundation.BorderStroke(
+                1.5.dp,
+                if (dueCount > 0) Color(0xFFE8A93C) else accentBlue,
+            ),
+        ) {
+            Row(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(text = "🧠", fontSize = 24.sp)
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Memory Run (Draw from memory)",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp,
+                        color = if (dueCount > 0) blitzTitleColor else accentBlue,
+                    )
+                    Text(
+                        text = if (dueCount > 0) {
+                            "$dueCount due for review • 5-kana blank-grid drill"
+                        } else {
+                            "Draw 5 kana in a row with no guide"
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = if (dueCount > 0) blitzSubtitleColor else MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Text(
+                    text = "START →",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 12.sp,
+                    color = if (dueCount > 0) blitzStartColor else accentBlue,
+                )
+            }
+        }
+
         Spacer(modifier = Modifier.height(14.dp))
 
         // Syllabary Progress & Title
@@ -210,9 +265,12 @@ fun CharactersTabScreen(
             modifier = Modifier.fillMaxWidth(),
         ) {
             items(characterList, key = { it.character }) { char ->
+                val status = com.openlingo.app.ui.CharacterMasteryLogic.statusFor(masteryMap[char.character])
                 CharacterPracticeCard(
                     character = char,
-                    mastered = char.character in mastered,
+                    mastered = char.character in mastered || status == com.openlingo.app.ui.CharacterStatus.MASTERED,
+                    traceCount = traceCounts[char.character] ?: 0,
+                    status = status,
                     onClick = { onSelectCharacter(char) },
                 )
             }
@@ -426,12 +484,30 @@ private fun KanaBlitzDialog(
 private fun CharacterPracticeCard(
     character: JapaneseCharacter,
     mastered: Boolean,
+    traceCount: Int = 0,
+    status: com.openlingo.app.ui.CharacterStatus = if (mastered) {
+        com.openlingo.app.ui.CharacterStatus.MASTERED
+    } else {
+        com.openlingo.app.ui.CharacterStatus.NEW
+    },
     onClick: () -> Unit,
 ) {
     val isDark = MaterialTheme.colorScheme.isDark
-    val unmasteredBg = if (isDark) Color(0xFF1B3A50) else Color(0xFFE5F5FF)
+    val requiredReps = com.openlingo.app.ui.REQUIRED_CHARACTER_TRACES
+    val inProgress = status == com.openlingo.app.ui.CharacterStatus.LEARNING
+    val isDue = status == com.openlingo.app.ui.CharacterStatus.DUE
+    val isSeen = status == com.openlingo.app.ui.CharacterStatus.SEEN
+    val showGold = status == com.openlingo.app.ui.CharacterStatus.MASTERED || (mastered && !isDue)
+    val unmasteredBg = when {
+        isDue -> if (isDark) Color(0xFF4A3512) else Color(0xFFFFF4DC)
+        isSeen -> if (isDark) Color(0xFF1A3A2E) else Color(0xFFE7F7EF)
+        isDark -> Color(0xFF1B3A50)
+        else -> Color(0xFFE5F5FF)
+    }
     val charTextColor = when {
-        mastered -> Color(0xFF1B3A50)
+        showGold -> Color(0xFF1B3A50)
+        isDue -> if (isDark) Color(0xFFF5C469) else Color(0xFFB36B00)
+        isSeen -> if (isDark) Color(0xFF5FE09B) else Color(0xFF2E9E6B)
         isDark -> Color(0xFF8CD0FF)
         else -> Color(0xFF1899D6)
     }
@@ -441,7 +517,10 @@ private fun CharacterPracticeCard(
             .clickable(role = Role.Button, onClick = onClick),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = androidx.compose.foundation.BorderStroke(1.5.dp, MaterialTheme.colorScheme.outlineVariant),
+        border = androidx.compose.foundation.BorderStroke(
+            1.5.dp,
+            if (isDue) Color(0xFFE8A93C) else MaterialTheme.colorScheme.outlineVariant,
+        ),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
     ) {
         Column(
@@ -455,7 +534,7 @@ private fun CharacterPracticeCard(
                 modifier = Modifier
                     .size(46.dp)
                     .background(
-                        if (mastered) Color(0xFFFFD900) else unmasteredBg,
+                        if (showGold) Color(0xFFFFD900) else unmasteredBg,
                         CircleShape,
                     ),
                 contentAlignment = Alignment.Center,
@@ -466,7 +545,7 @@ private fun CharacterPracticeCard(
                     fontWeight = FontWeight.Bold,
                     color = charTextColor,
                 )
-                if (mastered) {
+                if (showGold) {
                     Text(
                         text = "⭐",
                         fontSize = 12.sp,
@@ -483,10 +562,21 @@ private fun CharacterPracticeCard(
             )
 
             Text(
-                text = "${character.strokes.size} st.",
+                text = when {
+                    isDue -> "Due"
+                    inProgress -> "$traceCount/$requiredReps traced"
+                    isSeen -> "Seen"
+                    else -> "${character.strokes.size} st."
+                },
                 style = MaterialTheme.typography.labelSmall,
                 fontSize = 10.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontWeight = if (isDue || inProgress || isSeen) FontWeight.Bold else FontWeight.Normal,
+                color = when {
+                    isDue -> if (isDark) Color(0xFFF5C469) else Color(0xFFB36B00)
+                    inProgress -> if (isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
+                    isSeen -> if (isDark) Color(0xFF5FE09B) else Color(0xFF2E9E6B)
+                    else -> MaterialTheme.colorScheme.onSurfaceVariant
+                },
             )
         }
     }
@@ -497,8 +587,17 @@ fun CharacterDrawingScreen(
     character: JapaneseCharacter,
     completedStrokes: Int,
     isCompleted: Boolean,
+    completedReps: Int = 0,
+    requiredReps: Int = com.openlingo.app.ui.REQUIRED_CHARACTER_TRACES,
+    forceMemoryMode: Boolean = false,
+    peekGuide: Boolean = false,
+    queueIndex: Int = 0,
+    queueTotal: Int = 0,
     onStrokeCompleted: (Int) -> Unit,
     onPlayVoice: (String) -> Unit = {},
+    onPeekGuide: () -> Unit = {},
+    onTraceAgain: () -> Unit = {},
+    onNextCharacter: () -> Unit = {},
     onReset: () -> Unit = {},
     onExit: () -> Unit,
 ) {
@@ -506,6 +605,14 @@ fun CharacterDrawingScreen(
     val accentBlue = if (isDark) Color(0xFF7CC0FA) else Color(0xFF3D7EA6)
     val totalStrokes = character.strokes.size
     val progress = (completedStrokes.toFloat() / totalStrokes.toFloat()).coerceIn(0f, 1f)
+    val isInRun = queueTotal > 0
+    val hasMoreInRun = isInRun && (queueIndex + 1) < queueTotal
+    val isMastered = isCompleted && completedReps >= requiredReps
+    val guideMode = com.openlingo.app.ui.CharacterMasteryLogic.guideModeForRep(
+        completedReps = if (isCompleted) (completedReps - 1).coerceAtLeast(0) else completedReps,
+        forceMemoryMode = forceMemoryMode,
+    )
+    val hideGlyph = guideMode == com.openlingo.app.ui.TraceGuideMode.MEMORY && !isCompleted && !peekGuide
 
     Scaffold(
         topBar = {
@@ -573,15 +680,26 @@ fun CharacterDrawingScreen(
                 ) {
                     if (isCompleted) {
                         Button(
-                            onClick = onExit,
+                            onClick = when {
+                                isInRun -> onNextCharacter
+                                isMastered -> onExit
+                                else -> onTraceAgain
+                            },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(52.dp),
                             shape = RoundedCornerShape(16.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E9E6B)),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = if (isMastered || isInRun) Color(0xFF2E9E6B) else accentBlue,
+                            ),
                         ) {
                             Text(
-                                text = "EXCELLENT! CONTINUE",
+                                text = when {
+                                    hasMoreInRun -> "NEXT CHARACTER (${queueIndex + 1}/$queueTotal)"
+                                    isInRun -> "FINISH MEMORY RUN"
+                                    isMastered -> "EXCELLENT! CONTINUE"
+                                    else -> "TRACE AGAIN ($completedReps/$requiredReps)"
+                                },
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = Color.White,
@@ -614,7 +732,7 @@ fun CharacterDrawingScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(
-                    text = "Draw: ${character.character}",
+                    text = if (hideGlyph) "Draw from memory: ?" else "Draw: ${character.character}",
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -636,16 +754,93 @@ fun CharacterDrawingScreen(
                 fontWeight = FontWeight.SemiBold,
             )
 
+            // Mode badge + mastery rep progress dots
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                if (isInRun) {
+                    Surface(
+                        shape = RoundedCornerShape(999.dp),
+                        color = MaterialTheme.colorScheme.secondaryContainer,
+                    ) {
+                        Text(
+                            text = "Memory Run ${queueIndex + 1}/$queueTotal",
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        )
+                    }
+                } else {
+                    repeat(requiredReps) { idx ->
+                        val filled = idx < completedReps
+                        Box(
+                            modifier = Modifier
+                                .size(10.dp)
+                                .background(
+                                    color = if (filled) {
+                                        if (isDark) Color(0xFF5FE09B) else Color(0xFF2E9E6B)
+                                    } else {
+                                        MaterialTheme.colorScheme.outlineVariant
+                                    },
+                                    shape = CircleShape,
+                                ),
+                        )
+                    }
+                }
+                Text(
+                    text = when {
+                        peekGuide && !isCompleted -> "Guide shown"
+                        guideMode == com.openlingo.app.ui.TraceGuideMode.MEMORY && !isCompleted -> "From memory"
+                        guideMode == com.openlingo.app.ui.TraceGuideMode.FAINT && !isCompleted -> "Faint guide"
+                        isInRun -> "Recalled!"
+                        completedReps >= requiredReps -> "$completedReps/$requiredReps mastered"
+                        else -> "Guided • Trace ${completedReps + 1} of $requiredReps"
+                    },
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            }
+
+            if (guideMode == com.openlingo.app.ui.TraceGuideMode.MEMORY && !isCompleted && !peekGuide) {
+                Surface(
+                    modifier = Modifier
+                        .defaultMinSize(minHeight = 40.dp)
+                        .clickable(role = Role.Button, onClick = onPeekGuide),
+                    shape = RoundedCornerShape(10.dp),
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                ) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                    ) {
+                        Text(
+                            text = "👁 Peek guide",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        )
+                    }
+                }
+            }
+
             // Interactive Tracing Canvas
             StrokeDrawingCanvas(
                 character = character,
                 completedStrokes = completedStrokes,
                 onStrokeCompleted = onStrokeCompleted,
+                guideMode = guideMode,
+                peekGuide = peekGuide,
                 modifier = Modifier.fillMaxWidth(0.9f),
             )
 
             if (isCompleted) {
-                val visibleState = remember { MutableTransitionState(false).apply { targetState = true } }
+                val visibleState = remember(character.character, completedReps) {
+                    MutableTransitionState(false).apply { targetState = true }
+                }
+                val remaining = (requiredReps - completedReps).coerceAtLeast(0)
                 AnimatedVisibility(
                     visibleState = visibleState,
                     enter = scaleIn(
@@ -655,10 +850,18 @@ fun CharacterDrawingScreen(
                     ) + fadeIn(),
                 ) {
                     Text(
-                        text = "🎉 Character mastered!",
+                        text = when {
+                            isInRun -> "✓ '${character.character}' recalled!"
+                            isMastered -> "🎉 Character mastered!"
+                            else -> "✓ Nice trace! $remaining more to master"
+                        },
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = if (isDark) Color(0xFF5FE09B) else Color(0xFF2E9E6B),
+                        color = if (isMastered || isInRun) {
+                            if (isDark) Color(0xFF5FE09B) else Color(0xFF2E9E6B)
+                        } else {
+                            accentBlue
+                        },
                     )
                 }
             }

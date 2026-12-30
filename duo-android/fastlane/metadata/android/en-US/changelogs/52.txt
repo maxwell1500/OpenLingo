@@ -1,0 +1,4 @@
+- Character tracing mastery now requires 3 reps with progressive guide fading: Guided -> Faint outline -> From memory (with an opt-in Peek guide button).
+- Added Memory Run on the Characters tab: draw up to 5 kana in a row on a blank grid from memory, prioritizing due reviews.
+- Separated "Seen" (lesson-introduced) kana from mastered kana and added expanding spaced-review intervals (1d -> 3d -> 7d -> 14d).
+- Wired bundled Japanese intro audio into character drawing playback.

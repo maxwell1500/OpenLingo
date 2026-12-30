@@ -102,8 +102,25 @@ internal class LearnerContentState(
 
 
 
-    val masteredCharacters: StateFlow<Set<String>> = repository.getCharacterMastery()
-        .map { list -> list.map { it.character }.toSet() }
+    /** Full mastery rows keyed by character (for status, due review, and Memory Run). */
+    val characterMasteryMap: StateFlow<Map<String, com.openlingo.app.data.local.entities.CharacterMasteryEntity>> =
+        repository.getCharacterMastery()
+            .map { list -> list.associateBy { it.character } }
+            .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyMap())
+
+    /**
+     * Tracing attempts recorded per character. Lesson-awarded rows carry
+     * `attempts == 0` (SEEN, not yet traced); tracing mastery requires
+     * [REQUIRED_CHARACTER_TRACES] completed tracings.
+     */
+    val characterTraceCounts: StateFlow<Map<String, Int>> = characterMasteryMap
+        .map { map -> map.mapValues { it.value.attempts } }
+        .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptyMap())
+
+    val masteredCharacters: StateFlow<Set<String>> = characterMasteryMap
+        .map { map ->
+            map.filter { it.value.attempts >= REQUIRED_CHARACTER_TRACES }.keys
+        }
         .stateIn(scope, SharingStarted.WhileSubscribed(5000), emptySet())
 
     /**

@@ -87,18 +87,22 @@ fun StrokeDrawingCanvas(
     character: JapaneseCharacter,
     completedStrokes: Int,
     onStrokeCompleted: (strokeIndex: Int) -> Unit,
+    guideMode: com.openlingo.app.ui.TraceGuideMode = com.openlingo.app.ui.TraceGuideMode.GUIDED,
+    peekGuide: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     val currentStrokeIndex = completedStrokes
     val currentStroke = character.strokes.getOrNull(currentStrokeIndex)
+    val effectiveMode = if (peekGuide) com.openlingo.app.ui.TraceGuideMode.GUIDED else guideMode
 
     // Current finger drawing path
     val userPoints = remember(character.character, currentStrokeIndex) { mutableStateListOf<Offset>() }
 
-    val strokeDescription = if (currentStroke != null) {
-        "Stroke drawing canvas for ${character.character}. Stroke ${currentStrokeIndex + 1} of ${character.strokes.size}."
-    } else {
-        "Stroke drawing canvas for ${character.character}. All strokes completed."
+    val strokeDescription = when {
+        currentStroke == null -> "Stroke drawing canvas for ${character.character}. All strokes completed."
+        effectiveMode == com.openlingo.app.ui.TraceGuideMode.MEMORY ->
+            "Draw '${character.romaji}' from memory. Stroke ${currentStrokeIndex + 1} of ${character.strokes.size}."
+        else -> "Stroke drawing canvas for ${character.character}. Stroke ${currentStrokeIndex + 1} of ${character.strokes.size}."
     }
 
     Box(
@@ -154,59 +158,75 @@ fun StrokeDrawingCanvas(
                 }
             }
 
-            // 2. Draw future stroke outlines in faint light gray
-            for (i in (completedStrokes + 1) until character.strokes.size) {
-                val stroke = character.strokes[i]
-                if (stroke.points.size >= 2) {
+            // 2. Draw future stroke outlines in faint light gray (hidden in MEMORY mode)
+            if (effectiveMode != com.openlingo.app.ui.TraceGuideMode.MEMORY) {
+                for (i in (completedStrokes + 1) until character.strokes.size) {
+                    val stroke = character.strokes[i]
+                    if (stroke.points.size >= 2) {
+                        drawPath(
+                            path = strokePath(stroke.points, w, h),
+                            color = Color(0xFFDCDCDC),
+                            style = Stroke(
+                                width = futureWidth,
+                                cap = StrokeCap.Round,
+                                join = StrokeJoin.Round,
+                            ),
+                        )
+                    }
+                }
+            }
+
+            // 3. Draw active stroke guide: full glowing path + start/end dots in GUIDED mode,
+            //    dim outline only in FAINT mode, blank in MEMORY mode.
+            if (currentStroke != null && currentStroke.points.size >= 2 &&
+                effectiveMode != com.openlingo.app.ui.TraceGuideMode.MEMORY
+            ) {
+                val guidePath = strokePath(currentStroke.points, w, h)
+                if (effectiveMode == com.openlingo.app.ui.TraceGuideMode.FAINT) {
                     drawPath(
-                        path = strokePath(stroke.points, w, h),
-                        color = Color(0xFFDCDCDC),
+                        path = guidePath,
+                        color = Color(0xFFD2D2D2),
                         style = Stroke(
                             width = futureWidth,
                             cap = StrokeCap.Round,
                             join = StrokeJoin.Round,
                         ),
                     )
+                } else {
+                    // Guide faint track
+                    drawPath(
+                        path = guidePath,
+                        color = Color(0xFFCBE9FF),
+                        style = Stroke(
+                            width = guideWidth,
+                            cap = StrokeCap.Round,
+                            join = StrokeJoin.Round,
+                        ),
+                    )
+
+                    // Start node indicator circle (accent blue)
+                    val startPos = Offset(currentStroke.points[0].x * w, currentStroke.points[0].y * h)
+                    drawCircle(
+                        color = Color(0xFF3D7EA6),
+                        radius = unit * 0.045f,
+                        center = startPos,
+                    )
+                    drawCircle(
+                        color = Color.White,
+                        radius = unit * 0.018f,
+                        center = startPos,
+                    )
+
+                    // End target circle
+                    val endPoint = currentStroke.points.last()
+                    val endPos = Offset(endPoint.x * w, endPoint.y * h)
+                    drawCircle(
+                        color = Color(0xFF3D7EA6),
+                        radius = unit * 0.028f,
+                        center = endPos,
+                        style = Stroke(width = unit * 0.009f),
+                    )
                 }
-            }
-
-            // 3. Draw active stroke guide (cyan/blue glowing path with directional numbered circle)
-            if (currentStroke != null && currentStroke.points.size >= 2) {
-                val guidePath = strokePath(currentStroke.points, w, h)
-
-                // Guide faint track
-                drawPath(
-                    path = guidePath,
-                    color = Color(0xFFCBE9FF),
-                    style = Stroke(
-                        width = guideWidth,
-                        cap = StrokeCap.Round,
-                        join = StrokeJoin.Round,
-                    ),
-                )
-
-                // Start node indicator circle (accent blue)
-                val startPos = Offset(currentStroke.points[0].x * w, currentStroke.points[0].y * h)
-                drawCircle(
-                    color = Color(0xFF3D7EA6),
-                    radius = unit * 0.045f,
-                    center = startPos,
-                )
-                drawCircle(
-                    color = Color.White,
-                    radius = unit * 0.018f,
-                    center = startPos,
-                )
-
-                // End target circle
-                val endPoint = currentStroke.points.last()
-                val endPos = Offset(endPoint.x * w, endPoint.y * h)
-                drawCircle(
-                    color = Color(0xFF3D7EA6),
-                    radius = unit * 0.028f,
-                    center = endPos,
-                    style = Stroke(width = unit * 0.009f),
-                )
             }
 
             // 4. Draw active user dragging line (lively green ink)
