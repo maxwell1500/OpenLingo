@@ -59,6 +59,87 @@ private fun distanceToPolyline(p: Offset, points: List<Offset>): Float {
 }
 
 /**
+ * Resamples a polyline to [samples] evenly spaced points along its arc length.
+ */
+private fun resamplePolyline(points: List<Offset>, samples: Int = 16): List<Offset> {
+    if (points.size < 2 || samples < 2) return points
+    val distances = FloatArray(points.size)
+    var total = 0f
+    for (i in 1 until points.size) {
+        total += hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y)
+        distances[i] = total
+    }
+    if (total <= 1e-4f) return List(samples) { points.first() }
+    val out = ArrayList<Offset>(samples)
+    var seg = 0
+    for (s in 0 until samples) {
+        val target = total * s / (samples - 1)
+        while (seg < points.size - 2 && distances[seg + 1] < target) seg++
+        val d0 = distances[seg]
+        val d1 = distances[seg + 1]
+        val t = if (d1 > d0) ((target - d0) / (d1 - d0)).coerceIn(0f, 1f) else 0f
+        out += Offset(
+            points[seg].x + t * (points[seg + 1].x - points[seg].x),
+            points[seg].y + t * (points[seg + 1].y - points[seg].y),
+        )
+    }
+    return out
+}
+
+private fun normalizeShape(points: List<Offset>): List<Offset> {
+    var minX = Float.MAX_VALUE
+    var maxX = -Float.MAX_VALUE
+    var minY = Float.MAX_VALUE
+    var maxY = -Float.MAX_VALUE
+    for (p in points) {
+        if (p.x < minX) minX = p.x
+        if (p.x > maxX) maxX = p.x
+        if (p.y < minY) minY = p.y
+        if (p.y > maxY) maxY = p.y
+    }
+    val cx = (minX + maxX) / 2f
+    val cy = (minY + maxY) / 2f
+    val scale = maxOf(maxX - minX, maxY - minY, 1f)
+    return points.map { Offset((it.x - cx) / scale, (it.y - cy) / scale) }
+}
+
+/**
+ * In MEMORY mode the learner cannot see the guide coordinates, so validating
+ * exact pixel positions rejects correct freehand writing drawn slightly off-center
+ * or at a different size. Instead, validate direction and normalized shape while
+ * remaining translation- and scale-invariant.
+ */
+internal fun isMemoryStrokeValid(
+    userPoints: List<Offset>,
+    guidePoints: List<StrokePoint>,
+    width: Float,
+    height: Float,
+): Boolean {
+    if (userPoints.size < 2 || guidePoints.size < 2) return false
+    val unit = minOf(width, height)
+    var userLen = 0f
+    for (i in 1 until userPoints.size) {
+        userLen += hypot(userPoints[i].x - userPoints[i - 1].x, userPoints[i].y - userPoints[i - 1].y)
+    }
+    if (userLen < 0.08f * unit) return false
+
+    val guide = guidePoints.map { Offset(it.x * width, it.y * height) }
+    val userNorm = normalizeShape(resamplePolyline(userPoints))
+    val guideNorm = normalizeShape(resamplePolyline(guide))
+
+    val startDist = hypot(userNorm.first().x - guideNorm.first().x, userNorm.first().y - guideNorm.first().y)
+    val endDist = hypot(userNorm.last().x - guideNorm.last().x, userNorm.last().y - guideNorm.last().y)
+    if (startDist > 0.55f || endDist > 0.55f) return false
+
+    var sumDist = 0f
+    for (i in userNorm.indices) {
+        sumDist += hypot(userNorm[i].x - guideNorm[i].x, userNorm[i].y - guideNorm[i].y)
+    }
+    val avgDist = sumDist / userNorm.size
+    return avgDist <= 0.38f
+}
+
+/**
  * A stroke is valid only when it starts/ends at the guide ends, stays near the
  * guide along its length, and covers most of the guide. Endpoint-only checks let
  * a straight scribble complete a curved stroke.
@@ -253,7 +334,7 @@ fun StrokeDrawingCanvas(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .pointerInput(character.character, currentStrokeIndex) {
+                .pointerInput(character.character, currentStrokeIndex, effectiveMode) {
                     if (currentStroke == null) return@pointerInput
 
                     detectDragGestures(
@@ -269,7 +350,12 @@ fun StrokeDrawingCanvas(
                             if (userPoints.isNotEmpty()) {
                                 val w = size.width.toFloat()
                                 val h = size.height.toFloat()
-                                if (isStrokeTraceValid(userPoints.toList(), currentStroke.points, w, h)) {
+                                val valid = if (effectiveMode == com.openlingo.app.ui.TraceGuideMode.MEMORY) {
+                                    isMemoryStrokeValid(userPoints.toList(), currentStroke.points, w, h)
+                                } else {
+                                    isStrokeTraceValid(userPoints.toList(), currentStroke.points, w, h)
+                                }
+                                if (valid) {
                                     onStrokeCompleted(currentStrokeIndex)
                                 }
                             }

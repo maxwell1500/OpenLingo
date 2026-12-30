@@ -1,0 +1,3 @@
+- Fixed MEMORY-mode kana stroke validation: drawing from memory now checks normalized shape and stroke direction instead of invisible exact guide coordinates, so correct characters drawn off-center or smaller/larger pass.
+- Backwards strokes, wrong orientation, and tiny accidental taps are still rejected.
+- Guided, Faint, and Peek guide modes keep strict trace validation.
